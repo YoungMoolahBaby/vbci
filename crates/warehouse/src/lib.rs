@@ -3627,6 +3627,170 @@ codes = ["269", "269.3"]
         assert_eq!(read + listed, kept);
     }
 
+    /// Runs `sql`, which gives a linked food's form, or a phrase, where a check finds something, and
+    /// holds that `reasons` lists just those, each with why it is right as it is.
+    fn found_only_where_listed(sql: &str, reasons: &[(&str, &[&str])]) {
+        let found: BTreeSet<String> = strings(&warehouse(), sql).into_iter().collect();
+        let mut listed = BTreeSet::new();
+        for (why, those) in reasons {
+            assert!(!why.trim().is_empty());
+            for x in *those {
+                assert!(listed.insert(x.to_string()), "{x} is listed twice");
+            }
+        }
+        assert_eq!(found, listed, "found, and listed with a reason");
+    }
+
+    /// A recipe's totals count a food's energy and what gives it, so each linked food has them. On
+    /// 2026-12-25 one did not: Foundation's extra virgin olive oil, which gives its fats alone.
+    #[test]
+    fn each_linked_food_gives_its_energy_and_what_gives_it() {
+        found_only_where_listed(
+            "SELECT f.ingredient || ' ' || f.state || ': ' || k.nutrient
+             FROM gold.ingredient_form f,
+                  unnest(['energy', 'protein', 'fat', 'carbohydrate']) AS k(nutrient)
+             WHERE NOT EXISTS (SELECT 1 FROM gold.food_nutrient n
+                               WHERE n.fdc_id = f.fdc_id AND n.nutrient = k.nutrient
+                                 AND n.amount IS NOT NULL)",
+            &[],
+        );
+    }
+
+    /// Every portion USDA gives a linked food weighs recipe lines, or its phrase is here. On
+    /// 2026-12-25 36 were unread, and until step 20 the red and the yellow onion's one portion was.
+    #[test]
+    fn each_portion_of_a_linked_food_is_read_or_has_a_reason() {
+        found_only_where_listed(
+            "SELECT DISTINCT u.phrase
+             FROM silver.ingredient_form f
+             JOIN silver.usda_portion p USING (fdc_id)
+             JOIN silver.usda_portion_unit u USING (dataset, id)
+             WHERE u.kind IS NULL",
+            &[
+                (
+                    "a label's serving, not an item or a measure",
+                    &[
+                        "nlea serving",
+                        "serving 1 cube",
+                        "serving 1/4 cup",
+                        "serving 8 fl oz",
+                    ],
+                ),
+                (
+                    "a kind of tomato, not a size of any: for an ingredient of its own",
+                    &["cherry", "italian tomato", "plum tomato"],
+                ),
+                ("a pack of raisins, named by its size", &["miniature box"]),
+                ("a volume cooklang's units lack", &["cubic inch"]),
+            ],
+        );
+    }
+
+    /// A linked food's portions in cups and spoons that weigh a line which names none agree within a
+    /// quarter, or its form is here. Heavy cream's whipped cup, half its poured one, would be.
+    #[test]
+    fn a_linked_food_s_cups_and_spoons_agree_or_have_a_reason() {
+        found_only_where_listed(
+            "SELECT f.ingredient || ' ' || f.state
+             FROM gold.ingredient_form f JOIN gold.portion p USING (fdc_id)
+             WHERE p.kind = 'volume' AND NOT EXISTS (
+                 SELECT 1 FROM gold.ingredient_form_if_named n
+                 WHERE n.ingredient = f.ingredient AND n.state = f.state
+                   AND n.portion = CASE WHEN p.modifier <> p.unit_text
+                                        THEN p.unit_text || ', ' || p.modifier ELSE p.unit_text END)
+             GROUP BY ALL HAVING max(p.grams_per_ml) > 1.25 * min(p.grams_per_ml)",
+            &[
+                (
+                    "whole, or cut, ground or pureed, as recipes measure each",
+                    &[
+                        "almonds raw",
+                        "avocado raw",
+                        "basil dry",
+                        "basil raw",
+                        "black-pepper dry",
+                        "carrot canned",
+                        "mushrooms raw",
+                        "onion raw",
+                        "oregano dry",
+                        "red-bell-pepper raw",
+                        "thyme dry",
+                        "walnuts raw",
+                    ],
+                ),
+                (
+                    "packed or loose, sifted or not",
+                    &["brown-sugar as_sold", "powdered-sugar as_sold"],
+                ),
+                ("thawed or not", &["strawberries frozen"]),
+            ],
+        );
+    }
+
+    /// A linked food's small item is lighter than its medium one, and so on up, and an ounce of it
+    /// is an ounce.
+    #[test]
+    fn a_linked_food_s_sizes_are_in_order_and_its_ounces_are_ounces() {
+        found_only_where_listed(
+            "WITH size(unit, place) AS (
+                 VALUES ('small', 1), ('medium', 2), ('large', 3), ('extralarge', 4), ('jumbo', 5)
+             ), sized AS (
+                 SELECT f.ingredient, f.state, s.place, p.grams_per_unit
+                 FROM gold.ingredient_form f JOIN gold.portion p USING (fdc_id)
+                 JOIN size s ON s.unit = p.unit AND p.kind = 'count'
+             )
+             SELECT a.ingredient || ' ' || a.state FROM sized a
+             JOIN sized b USING (ingredient, state)
+             WHERE a.place < b.place AND a.grams_per_unit >= b.grams_per_unit
+             UNION
+             SELECT f.ingredient || ' ' || f.state
+             FROM gold.ingredient_form f JOIN gold.portion_mass_disagreement USING (fdc_id)",
+            &[],
+        );
+        let sized = "SELECT count(DISTINCT f.ingredient) FROM gold.ingredient_form f
+                     JOIN gold.portion p USING (fdc_id) WHERE p.unit = 'medium'";
+        assert!(count(&warehouse(), sized) >= 5);
+    }
+
+    /// A linked food's energy is what its protein, fat and carbohydrate give at 4, 9 and 4 kcal a
+    /// gram, less up to all its fiber's, within a fifth or 15 kcal; or its form is here.
+    #[test]
+    fn a_linked_food_s_energy_agrees_with_what_gives_it_or_has_a_reason() {
+        found_only_where_listed(
+            "WITH food AS (
+                 SELECT f.ingredient || ' ' || f.state AS form,
+                        max(n.amount) FILTER (n.nutrient = 'energy') AS energy,
+                        4 * max(n.amount) FILTER (n.nutrient = 'protein')
+                            + 9 * max(n.amount) FILTER (n.nutrient = 'fat')
+                            + 4 * max(n.amount) FILTER (n.nutrient = 'carbohydrate') AS given,
+                        4 * coalesce(max(n.amount) FILTER (n.nutrient = 'fiber'), 0) AS fiber
+                 FROM gold.ingredient_form f JOIN gold.food_nutrient n USING (fdc_id)
+                 GROUP BY ALL
+             )
+             SELECT form FROM food
+             WHERE energy > given + greatest(15, energy / 5)
+                OR energy < given - fiber - greatest(15, energy / 5)",
+            &[
+                (
+                    "its acetic acid gives energy too",
+                    &[
+                        "apple-cider-vinegar as_sold",
+                        "balsamic-vinegar as_sold",
+                        "red-wine-vinegar as_sold",
+                    ],
+                ),
+                ("its alcohol gives energy too", &["vanilla as_sold"]),
+                (
+                    "carbohydrate is by difference, and most of this is mineral salts",
+                    &["baking-powder as_sold"],
+                ),
+                (
+                    "USDA counts less energy per gram of cocoa's protein and carbohydrate",
+                    &["cocoa-powder as_sold"],
+                ),
+            ],
+        );
+    }
+
     /// "fl oz" is a fluid ounce, a volume, not a portion in "fl" units.
     #[test]
     fn fluid_ounce_portions_are_read_as_volume() {
@@ -4041,6 +4205,7 @@ codes = ["269", "269.3"]
                 "basil leaves leaf",
                 "bay leaf leaf",
                 "bay leaves leaf",
+                "cauliflower florets floweret",
                 "celery stalk stalk",
                 "celery stalks stalk",
                 "cilantro leaves leaf",
@@ -4072,6 +4237,7 @@ codes = ["269", "269.3"]
                 "basil leaves leaf",
                 "bay leaf leaf",
                 "bay leaves leaf",
+                "cauliflower florets floweret",
                 "celery stalk stalk",
                 "celery stalks stalk",
                 "cilantro leaves leaf",

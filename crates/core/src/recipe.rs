@@ -2362,7 +2362,7 @@ mod tests {
         assert_eq!(
             got,
             [
-                "almonds none",
+                "almonds 1.2",
                 "apple-cider-vinegar none",
                 "avocado 201.0",
                 "baking-powder none",
@@ -2429,7 +2429,7 @@ mod tests {
                 "peanut-butter none",
                 "potato 92.0–369.0",
                 "powdered-sugar none",
-                "raisins none",
+                "raisins 0.5",
                 "red-bell-pepper 74.0–164.0",
                 "red-lentils none",
                 "red-onion 197.0",

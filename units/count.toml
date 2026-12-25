@@ -120,6 +120,63 @@ key = "onion"
 names = ["onion", "onions"]
 whole = true
 
+# One almond, raisin or carrot, in USDA's portions "almond", "raisins" and "carrot".
+[[unit]]
+key = "almond"
+names = ["almond", "almonds"]
+whole = true
+
+[[unit]]
+key = "raisin"
+names = ["raisin", "raisins"]
+whole = true
+
+[[unit]]
+key = "carrot"
+names = ["carrot", "carrots"]
+whole = true
+
+[[unit]]
+key = "berry"
+names = ["berry", "berries"]
+whole = true
+
+[[unit]]
+key = "wedge"
+names = ["wedge", "wedges"]
+
+[[unit]]
+key = "ring"
+names = ["ring", "rings"]
+
+[[unit]]
+key = "strip"
+names = ["strip", "strips"]
+
+[[unit]]
+key = "floweret"
+names = ["floweret", "flowerets", "floret", "florets"]
+
+# A pat of butter, 5 g, and a block of tofu, 324 g.
+[[unit]]
+key = "pat"
+names = ["pat", "pats"]
+
+[[unit]]
+key = "block"
+names = ["block", "blocks"]
+
+# USDA writes sugar's "serving packet" and soy sauce's "individual packet".
+[[unit]]
+key = "packet"
+names = ["packet", "packets", "individual packet", "serving packet"]
+pack = true
+
+[[unit]]
+key = "carton"
+names = ["carton", "cartons"]
+pack = true
+
 [[unit]]
 key = "can"
 names = ["can", "cans"]

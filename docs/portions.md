@@ -16,8 +16,8 @@ not guessed.
 |---|---|
 | mass | 3606 |
 | volume | 4331 |
-| count | 2440 |
-| not read | 4054 |
+| count | 2590 |
+| not read | 3904 |
 
 ## Foundation Foods 2026-04-30 (`foundation`): 187 portions
 
@@ -25,8 +25,8 @@ not guessed.
 |---|---|
 | mass | 5 |
 | volume | 78 |
-| count | 52 |
-| not read | 52 |
+| count | 58 |
+| not read | 46 |
 
 ## Count units
 
@@ -36,13 +36,19 @@ it.
 
 | count unit | sr-legacy | foundation |
 |---|---|---|
+| almond | 1 | 0 |
 | avocado | 1 | 0 |
+| berry | 2 | 0 |
+| block | 14 | 0 |
 | bunch | 4 | 2 |
 | can | 273 | 2 |
+| carrot | 2 | 0 |
+| carton | 4 | 0 |
 | clove | 2 | 0 |
 | dash | 2 | 0 |
 | each | 13 | 19 |
 | extralarge | 8 | 0 |
+| floweret | 5 | 0 |
 | fruit | 66 | 4 |
 | head | 27 | 0 |
 | jar | 348 | 0 |
@@ -54,13 +60,19 @@ it.
 | medium | 114 | 0 |
 | onion | 2 | 2 |
 | package | 331 | 2 |
+| packet | 68 | 0 |
+| pat | 5 | 0 |
 | piece | 550 | 9 |
 | pinch | 0 | 0 |
+| raisin | 1 | 0 |
+| ring | 8 | 0 |
 | slice | 391 | 12 |
 | small | 102 | 0 |
 | sprig | 7 | 0 |
 | stalk | 17 | 0 |
 | stick | 19 | 0 |
+| strip | 29 | 0 |
+| wedge | 11 | 6 |
 
 ## Not read
 
@@ -79,7 +91,6 @@ A count unit added to `units/count.toml` reads the phrases that name it.
 | sr-legacy | chop | 94 | chop |
 | sr-legacy | container | 94 | container |
 | sr-legacy | cubic inch | 64 | cubic inch |
-| sr-legacy | packet | 63 | packet |
 | sr-legacy | item | 57 | item |
 | sr-legacy | cookie | 56 | cookie |
 | sr-legacy | breast | 47 | breast |
@@ -106,7 +117,6 @@ A count unit added to `units/count.toml` reads the phrases that name it.
 | sr-legacy | muffin | 20 | muffin |
 | sr-legacy | serving 1 cup | 19 | serving 1 cup |
 | sr-legacy | serving 8 oz | 19 | serving 8 oz |
-| sr-legacy | strip | 19 | strip |
 | sr-legacy | pancake | 18 | pancake |
 | sr-legacy | back | 17 | back |
 | sr-legacy | leg | 17 | leg |
@@ -125,7 +135,6 @@ A count unit added to `units/count.toml` reads the phrases that name it.
 | sr-legacy | drink | 13 | drink (12 fl oz) |
 | sr-legacy | order | 13 | order |
 | sr-legacy | spear | 13 | spear |
-| sr-legacy | block | 11 | block |
 | sr-legacy | drumstick without skin | 11 | drumstick without skin |
 | sr-legacy | recipe yield | 11 | recipe yield |
 | sr-legacy | tortilla | 11 | tortilla |
@@ -137,7 +146,6 @@ A count unit added to `units/count.toml` reads the phrases that name it.
 | sr-legacy | mini bagel | 9 | mini bagel (2-1/2" dia) |
 | sr-legacy | potato | 9 | potato |
 | sr-legacy | root | 9 | root |
-| sr-legacy | wedge | 9 | wedge (1.33 oz) |
 | sr-legacy | chips | 8 | chips |
 | sr-legacy | croissant | 8 | croissant, large |
 | sr-legacy | crust | 8 | crust |
@@ -145,7 +153,6 @@ A count unit added to `units/count.toml` reads the phrases that name it.
 | sr-legacy | rack | 8 | rack |
 | sr-legacy | roast rump | 8 | roast rump |
 | sr-legacy | roast shank | 8 | roast shank |
-| sr-legacy | strips | 8 | strips |
 | sr-legacy | bottle heinz strained | 7 | bottle Heinz Strained (4 fl oz) |
 | sr-legacy | bottle nfs | 7 | bottle NFS |
 | sr-legacy | enchilada | 7 | enchilada |
@@ -157,7 +164,6 @@ A count unit added to `units/count.toml` reads the phrases that name it.
 | sr-legacy | skin | 7 | skin |
 | foundation | roast | 6 | roast |
 | foundation | steak | 6 | steak |
-| foundation | wedge | 6 | wedge |
 | sr-legacy | beans | 6 | beans |
 | sr-legacy | bottle 8 fl oz | 6 | bottle 8 fl oz |
 | sr-legacy | chop without refuse | 6 | chop without refuse (Yield from 1 cooked chop, with refuse, weighing 172g) |
@@ -175,10 +181,8 @@ A count unit added to `units/count.toml` reads the phrases that name it.
 | sr-legacy | liver | 5 | liver |
 | sr-legacy | medallion | 5 | medallion |
 | sr-legacy | nuts | 5 | nuts |
-| sr-legacy | pat | 5 | pat (1" sq, 1/3" high) |
 | sr-legacy | pie 12" diameter | 5 | pie 12" diameter |
 | sr-legacy | pita | 5 | pita, large (6-1/2" dia) |
-| sr-legacy | rings | 5 | rings |
 | sr-legacy | serving 5 pieces | 5 | serving 5 pieces |
 | sr-legacy | serving fun size | 5 | serving fun size |
 | sr-legacy | shoot | 5 | shoot |
@@ -217,7 +221,6 @@ A count unit added to `units/count.toml` reads the phrases that name it.
 | sr-legacy | bar snack size | 3 | bar snack size |
 | sr-legacy | bird whole | 3 | bird whole |
 | sr-legacy | biscuits | 3 | biscuits (1 NLEA serving) |
-| sr-legacy | blocks | 3 | blocks |
 | sr-legacy | bottle 24 fl oz | 3 | bottle 24 fl oz |
 | sr-legacy | bottle beech-nut stage 2 | 3 | bottle Beech-Nut Stage 2 (4 fl oz) |
 | sr-legacy | breast bone and skin removed | 3 | breast bone and skin removed |
@@ -228,10 +231,8 @@ A count unit added to `units/count.toml` reads the phrases that name it.
 | sr-legacy | crackers 1 serving | 3 | crackers 1 serving |
 | sr-legacy | drink box | 3 | drink box (8.45 fl oz) |
 | sr-legacy | fig with liquid | 3 | fig with liquid |
-| sr-legacy | floweret | 3 | floweret |
 | sr-legacy | gumdrop | 3 | gumdrop, large (1" dia) |
 | sr-legacy | honeybun | 3 | honeybun (4" x 3") |
-| sr-legacy | individual packet | 3 | individual packet |
 | sr-legacy | leek | 3 | leek |
 | sr-legacy | lobster | 3 | lobster |
 | sr-legacy | mini | 3 | mini |
@@ -242,7 +243,6 @@ A count unit added to `units/count.toml` reads the phrases that name it.
 | sr-legacy | pods | 3 | pods (3" long) |
 | sr-legacy | regular | 3 | regular |
 | sr-legacy | rib without refuse | 3 | rib without refuse (Yield from 1 cooked rib, with refuse, weighing 140g) |
-| sr-legacy | ring | 3 | ring |
 | sr-legacy | serving 1 packet | 3 | serving 1 packet |
 | sr-legacy | serving 1 tbsp | 3 | serving 1 tbsp |
 | sr-legacy | serving 1.75 fl oz pop | 3 | serving 1.75 fl oz pop |
@@ -279,9 +279,6 @@ A count unit added to `units/count.toml` reads the phrases that name it.
 | sr-legacy | bulb | 2 | bulb |
 | sr-legacy | cake 1 serving | 2 | cake 1 serving |
 | sr-legacy | cake square | 2 | cake square |
-| sr-legacy | carrot | 2 | carrot |
-| sr-legacy | carton | 2 | carton (32 oz) |
-| sr-legacy | carton 32 oz | 2 | carton 32 oz |
 | sr-legacy | chop boneless | 2 | chop boneless |
 | sr-legacy | cocktail | 2 | cocktail (2 fl oz) |
 | sr-legacy | cone | 2 | cone |
@@ -305,7 +302,6 @@ A count unit added to `units/count.toml` reads the phrases that name it.
 | sr-legacy | extra small | 2 | extra small (2-1/2" dia) |
 | sr-legacy | filet | 2 | filet |
 | sr-legacy | flower | 2 | flower |
-| sr-legacy | flowerets | 2 | flowerets |
 | sr-legacy | fries | 2 | fries |
 | sr-legacy | frond | 2 | frond (6-1/2" long) |
 | sr-legacy | glass | 2 | glass (3.5 fl oz) |
@@ -373,7 +369,6 @@ A count unit added to `units/count.toml` reads the phrases that name it.
 | foundation | olive | 1 | olive |
 | foundation | spear | 1 | spear |
 | foundation | tomatoes | 1 | tomatoes |
-| sr-legacy | almond | 1 | almond |
 | sr-legacy | anchovies | 1 | anchovies |
 | sr-legacy | anchovy | 1 | anchovy |
 | sr-legacy | apricot | 1 | apricot |
@@ -397,8 +392,6 @@ A count unit added to `units/count.toml` reads the phrases that name it.
 | sr-legacy | bar bite size | 1 | bar bite size |
 | sr-legacy | bar king size 2.8 oz | 1 | bar king size 2.8 oz |
 | sr-legacy | bars | 1 | bars |
-| sr-legacy | berries | 1 | berries |
-| sr-legacy | berry | 1 | berry |
 | sr-legacy | biscuit regular size biscuit | 1 | biscuit regular size biscuit |
 | sr-legacy | bottle 11 fl oz | 1 | bottle 11 fl oz |
 | sr-legacy | bottle 16.9 fl oz i | 1 | bottle 16.9 fl oz i |
@@ -521,7 +514,6 @@ A count unit added to `units/count.toml` reads the phrases that name it.
 | sr-legacy | outside drum | 1 | outside drum |
 | sr-legacy | oyster | 1 | oyster |
 | sr-legacy | pack | 1 | pack (2-1/2 lb) |
-| sr-legacy | packet prepared | 1 | packet prepared |
 | sr-legacy | pad peeled | 1 | pad peeled |
 | sr-legacy | pattie | 1 | pattie |
 | sr-legacy | patty 1.5 oz | 1 | patty 1.5 oz |
@@ -541,7 +533,6 @@ A count unit added to `units/count.toml` reads the phrases that name it.
 | sr-legacy | puffs | 1 | puffs |
 | sr-legacy | quesadilla 5-6 inch diameter | 1 | quesadilla 5-6 inch diameter |
 | sr-legacy | quesadilla 8-10 inch diameter | 1 | quesadilla 8-10 inch diameter |
-| sr-legacy | raisins | 1 | raisins |
 | sr-legacy | raspberries | 1 | raspberries |
 | sr-legacy | raw gizzard | 1 | raw gizzard |
 | sr-legacy | raw liver | 1 | raw liver |
@@ -653,7 +644,6 @@ A count unit added to `units/count.toml` reads the phrases that name it.
 | sr-legacy | serving large 21 fl oz | 1 | serving large 21 fl oz |
 | sr-legacy | serving medium | 1 | serving medium |
 | sr-legacy | serving medium 16 fl oz | 1 | serving medium 16 fl oz |
-| sr-legacy | serving packet | 1 | serving packet |
 | sr-legacy | serving serving size varied by diameter and count of raviloi | 1 | serving serving size varied by diameter and count of raviloi |
 | sr-legacy | serving serving size varied from 1 to 3 tamales | 1 | serving serving size varied from 1 to 3 tamales |
 | sr-legacy | serving serving size varied on diameter and count of quesadila | 1 | serving serving size varied on diameter and count of quesadila |
@@ -676,8 +666,6 @@ A count unit added to `units/count.toml` reads the phrases that name it.
 | sr-legacy | sprouts | 1 | sprouts |
 | sr-legacy | square | 1 | square, large (2-3/4" sq x 7/8") |
 | sr-legacy | stem | 1 | stem (8-3/4" long) |
-| sr-legacy | strip large | 1 | strip large (3" long) |
-| sr-legacy | strip medium | 1 | strip medium |
 | sr-legacy | super colossal | 1 | super colossal |
 | sr-legacy | sweetpotato | 1 | sweetpotato, 5" long |
 | sr-legacy | tablet | 1 | tablet |
@@ -696,8 +684,6 @@ A count unit added to `units/count.toml` reads the phrases that name it.
 | sr-legacy | waffles | 1 | waffles |
 | sr-legacy | watermelon balls | 1 | watermelon balls |
 | sr-legacy | waxgourd | 1 | waxgourd |
-| sr-legacy | wedge or slice | 1 | wedge or slice (1/8 of one 2-1/8" dia lemon) |
-| sr-legacy | wedge yields | 1 | wedge yields |
 | sr-legacy | wing wing without skin | 1 | wing wing without skin |
 | sr-legacy | yam | 1 | yam |
 

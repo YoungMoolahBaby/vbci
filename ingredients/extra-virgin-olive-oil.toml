@@ -9,7 +9,9 @@ description = "Oil, olive, extra virgin"
 [origin]
 none = "Pressed from olives as picked, which no USDA food is: USDA's olives are canned, pickled or stuffed."
 
+# USDA's extra virgin olive oil, the Foundation food above, gives its fats alone, with no energy: this
+# is its olive oil of any grade.
 [[form]]
 state = "as_sold"
-fdc_id = 748608
-description = "Oil, olive, extra virgin"
+fdc_id = 171413
+description = "Oil, olive, salad or cooking"

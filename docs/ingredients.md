@@ -250,7 +250,7 @@ Origin: harvested.
 
 ## Cauliflower (`cauliflower`)
 
-Aliases: cauliflower, cauliflower florets.
+Aliases: cauliflower, cauliflower florets (counts in `floweret`).
 
 Organism: `NCBITaxon_3715`, from Foundation food 2685573, Cauliflower, raw.
 
@@ -475,7 +475,7 @@ Origin: none. Pressed from olives as picked, which no USDA food is: USDA's olive
 
 | state | default | fdc_id | dataset | USDA's name | of 16 | FoodOn |
 |---|---|---|---|---|---|---|
-| as_sold | yes | 748608 | foundation | Oil, olive, extra virgin | 1 | FOODON_00002808 |
+| as_sold | yes | 171413 | sr-legacy | Oil, olive, salad or cooking | 15 | - |
 
 ## Flour (`flour`)
 

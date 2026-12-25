@@ -13,6 +13,11 @@ app, and "a very data engineering oriented app". (Jon wrote "aquaponic" and corr
 "aeroponic" on 2026-10-16.) The foundation comes first: reference data about foods, ingredients,
 recipes and diets, rebuilt from pinned sources and reviewed records.
 
+Jon, 2026-12-25: "work up via diamonding the foundation". Each layer is made solid, with a passing
+test, before the next is built on it, from the bottom: the USDA foods the ingredients link to, then
+the names that find them, then how a recipe's line is read, then what a recipe is told. Step 21 is
+the first layer's.
+
 ## Two kinds of data
 
 - **Reference data:** USDA FoodData Central, and the project's own ingredients, aliases, diet
@@ -71,6 +76,8 @@ recipes and diets, rebuilt from pinned sources and reviewed records.
 | `units/` holds `units/count.toml` and no other file: count units, each with a key no other has and the names it may be written with, lowercase with single spaces, each naming one unit. A count unit has no grams of its own. `whole = true` marks a unit one of which is one whole item of a food, and leaving the key out says it is not; `whole = false` is refused. Which units are whole is a review's choice (decided 2026-10-17): head, each, small, medium, large and fruit, and from step 17 extra large, jumbo and lemon. `size = true` marks a whole unit that is a size, and `pack = true` a pack whose label gives a weight, which is never whole; which units are either is a review's choice too. The load stops on a count unit's name that cooklang's bundled units know. | `the_units_folder_holds_count_toml_alone`, `a_count_unit_record_refuses_what_it_does_not_know`, `a_count_unit_is_found_by_its_names`, `a_count_unit_is_whole_where_its_record_says_so`, `a_count_unit_is_a_size_or_a_pack_where_its_record_says_so`, `a_count_unit_may_not_be_a_unit_cooklang_knows`, `the_load_refuses_a_count_unit_cooklang_knows` |
 | Every portion of a silver food is kept or rejected with its reason (an amount or gram weight not above 0), and each kept portion's unit is read from its text or listed in `docs/portions.md` by its leading phrase, never guessed. The text is its measure unit's name, or its modifier where its measure unit is "undetermined", as all of SR Legacy's are; its unit is the longest run of its leading phrase's first words that is a mass or volume unit cooklang's bundled units know, or a count unit. A unit later in the text is not the portion's. | `every_portion_is_read_or_listed`, `what_a_portion_s_unit_is_read_as`, `what_a_portion_s_unit_is_not_read_as`, `the_longest_run_that_names_a_unit_wins`, `fluid_ounce_portions_are_read_as_volume`, and on rows written for the purpose, `each_portion_s_unit_is_read_or_listed` |
 | A portion in a mass unit whose grams differ from what the unit defines by more than 2% is kept as USDA gives it and listed in `docs/portions.md`. | on rows written for the purpose, `each_portion_s_unit_is_read_or_listed` |
+| Each food an ingredient links to gives its energy, protein, fat and carbohydrate, and its energy is what the three give at 4, 9 and 4 kcal a gram, less up to all its fiber's, within a fifth or 15 kcal, or the test lists its form with a reason. | `each_linked_food_gives_its_energy_and_what_gives_it`, `a_linked_food_s_energy_agrees_with_what_gives_it_or_has_a_reason` |
+| Each portion USDA gives a linked food is read, or the test lists its phrase with a reason. Those in cups and spoons that count without being named agree within a quarter, or the test lists the form with a reason; a smaller size is lighter than a larger one. | `each_portion_of_a_linked_food_is_read_or_has_a_reason`, `a_linked_food_s_cups_and_spoons_agree_or_have_a_reason`, `a_linked_food_s_sizes_are_in_order_and_its_ounces_are_ounces` |
 | `export/datapackage.json` is what the warehouse writes: a Frictionless Data Package, version 2, of the gold views `EXPORTED` lists in `crates/warehouse/src/export.rs`, each a table resource with every column of its view, the view's and its columns' comments as descriptions, its rows inline as arrays, its columns' names first, then a row per line in primary-key order; and `_lineage`, the sha256 of each zip, Wikidata revision and record file the warehouse loaded. `crates/core` reads every value back equal to gold's. | `the_export_is_current`, `the_export_reads_back_as_gold`, and on views and text written for the purpose, `a_view_is_written_as_its_columns_names_then_a_row_per_line_in_key_order`, `the_rows_take_their_placeholder_s_place_a_step_past_its_line`, `a_column_of_a_type_the_export_does_not_write_is_refused` and `what_json_cannot_hold_or_gold_lacks_is_refused`. That the file conforms to the version 2 profile was seen on 2026-10-12 with the profile's JSON Schema and with frictionless-py 5.20.0, which checked its rows, keys and foreign keys; that check is not in the repo. |
 | The export is licensed CC0-1.0 whole, and is not written while a publisher in `sources.toml` licenses its data otherwise. | `the_export_is_written_only_while_every_publisher_s_license_is_cc0` |
 | `crates/core` reads the export into typed tables, and refuses one that is not a version 2 Data Package with the keys it knows, each once, a resource that is not a table or is listed twice, a field whose name another field of its resource has, or rows that break what the descriptor says: a first row that is not the fields' names, a value that is neither of its field's type nor null, a primary key repeated or null, a foreign key whose values are not all present and found in the table it names, or one that refers to fields other than that table's primary key. | `an_export_is_a_v2_data_package_with_keys_it_knows`, `each_row_has_a_value_of_its_field_s_type_in_each_field`, `a_primary_key_is_unique_and_never_null`, `a_foreign_key_finds_its_row`, `the_export_loads` |
@@ -282,6 +289,10 @@ Made in step 20, and Jon's to confirm.
 3. **A box of raisins and a cup of pureed strawberries count only where a line names them**
    (`if_named`, decided 2026-12-24). USDA's "small box (1.5 oz)" reads as a small raisin, 43 g. A
    cup of almonds keeps the range of whole, sliced, slivered and ground, as a cup of walnuts does.
+4. **Extra virgin olive oil is read as USDA's olive oil of any grade** (step 21). Foundation's own
+   food for it gives its fats alone: no energy, no vitamins, one portion. The oil stays an
+   ingredient of its own, and its organism is still read from that food. The cost: its fats are
+   those of olive oil in general.
 
 ### Layers
 
@@ -534,6 +545,13 @@ The second arc, farm reference data, began on 2026-10-16.
     to 8,560, and those with grams from 7,250 to 7,367, 31 of them whole red and yellow onions; no
     line lost or changed its ingredient or its grams. Recipes answering vegan yes went from 8 to 12,
     and no stayed 739. Done, with the tests in the rules above.
+21. **The first layer, checked against itself.** The 129 foods the ingredients link to, by the two
+    rules above. It found one food with no energy, extra virgin olive oil (decided above), in 25
+    lines of 21 public recipes, and 36 portions no unit read, as the red and yellow onions' had
+    been. Twelve count units now read 22 of them, a pat of butter, a block of tofu and a lemon wedge
+    among them; the other 14 are listed with their reasons. Measured on 2026-12-25 as step 17 was:
+    lines with grams went from 7,367 to 7,368, and none lost its ingredient or its grams; a cup of
+    extra virgin olive oil went from 214.6 g to 216 g. Done, with the tests in the rules above.
 
 **Later:** the rest of farm reference data. A grower's weight per bunch or head comes from harvests
 that record both a count and a weight, so it is measured, not typed; the 2026-10-11 search found
@@ -542,23 +560,22 @@ data, so they wait for its design. Interchange through farmOS's JSON:API and the
 Consortium's, which Open Food Network uses. Growstuff's crops carry GBIF and Wikidata ids and nest
 under a parent crop, and AGROVOC links GBIF. A crop more than one step below its ingredient's
 organism, such as a cultivar under a variety, is refused until a rule for it is decided. Olive and
-rice crops wait for a USDA food for each as harvested. Cooked carrot's one portion of a whole carrot
-reads "carrot", which no unit reads, so a bare count of cooked carrot has no grams. A note narrows a
-line's portions only where its words are in their texts as one run in their order: `@onion{1}(large,
-chopped)` gets every size, and `@onion{1}(2)` names "medium (2-1/2" dia)". In the 1,461 recipes,
-1,193 lines of VBCI's ingredients are still without grams after step 20: 729 have no amount, salt's
-and black pepper's most; 115 are in a `pinch`, 71 of them of salt, which USDA has no portion of; 40
-are bay leaves by the leaf, which USDA weighs crumbled; 34 have an amount cooklang reads as text
-("¾", "to taste"); and 43 are red and yellow onions by size or by the cup, which USDA weighs whole
-alone. A size given as a line's unit wins over its name's unit: `@garlic cloves{2%large}` has no
-grams, as garlic has no portion in `large`. A weight in parentheses after a unit ("1 cup (198 g)")
-is not read: the unit is weighed by USDA's portion. `each` and `items` are not read as whole items
-where the food has no portion in them. A pack is read by a weight alone, not by a volume ("12-fl-oz
-can"). "kosher salt" and "sea salt" wait for foods of their own, and "pepper" reads as black pepper,
-so `@pepper{1}`, a bell pepper, has no grams. The largest gap is still names: 5,298 of the 13,858
-lines reach no ingredient, kosher salt, ginger, oil, instant yeast and sea salt the most; whole
-wheat flour, sweet potatoes, pine nuts, peas, butternut squash, blueberries and white vinegar are
-among the next that USDA has foods for.
+rice crops wait for a USDA food for each as harvested. A note narrows a line's portions only where
+its words are in their texts as one run in their order: `@onion{1}(large, chopped)` gets every size,
+and `@onion{1}(2)` names "medium (2-1/2" dia)". In the 1,461 recipes, 1,192 lines of VBCI's
+ingredients are still without grams after step 21: 729 have no amount, salt's and black pepper's
+most; 115 are in a `pinch`, 71 of them of salt, which USDA has no portion of; 40 are bay leaves by
+the leaf, which USDA weighs crumbled; 34 have an amount cooklang reads as text ("¾", "to taste");
+and 43 are red and yellow onions by size or by the cup, which USDA weighs whole alone. A size given
+as a line's unit wins over its name's unit: `@garlic cloves{2%large}` has no grams, as garlic has no
+portion in `large`. A weight in parentheses after a unit ("1 cup (198 g)") is not read: the unit is
+weighed by USDA's portion. `each` and `items` are not read as whole items where the food has no
+portion in them. A pack is read by a weight alone, not by a volume ("12-fl-oz can"). "kosher salt"
+and "sea salt" wait for foods of their own, and "pepper" reads as black pepper, so `@pepper{1}`, a
+bell pepper, has no grams. The largest gap is still names: 5,298 of the 13,858 lines reach no
+ingredient, kosher salt, ginger, oil, instant yeast and sea salt the most; whole wheat flour, sweet
+potatoes, pine nuts, peas, butternut squash, blueberries and white vinegar are among the next that
+USDA has foods for.
 
 ### Grades
 

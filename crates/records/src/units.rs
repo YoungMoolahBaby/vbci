@@ -222,7 +222,10 @@ mod tests {
             marked(CountUnit::is_size),
             ["small", "medium", "large", "extralarge", "jumbo"]
         );
-        assert_eq!(marked(CountUnit::is_pack), ["can", "package", "jar"]);
+        assert_eq!(
+            marked(CountUnit::is_pack),
+            ["packet", "carton", "can", "package", "jar"]
+        );
     }
 
     #[test]
@@ -255,7 +258,11 @@ mod tests {
                 "lemon",
                 "lime",
                 "avocado",
-                "onion"
+                "onion",
+                "almond",
+                "raisin",
+                "carrot",
+                "berry"
             ]
         );
     }
