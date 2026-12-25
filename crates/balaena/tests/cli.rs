@@ -90,7 +90,7 @@ fn search_finds_aliases_and_foods_simplest_first() {
         rows(&out, "Ingredients")[1].ends_with(", powdered ginger, ginger (or another) |"),
         "a name of several ingredients is each one's: {out}"
     );
-    let (_, out, _) = balaena(&["search", "tempeh"]);
+    let (_, out, _) = balaena(&["search", "seitan"]);
     assert!(out.contains("## Ingredients: 0\n\nNone.\n"), "{out}");
 }
 

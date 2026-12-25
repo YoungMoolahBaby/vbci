@@ -1,0 +1,15 @@
+name = "Safflower oil"
+aliases = ["safflower oil"]
+
+[organism]
+taxon = "NCBITaxon_4222"
+fdc_id = 1750350
+description = "Oil, safflower"
+
+[origin]
+none = "Pressed from safflower seeds, which no ingredient is."
+
+[[form]]
+state = "as_sold"
+fdc_id = 171027
+description = "Oil, safflower, salad or cooking, high oleic (primary safflower oil of commerce)"

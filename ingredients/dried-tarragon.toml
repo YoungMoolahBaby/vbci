@@ -1,0 +1,15 @@
+name = "Dried tarragon"
+aliases = ["dried tarragon", "ground tarragon"]
+
+# Not "tarragon" alone, which may be the fresh leaf: USDA has none.
+[organism]
+taxon = "NCBITaxon_72341"
+wikidata = "Q155814"
+
+[origin]
+harvested = true
+
+[[form]]
+state = "dry"
+fdc_id = 170937
+description = "Spices, tarragon, dried"

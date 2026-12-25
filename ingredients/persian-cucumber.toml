@@ -1,0 +1,17 @@
+name = "Persian cucumber"
+aliases = ["persian cucumber", "persian cucumbers"]
+
+[organism]
+taxon = "NCBITaxon_3659"
+fdc_id = 2346406
+description = "Cucumber, with peel, raw"
+
+[origin]
+harvested = true
+
+[[form]]
+state = "raw"
+fdc_id = 168409
+description = "Cucumber, with peel, raw"
+# USDA's whole cucumber is a larger one: a cup of slices weighs these, and no count does.
+only_portions = ["cup slices"]

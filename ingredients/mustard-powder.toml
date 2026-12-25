@@ -1,5 +1,5 @@
 name = "Mustard powder"
-aliases = ["mustard powder", "dry mustard", "dry mustard powder", "ground mustard"]
+aliases = ["mustard powder", "dry mustard", "dry mustard powder", "dried mustard", "ground mustard"]
 
 [organism]
 none = "Ground from mustard seed, and USDA's name does not say of which species."

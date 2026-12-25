@@ -1,0 +1,13 @@
+name = "Pie crust"
+aliases = ["pie crust", "pie crusts", "pie shell", "unbaked pie shell"]
+
+[organism]
+none = "Mixed from several foods, which USDA's name does not list."
+
+[origin]
+none = "Mixed from several foods, which USDA's name does not list."
+
+[[form]]
+state = "frozen"
+fdc_id = 175024
+description = "Pie crust, standard-type, frozen, ready-to-bake, enriched"

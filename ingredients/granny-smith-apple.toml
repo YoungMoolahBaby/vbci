@@ -1,0 +1,15 @@
+name = "Granny Smith apple"
+aliases = ["granny smith apple", "granny smith apples"]
+
+[organism]
+taxon = "NCBITaxon_3749"
+fdc_id = 1750342
+description = "Apples, granny smith, with skin, raw"
+
+[origin]
+harvested = true
+
+[[form]]
+state = "raw"
+fdc_id = 168203
+description = "Apples, raw, granny smith, with skin (Includes foods for USDA's Food Distribution Program)"

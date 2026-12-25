@@ -1,0 +1,13 @@
+name = "Puff pastry"
+aliases = ["puff pastry", "puff pastry sheet", "puff pastry sheets"]
+
+[organism]
+none = "Mixed from several foods, which USDA's name does not list."
+
+[origin]
+none = "Mixed from several foods, which USDA's name does not list."
+
+[[form]]
+state = "frozen"
+fdc_id = 172790
+description = "Puff pastry, frozen, ready-to-bake"

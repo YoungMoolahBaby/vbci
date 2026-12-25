@@ -1,5 +1,5 @@
 name = "Cashews"
-aliases = ["cashews", "cashew"]
+aliases = ["cashews", "cashew", "cashew nuts"]
 
 [organism]
 taxon = "NCBITaxon_171929"

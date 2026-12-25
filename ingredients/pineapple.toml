@@ -13,3 +13,8 @@ harvested = true
 state = "raw"
 fdc_id = 169124
 description = "Pineapple, raw, all varieties"
+
+[[form]]
+state = "canned"
+fdc_id = 167767
+description = "Pineapple, canned, juice pack, drained"

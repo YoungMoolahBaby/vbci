@@ -1,5 +1,11 @@
 name = "Cremini mushrooms"
-aliases = ["cremini mushrooms", "crimini mushrooms", "cremini", "baby bella mushrooms"]
+aliases = [
+    "cremini mushrooms",
+    "crimini mushrooms",
+    "cremini",
+    "baby bella mushrooms",
+    "cremini mushroom",
+]
 
 [organism]
 taxon = "NCBITaxon_5341"

@@ -1,5 +1,22 @@
 name = "Water"
-aliases = ["water", "cold water", "warm water", "hot water", "ice water", "lukewarm water", "boiling water"]
+aliases = [
+    "water",
+    "cold water",
+    "warm water",
+    "hot water",
+    "ice water",
+    "lukewarm water",
+    "boiling water",
+    "very hot water",
+    "just-boiled water",
+    "boiling hot water",
+    "iced water",
+    "ice cold water",
+    "ice-cold water",
+    "cold tap water",
+    "tap water",
+    "filtered water",
+]
 
 [organism]
 none = "Not from an organism."

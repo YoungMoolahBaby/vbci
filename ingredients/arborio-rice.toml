@@ -1,0 +1,17 @@
+name = "Arborio rice"
+aliases = ["arborio rice", "arborio", "risotto rice"]
+
+# A medium grain rice, sold without the vitamins and iron USDA's "enriched" has.
+# The species of every white rice; the Foundation food is the long-grain kind.
+[organism]
+taxon = "NCBITaxon_4530"
+fdc_id = 2512381
+description = "Rice, white, long grain, unenriched, raw"
+
+[origin]
+none = "Milled from paddy rice, the grain as harvested, which no USDA food is."
+
+[[form]]
+state = "dry"
+fdc_id = 169760
+description = "Rice, white, medium-grain, raw, unenriched"

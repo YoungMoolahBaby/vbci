@@ -376,12 +376,13 @@ fn load_shared_names(conn: &Connection, names: &SharedNames) -> Result<(), Strin
 /// Loads the foods no USDA food is, by each of their names, and the labels, into silver.
 fn load_without_usda(conn: &Connection, without: &WithoutUsda) -> Result<(), String> {
     let path = WithoutUsda::PATH;
-    for f in &without.food {
+    let foods = without.food.iter().map(|f| (f, false));
+    for (f, is_kind) in foods.chain(without.kind.iter().map(|f| (f, true))) {
         for name in &f.names {
             let (vegan, vegetarian) = (f.vegan.as_str(), f.vegetarian.as_str());
             conn.execute(
-                "INSERT INTO silver.food_without_usda VALUES (?, ?, ?, ?, ?, ?)",
-                params![name, f.names[0], vegan, vegetarian, f.why, path],
+                "INSERT INTO silver.food_without_usda VALUES (?, ?, ?, ?, ?, ?, ?)",
+                params![name, f.names[0], is_kind, vegan, vegetarian, f.why, path],
             )
             .map_err(|e| format!("{path} {name:?}: {e}"))?;
         }
@@ -1219,11 +1220,24 @@ pub fn diet_report(conn: &Connection, sources: &Sources) -> Result<String, Strin
             cell(3)?
         ))
     };
-    let foods = "SELECT food || coalesce(', ' || string_agg(name, ', ' ORDER BY name)
+    let foods = |is_kind: bool| {
+        format!(
+            "SELECT food || coalesce(', ' || string_agg(name, ', ' ORDER BY name)
                                          FILTER (WHERE name <> food), ''),
-                        vegan, vegetarian, why
-                 FROM gold.food_without_usda GROUP BY food, vegan, vegetarian, why ORDER BY food";
-    for line in rows(conn, foods, four)? {
+                    vegan, vegetarian, why
+             FROM gold.food_without_usda WHERE is_kind = {is_kind}
+             GROUP BY food, vegan, vegetarian, why ORDER BY food"
+        )
+    };
+    for line in rows(conn, &foods(false), four)? {
+        out.push_str(&line);
+    }
+    out.push_str(
+        "\nNor is one food meant by these names, each for any of a kind. The answers are true of all\n\
+         of them, and a line so named has no nutrients either:\n\n\
+         | names | vegan | vegetarian | why |\n|---|---|---|---|\n",
+    );
+    for line in rows(conn, &foods(true), four)? {
         out.push_str(&line);
     }
     out.push_str(
@@ -3439,20 +3453,29 @@ codes = ["269", "269.3"]
                 "cherry-tomatoes raw: cherry; cup cherry tomatoes",
                 "cinnamon-sticks dry: none",
                 "couscous cooked: cup, cooked",
+                "dried-minced-onion dry: none",
                 "english-cucumber raw: cup slices",
                 "espresso-powder as_sold: none",
+                "french-bread as_sold: none",
                 "granulated-garlic dry: none",
+                "granulated-onion dry: none",
                 "ground-flaxseed as_sold: tbsp, ground; tsp, ground",
+                "himalayan-salt as_sold: none",
+                "ice frozen: none",
                 "instant-yeast dry: none",
                 "kosher-salt as_sold: none",
+                "marshmallows as_sold: none",
                 "mustard-seeds dry: none",
                 "orzo dry: none",
+                "pearl-onions raw: none",
                 "peppercorns dry: tsp, whole",
+                "persian-cucumber raw: cup slices",
                 "plum-tomatoes raw: Italian tomato; plum tomato",
                 "red-pepper-flakes dry: none",
                 "sea-salt as_sold: none",
                 "soft-bread-crumbs as_sold: cup, crumbs",
-                "whole-cloves dry: none",
+                "tapioca-starch as_sold: none",
+                "whole-cloves dry: none"
             ]
         );
         let not_by = "SELECT portion FROM gold.ingredient_form_not_by WHERE ingredient = ";
@@ -4044,8 +4067,25 @@ codes = ["269", "269.3"]
             found,
             &[
                 (
-                    "how warm, cut or ground it is, or that it is fresh",
+                    "how warm, cut, ground or toasted it is, or that it is fresh",
                     &[
+                        "black-olives: pitted",
+                        "crushed-pineapple: crushed",
+                        "dried-minced-onion: dried",
+                        "dried-tarragon: ground",
+                        "ice: crushed",
+                        "ice: cube",
+                        "mustard-powder: dried",
+                        "onion-flakes: dried",
+                        "pine-nuts: toasted",
+                        "roasted-pumpkin-seeds: toasted",
+                        "sea-salt: flaked",
+                        "sesame-oil: toasted",
+                        "toasted-pecans: toasted",
+                        "water: boiled",
+                        "water: iced",
+                        "water: just",
+                        "water: very",
                         "almond-flour: ground",
                         "brewed-coffee: hot",
                         "coconut-meat: fresh",
@@ -4067,8 +4107,8 @@ codes = ["269", "269.3"]
                         "prunes: pitted",
                         "pumpkin: fresh",
                         "rolled-oats: whole",
-                        "sage: dried",
-                        "sage: rubbed",
+                        "dried-sage: dried",
+                        "dried-sage: rubbed",
                         "soft-bread-crumbs: fresh",
                         "sunflower-seeds: raw",
                         "sunflower-seeds: shelled",
@@ -4110,6 +4150,11 @@ codes = ["269", "269.3"]
                 (
                     "the part of it, or the item, that recipes count",
                     &[
+                        "basil: sprig",
+                        "celery: stick",
+                        "lemon: wedge",
+                        "lime: wedge",
+                        "thyme-sprigs: sprig",
                         "asparagus: spear",
                         "bacon: slice",
                         "cardamom-pods: pod",
@@ -4135,6 +4180,29 @@ codes = ["269", "269.3"]
                 (
                     "another word for the same food",
                     &[
+                        "agar: powder",
+                        "chickpea-flour: bean",
+                        "chickpea-flour: garbanzo",
+                        "chickpea-flour: gram",
+                        "cocoa-powder: natural",
+                        "cooking-spray: non",
+                        "cooking-spray: nonstick",
+                        "cooking-spray: stick",
+                        "dutch-process-cocoa: dutch",
+                        "dutch-process-cocoa: process",
+                        "gold-potato: yellow",
+                        "green-beans: string",
+                        "ice: ice",
+                        "marshmallow-creme: creme",
+                        "marshmallow-creme: fluff",
+                        "mini-marshmallows: mini",
+                        "mini-marshmallows: miniature",
+                        "pie-crust: shell",
+                        "pie-crust: unbaked",
+                        "puff-pastry: sheet",
+                        "roasted-pumpkin-seeds: pepita",
+                        "whole-wheat-bread: wholemeal",
+                        "yellow-onion: brown",
                         "agave-syrup: nectar",
                         "ancho-chile: chile",
                         "ancho-chile: chili",
@@ -4288,6 +4356,21 @@ codes = ["269", "269.3"]
                 (
                     "a kind of it, where USDA has one food for all its kinds",
                     &[
+                        "arborio-rice: arborio",
+                        "arborio-rice: risotto",
+                        "french-bread: baguette",
+                        "jam: fruit",
+                        "jam: peach",
+                        "jam: raspberry",
+                        "jam: seedless",
+                        "jam: strawberry",
+                        "persian-cucumber: persian",
+                        "sea-salt: de",
+                        "sea-salt: fleur",
+                        "sea-salt: maldon",
+                        "sea-salt: sel",
+                        "soba-noodles: buckwheat",
+                        "water: filtered",
                         "arugula: baby",
                         "bok-choy: baby",
                         "brewed-coffee: strong",
@@ -4348,8 +4431,20 @@ codes = ["269", "269.3"]
                     ],
                 ),
                 (
-                    "it in another grain, so none of USDA's spoons or cups weighs it",
+                    "a maker's name, whose flour is the same food",
+                    &["unbleached-flour: arthur", "unbleached-flour: king"],
+                ),
+                (
+                    "it in another grain or size, so none of USDA's portions weighs it",
                     &[
+                        "dried-minced-onion: minced",
+                        "granulated-onion: granulated",
+                        "granulated-onion: granule",
+                        "himalayan-salt: himalayan",
+                        "himalayan-salt: pink",
+                        "pearl-onions: pearl",
+                        "tapioca-starch: flour",
+                        "tapioca-starch: starch",
                         "espresso-powder: espresso",
                         "orzo: orzo",
                         "caster-sugar: caster",
@@ -4447,7 +4542,6 @@ codes = ["269", "269.3"]
                 (
                     "USDA's is frozen, which a name says",
                     &[
-                        "broccoli: chopped",
                         "collards: chopped",
                         "green-bell-pepper: chopped",
                         "onion: chopped",
@@ -4571,11 +4665,21 @@ codes = ["269", "269.3"]
                 ),
                 (
                     "several of an item, which no line read so far counts so",
-                    &["beans", "grapes", "mushrooms", "pods", "watermelon balls"],
+                    &[
+                        "miniatures",
+                        "beans",
+                        "grapes",
+                        "mushrooms",
+                        "pods",
+                        "watermelon balls",
+                    ],
                 ),
                 (
                     "one of an item, or a part, which no line read so far counts so",
                     &[
+                        "regular",
+                        "shell",
+                        "spray",
                         "chip",
                         "gherkin",
                         "half",
@@ -4630,6 +4734,7 @@ codes = ["269", "269.3"]
                 (
                     "whole, or cut, ground or pureed, as recipes measure each",
                     &[
+                        "dried-tarragon dry",
                         "almonds raw",
                         "avocado raw",
                         "banana raw",
@@ -4649,6 +4754,10 @@ codes = ["269", "269.3"]
                         "thyme dry",
                         "walnuts raw",
                     ],
+                ),
+                (
+                    "a spoon of flakes heaped, or a cup of them loose, as USDA weighed each",
+                    &["onion-flakes dry"],
                 ),
                 (
                     "packed or loose, sifted or not",
@@ -4712,6 +4821,7 @@ codes = ["269", "269.3"]
                     "277 g drained of the same can's 442 g, a 15-oz can's",
                     &["pinto-beans canned: can"],
                 ),
+                ("198 g, a 7-oz jar's", &["marshmallow-creme as_sold: jar"]),
                 ("283 g, a 10-oz can's", &["enchilada-sauce as_sold: can"]),
                 ("356 g, a 12-fl-oz can's", &["beer as_sold: can"]),
                 (
@@ -4799,6 +4909,10 @@ codes = ["269", "269.3"]
                     ],
                 ),
                 (
+                    "more by a little than its carbohydrate and protein give, and USDA does not say why",
+                    &["taco-seasoning dry"],
+                ),
+                (
                     "its alcohol gives energy too",
                     &[
                         "beer as_sold",
@@ -4816,7 +4930,7 @@ codes = ["269", "269.3"]
                 ),
                 (
                     "USDA counts less energy per gram of cocoa's protein and carbohydrate",
-                    &["cocoa-powder as_sold"],
+                    &["dutch-process-cocoa as_sold", "cocoa-powder as_sold"],
                 ),
             ],
         );
@@ -5225,7 +5339,10 @@ codes = ["269", "269.3"]
             "SELECT DISTINCT description FROM gold.food_diet",
         );
         let foods: Vec<_> = foods.iter().map(|f| (f, name_words(f))).collect();
-        let names = strings(&warehouse(), "SELECT name FROM gold.food_without_usda");
+        let names = strings(
+            &warehouse(),
+            "SELECT name FROM gold.food_without_usda WHERE NOT is_kind",
+        );
         assert!(names.len() >= 60 && foods.len() >= 8000);
         let mut found = BTreeSet::new();
         for name in &names {
@@ -5250,6 +5367,22 @@ codes = ["269", "269.3"]
                         "onion salt: Onions, frozen, whole, cooked, boiled, drained, without salt",
                         "onion salt: Peas and onions, frozen, cooked, boiled, drained, with salt",
                         "onion salt: Peas and onions, frozen, cooked, boiled, drained, without salt",
+                    ],
+                ),
+                (
+                    "black beans, cooked with or without salt",
+                    &[
+                        "black salt: Beans, black turtle, mature seeds, cooked, boiled, with salt",
+                        "black salt: Beans, black turtle, mature seeds, cooked, boiled, without salt",
+                        "black salt: Beans, black, mature seeds, cooked, boiled, with salt",
+                        "black salt: Beans, black, mature seeds, cooked, boiled, without salt",
+                    ],
+                ),
+                (
+                    "bread made with potato, and with starch",
+                    &[
+                        "potato starch: Bread, gluten-free, white, made with potato extract, rice starch, and rice flour",
+                        "potato starch: Rolls, gluten-free, white, made with brown rice flour, tapioca starch, and potato starch",
                     ],
                 ),
                 (
@@ -5387,14 +5520,19 @@ codes = ["269", "269.3"]
                 "baby spinach leaves leaf",
                 "bacon slices slice",
                 "basil leaves leaf",
+                "basil sprig sprig",
+                "basil sprigs sprig",
                 "bay leaf leaf",
                 "bay leaves leaf",
                 "broccoli florets floweret",
                 "brussel sprouts sprout",
                 "brussels sprouts sprout",
+                "cashew nuts nut",
                 "cauliflower florets floweret",
                 "celery stalk stalk",
                 "celery stalks stalk",
+                "celery stick stick",
+                "celery sticks stick",
                 "chicken drumstick drumstick",
                 "chicken drumsticks drumstick",
                 "cilantro leaves leaf",
@@ -5409,6 +5547,7 @@ codes = ["269", "269.3"]
                 "fennel bulbs bulb",
                 "flour tortilla tortilla",
                 "flour tortillas tortilla",
+                "fresh thyme sprigs sprig",
                 "garlic clove clove",
                 "garlic cloves clove",
                 "graham cracker cracker",
@@ -5418,19 +5557,28 @@ codes = ["269", "269.3"]
                 "kiwi fruit fruit",
                 "large egg large",
                 "large eggs large",
+                "lemon wedge wedge",
+                "lemon wedges wedge",
+                "lime wedge wedge",
+                "lime wedges wedge",
                 "macadamia nuts nut",
                 "medjool date date",
                 "medjool dates date",
                 "oregano leaves leaf",
                 "parsley leaves leaf",
                 "peppermint leaves leaf",
+                "pie crust crust",
+                "pie crusts crust",
                 "pine nuts nut",
                 "pitted medjool dates date",
                 "rosemary leaves leaf",
                 "spearmint leaves leaf",
                 "thyme leaves leaf",
+                "thyme sprig sprig",
+                "thyme sprigs sprig",
+                "toasted pine nuts nut",
                 "whole clove clove",
-                "whole cloves clove",
+                "whole cloves clove"
             ]
         );
         let inserted = w.execute_batch(
@@ -5449,14 +5597,19 @@ codes = ["269", "269.3"]
                 "baby spinach leaves leaf",
                 "bacon slices slice",
                 "basil leaves leaf",
+                "basil sprig sprig",
+                "basil sprigs sprig",
                 "bay leaf leaf",
                 "bay leaves leaf",
                 "broccoli florets floweret",
                 "brussel sprouts sprout",
                 "brussels sprouts sprout",
+                "cashew nuts nut",
                 "cauliflower florets floweret",
                 "celery stalk stalk",
                 "celery stalks stalk",
+                "celery stick stick",
+                "celery sticks stick",
                 "chicken drumstick drumstick",
                 "chicken drumsticks drumstick",
                 "cilantro leaves leaf",
@@ -5473,6 +5626,7 @@ codes = ["269", "269.3"]
                 "fennel bulbs bulb",
                 "flour tortilla tortilla",
                 "flour tortillas tortilla",
+                "fresh thyme sprigs sprig",
                 "garlic clove clove",
                 "garlic cloves clove",
                 "graham cracker cracker",
@@ -5484,19 +5638,28 @@ codes = ["269", "269.3"]
                 "large eggs large",
                 "large garlic cloves clove",
                 "large red onion large",
+                "lemon wedge wedge",
+                "lemon wedges wedge",
+                "lime wedge wedge",
+                "lime wedges wedge",
                 "macadamia nuts nut",
                 "medjool date date",
                 "medjool dates date",
                 "oregano leaves leaf",
                 "parsley leaves leaf",
                 "peppermint leaves leaf",
+                "pie crust crust",
+                "pie crusts crust",
                 "pine nuts nut",
                 "pitted medjool dates date",
                 "rosemary leaves leaf",
                 "spearmint leaves leaf",
                 "thyme leaves leaf",
+                "thyme sprig sprig",
+                "thyme sprigs sprig",
+                "toasted pine nuts nut",
                 "whole clove clove",
-                "whole cloves clove",
+                "whole cloves clove"
             ]
         );
     }

@@ -1,0 +1,13 @@
+name = "Tortilla chips"
+aliases = ["tortilla chips"]
+
+[organism]
+none = "Mixed from several foods, which USDA's name does not list."
+
+[origin]
+none = "Mixed from several foods, which USDA's name does not list."
+
+[[form]]
+state = "as_sold"
+fdc_id = 173143
+description = "Tortilla chips, yellow, plain, salted"

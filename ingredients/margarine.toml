@@ -1,0 +1,14 @@
+name = "Margarine"
+aliases = ["margarine"]
+
+# A mix of oils, which often holds milk, and USDA's name does not say: its diet stays unknown.
+[organism]
+none = "Mixed from several foods, which USDA's name does not list."
+
+[origin]
+none = "Mixed from several foods, which USDA's name does not list."
+
+[[form]]
+state = "as_sold"
+fdc_id = 172346
+description = "Margarine, regular, 80% fat, composite, stick, with salt"

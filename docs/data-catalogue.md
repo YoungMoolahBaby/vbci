@@ -420,9 +420,9 @@ Columns: `taxon` VARCHAR, `name` VARCHAR, `organism` VARCHAR, `record` VARCHAR.
 
 ### silver.food_without_usda
 
-A table. Each name of a food no USDA food VBCI reads is, from without_usda.toml, with the food's own name, a review's diet answers and the reason.
+A table. Each name of a food no USDA food VBCI reads is, from without_usda.toml, with the food's own name, whether it is a kind, any of several foods with nothing to say which, a review's diet answers and the reason.
 
-Columns: `name` VARCHAR, `food` VARCHAR, `vegan` VARCHAR, `vegetarian` VARCHAR, `why` VARCHAR, `record` VARCHAR.
+Columns: `name` VARCHAR, `food` VARCHAR, `is_kind` BOOLEAN, `vegan` VARCHAR, `vegetarian` VARCHAR, `why` VARCHAR, `record` VARCHAR.
 
 ### silver.ingredient
 
@@ -704,9 +704,9 @@ Other columns: `fdc_id` INTEGER, `dataset` VARCHAR, `nutrient` VARCHAR, `amount`
 
 ### gold.food_without_usda
 
-A view. Each name of a food no USDA food VBCI reads is, such as "nutritional yeast", with its diet answers and why: a recipe line so named has them, and no nutrients.
+A view. Each name of a food no USDA food VBCI reads is, such as "nutritional yeast", or of a kind of food, such as "nuts", with its diet answers and why: a recipe line so named has them, and no nutrients.
 
-Columns: `name` VARCHAR, `food` VARCHAR, `vegan` VARCHAR, `vegetarian` VARCHAR, `why` VARCHAR.
+Columns: `name` VARCHAR, `food` VARCHAR, `is_kind` BOOLEAN, `vegan` VARCHAR, `vegetarian` VARCHAR, `why` VARCHAR.
 
 ### gold.ingredient
 

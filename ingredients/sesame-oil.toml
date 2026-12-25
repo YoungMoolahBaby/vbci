@@ -1,5 +1,5 @@
 name = "Sesame oil"
-aliases = ["sesame oil"]
+aliases = ["sesame oil", "toasted sesame oil"]
 
 [organism]
 taxon = "NCBITaxon_4182"

@@ -22,10 +22,10 @@ food only as far as its USDA name shows what is in it.
 
 | decided by | vegan | vegetarian |
 |---|---|---|
-| an exception | 78 | 40 |
+| an exception | 80 | 42 |
 | a naming rule | 118 | 193 |
 | an animal organism | 0 | 0 |
-| the category | 7597 | 7560 |
+| the category | 7595 | 7558 |
 
 ## Foundation Foods 2026-04-30 (`foundation`): 469 foods
 
@@ -64,7 +64,7 @@ for a matched food still overrides the rule.
 | Vegetables and Vegetable Products | Potatoes, au gratin | unknown | unknown | 4 |
 | Vegetables and Vegetable Products | Potatoes, scalloped | unknown | - | 4 |
 
-88 foods have an exception, each with its reason, in `diet/exceptions.toml`.
+90 foods have an exception, each with its reason, in `diet/exceptions.toml`.
 
 ## Names in a recipe
 
@@ -94,6 +94,8 @@ gave (`without_usda.toml`), and no nutrients: nothing of it is in the recipe's t
 | adobo sauce | unknown | unknown | It usually holds sugar, which may be filtered through bone char. |
 | almond extract, almond extracts, pure almond extract | yes | yes | Oil of bitter almonds, or of peach or apricot kernels, in alcohol and water. |
 | aquafaba | yes | yes | The water chickpeas or other beans were cooked or canned in. |
+| black salt, kala namak | yes | yes | A mineral. |
+| broccolini | yes | yes | A vegetable, bred from broccoli and Chinese broccoli. |
 | celery salt | yes | yes | Salt and ground celery seed. |
 | champagne vinegar | unknown | unknown | Made from wine, which may be cleared with isinglass, gelatine, egg white or milk. |
 | chipotle peppers in adobo sauce, chipotle chile in adobo sauce, chipotle chiles in adobo, chipotle chiles in adobo sauce, chipotle chili in adobo sauce, chipotle pepper in adobo sauce, chipotle peppers in adobo | unknown | unknown | The sauce usually holds sugar, which may be filtered through bone char. |
@@ -101,30 +103,66 @@ gave (`without_usda.toml`), and no nutrients: nothing of it is in the recipe's t
 | coconut aminos | yes | yes | The sap of the coconut palm, aged with salt. |
 | coconut sugar, coconut palm sugar | yes | yes | The sap of the coconut palm, boiled until dry and not refined, so not filtered through bone char. |
 | dijon mustard, dijon, grainy dijon mustard, smooth dijon mustard | unknown | unknown | Some makes hold white wine, which may be cleared with isinglass, gelatine, egg white or milk. |
+| everything bagel topping, everything bagel seasoning | yes | yes | Seeds, dried garlic, dried onion and salt. |
+| flax egg, flax eggs | yes | yes | Ground flaxseed and water, in place of an egg. |
+| freeze-dried strawberries, freeze dried strawberries | yes | yes | Strawberries, dried. |
+| fresh marjoram, fresh marjoram leaves | yes | yes | The leaf of a plant. USDA has it dried alone. |
+| fresh oregano, fresh oregano leaves | yes | yes | The leaf of a plant. USDA has it dried alone. |
+| fresh sage, fresh sage leaves, sage leaves | yes | yes | The leaf of a plant. USDA has it dried and ground alone. |
+| fresh tarragon, fresh tarragon leaves, tarragon leaves | yes | yes | The leaf of a plant. USDA has it dried alone. |
 | garam masala, garam masala powder | yes | yes | Ground spices. |
 | garlic salt | yes | yes | Salt and dried garlic. |
+| green curry paste, thai green curry paste | unknown | unknown | Many makes hold shrimp paste, and some hold nothing from an animal. |
 | guajillo chiles, guajillo chile, guajillo chilies, guajillo peppers | yes | yes | A dried chile. |
 | herbes de provence, herbs de provence, provence herbs | yes | yes | Dried herbs. |
 | italian seasoning, italian herb seasoning, italian herbs | yes | yes | Dried herbs. |
+| juniper berries | yes | yes | The cone of a shrub, dried. |
+| kalamata olives, kalamata olive, pitted kalamata olives | unknown | unknown | Some makes hold red wine vinegar, whose wine may be cleared with isinglass, gelatine, egg white or milk. |
 | lemon extract, pure lemon extract | yes | yes | Oil of lemon peel in alcohol or a plant oil. |
 | lime leaves, kaffir lime leaves, makrut lime leaves | yes | yes | The leaf of a tree. |
+| lime zest, lime peel | yes | yes | The peel of a fruit. |
 | malt vinegar | yes | yes | Vinegar fermented from malted barley. |
 | nigella seeds, kalonji, whole nigella seeds | yes | yes | The seed of a plant. |
 | nutritional yeast, nooch, nutritional yeast flakes | yes | yes | A yeast, which is a fungus, grown on molasses and heated until it is inactive. |
 | onion salt | yes | yes | Salt and dried onion. |
 | orange extract, pure orange extract | yes | yes | Oil of orange peel in alcohol or a plant oil. |
+| orange flower water, orange blossom water | yes | yes | Water distilled with the flowers of the bitter orange. |
+| panko breadcrumbs, panko, panko bread crumbs | unknown | unknown | Bread crumbs whose makes often hold sugar, which may be filtered through bone char. |
+| pasta water, pasta cooking water, reserved pasta water | yes | yes | Water, salt and the starch of the pasta cooked in it, whose own line answers for it. |
 | peppermint extract, mint extract, pure peppermint extract | yes | yes | Oil of mint in alcohol and water. |
+| pico de gallo | yes | yes | Tomatoes, onions, chiles, cilantro, lime juice and salt, chopped. |
+| potato starch | yes | yes | Starch washed from potatoes. |
+| red curry paste, thai red curry paste | unknown | unknown | Many makes hold shrimp paste, and some hold nothing from an animal. |
+| red lentil pasta | yes | yes | Flour of red lentils, and of rice in some makes. |
 | rice vinegar, rice wine vinegar | yes | yes | Vinegar fermented from rice. |
 | rose water, rosewater | yes | yes | Water distilled with rose petals. |
 | sherry vinegar | unknown | unknown | Made from wine, which may be cleared with isinglass, gelatine, egg white or milk. |
+| shichimi togarashi | yes | yes | Ground chiles with sesame seeds, orange peel, seaweed and spices. |
 | sourdough starter, active sourdough starter, ripe sourdough starter | yes | yes | Flour and water, fermented. |
 | star anise, star anise pods, whole star anise | yes | yes | The dried fruit of a tree. USDA's anise seed is another plant's. |
 | sumac, ground sumac | yes | yes | The dried, ground fruit of a shrub. |
 | vanilla bean, vanilla bean pod, vanilla beans, vanilla pod, vanilla pods | yes | yes | The dried pod of an orchid. |
 | vanilla bean paste, vanilla paste | unknown | unknown | Usually thickened with sugar, which may be filtered through bone char. |
 | white wine vinegar | unknown | unknown | Made from wine, which may be cleared with isinglass, gelatine, egg white or milk. |
-| whole grain mustard, grainy mustard, whole-grain mustard, wholegrain mustard | unknown | unknown | Some makes hold wine, which may be cleared with isinglass, gelatine, egg white or milk, or honey. |
+| whole grain mustard, coarse-grain mustard, grainy mustard, whole-grain mustard, wholegrain mustard | unknown | unknown | Some makes hold wine, which may be cleared with isinglass, gelatine, egg white or milk, or honey. |
+| whole wheat couscous, whole-wheat couscous | yes | yes | Whole wheat and water. |
 | za'atar, zaatar, za’atar | yes | yes | Dried herbs, sumac, sesame seeds and salt. |
+
+Nor is one food meant by these names, each for any of a kind. The answers are true of all
+of them, and a line so named has no nutrients either:
+
+| names | vegan | vegetarian | why |
+|---|---|---|---|
+| berries, mixed berries | yes | yes | Each is the fruit of a plant. |
+| fruit, fruits | yes | yes | Each is the fruit of a plant. |
+| herbs, mixed herbs | yes | yes | Each is the leaf of a plant. |
+| mustard, mustard of choice | unknown | unknown | Yellow, dry or Dijon, among others, and some makes of Dijon hold white wine. |
+| nuts, mixed nuts | yes | yes | Each is the nut of a plant. |
+| plant milk, dairy-free milk, non-dairy milk, nondairy milk, plant-based milk | unknown | unknown | Milk of soy, almonds, oats or another plant. Some makes hold sugar, which may be filtered through bone char, or vitamin D from wool. |
+| sage | yes | yes | The leaf of a plant, fresh or dried. |
+| salad leaves, mixed greens, mixed salad greens, salad greens | yes | yes | Each is the leaf of a plant. |
+| tarragon | yes | yes | The leaf of a plant, fresh or dried. |
+| vegetables, mixed vegetables | yes | yes | Each is a part of a plant. |
 
 A line whose name finds no food, and starts with one of these words before the name of one
 food, has the word's answers:

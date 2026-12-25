@@ -1,5 +1,5 @@
 name = "Green beans"
-aliases = ["green beans", "green bean"]
+aliases = ["green beans", "green bean", "string beans"]
 
 [organism]
 taxon = "NCBITaxon_3885"
@@ -13,3 +13,8 @@ harvested = true
 state = "raw"
 fdc_id = 169961
 description = "Beans, snap, green, raw"
+
+[[form]]
+state = "frozen"
+fdc_id = 169962
+description = "Beans, snap, green, frozen, all styles, unprepared (Includes foods for USDA's Food Distribution Program)"

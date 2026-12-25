@@ -1,0 +1,16 @@
+name = "Clementine"
+aliases = ["clementine", "clementines"]
+
+# A kind of mandarin, as the Foundation food is.
+[organism]
+taxon = "NCBITaxon_85571"
+fdc_id = 2710832
+description = "Mandarin, seedless, peeled, raw"
+
+[origin]
+harvested = true
+
+[[form]]
+state = "raw"
+fdc_id = 168195
+description = "Clementines, raw"

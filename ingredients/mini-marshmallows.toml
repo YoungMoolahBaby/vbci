@@ -1,0 +1,14 @@
+name = "Mini marshmallows"
+aliases = ["mini marshmallows", "miniature marshmallows"]
+
+# They usually hold gelatine, and USDA's name does not say: their diets stay unknown.
+[organism]
+none = "Mixed from several foods, which USDA's name does not list."
+
+[origin]
+none = "Mixed from several foods, which USDA's name does not list."
+
+[[form]]
+state = "as_sold"
+fdc_id = 167995
+description = "Candies, marshmallows"

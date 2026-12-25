@@ -94,7 +94,7 @@ the first layer's, step 22 the second's and step 23 the third's; steps 24 and 25
 | An optional line, one marked `@?` or whose name or note says "optional" and not "not optional", or a reference to one, decides no answer: where it would make the answer weaker, the answer names it as left out. Where every line is optional, each decides. A nutrient's total counts the optional lines, and the report says so. | `an_optional_line_decides_nothing_and_is_named_as_left_out` |
 | A recipe cooklang refuses only for a timer it does not read ("2 weeks", "125 °F") is analysed all the same. One with a timer in a unit a food's amount is given in is refused, as it may be a food's. `recipes/` holds neither (below). | `a_timer_cooklang_does_not_read_refuses_no_recipe_but_one_of_food` |
 | A line whose name finds no ingredient is not vegan, or not vegetarian, where its name is one or more of those in `diet/names.toml`, each ruling the diet out, beside nothing but that file's `beside` words and those any name is read past, and each side of an "or" gives one. Such a name says no and never yes. It says no of no name USDA gives a food that is answered yes; and where it says no of an ingredient's alias or a shared name, every food so named is answered no, so adding an ingredient never turns a no into unknown. | `a_line_with_no_food_is_told_by_the_animal_in_its_name`, `a_name_told_no_is_no_food_answered_yes`, `a_name_of_an_animal_says_no_alone_and_is_written_as_a_line_s_is_read` |
-| A food recipes name that no USDA food VBCI reads is, such as nutritional yeast, is in `without_usda.toml`, by names no ingredient, shared name or animal's name has, with a review's vegan and vegetarian answers and why. A line so named has those answers and no grams, says that no USDA food is it, and adds nothing to a total; in a choice, each side is answered for, and the line's answer is the one they share, else unknown. No USDA food's name has every word of one of its names, or a test lists it with why it is another food. | `a_food_without_usda_has_a_name_of_its_own_answers_and_a_reason`, `a_food_usda_lacks_has_its_answers_and_no_nutrients`, `each_food_usda_lacks_is_found_by_its_names`, `a_food_without_usda_is_no_usda_food_or_has_a_reason`; whether an answer is right, nothing: review |
+| A food recipes name that no USDA food VBCI reads is, such as nutritional yeast, is in `without_usda.toml`, by names no ingredient, shared name or animal's name has, with a review's vegan and vegetarian answers and why. A line so named has those answers and no grams, says that no USDA food is it, and adds nothing to a total; in a choice, each side is answered for, and the line's answer is the one they share, else unknown. A name for any of several foods, such as "nuts", is there too, as a `kind`, with the answers true of each. No USDA food's name has every word of one of its names, a kind's apart, or a test lists it with why it is another food. | `a_food_without_usda_has_a_name_of_its_own_answers_and_a_reason`, `a_food_usda_lacks_has_its_answers_and_no_nutrients`, `each_food_usda_lacks_is_found_by_its_names`, `a_food_without_usda_is_no_usda_food_or_has_a_reason`; whether an answer is right, nothing: review |
 | A line whose name finds no food and starts with a label, "vegan" or "vegetarian", has the label's answers, where the rest names one food: "vegan butter", and not "vegan butter or butter". | `a_label_answers_for_the_one_food_it_starts` |
 | `recipes/` holds only `.cook` files, each parsing with no cooklang error or warning, with a title and a whole number of servings, 1 or more. Each has its report, `docs/recipes/<name>.md`, which is what `crates/core` writes from it and the export, and no report lacks its recipe. A report shows amounts to 0.1, a range by both its ends unless they show the same, and lists the lines without grams. | `a_recipe_record_parses_without_warnings`, `the_recipe_reports_are_current`, `amounts_are_shown_to_a_tenth_and_a_range_by_both_ends`, `a_report_lists_the_lines_without_grams` |
 | Parsing records needs no database and no network. | `parsing_records_needs_no_database_or_network` |
@@ -368,8 +368,9 @@ Made in step 20, and Jon's to confirm.
     choice 7 of 2026-12-24 read it as none. Whichever plain oil "oil" is, it is vegan, and two
     tablespoons of it are 27 to 28 g; "coriander" is the leaf or the seed, and both are vegan. No food
     is picked. A name stays unread while USDA lacks a food commonly meant by it: "mustard" may be
-    Dijon mustard, and "sage" the fresh leaf. Passed over: the food most recipes mean, which would be
-    a guess for the rest. The costs: some ranges are wide, half a head of lettuce being 82 to 378 g;
+    Dijon mustard, and "sage" the fresh leaf. (Both have an answer since step 32, and no numbers:
+    26, below.) Passed over: the food most recipes mean, which would be a guess for the rest. The
+    costs: some ranges are wide, half a head of lettuce being 82 to 378 g;
     and "1/4 tsp cloves" has no grams, as USDA weighs no spoon of whole ones.
 20. **Meats, broths and sauces are ingredients too** (step 28). Their names said no for a diet
     already; as ingredients they give grams and nutrients as well. Nine foods get their answer by an
@@ -405,6 +406,21 @@ Made in step 20, and Jon's to confirm.
 25. **"Vegan" in a food's name is taken at its word** (step 30). A recipe that asks for vegan butter
     asks for one that is vegan. "Vegetarian" gives a vegetarian yes and leaves vegan unknown. Only a
     name that starts with the word is read so, and only of one food.
+26. **A name for any of a kind of food has an answer, and no numbers** (step 32). "Nuts", "berries"
+    and "salad leaves" are plants whichever a cook takes, and "sage" is a leaf, fresh or dried, so
+    each is vegan; "mustard" may be a Dijon with wine in it, so it is unknown, and so is "plant milk",
+    which some makes sweeten. The report says that no one USDA food is it. Passed over: a shared name
+    (19), which needs every food meant to be an ingredient, and USDA has no fresh sage.
+27. **A bought mix some makes of which hold more than plants is unknown** (step 32). As shops and
+    makers list them, read 2026-12-25, Divina's kalamata olives hold red wine vinegar and Kikkoman's
+    panko sugar, each unknown already, McCormick's taco seasoning whey, and Mae Ploy's red curry
+    paste shrimp. The taco seasoning needs an exception, as USDA files it with spices. Dutch-process
+    cocoa is yes by an exception, as plain cocoa is.
+28. **USDA's food is linked without its spoons and cups where the shape differs** (step 32), as
+    choice 22 has it: pearl onions, dried minced and granulated onion, tapioca starch, ice, large
+    marshmallows and Himalayan salt are weighed by a line's own weight alone, and French bread too, as
+    USDA's slice of it is 139 g. The cost: "1 cup pearl onions" has no grams. Canned pineapple is
+    USDA's drained, as canned beans are, and crushed pineapple is with its juice.
 
 ### Layers
 
@@ -750,6 +766,17 @@ The second arc, farm reference data, began on 2026-10-16.
     plain vinegar; no other recipe's answer changed, and no line's ingredient or grams. Balsamic
     vinegar stays yes by its USDA category, whose name says nothing of wine. Done, with
     `a_wine_and_its_vinegars_have_one_answer`.
+32. **Everyday names still unread.** 43 ingredients, from margarine, arborio rice and tomatillos to
+    pie crust, jam and tempeh, none of them a meat, with one more pin, 54 in all; sage is now
+    `dried-sage`. Five more forms: green beans, broccoli and raspberries frozen, broccoli cooked and
+    pineapple canned. More names for 16 ingredients, such as toasted pine nuts and lemon wedges;
+    "bread" as a shared name; and a count unit, so that `@pie crust{1}` is 173 g. `without_usda.toml`
+    gains 22 foods, lime zest and panko among them, and 10 kinds (26 to 28, above): 66 entries by
+    152 names, 52 of them vegan and 14 unknown. Measured on 2026-12-25 as step 17 was: lines that
+    reach an ingredient went from 11,471 to 11,660, those with grams from 9,477 to 9,588, and those
+    of foods without a USDA food from 312 to 446; no line lost its food, its grams or what it is
+    told. Vegan yes went from 80 recipes to 95 and vegetarian yes from 134 to 151, each newly yes read
+    line by line; no answer became no, or left it. Done, with the tests in the rules above.
 
 **Later:** the rest of farm reference data. A grower's weight per bunch or head comes from harvests
 that record both a count and a weight, so it is measured, not typed; the 2026-10-11 search found
@@ -760,10 +787,10 @@ under a parent crop, and AGROVOC links GBIF. A crop more than one step below its
 organism, such as a cultivar under a variety, is refused until a rule for it is decided. Olive and
 rice crops wait for a USDA food for each as harvested. A note with any word but those for size,
 state and preparation narrows a line's portions only where its words are in their texts as one run
-in their order: `@onion{1}(2)` names "medium (2-1/2" dia)". In the 1,461 recipes, 1,994 lines of
-VBCI's ingredients are still without grams after step 31: 978 have no amount, salt's and black
-pepper's most; 226 are measures of a food USDA has in another grain or size, salts' most; 148 are in
-a `pinch`, 87 of them of salt, which USDA has no portion of; 35 have an amount in words ("to taste")
+in their order: `@onion{1}(2)` names "medium (2-1/2" dia)". In the 1,461 recipes, 2,072 lines of
+VBCI's ingredients are still without grams after step 32: 1,000 have no amount, salt's and black
+pepper's most; 238 are measures of a food USDA has in another grain or size, salts' most; 148 are in
+a `pinch`, 87 of them of salt, which USDA has no portion of; 38 have an amount in words ("to taste")
 or as cooklang and VBCI read none ("1x400 g"); and most of the rest are in a unit USDA does not
 weigh the food in, such as a small shallot, a bunch of cilantro or a cup of cashews. A size given as
 a line's unit wins over its name's unit: `@garlic cloves{2%large}` has no grams, as garlic has no
@@ -771,12 +798,11 @@ portion in `large`. A weight in parentheses after a unit ("1 cup (198 g)") is no
 weighed by USDA's portion. A heaped or rounded spoon is not read. An ounce is of mass, of an oil
 too. A pack is read by a weight alone, not by a volume ("12-fl-oz can"). The name "pepper" reads as
 black pepper, so `@pepper{1}`, a bell pepper, has no grams. A note is not read for the diet:
-`@sausages{4}(vegetarian)` answers no. The largest gap is still names: 2,560 of the 14,031 lines
-reach no ingredient. Of them 312 are of foods USDA lacks, with a review's answer or a label's, and
-244 are told no by their names; of the other 2,004 the most named are "mustard" and "sage", nine
-lines each, and bread. A shared name in a state only some of its foods
-have, such as "dried ginger" or "dried mint", has no food. Frozen broccoli, raspberries and green
-beans wait for their frozen forms.
+`@sausages{4}(vegetarian)` answers no. The largest gap is still names: 2,371 of the 14,031 lines
+reach no ingredient. Of them 446 are of foods USDA lacks, with a review's answer or a label's, and
+244 are told no by their names; the other 1,681 are each few of a name: other dishes ("mexican
+burrito"), and foods such as ciabatta, brandy, balsamic glaze and liquid smoke. A shared name in a state only some of its foods
+have, such as "dried ginger" or "dried mint", has no food.
 
 ### Grades
 

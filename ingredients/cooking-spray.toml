@@ -1,0 +1,13 @@
+name = "Cooking spray"
+aliases = ["cooking spray", "nonstick cooking spray", "non-stick cooking spray"]
+
+[organism]
+none = "An oil, of what plant USDA's name does not say."
+
+[origin]
+none = "An oil, of what plant USDA's name does not say."
+
+[[form]]
+state = "as_sold"
+fdc_id = 171430
+description = "Oil, PAM cooking spray, original"

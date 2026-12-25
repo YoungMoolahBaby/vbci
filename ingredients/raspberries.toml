@@ -13,3 +13,8 @@ harvested = true
 state = "raw"
 fdc_id = 167755
 description = "Raspberries, raw"
+
+[[form]]
+state = "frozen"
+fdc_id = 168209
+description = "Raspberries, frozen, red, unsweetened"

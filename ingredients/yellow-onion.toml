@@ -1,5 +1,5 @@
 name = "Yellow onion"
-aliases = ["yellow onion", "yellow onions"]
+aliases = ["yellow onion", "yellow onions", "brown onion", "brown onions"]
 
 [organism]
 taxon = "NCBITaxon_4679"

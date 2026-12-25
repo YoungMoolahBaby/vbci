@@ -1,0 +1,16 @@
+name = "Coconut flour"
+aliases = ["coconut flour"]
+
+# Coconut meat dried: drying gives a state of a food, not another food.
+[organism]
+taxon = "NCBITaxon_13894"
+fdc_id = 2515382
+description = "Flour, coconut"
+
+[origin]
+none = "Milled from coconut meat pressed of its oil, which no ingredient is."
+
+[[form]]
+state = "as_sold"
+fdc_id = 2515382
+description = "Flour, coconut"

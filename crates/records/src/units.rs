@@ -271,6 +271,7 @@ mod tests {
                 "extralarge",
                 "jumbo",
                 "fruit",
+                "crust",
                 "lemon",
                 "lime",
                 "avocado",

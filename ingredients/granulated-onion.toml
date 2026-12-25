@@ -1,0 +1,18 @@
+name = "Granulated onion"
+aliases = ["granulated onion", "onion granules"]
+
+[organism]
+taxon = "NCBITaxon_4679"
+fdc_id = 790646
+description = "Onions, yellow, raw"
+
+[origin]
+made_from = ["onion"]
+
+[[form]]
+state = "dry"
+fdc_id = 171327
+description = "Spices, onion powder"
+# USDA has the food in one shape alone: a spoon of it, coarser than USDA's powder, holds another
+# weight, so only a line's own weight gives its grams.
+only_portions = []

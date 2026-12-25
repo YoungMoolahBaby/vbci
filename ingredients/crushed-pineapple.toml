@@ -1,0 +1,16 @@
+name = "Crushed pineapple"
+aliases = ["crushed pineapple"]
+
+[organism]
+taxon = "NCBITaxon_4615"
+fdc_id = 2346398
+description = "Pineapple, raw"
+
+[origin]
+made_from = ["pineapple"]
+
+[[form]]
+state = "canned"
+fdc_id = 169126
+description = "Pineapple, canned, juice pack, solids and liquids"
+# With its juice, which recipes that want it drained say.

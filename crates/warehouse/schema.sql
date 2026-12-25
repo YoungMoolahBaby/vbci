@@ -221,12 +221,13 @@ COMMENT ON TABLE silver.diet_name_beside IS 'Each word that may stand beside a n
 CREATE TABLE silver.food_without_usda (
     name       TEXT PRIMARY KEY CHECK (name <> '' AND name = lower(name)),
     food       TEXT NOT NULL,
+    is_kind    BOOLEAN NOT NULL,
     vegan      TEXT NOT NULL CHECK (vegan IN ('yes', 'no', 'unknown')),
     vegetarian TEXT NOT NULL CHECK (vegetarian IN ('yes', 'no', 'unknown')),
     why        TEXT NOT NULL CHECK (trim(why) <> ''),
     record     TEXT NOT NULL
 );
-COMMENT ON TABLE silver.food_without_usda IS 'Each name of a food no USDA food VBCI reads is, from without_usda.toml, with the food''s own name, a review''s diet answers and the reason.';
+COMMENT ON TABLE silver.food_without_usda IS 'Each name of a food no USDA food VBCI reads is, from without_usda.toml, with the food''s own name, whether it is a kind, any of several foods with nothing to say which, a review''s diet answers and the reason.';
 
 CREATE TABLE silver.diet_label (
     word       TEXT PRIMARY KEY CHECK (word <> '' AND word = lower(word) AND NOT contains(word, ' ')),
@@ -519,8 +520,8 @@ SELECT word FROM silver.diet_name_beside;
 COMMENT ON VIEW gold.diet_name_beside IS 'Each word a recipe line''s name may give beside a name of gold.diet_name, such as "thighs" beside "chicken"; beside any word that is not one of these or one every name is read past, the name answers nothing.';
 
 CREATE VIEW gold.food_without_usda AS
-SELECT name, food, vegan, vegetarian, why FROM silver.food_without_usda;
-COMMENT ON VIEW gold.food_without_usda IS 'Each name of a food no USDA food VBCI reads is, such as "nutritional yeast", with its diet answers and why: a recipe line so named has them, and no nutrients.';
+SELECT name, food, is_kind, vegan, vegetarian, why FROM silver.food_without_usda;
+COMMENT ON VIEW gold.food_without_usda IS 'Each name of a food no USDA food VBCI reads is, such as "nutritional yeast", or of a kind of food, such as "nuts", with its diet answers and why: a recipe line so named has them, and no nutrients.';
 
 CREATE VIEW gold.diet_label AS
 SELECT word, vegan, vegetarian, why FROM silver.diet_label;

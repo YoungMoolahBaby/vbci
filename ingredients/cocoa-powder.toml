@@ -1,5 +1,11 @@
 name = "Cocoa powder"
-aliases = ["cocoa powder", "unsweetened cocoa powder", "unsweetened cocoa"]
+aliases = [
+    "cocoa powder",
+    "unsweetened cocoa powder",
+    "unsweetened cocoa",
+    "natural cocoa powder",
+    "unsweetened natural cocoa powder",
+]
 
 [organism]
 taxon = "NCBITaxon_3641"

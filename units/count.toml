@@ -103,6 +103,12 @@ key = "fruit"
 names = ["fruit", "fruits"]
 whole = true
 
+# "1 pie crust (average weight of 1 frozen crust)".
+[[unit]]
+key = "crust"
+names = ["pie crust", "pie crusts", "crust", "crusts"]
+whole = true
+
 # Lemon juice's portion "lemon yields", the juice of one lemon, as "fruit yields" is of one fruit.
 [[unit]]
 key = "lemon"

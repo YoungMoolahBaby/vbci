@@ -569,3 +569,17 @@ description = "Vinegar, red wine"
 vegan = "unknown"
 vegetarian = "unknown"
 why = "Its name gives wine, which may be cleared with isinglass, gelatine, egg white or milk."
+
+[[food]]
+fdc_id = 169594
+description = "Cocoa, dry powder, unsweetened, processed with alkali"
+vegan = "yes"
+vegetarian = "yes"
+why = "Its name gives cocoa alone, unsweetened and treated with an alkali, which is ground cacao beans, a plant."
+
+[[food]]
+fdc_id = 172243
+description = "Seasoning mix, dry, taco, original"
+vegan = "unknown"
+vegetarian = "unknown"
+why = "Its name does not say what is in the mix, and some makes hold whey, which is dairy, and sugar."

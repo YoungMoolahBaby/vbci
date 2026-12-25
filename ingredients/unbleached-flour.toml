@@ -1,0 +1,20 @@
+name = "Unbleached flour"
+aliases = [
+    "unbleached flour",
+    "unbleached all-purpose flour",
+    "unbleached all purpose flour",
+    "king arthur unbleached all-purpose flour",
+]
+
+[organism]
+taxon = "NCBITaxon_4564"
+fdc_id = 789951
+description = "Flour, wheat, all-purpose, enriched, unbleached"
+
+[origin]
+none = "Milled from wheat, which no ingredient is."
+
+[[form]]
+state = "as_sold"
+fdc_id = 168936
+description = "Wheat flour, white, all-purpose, enriched, unbleached"

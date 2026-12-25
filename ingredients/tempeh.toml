@@ -1,0 +1,16 @@
+name = "Tempeh"
+aliases = ["tempeh"]
+
+# The soybean; the Foundation food is its milk.
+[organism]
+taxon = "NCBITaxon_3847"
+fdc_id = 1999630
+description = "Soy milk, unsweetened, plain, shelf stable"
+
+[origin]
+none = "Fermented from soybeans, often with a grain, which USDA's name does not list."
+
+[[form]]
+state = "as_sold"
+fdc_id = 174272
+description = "Tempeh"

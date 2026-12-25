@@ -16,8 +16,8 @@ not guessed.
 |---|---|
 | mass | 3606 |
 | volume | 4331 |
-| count | 3215 |
-| not read | 3279 |
+| count | 3229 |
+| not read | 3265 |
 
 ## Foundation Foods 2026-04-30 (`foundation`): 187 portions
 
@@ -53,6 +53,7 @@ it.
 | clove | 2 | 0 |
 | container | 102 | 2 |
 | cracker | 62 | 0 |
+| crust | 14 | 0 |
 | cucumber | 1 | 0 |
 | dash | 2 | 0 |
 | date | 2 | 0 |
@@ -161,7 +162,6 @@ A count unit added to `units/count.toml` reads the phrases that name it.
 | sr-legacy | root | 9 | root |
 | sr-legacy | chips | 8 | chips |
 | sr-legacy | croissant | 8 | croissant, large |
-| sr-legacy | crust | 8 | crust |
 | sr-legacy | frankfurter | 8 | frankfurter |
 | sr-legacy | rack | 8 | rack |
 | sr-legacy | roast rump | 8 | roast rump |
@@ -183,7 +183,6 @@ A count unit added to `units/count.toml` reads the phrases that name it.
 | sr-legacy | cube | 6 | cube |
 | sr-legacy | giblets | 6 | giblets |
 | sr-legacy | goldfish | 6 | goldfish |
-| sr-legacy | pie crust | 6 | pie crust |
 | sr-legacy | roast with bone | 6 | roast with bone |
 | sr-legacy | serving 5 fl oz | 6 | serving 5 fl oz |
 | sr-legacy | thigh bone and skin removed | 6 | thigh bone and skin removed |

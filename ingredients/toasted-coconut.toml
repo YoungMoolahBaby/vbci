@@ -1,0 +1,16 @@
+name = "Toasted coconut"
+aliases = ["toasted coconut"]
+
+# Coconut meat dried: drying gives a state of a food, not another food.
+[organism]
+taxon = "NCBITaxon_13894"
+fdc_id = 2515382
+description = "Flour, coconut"
+
+[origin]
+made_from = ["desiccated-coconut"]
+
+[[form]]
+state = "dry"
+fdc_id = 170579
+description = "Nuts, coconut meat, dried (desiccated), toasted"

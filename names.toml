@@ -292,3 +292,7 @@ ingredients = ["white-masa-harina", "yellow-masa-harina"]
 [[shared]]
 names = ["sweetened coconut"]
 ingredients = ["sweetened-shredded-coconut", "sweetened-flaked-coconut"]
+
+[[shared]]
+names = ["bread"]
+ingredients = ["white-bread", "whole-wheat-bread", "french-bread"]

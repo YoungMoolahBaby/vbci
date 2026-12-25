@@ -1,0 +1,21 @@
+name = "Dutch-process cocoa powder"
+aliases = [
+    "dutch-process cocoa",
+    "dutch-process cocoa powder",
+    "dutch process cocoa",
+    "dutch process cocoa powder",
+    "dutch-processed cocoa",
+    "dutch-processed cocoa powder",
+]
+
+[organism]
+taxon = "NCBITaxon_3641"
+wikidata = "Q42385"
+
+[origin]
+none = "Ground from cacao beans, which no ingredient is."
+
+[[form]]
+state = "as_sold"
+fdc_id = 169594
+description = "Cocoa, dry powder, unsweetened, processed with alkali"

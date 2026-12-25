@@ -1,0 +1,13 @@
+name = "Taco seasoning"
+aliases = ["taco seasoning", "taco seasoning mix"]
+
+[organism]
+none = "Mixed from several foods, which USDA's name does not list."
+
+[origin]
+none = "Mixed from several foods, which USDA's name does not list."
+
+[[form]]
+state = "dry"
+fdc_id = 172243
+description = "Seasoning mix, dry, taco, original"

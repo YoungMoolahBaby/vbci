@@ -1,0 +1,13 @@
+name = "Whole wheat bread"
+aliases = ["whole wheat bread", "whole-wheat bread", "wholemeal bread"]
+
+[organism]
+none = "Mixed from several foods, which USDA's name does not list."
+
+[origin]
+none = "Mixed from several foods, which USDA's name does not list."
+
+[[form]]
+state = "as_sold"
+fdc_id = 172688
+description = "Bread, whole-wheat, commercially prepared"

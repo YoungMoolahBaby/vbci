@@ -1,0 +1,16 @@
+name = "Ice"
+aliases = ["ice", "ice cube", "ice cubes", "crushed ice"]
+
+[organism]
+none = "Not from an organism."
+
+[origin]
+made_from = ["water"]
+
+[[form]]
+state = "frozen"
+fdc_id = 173647
+description = "Beverages, water, tap, drinking"
+# USDA has the food in one shape alone: a cup of ice holds another
+# weight, so only a line's own weight gives its grams.
+only_portions = []

@@ -1,0 +1,23 @@
+name = "Jam"
+aliases = [
+    "jam",
+    "preserves",
+    "fruit preserves",
+    "raspberry jam",
+    "seedless raspberry jam",
+    "strawberry jam",
+    "strawberry preserves",
+    "peach preserves",
+]
+
+# USDA has one food for the jam of every fruit but apricots.
+[organism]
+none = "Mixed from several foods, which USDA's name does not list."
+
+[origin]
+none = "Mixed from several foods, which USDA's name does not list."
+
+[[form]]
+state = "as_sold"
+fdc_id = 169641
+description = "Jams and preserves"

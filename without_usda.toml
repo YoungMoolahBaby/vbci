@@ -8,6 +8,9 @@
 # it is unknown, and `why` says which. The first of `names` is the food's own; each is a name no
 # ingredient, shared name or animal's name has. Read by crates/records (src/without_usda.rs).
 #
+# `kind` is a name for any of several foods, USDA's or not, with nothing to say which: "nuts", or
+# "sage", the fresh leaf or the dried. No food of it is picked, and its answers are true of each.
+#
 # `label` is a word that, starting the name of a food VBCI does not have, answers for it: "vegan
 # butter" is vegan, whatever it is made of, as the recipe asks for one that is.
 
@@ -229,7 +232,202 @@ vegetarian = "unknown"
 why = "Some makes hold white wine, which may be cleared with isinglass, gelatine, egg white or milk."
 
 [[food]]
-names = ["whole grain mustard", "whole-grain mustard", "wholegrain mustard", "grainy mustard"]
+names = [
+    "whole grain mustard", "whole-grain mustard", "wholegrain mustard", "grainy mustard",
+    "coarse-grain mustard",
+]
 vegan = "unknown"
 vegetarian = "unknown"
 why = "Some makes hold wine, which may be cleared with isinglass, gelatine, egg white or milk, or honey."
+
+[[food]]
+names = ["lime zest", "lime peel"]
+vegan = "yes"
+vegetarian = "yes"
+why = "The peel of a fruit."
+
+[[food]]
+names = ["fresh sage", "sage leaves", "fresh sage leaves"]
+vegan = "yes"
+vegetarian = "yes"
+why = "The leaf of a plant. USDA has it dried and ground alone."
+
+[[food]]
+names = ["fresh oregano", "fresh oregano leaves"]
+vegan = "yes"
+vegetarian = "yes"
+why = "The leaf of a plant. USDA has it dried alone."
+
+[[food]]
+names = ["fresh marjoram", "fresh marjoram leaves"]
+vegan = "yes"
+vegetarian = "yes"
+why = "The leaf of a plant. USDA has it dried alone."
+
+[[food]]
+names = ["fresh tarragon", "tarragon leaves", "fresh tarragon leaves"]
+vegan = "yes"
+vegetarian = "yes"
+why = "The leaf of a plant. USDA has it dried alone."
+
+[[food]]
+names = ["kalamata olives", "kalamata olive", "pitted kalamata olives"]
+vegan = "unknown"
+vegetarian = "unknown"
+why = "Some makes hold red wine vinegar, whose wine may be cleared with isinglass, gelatine, egg white or milk."
+
+[[food]]
+names = ["panko breadcrumbs", "panko bread crumbs", "panko"]
+vegan = "unknown"
+vegetarian = "unknown"
+why = "Bread crumbs whose makes often hold sugar, which may be filtered through bone char."
+
+[[food]]
+names = ["pico de gallo"]
+vegan = "yes"
+vegetarian = "yes"
+why = "Tomatoes, onions, chiles, cilantro, lime juice and salt, chopped."
+
+[[food]]
+names = ["freeze-dried strawberries", "freeze dried strawberries"]
+vegan = "yes"
+vegetarian = "yes"
+why = "Strawberries, dried."
+
+[[food]]
+names = ["everything bagel topping", "everything bagel seasoning"]
+vegan = "yes"
+vegetarian = "yes"
+why = "Seeds, dried garlic, dried onion and salt."
+
+[[food]]
+names = ["pasta water", "pasta cooking water", "reserved pasta water"]
+vegan = "yes"
+vegetarian = "yes"
+why = "Water, salt and the starch of the pasta cooked in it, whose own line answers for it."
+
+[[food]]
+names = ["broccolini"]
+vegan = "yes"
+vegetarian = "yes"
+why = "A vegetable, bred from broccoli and Chinese broccoli."
+
+[[food]]
+names = ["potato starch"]
+vegan = "yes"
+vegetarian = "yes"
+why = "Starch washed from potatoes."
+
+[[food]]
+names = ["whole wheat couscous", "whole-wheat couscous"]
+vegan = "yes"
+vegetarian = "yes"
+why = "Whole wheat and water."
+
+[[food]]
+names = ["red lentil pasta"]
+vegan = "yes"
+vegetarian = "yes"
+why = "Flour of red lentils, and of rice in some makes."
+
+[[food]]
+names = ["shichimi togarashi"]
+vegan = "yes"
+vegetarian = "yes"
+why = "Ground chiles with sesame seeds, orange peel, seaweed and spices."
+
+[[food]]
+names = ["orange flower water", "orange blossom water"]
+vegan = "yes"
+vegetarian = "yes"
+why = "Water distilled with the flowers of the bitter orange."
+
+[[food]]
+names = ["black salt", "kala namak"]
+vegan = "yes"
+vegetarian = "yes"
+why = "A mineral."
+
+[[food]]
+names = ["juniper berries"]
+vegan = "yes"
+vegetarian = "yes"
+why = "The cone of a shrub, dried."
+
+[[food]]
+names = ["flax egg", "flax eggs"]
+vegan = "yes"
+vegetarian = "yes"
+why = "Ground flaxseed and water, in place of an egg."
+
+[[food]]
+names = ["red curry paste", "thai red curry paste"]
+vegan = "unknown"
+vegetarian = "unknown"
+why = "Many makes hold shrimp paste, and some hold nothing from an animal."
+
+[[food]]
+names = ["green curry paste", "thai green curry paste"]
+vegan = "unknown"
+vegetarian = "unknown"
+why = "Many makes hold shrimp paste, and some hold nothing from an animal."
+
+[[kind]]
+names = ["mustard", "mustard of choice"]
+vegan = "unknown"
+vegetarian = "unknown"
+why = "Yellow, dry or Dijon, among others, and some makes of Dijon hold white wine."
+
+[[kind]]
+names = ["sage"]
+vegan = "yes"
+vegetarian = "yes"
+why = "The leaf of a plant, fresh or dried."
+
+[[kind]]
+names = ["tarragon"]
+vegan = "yes"
+vegetarian = "yes"
+why = "The leaf of a plant, fresh or dried."
+
+[[kind]]
+names = ["nuts", "mixed nuts"]
+vegan = "yes"
+vegetarian = "yes"
+why = "Each is the nut of a plant."
+
+[[kind]]
+names = ["berries", "mixed berries"]
+vegan = "yes"
+vegetarian = "yes"
+why = "Each is the fruit of a plant."
+
+[[kind]]
+names = ["fruit", "fruits"]
+vegan = "yes"
+vegetarian = "yes"
+why = "Each is the fruit of a plant."
+
+[[kind]]
+names = ["herbs", "mixed herbs"]
+vegan = "yes"
+vegetarian = "yes"
+why = "Each is the leaf of a plant."
+
+[[kind]]
+names = ["vegetables", "mixed vegetables"]
+vegan = "yes"
+vegetarian = "yes"
+why = "Each is a part of a plant."
+
+[[kind]]
+names = ["salad leaves", "salad greens", "mixed salad greens", "mixed greens"]
+vegan = "yes"
+vegetarian = "yes"
+why = "Each is the leaf of a plant."
+
+[[kind]]
+names = ["plant milk", "plant-based milk", "dairy-free milk", "non-dairy milk", "nondairy milk"]
+vegan = "unknown"
+vegetarian = "unknown"
+why = "Milk of soy, almonds, oats or another plant. Some makes hold sugar, which may be filtered through bone char, or vitamin D from wool."

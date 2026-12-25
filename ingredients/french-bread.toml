@@ -1,0 +1,15 @@
+name = "French bread"
+aliases = ["french bread", "baguette", "baguettes", "french baguette", "sourdough bread"]
+
+[organism]
+none = "Mixed from several foods, which USDA's name does not list."
+
+[origin]
+none = "Mixed from several foods, which USDA's name does not list."
+
+[[form]]
+state = "as_sold"
+fdc_id = 172675
+description = "Bread, french or vienna (includes sourdough)"
+# USDA's slice is 139 g, which a baguette's is not: only a line's own weight gives its grams.
+only_portions = []

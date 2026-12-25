@@ -2,6 +2,9 @@
 //! vegan and vegetarian answers and why. Such a food has no fdc_id, so no nutrients and no portions:
 //! a line so named has its answers alone.
 //!
+//! And the kinds, names for any of several foods with nothing to say which, such as "nuts", whose
+//! answers are true of each: they are read as a food without a USDA food is.
+//!
 //! And the labels, words that answer for a food VBCI does not have when its name starts with one:
 //! "vegan butter".
 
@@ -9,7 +12,7 @@ use crate::{Answer, Diet, Ingredients, SharedNames};
 use serde::Deserialize;
 use std::{collections::BTreeSet, fs, path::Path};
 
-/// A food no USDA food is.
+/// A food no USDA food is, or a kind of them.
 #[derive(Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Unlisted {
@@ -37,6 +40,7 @@ pub struct Label {
 pub struct WithoutUsda {
     pub label: Vec<Label>,
     pub food: Vec<Unlisted>,
+    pub kind: Vec<Unlisted>,
 }
 
 impl WithoutUsda {
@@ -90,7 +94,7 @@ impl WithoutUsda {
         }
         let labels = seen;
         let mut seen = BTreeSet::new();
-        for f in &read.food {
+        for f in read.food.iter().chain(&read.kind) {
             let first = f
                 .names
                 .first()
@@ -130,7 +134,8 @@ mod tests {
 
     const GOOD: &str = "[[label]]\nword = \"vegan\"\nvegan = \"yes\"\nvegetarian = \"yes\"\nwhy = \"Asked.\"\n\n\
                         [[food]]\nnames = [\"nooch\", \"yeast flakes\"]\nvegan = \"unknown\"\n\
-                        vegetarian = \"yes\"\nwhy = \"A fungus.\"\n";
+                        vegetarian = \"yes\"\nwhy = \"A fungus.\"\n\n[[kind]]\n\
+                        names = [\"nuts\"]\nvegan = \"yes\"\nvegetarian = \"yes\"\nwhy = \"Plants.\"\n";
 
     #[test]
     fn a_food_without_usda_has_a_name_of_its_own_answers_and_a_reason() {
@@ -161,6 +166,9 @@ mod tests {
             ("yeast flakes", "vegan flakes", "starts with a label"),
             ("[\"nooch\", \"yeast flakes\"]", "[]", "a food has no name"),
             ("A fungus.", " ", "\"nooch\": why is empty"),
+            ("Plants.", " ", "\"nuts\": why is empty"),
+            // A kind's names and a food's are one list.
+            ("\"nuts\"", "\"nooch\"", "\"nooch\" is listed twice"),
             ("Asked.", "", "\"vegan\": why is empty"),
             ("why = \"A fungus.\"\n", "", "missing field `why`"),
             ("\"unknown\"", "\"maybe\"", "unknown variant"),
@@ -195,6 +203,8 @@ mod tests {
         let err = parse(&format!("{label}{GOOD}")).unwrap_err();
         assert!(err.contains("label \"vegan\" is listed twice"), "{err}");
         let (read, text) = WithoutUsda::load(&root, &ingredients, &shared, &diet).unwrap();
-        assert!(read.food.len() >= 30 && text.contains("nutritional yeast"));
+        assert!(
+            read.food.len() >= 30 && read.kind.len() >= 5 && text.contains("nutritional yeast")
+        );
     }
 }

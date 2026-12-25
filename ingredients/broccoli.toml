@@ -13,3 +13,13 @@ harvested = true
 state = "raw"
 fdc_id = 170379
 description = "Broccoli, raw"
+
+[[form]]
+state = "cooked"
+fdc_id = 169967
+description = "Broccoli, cooked, boiled, drained, without salt"
+
+[[form]]
+state = "frozen"
+fdc_id = 169968
+description = "Broccoli, frozen, chopped, unprepared"

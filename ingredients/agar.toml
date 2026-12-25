@@ -1,0 +1,13 @@
+name = "Agar"
+aliases = ["agar", "agar agar", "agar-agar", "agar powder", "agar agar powder"]
+
+[organism]
+none = "Boiled out of several red seaweeds, which USDA's name does not list."
+
+[origin]
+none = "Boiled out of seaweed, which no ingredient is."
+
+[[form]]
+state = "dry"
+fdc_id = 170090
+description = "Seaweed, agar, dried"
