@@ -1,0 +1,16 @@
+name = "Monterey jack"
+aliases = ["monterey jack", "monterey jack cheese", "jack cheese"]
+
+# The cow whose milk it is made from.
+[organism]
+taxon = "NCBITaxon_9913"
+fdc_id = 2647438
+description = "Cheese, monterey jack, solid"
+
+[origin]
+made_from = ["milk"]
+
+[[form]]
+state = "as_sold"
+fdc_id = 170844
+description = "Cheese, monterey"

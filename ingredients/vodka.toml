@@ -1,0 +1,13 @@
+name = "Vodka"
+aliases = ["vodka", "80-proof vodka"]
+
+[organism]
+none = "Distilled from a mash of plants, which USDA's name does not list."
+
+[origin]
+none = "Distilled from a mash of plants, which USDA's name does not list."
+
+[[form]]
+state = "as_sold"
+fdc_id = 174818
+description = "Alcoholic beverage, distilled, vodka, 80 proof"

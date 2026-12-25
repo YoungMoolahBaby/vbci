@@ -1,0 +1,23 @@
+name = "Black eyed peas"
+aliases = ["black-eyed peas", "black eyed peas", "cowpeas"]
+
+[organism]
+none = "No Foundation food is of it, and no pin."
+
+[origin]
+none = "Picked from cowpea plants, whose organism no source here gives."
+
+[[form]]
+state = "dry"
+fdc_id = 173758
+description = "Cowpeas, common (blackeyes, crowder, southern), mature seeds, raw"
+
+[[form]]
+state = "cooked"
+fdc_id = 173759
+description = "Cowpeas, common (blackeyes, crowder, southern), mature seeds, cooked, boiled, without salt"
+
+[[form]]
+state = "canned"
+fdc_id = 173760
+description = "Cowpeas, common (blackeyes, crowder, southern), mature seeds, canned, plain"

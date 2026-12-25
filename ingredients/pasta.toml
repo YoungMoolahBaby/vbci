@@ -1,0 +1,37 @@
+name = "Pasta"
+aliases = [
+    "pasta",
+    "spaghetti",
+    "penne",
+    "penne pasta",
+    "macaroni",
+    "elbow macaroni",
+    "linguine",
+    "fettuccine",
+    "fusilli",
+    "fusilli pasta",
+    "rigatoni",
+    "farfalle",
+    "rotini",
+    "short pasta",
+    "lasagna noodles",
+]
+
+# Wheat; the Foundation food is its flour.
+[organism]
+taxon = "NCBITaxon_4564"
+fdc_id = 789890
+description = "Flour, wheat, all-purpose, enriched, bleached"
+
+[origin]
+none = "Made from wheat, and no ingredient is wheat as harvested."
+
+[[form]]
+state = "dry"
+fdc_id = 169736
+description = "Pasta, dry, enriched"
+
+[[form]]
+state = "cooked"
+fdc_id = 169737
+description = "Pasta, cooked, enriched, without added salt"

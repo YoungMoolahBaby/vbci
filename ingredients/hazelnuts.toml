@@ -1,0 +1,15 @@
+name = "Hazelnuts"
+aliases = ["hazelnuts", "hazelnut"]
+
+[organism]
+taxon = "NCBITaxon_13450"
+fdc_id = 2515375
+description = "Nuts, hazelnuts or filberts, raw"
+
+[origin]
+harvested = true
+
+[[form]]
+state = "raw"
+fdc_id = 170581
+description = "Nuts, hazelnuts or filberts"

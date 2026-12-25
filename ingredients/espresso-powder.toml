@@ -1,0 +1,21 @@
+name = "Espresso powder"
+aliases = [
+    "espresso powder",
+    "instant espresso powder",
+    "instant espresso",
+    "instant espresso coffee powder",
+]
+
+[organism]
+none = "Coffee is of two species, and USDA's name does not say which."
+
+[origin]
+made_from = ["brewed-coffee"]
+
+[[form]]
+state = "as_sold"
+fdc_id = 171893
+description = "Beverages, coffee, instant, regular, powder"
+# USDA's powder is of common instant coffee, in coarser grains: a spoon of espresso powder holds
+# another weight, so only a line's own weight gives its grams.
+only_portions = []

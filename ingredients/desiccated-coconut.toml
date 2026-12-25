@@ -1,0 +1,23 @@
+name = "Desiccated coconut"
+aliases = [
+    "desiccated coconut",
+    "unsweetened coconut",
+    "unsweetened shredded coconut",
+    "unsweetened desiccated coconut",
+    "unsweetened coconut flakes",
+    "dry coconut",
+]
+
+# Coconut meat dried: drying gives a state of a food, not another food.
+[organism]
+taxon = "NCBITaxon_13894"
+fdc_id = 2515382
+description = "Flour, coconut"
+
+[origin]
+harvested = true
+
+[[form]]
+state = "dry"
+fdc_id = 170170
+description = "Nuts, coconut meat, dried (desiccated), not sweetened"

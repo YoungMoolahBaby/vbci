@@ -1,5 +1,11 @@
 name = "Cayenne pepper"
-aliases = ["cayenne", "cayenne pepper", "ground cayenne", "ground cayenne pepper"]
+aliases = [
+    "cayenne",
+    "cayenne pepper",
+    "ground cayenne",
+    "ground cayenne pepper",
+    "ground red pepper",
+]
 
 [organism]
 none = "Ground from hot red peppers, and USDA's name does not say of which species."

@@ -1,0 +1,15 @@
+name = "Soft bread crumbs"
+aliases = ["fresh bread crumbs", "fresh breadcrumbs", "soft bread crumbs", "soft breadcrumbs"]
+
+[organism]
+none = "Mixed from several foods, which USDA's name does not list."
+
+[origin]
+none = "Mixed from several foods, which USDA's name does not list."
+
+[[form]]
+state = "as_sold"
+fdc_id = 174924
+description = "Bread, white, commercially prepared (includes soft bread crumbs)"
+# Its other portions are of the bread in slices or cubes.
+only_portions = ["cup, crumbs"]

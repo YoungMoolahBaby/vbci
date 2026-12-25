@@ -1,0 +1,16 @@
+name = "Yellow cornmeal"
+aliases = ["whole-grain yellow cornmeal"]
+
+# Corn; the Foundation food is its flour.
+[organism]
+taxon = "NCBITaxon_4577"
+fdc_id = 790276
+description = "Flour, corn, yellow, fine meal, enriched"
+
+[origin]
+none = "Milled from corn, and no ingredient is field corn."
+
+[[form]]
+state = "dry"
+fdc_id = 169697
+description = "Cornmeal, whole-grain, yellow"

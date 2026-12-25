@@ -1,0 +1,15 @@
+name = "Yellow squash"
+aliases = ["yellow squash", "yellow summer squash"]
+
+[organism]
+taxon = "NCBITaxon_3663"
+fdc_id = 2685569
+description = "Squash, summer, yellow, includes skin, raw"
+
+[origin]
+harvested = true
+
+[[form]]
+state = "raw"
+fdc_id = 168464
+description = "Squash, summer, crookneck and straightneck, raw"

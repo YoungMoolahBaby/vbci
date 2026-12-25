@@ -1,0 +1,14 @@
+name = "Mace"
+aliases = ["mace", "ground mace"]
+
+[organism]
+taxon = "NCBITaxon_51089"
+wikidata = "Q2724976"
+
+[origin]
+harvested = true
+
+[[form]]
+state = "dry"
+fdc_id = 170927
+description = "Spices, mace, ground"

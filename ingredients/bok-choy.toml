@@ -1,0 +1,15 @@
+name = "Bok choy"
+aliases = ["bok choy", "pak choi", "baby bok choy"]
+
+[organism]
+taxon = "NCBITaxon_3711"
+fdc_id = 2685572
+description = "Cabbage, bok choy, raw"
+
+[origin]
+harvested = true
+
+[[form]]
+state = "raw"
+fdc_id = 170390
+description = "Cabbage, chinese (pak-choi), raw"

@@ -1,0 +1,13 @@
+name = "Dark chocolate, from 70% cacao"
+aliases = ["70% dark chocolate", "70 percent chocolate", "70% chocolate"]
+
+[organism]
+none = "Mixed from several foods, which USDA's name does not list."
+
+[origin]
+none = "Mixed from several foods, which USDA's name does not list."
+
+[[form]]
+state = "as_sold"
+fdc_id = 170273
+description = "Chocolate, dark, 70-85% cacao solids"

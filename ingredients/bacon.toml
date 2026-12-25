@@ -1,0 +1,16 @@
+name = "Bacon"
+aliases = ["bacon", "bacon slices"]
+
+# The pig; the Foundation food is bacon cooked.
+[organism]
+taxon = "NCBITaxon_9822"
+fdc_id = 749420
+description = "Pork, cured, bacon, cooked, restaurant"
+
+[origin]
+none = "Cured from pork, which no ingredient is."
+
+[[form]]
+state = "raw"
+fdc_id = 168277
+description = "Pork, cured, bacon, unprepared"

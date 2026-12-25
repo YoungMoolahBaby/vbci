@@ -1,0 +1,17 @@
+name = "Sunflower seeds"
+aliases = ["sunflower seeds", "raw sunflower seeds", "shelled sunflower seeds"]
+
+[organism]
+taxon = "NCBITaxon_4232"
+fdc_id = 2515381
+description = "Seeds, sunflower seed, kernel, raw"
+
+[origin]
+harvested = true
+
+[[form]]
+state = "dry"
+fdc_id = 170562
+description = "Seeds, sunflower seed kernels, dried"
+# Recipes measure the kernels; this cup is of seeds in their hulls.
+if_named = ["cup, with hulls, edible yield"]

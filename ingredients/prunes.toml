@@ -1,0 +1,16 @@
+name = "Prunes"
+aliases = ["prunes", "pitted prunes", "dried plums"]
+
+# Plums dried: drying gives a state of a food, not another food.
+[organism]
+taxon = "NCBITaxon_3754"
+fdc_id = 2710837
+description = "Plum, black, with skin, raw"
+
+[origin]
+harvested = true
+
+[[form]]
+state = "dry"
+fdc_id = 168162
+description = "Plums, dried (prunes), uncooked"

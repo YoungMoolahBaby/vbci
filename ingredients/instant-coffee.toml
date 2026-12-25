@@ -1,0 +1,13 @@
+name = "Instant coffee"
+aliases = ["instant coffee", "instant coffee powder", "instant coffee granules"]
+
+[organism]
+none = "Coffee is of two species, and USDA's name does not say which."
+
+[origin]
+made_from = ["brewed-coffee"]
+
+[[form]]
+state = "as_sold"
+fdc_id = 171893
+description = "Beverages, coffee, instant, regular, powder"

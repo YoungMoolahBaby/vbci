@@ -1,0 +1,18 @@
+name = "Swiss cheese"
+aliases = ["swiss cheese"]
+
+# The cow whose milk it is made from.
+[organism]
+taxon = "NCBITaxon_9913"
+fdc_id = 746767
+description = "Cheese, swiss"
+
+[origin]
+made_from = ["milk"]
+
+[[form]]
+state = "as_sold"
+fdc_id = 171251
+description = "Cheese, swiss"
+# Recipes measure it cut or shredded; melted, a cup holds twice as much.
+if_named = ["cup, melted"]

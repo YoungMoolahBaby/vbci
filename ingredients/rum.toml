@@ -1,0 +1,13 @@
+name = "Rum"
+aliases = ["rum", "dark rum", "light rum", "white rum", "spiced rum"]
+
+[organism]
+none = "Distilled from sugarcane, and no Foundation food or pin is of it."
+
+[origin]
+none = "Distilled from sugarcane, which no ingredient is."
+
+[[form]]
+state = "as_sold"
+fdc_id = 174817
+description = "Alcoholic beverage, distilled, rum, 80 proof"

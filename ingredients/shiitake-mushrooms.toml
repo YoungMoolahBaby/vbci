@@ -1,0 +1,20 @@
+name = "Shiitake mushrooms"
+aliases = ["shiitake mushrooms", "shiitake", "shiitakes"]
+
+[organism]
+taxon = "NCBITaxon_5353"
+fdc_id = 1999628
+description = "Mushrooms, shiitake"
+
+[origin]
+harvested = true
+
+[[form]]
+state = "raw"
+fdc_id = 169242
+description = "Mushrooms, shiitake, raw"
+
+[[form]]
+state = "dry"
+fdc_id = 168436
+description = "Mushrooms, shiitake, dried"

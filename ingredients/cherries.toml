@@ -1,0 +1,15 @@
+name = "Cherries"
+aliases = ["cherries", "sweet cherries"]
+
+[organism]
+taxon = "NCBITaxon_42229"
+fdc_id = 2346399
+description = "Cherries, sweet, dark red, raw"
+
+[origin]
+harvested = true
+
+[[form]]
+state = "raw"
+fdc_id = 171719
+description = "Cherries, sweet, raw"

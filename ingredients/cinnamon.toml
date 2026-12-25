@@ -5,7 +5,7 @@ aliases = ["cinnamon", "ground cinnamon", "cinnamon powder"]
 none = "The bark of cassia or of Ceylon cinnamon, two species, and USDA's name does not say which."
 
 [origin]
-none = "Ground from the bark of cinnamon trees, which no ingredient is."
+made_from = ["cinnamon-sticks"]
 
 [[form]]
 state = "dry"

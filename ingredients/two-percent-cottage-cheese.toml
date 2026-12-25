@@ -1,0 +1,16 @@
+name = "Cottage cheese, 2% fat"
+aliases = ["2% cottage cheese"]
+
+# The cow whose milk it is made from.
+[organism]
+taxon = "NCBITaxon_9913"
+fdc_id = 328841
+description = "Cheese, cottage, lowfat, 2% milkfat"
+
+[origin]
+made_from = ["milk"]
+
+[[form]]
+state = "as_sold"
+fdc_id = 172182
+description = "Cheese, cottage, lowfat, 2% milkfat"

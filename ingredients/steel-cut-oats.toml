@@ -1,0 +1,15 @@
+name = "Steel cut oats"
+aliases = ["steel-cut oats", "steel cut oats"]
+
+[organism]
+taxon = "NCBITaxon_4498"
+fdc_id = 2346397
+description = "Oats, whole grain, steel cut"
+
+[origin]
+none = "Cut from oats, which no ingredient is."
+
+[[form]]
+state = "dry"
+fdc_id = 2346397
+description = "Oats, whole grain, steel cut"

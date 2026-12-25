@@ -1,0 +1,16 @@
+name = "Mustard seeds"
+aliases = ["mustard seeds", "mustard seed", "yellow mustard seeds", "brown mustard seeds"]
+
+[organism]
+none = "Seeds of several mustards, and USDA's name does not say of which species."
+
+[origin]
+none = "Threshed from mustard plants, whose species USDA's name does not say."
+
+[[form]]
+state = "dry"
+fdc_id = 170929
+description = "Spices, mustard seed, ground"
+# USDA has it ground alone: a spoon of whole seeds holds another weight, so only a line's
+# own weight gives its grams.
+only_portions = []

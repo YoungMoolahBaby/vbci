@@ -1,0 +1,15 @@
+name = "Almond butter"
+aliases = ["almond butter"]
+
+[organism]
+taxon = "NCBITaxon_3755"
+fdc_id = 2262074
+description = "Almond butter, creamy"
+
+[origin]
+made_from = ["almonds"]
+
+[[form]]
+state = "as_sold"
+fdc_id = 168588
+description = "Nuts, almond butter, plain, without salt added"

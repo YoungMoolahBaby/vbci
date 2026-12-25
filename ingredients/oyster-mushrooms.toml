@@ -1,0 +1,15 @@
+name = "Oyster mushrooms"
+aliases = ["oyster mushrooms", "oyster mushroom"]
+
+[organism]
+taxon = "NCBITaxon_5322"
+fdc_id = 1999627
+description = "Mushroom, oyster"
+
+[origin]
+harvested = true
+
+[[form]]
+state = "raw"
+fdc_id = 168580
+description = "Mushrooms, oyster, raw"

@@ -1,0 +1,17 @@
+name = "Flaxseed"
+aliases = ["flaxseed", "flaxseeds", "flax seed", "flax seeds"]
+
+[organism]
+taxon = "NCBITaxon_4006"
+fdc_id = 2262075
+description = "Flaxseed, ground"
+
+[origin]
+harvested = true
+
+[[form]]
+state = "dry"
+fdc_id = 169414
+description = "Seeds, flaxseed"
+# Ground, it is an ingredient of its own.
+if_named = ["tbsp, ground", "tsp, ground"]

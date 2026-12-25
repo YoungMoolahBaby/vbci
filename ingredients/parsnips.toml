@@ -1,0 +1,20 @@
+name = "Parsnips"
+aliases = ["parsnips", "parsnip"]
+
+[organism]
+taxon = "NCBITaxon_4041"
+fdc_id = 2747659
+description = "Parsnips, raw"
+
+[origin]
+harvested = true
+
+[[form]]
+state = "raw"
+fdc_id = 170417
+description = "Parsnips, raw"
+
+[[form]]
+state = "cooked"
+fdc_id = 170009
+description = "Parsnips, cooked, boiled, drained, without salt"

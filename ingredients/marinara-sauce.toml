@@ -1,0 +1,13 @@
+name = "Marinara sauce"
+aliases = ["marinara sauce", "marinara", "spaghetti sauce"]
+
+[organism]
+none = "Mixed from several foods, which USDA's name does not list."
+
+[origin]
+none = "Mixed from several foods, which USDA's name does not list."
+
+[[form]]
+state = "as_sold"
+fdc_id = 171192
+description = "Sauce, pasta, spaghetti/marinara, ready-to-serve"

@@ -1,0 +1,14 @@
+name = "Prepared horseradish"
+aliases = ["horseradish", "prepared horseradish"]
+
+[organism]
+taxon = "NCBITaxon_3704"
+wikidata = "Q26545"
+
+[origin]
+none = "Grated from horseradish root, which no ingredient is."
+
+[[form]]
+state = "as_sold"
+fdc_id = 173472
+description = "Horseradish, prepared"

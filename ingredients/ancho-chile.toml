@@ -1,0 +1,16 @@
+name = "Ancho chile"
+aliases = ["ancho chile", "ancho chili", "ancho chiles", "ancho chilies"]
+
+# A poblano, dried: drying gives a state of a food, not another food.
+[organism]
+taxon = "NCBITaxon_4072"
+fdc_id = 2747662
+description = "Peppers, poblano, seeded, raw"
+
+[origin]
+harvested = true
+
+[[form]]
+state = "dry"
+fdc_id = 169396
+description = "Peppers, ancho, dried"

@@ -1,0 +1,15 @@
+name = "Semisoft goat cheese"
+aliases = ["semisoft goat cheese"]
+
+# The goat whose milk it is made from.
+[organism]
+taxon = "NCBITaxon_9925"
+wikidata = "Q45320358"
+
+[origin]
+none = "Made from goat's milk, which no ingredient is."
+
+[[form]]
+state = "as_sold"
+fdc_id = 173433
+description = "Cheese, goat, semisoft type"

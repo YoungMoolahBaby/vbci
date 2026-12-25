@@ -1,0 +1,21 @@
+name = "Medium grain white rice"
+aliases = ["medium-grain white rice"]
+
+# The species of every white rice; the Foundation food is the long-grain kind.
+[organism]
+taxon = "NCBITaxon_4530"
+fdc_id = 2512381
+description = "Rice, white, long grain, unenriched, raw"
+
+[origin]
+none = "Milled from paddy rice, the grain as harvested, which no USDA food is."
+
+[[form]]
+state = "dry"
+fdc_id = 168879
+description = "Rice, white, medium-grain, raw, enriched"
+
+[[form]]
+state = "cooked"
+fdc_id = 168880
+description = "Rice, white, medium-grain, enriched, cooked"

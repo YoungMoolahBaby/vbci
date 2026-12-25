@@ -1,0 +1,15 @@
+name = "Green olives"
+aliases = ["green olives", "green olive"]
+
+[organism]
+taxon = "NCBITaxon_4146"
+fdc_id = 332791
+description = "Olives, green, Manzanilla, stuffed with pimiento"
+
+[origin]
+none = "Cured from olives as picked, which no USDA food is."
+
+[[form]]
+state = "canned"
+fdc_id = 169096
+description = "Olives, pickled, canned or bottled, green"

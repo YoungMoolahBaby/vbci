@@ -1,0 +1,15 @@
+name = "Blanched almonds"
+aliases = ["blanched almonds"]
+
+[organism]
+taxon = "NCBITaxon_3755"
+fdc_id = 2346393
+description = "Nuts, almonds, whole, raw"
+
+[origin]
+made_from = ["almonds"]
+
+[[form]]
+state = "raw"
+fdc_id = 170568
+description = "Nuts, almonds, blanched"

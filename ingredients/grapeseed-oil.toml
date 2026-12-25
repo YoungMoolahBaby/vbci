@@ -8,7 +8,7 @@ fdc_id = 2346412
 description = "Grapes, red, seedless, raw"
 
 [origin]
-none = "Pressed from grapes' seeds, which no ingredient is."
+made_from = ["grapes"]
 
 [[form]]
 state = "as_sold"

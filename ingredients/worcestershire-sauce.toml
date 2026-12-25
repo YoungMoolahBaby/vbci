@@ -1,5 +1,5 @@
 name = "Worcestershire sauce"
-aliases = ["worcestershire sauce", "worcestershire"]
+aliases = ["worcestershire sauce", "worcestershire", "worcester sauce"]
 
 # The usual sauce holds anchovies and USDA's name does not say: its diet stays unknown.
 [organism]

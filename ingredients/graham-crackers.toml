@@ -1,0 +1,13 @@
+name = "Graham crackers"
+aliases = ["graham crackers", "graham cracker", "graham cracker crumbs"]
+
+[organism]
+none = "Mixed from several foods, which USDA's name does not list."
+
+[origin]
+none = "Mixed from several foods, which USDA's name does not list."
+
+[[form]]
+state = "as_sold"
+fdc_id = 174957
+description = "Cookies, graham crackers, plain or honey (includes cinnamon)"

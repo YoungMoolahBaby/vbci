@@ -1,0 +1,20 @@
+name = "Apricots"
+aliases = ["apricots", "apricot"]
+
+[organism]
+taxon = "NCBITaxon_36596"
+fdc_id = 2710815
+description = "Apricot, with skin, raw"
+
+[origin]
+harvested = true
+
+[[form]]
+state = "raw"
+fdc_id = 171697
+description = "Apricots, raw"
+
+[[form]]
+state = "dry"
+fdc_id = 173941
+description = "Apricots, dried, sulfured, uncooked"

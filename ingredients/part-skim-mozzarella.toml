@@ -1,0 +1,16 @@
+name = "Part skim mozzarella"
+aliases = ["part-skim mozzarella", "low-moisture mozzarella", "low moisture mozzarella"]
+
+# The cow whose milk it is made from.
+[organism]
+taxon = "NCBITaxon_9913"
+fdc_id = 329370
+description = "Cheese, mozzarella, low moisture, part-skim"
+
+[origin]
+made_from = ["milk"]
+
+[[form]]
+state = "as_sold"
+fdc_id = 171244
+description = "Cheese, mozzarella, low moisture, part-skim"

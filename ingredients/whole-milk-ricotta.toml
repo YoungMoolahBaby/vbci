@@ -1,0 +1,21 @@
+name = "Whole milk ricotta"
+aliases = [
+    "whole-milk ricotta",
+    "whole milk ricotta",
+    "whole-milk ricotta cheese",
+    "whole milk ricotta cheese",
+]
+
+# The cow whose milk it is made from.
+[organism]
+taxon = "NCBITaxon_9913"
+fdc_id = 746766
+description = "Cheese, ricotta, whole milk"
+
+[origin]
+made_from = ["milk"]
+
+[[form]]
+state = "as_sold"
+fdc_id = 170851
+description = "Cheese, ricotta, whole milk"

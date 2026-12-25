@@ -1,0 +1,13 @@
+name = "Refrigerated pesto"
+aliases = ["refrigerated pesto"]
+
+[organism]
+none = "Mixed from several foods, which USDA's name does not list."
+
+[origin]
+none = "Mixed from several foods, which USDA's name does not list."
+
+[[form]]
+state = "as_sold"
+fdc_id = 171579
+description = "Sauce, pesto, ready-to-serve, refrigerated"

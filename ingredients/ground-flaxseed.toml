@@ -1,0 +1,25 @@
+name = "Ground flaxseed"
+aliases = [
+    "ground flaxseed",
+    "ground flaxseeds",
+    "ground flax",
+    "flaxseed meal",
+    "flax seed meal",
+    "flax meal",
+    "flaxmeal",
+]
+
+[organism]
+taxon = "NCBITaxon_4006"
+fdc_id = 2262075
+description = "Flaxseed, ground"
+
+[origin]
+made_from = ["flaxseed"]
+
+[[form]]
+state = "as_sold"
+fdc_id = 169414
+description = "Seeds, flaxseed"
+# Its other portions are of the seeds whole.
+only_portions = ["tbsp, ground", "tsp, ground"]

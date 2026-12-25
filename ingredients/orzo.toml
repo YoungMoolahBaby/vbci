@@ -1,0 +1,19 @@
+name = "Orzo"
+aliases = ["orzo", "orzo pasta"]
+
+# Wheat; the Foundation food is its flour.
+[organism]
+taxon = "NCBITaxon_4564"
+fdc_id = 789890
+description = "Flour, wheat, all-purpose, enriched, bleached"
+
+[origin]
+none = "Made from wheat, and no ingredient is wheat as harvested."
+
+[[form]]
+state = "dry"
+fdc_id = 169736
+description = "Pasta, dry, enriched"
+# USDA's cups are of other shapes: a cup of this small one holds another weight, so only a line's
+# own weight gives its grams.
+only_portions = []

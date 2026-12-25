@@ -1,0 +1,16 @@
+name = "Creamed cottage cheese"
+aliases = ["creamed cottage cheese", "full-fat cottage cheese"]
+
+# The cow whose milk it is made from.
+[organism]
+taxon = "NCBITaxon_9913"
+fdc_id = 2346384
+description = "Cottage cheese, full fat, large or small curd"
+
+[origin]
+made_from = ["milk"]
+
+[[form]]
+state = "as_sold"
+fdc_id = 172179
+description = "Cheese, cottage, creamed, large or small curd"

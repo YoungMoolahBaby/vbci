@@ -1,0 +1,16 @@
+name = "Firm silken tofu"
+aliases = ["firm silken tofu"]
+
+# Tofu is curdled soy milk; Foundation foods have no tofu.
+[organism]
+taxon = "NCBITaxon_3847"
+fdc_id = 1999630
+description = "Soy milk, unsweetened, plain, shelf stable"
+
+[origin]
+made_from = ["soybeans"]
+
+[[form]]
+state = "as_sold"
+fdc_id = 172461
+description = "MORI-NU, Tofu, silken, firm"

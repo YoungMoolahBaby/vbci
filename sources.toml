@@ -336,3 +336,46 @@ item = "Q160114"
 revision = 2583250920
 sha256 = "4546c212c34da8106ee1868bcaff6634cb53d0920ff430e2fbb5d22790fd6c68"
 bytes = 199228
+
+# Pinned 2026-12-25 for step 28, each at its newest revision that day: goat, sage, caraway, hemp, horseradish, rhubarb, okra.
+[[wikidata]]
+item = "Q45320358"
+revision = 2585253188
+sha256 = "46d5ea0cbbc8e7ca258f78c5254f273ee954b68c276c857f4995f35ad611b482"
+bytes = 37360
+
+[[wikidata]]
+item = "Q1111359"
+revision = 2583250680
+sha256 = "e40c447527e2846d3a772fd9f273be167ae5e421ae226ec96beeb05afa2e0dc5"
+bytes = 134203
+
+[[wikidata]]
+item = "Q26811"
+revision = 2583276125
+sha256 = "72e918b1a196b747d561ba4f0fc9fe6d102980b8d3977fdef1304b4cbf58fe0b"
+bytes = 128972
+
+[[wikidata]]
+item = "Q26726"
+revision = 2584458351
+sha256 = "95f806c63eb8b49f0f5becdbbafb21478abe1bd0a81b9fd08a30920a0b3b7325"
+bytes = 157889
+
+[[wikidata]]
+item = "Q26545"
+revision = 2586363250
+sha256 = "ace363eb3f881372cf1ab292c1ff4ab7057782e3958ec85333342e1f77cbdb92"
+bytes = 129351
+
+[[wikidata]]
+item = "Q7535"
+revision = 2583264528
+sha256 = "fcb9696e17ff7cce0762163169bfd1ec6ffa61c4c31fd570b92c5e27208d8a56"
+bytes = 92579
+
+[[wikidata]]
+item = "Q80531"
+revision = 2583750969
+sha256 = "155e1d2759389172a8c3cd7a01123d3d5a3b1dcf540d99ae7a9eb1a98fd1aa1b"
+bytes = 132215

@@ -1,0 +1,13 @@
+name = "Gelatin"
+aliases = ["gelatin", "gelatine", "unflavored gelatin", "gelatin powder", "powdered gelatin"]
+
+[organism]
+none = "Boiled from the skins and bones of animals, and USDA's name does not say which."
+
+[origin]
+none = "Boiled from the skins and bones of animals, which no ingredient is."
+
+[[form]]
+state = "as_sold"
+fdc_id = 169599
+description = "Gelatins, dry powder, unsweetened"

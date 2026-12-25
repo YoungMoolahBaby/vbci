@@ -1,0 +1,15 @@
+name = "Agave syrup"
+aliases = ["agave syrup", "agave nectar", "agave"]
+
+[organism]
+none = "Pressed from agaves, of several species, and USDA's name does not say which."
+
+[origin]
+none = "Pressed from agaves, which no ingredient is."
+
+[[form]]
+state = "as_sold"
+fdc_id = 170277
+description = "Sweetener, syrup, agave"
+# USDA's cup of it, 220 g, is lighter than a cup of water, and its teaspoon is not.
+only_portions = ["tsp"]

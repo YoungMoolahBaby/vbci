@@ -1,0 +1,20 @@
+name = "Green chili"
+aliases = [
+    "green chili",
+    "green chilli",
+    "green chile",
+    "green chilies",
+    "green chillies",
+    "green chili pepper",
+]
+
+[organism]
+none = "Hot chilies are of several species, and USDA's name does not say which."
+
+[origin]
+none = "Picked from a chili plant, whose species USDA's name does not say."
+
+[[form]]
+state = "raw"
+fdc_id = 170497
+description = "Peppers, hot chili, green, raw"

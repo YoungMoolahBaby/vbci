@@ -1,0 +1,13 @@
+name = "Whiskey"
+aliases = ["whiskey", "whisky", "bourbon", "rye whiskey", "irish whiskey"]
+
+[organism]
+none = "Distilled from a mash of plants, which USDA's name does not list."
+
+[origin]
+none = "Distilled from a mash of plants, which USDA's name does not list."
+
+[[form]]
+state = "as_sold"
+fdc_id = 174819
+description = "Alcoholic beverage, distilled, whiskey, 86 proof"

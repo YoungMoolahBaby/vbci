@@ -1,0 +1,21 @@
+name = "Short grain white rice"
+aliases = ["short grain white rice", "short-grain white rice", "sushi rice"]
+
+# The species of every white rice; the Foundation food is the long-grain kind.
+[organism]
+taxon = "NCBITaxon_4530"
+fdc_id = 2512381
+description = "Rice, white, long grain, unenriched, raw"
+
+[origin]
+none = "Milled from paddy rice, the grain as harvested, which no USDA food is."
+
+[[form]]
+state = "dry"
+fdc_id = 168881
+description = "Rice, white, short-grain, enriched, uncooked"
+
+[[form]]
+state = "cooked"
+fdc_id = 168882
+description = "Rice, white, short-grain, enriched, cooked"

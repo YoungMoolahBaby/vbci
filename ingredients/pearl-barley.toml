@@ -1,0 +1,21 @@
+name = "Pearl barley"
+aliases = ["pearl barley", "pearled barley"]
+
+# Barley; the Foundation food is its flour.
+[organism]
+taxon = "NCBITaxon_4513"
+fdc_id = 2512376
+description = "Flour, barley"
+
+[origin]
+none = "Milled from barley as harvested, which no ingredient is."
+
+[[form]]
+state = "dry"
+fdc_id = 170284
+description = "Barley, pearled, raw"
+
+[[form]]
+state = "cooked"
+fdc_id = 170285
+description = "Barley, pearled, cooked"

@@ -1,0 +1,17 @@
+name = "Sunflower oil"
+aliases = ["sunflower oil"]
+
+# USDA has several kinds, by their fats; of the nutrients reported here only a trace of iron
+# differs among them.
+[organism]
+taxon = "NCBITaxon_4231"
+fdc_id = 1750349
+description = "Oil, sunflower"
+
+[origin]
+none = "Pressed from sunflower seeds of kinds grown for oil, which no ingredient is."
+
+[[form]]
+state = "as_sold"
+fdc_id = 171025
+description = "Oil, sunflower, linoleic, (approx. 65%)"

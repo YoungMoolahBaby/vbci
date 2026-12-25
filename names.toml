@@ -11,7 +11,7 @@
 names = ["oil", "cooking oil"]
 ingredients = [
     "vegetable-oil", "canola-oil", "corn-oil", "peanut-oil", "grapeseed-oil", "avocado-oil",
-    "olive-oil", "coconut-oil",
+    "sunflower-oil", "olive-oil", "coconut-oil",
 ]
 
 # The oils with little taste of their own.
@@ -19,6 +19,7 @@ ingredients = [
 names = ["neutral oil", "neutral cooking oil"]
 ingredients = [
     "vegetable-oil", "canola-oil", "corn-oil", "peanut-oil", "grapeseed-oil", "avocado-oil",
+    "sunflower-oil",
 ]
 
 [[shared]]
@@ -79,3 +80,197 @@ ingredients = ["nonfat-greek-yogurt", "lowfat-greek-yogurt", "whole-milk-greek-y
 [[shared]]
 names = ["plain yogurt", "plain yoghurt", "natural yogurt", "natural yoghurt"]
 ingredients = ["nonfat-yogurt", "lowfat-yogurt", "whole-milk-yogurt"]
+
+[[shared]]
+names = ["yogurt", "yoghurt"]
+ingredients = [
+    "nonfat-yogurt", "lowfat-yogurt", "whole-milk-yogurt", "nonfat-greek-yogurt",
+    "lowfat-greek-yogurt", "whole-milk-greek-yogurt",
+]
+
+[[shared]]
+names = ["mozzarella", "mozzarella cheese"]
+ingredients = ["whole-milk-mozzarella", "part-skim-mozzarella"]
+
+[[shared]]
+names = ["ricotta", "ricotta cheese"]
+ingredients = ["whole-milk-ricotta", "part-skim-ricotta"]
+
+[[shared]]
+names = ["cottage cheese"]
+ingredients = [
+    "creamed-cottage-cheese", "two-percent-cottage-cheese", "one-percent-cottage-cheese",
+]
+
+[[shared]]
+names = ["goat cheese"]
+ingredients = ["soft-goat-cheese", "semisoft-goat-cheese", "hard-goat-cheese"]
+
+[[shared]]
+names = ["whipping cream"]
+ingredients = ["heavy-cream", "light-whipping-cream"]
+
+[[shared]]
+names = ["cream"]
+ingredients = ["heavy-cream", "light-whipping-cream", "light-cream"]
+
+[[shared]]
+names = ["nonfat dry milk"]
+ingredients = ["nonfat-dry-milk", "instant-nonfat-dry-milk"]
+
+[[shared]]
+names = ["dry milk", "milk powder", "powdered milk"]
+ingredients = ["nonfat-dry-milk", "instant-nonfat-dry-milk", "whole-dry-milk"]
+
+[[shared]]
+names = ["chicken thighs", "chicken thigh"]
+ingredients = ["skinless-chicken-thigh", "skin-on-chicken-thigh"]
+
+[[shared]]
+names = ["chicken breast", "chicken breasts"]
+ingredients = ["skinless-chicken-breast", "skin-on-chicken-breast"]
+
+[[shared]]
+names = ["pesto", "basil pesto", "pesto sauce"]
+ingredients = ["refrigerated-pesto", "shelf-stable-pesto"]
+
+[[shared]]
+names = ["rice"]
+ingredients = [
+    "long-grain-white-rice", "medium-grain-white-rice", "short-grain-white-rice", "brown-rice",
+]
+
+[[shared]]
+names = ["white rice"]
+ingredients = ["long-grain-white-rice", "medium-grain-white-rice", "short-grain-white-rice"]
+
+[[shared]]
+names = ["cornmeal"]
+ingredients = [
+    "yellow-cornmeal", "white-cornmeal", "degermed-yellow-cornmeal", "degermed-white-cornmeal",
+]
+
+[[shared]]
+names = ["yellow cornmeal"]
+ingredients = ["yellow-cornmeal", "degermed-yellow-cornmeal"]
+
+[[shared]]
+names = ["white cornmeal"]
+ingredients = ["white-cornmeal", "degermed-white-cornmeal"]
+
+# Cornstarch in Britain, and corn milled fine in America.
+[[shared]]
+names = ["cornflour", "corn flour"]
+ingredients = ["cornstarch", "corn-flour"]
+
+[[shared]]
+names = ["oats"]
+ingredients = ["rolled-oats", "steel-cut-oats"]
+
+[[shared]]
+names = ["breadcrumbs", "bread crumbs"]
+ingredients = ["dry-bread-crumbs", "soft-bread-crumbs"]
+
+[[shared]]
+names = ["tortillas", "tortilla"]
+ingredients = ["corn-tortillas", "flour-tortillas"]
+
+[[shared]]
+names = [
+    "dark chocolate",
+    "dark chocolate chips",
+    "bittersweet chocolate",
+    "bittersweet chocolate chips",
+]
+ingredients = ["dark-chocolate-45", "dark-chocolate-60", "dark-chocolate-70"]
+
+[[shared]]
+names = ["chocolate chips", "mini chocolate chips"]
+ingredients = [
+    "semisweet-chocolate", "milk-chocolate", "dark-chocolate-45", "dark-chocolate-60",
+    "dark-chocolate-70",
+]
+
+[[shared]]
+names = ["corn syrup"]
+ingredients = ["light-corn-syrup", "dark-corn-syrup"]
+
+# Tomato paste in Britain, a thinner puree in America.
+[[shared]]
+names = ["tomato puree", "tomato purée"]
+ingredients = ["tomato-puree", "tomato-paste"]
+
+# The bell pepper, a hot one, or the spice.
+[[shared]]
+names = ["red pepper", "red peppers"]
+ingredients = ["red-bell-pepper", "red-chili", "cayenne"]
+
+[[shared]]
+names = [
+    "chili",
+    "chilli",
+    "chile",
+    "chilies",
+    "chillies",
+    "chili pepper",
+    "chilli pepper",
+    "chili peppers",
+]
+ingredients = ["red-chili", "green-chili"]
+
+# Chilies alone in Britain, and a mix with other spices in America.
+[[shared]]
+names = ["chilli powder"]
+ingredients = ["chili-powder", "cayenne"]
+
+# The bulb or the seed.
+[[shared]]
+names = ["fennel"]
+ingredients = ["fennel-bulb", "fennel-seed"]
+
+[[shared]]
+names = ["pumpkin"]
+ingredients = ["pumpkin", "pumpkin-puree"]
+
+[[shared]]
+names = ["olives", "pitted olives"]
+ingredients = ["black-olives", "green-olives"]
+
+[[shared]]
+names = ["pickles", "pickle"]
+ingredients = ["dill-pickles", "sweet-pickles", "sour-pickles"]
+
+# Each is a name of its own, as "shredded coconut" is dried as often as fresh.
+[[shared]]
+names = ["coconut", "shredded coconut", "coconut flakes", "flaked coconut"]
+ingredients = [
+    "coconut-meat", "desiccated-coconut", "sweetened-shredded-coconut", "sweetened-flaked-coconut",
+]
+
+[[shared]]
+names = ["applesauce"]
+ingredients = ["unsweetened-applesauce", "sweetened-applesauce"]
+
+[[shared]]
+names = ["silken tofu"]
+ingredients = ["soft-silken-tofu", "firm-silken-tofu"]
+
+[[shared]]
+names = ["soy milk"]
+ingredients = ["unsweetened-soy-milk", "sweetened-soy-milk"]
+
+[[shared]]
+names = ["almond milk"]
+ingredients = ["unsweetened-almond-milk", "sweetened-almond-milk"]
+
+[[shared]]
+names = ["coarse salt", "flaky salt"]
+ingredients = ["kosher-salt", "sea-salt"]
+
+[[shared]]
+names = ["masa harina", "masa"]
+ingredients = ["white-masa-harina", "yellow-masa-harina"]
+
+[[shared]]
+names = ["sweetened coconut"]
+ingredients = ["sweetened-shredded-coconut", "sweetened-flaked-coconut"]

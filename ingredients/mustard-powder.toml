@@ -5,7 +5,7 @@ aliases = ["mustard powder", "dry mustard", "dry mustard powder", "ground mustar
 none = "Ground from mustard seed, and USDA's name does not say of which species."
 
 [origin]
-none = "Ground from mustard seed, which no ingredient is."
+made_from = ["mustard-seeds"]
 
 [[form]]
 state = "dry"

@@ -1,0 +1,25 @@
+name = "Beets"
+aliases = ["beets", "beet", "beetroot", "beetroots"]
+
+[organism]
+taxon = "NCBITaxon_161934"
+fdc_id = 2685576
+description = "Beets, raw"
+
+[origin]
+harvested = true
+
+[[form]]
+state = "raw"
+fdc_id = 169145
+description = "Beets, raw"
+
+[[form]]
+state = "cooked"
+fdc_id = 169146
+description = "Beets, cooked, boiled, drained"
+
+[[form]]
+state = "canned"
+fdc_id = 169966
+description = "Beets, canned, drained solids"

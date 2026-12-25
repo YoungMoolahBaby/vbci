@@ -1,0 +1,20 @@
+name = "Collards"
+aliases = ["collards", "collard greens"]
+
+[organism]
+taxon = "NCBITaxon_3712"
+fdc_id = 2685574
+description = "Collards, raw"
+
+[origin]
+harvested = true
+
+[[form]]
+state = "raw"
+fdc_id = 170406
+description = "Collards, raw"
+
+[[form]]
+state = "cooked"
+fdc_id = 170407
+description = "Collards, cooked, boiled, drained, without salt"

@@ -1,5 +1,5 @@
 name = "Sour cream"
-aliases = ["sour cream"]
+aliases = ["sour cream", "full-fat sour cream", "soured cream"]
 
 # The cow whose milk it is made from.
 [organism]

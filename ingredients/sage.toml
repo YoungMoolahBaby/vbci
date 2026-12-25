@@ -1,0 +1,15 @@
+name = "Sage"
+aliases = ["dried sage", "ground sage", "rubbed sage"]
+
+# Not "sage" alone, which may be the fresh leaf: USDA has none.
+[organism]
+taxon = "NCBITaxon_38868"
+wikidata = "Q1111359"
+
+[origin]
+harvested = true
+
+[[form]]
+state = "dry"
+fdc_id = 170935
+description = "Spices, sage, ground"

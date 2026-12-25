@@ -1,0 +1,16 @@
+name = "Corn tortillas"
+aliases = ["corn tortillas", "corn tortilla"]
+
+# Corn; the Foundation food is its flour.
+[organism]
+taxon = "NCBITaxon_4577"
+fdc_id = 790276
+description = "Flour, corn, yellow, fine meal, enriched"
+
+[origin]
+none = "Mixed from several foods, which USDA's name does not list."
+
+[[form]]
+state = "as_sold"
+fdc_id = 175036
+description = "Tortillas, ready-to-bake or -fry, corn"

@@ -1,0 +1,16 @@
+name = "Half and half"
+aliases = ["half-and-half", "half and half"]
+
+# The cow whose milk it is made from; the Foundation food is heavy cream.
+[organism]
+taxon = "NCBITaxon_9913"
+fdc_id = 2346386
+description = "Cream, heavy"
+
+[origin]
+made_from = ["milk"]
+
+[[form]]
+state = "as_sold"
+fdc_id = 171255
+description = "Cream, fluid, half and half"

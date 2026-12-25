@@ -1,0 +1,16 @@
+name = "Gruyere"
+aliases = ["gruyere", "gruyère", "gruyere cheese", "gruyère cheese"]
+
+# The cow whose milk it is made from; the Foundation food is Swiss cheese.
+[organism]
+taxon = "NCBITaxon_9913"
+fdc_id = 746767
+description = "Cheese, swiss"
+
+[origin]
+made_from = ["milk"]
+
+[[form]]
+state = "as_sold"
+fdc_id = 171242
+description = "Cheese, gruyere"

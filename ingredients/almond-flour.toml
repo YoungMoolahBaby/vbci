@@ -1,5 +1,5 @@
 name = "Almond flour"
-aliases = ["almond flour", "blanched almond flour", "almond meal"]
+aliases = ["almond flour", "blanched almond flour", "almond meal", "ground almonds"]
 
 [organism]
 taxon = "NCBITaxon_3755"

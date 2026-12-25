@@ -1,0 +1,16 @@
+name = "Sweetened almond milk"
+aliases = ["sweetened almond milk", "sweetened vanilla almond milk"]
+
+# The Foundation food is the unsweetened kind.
+[organism]
+taxon = "NCBITaxon_3755"
+fdc_id = 1999631
+description = "Almond milk, unsweetened, plain, shelf stable"
+
+[origin]
+none = "Mixed from several foods, which USDA's name does not list."
+
+[[form]]
+state = "as_sold"
+fdc_id = 168751
+description = "Beverages, almond milk, sweetened, vanilla flavor, ready-to-drink"

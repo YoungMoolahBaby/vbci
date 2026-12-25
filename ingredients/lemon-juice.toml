@@ -1,5 +1,5 @@
 name = "Lemon juice"
-aliases = ["lemon juice", "fresh lemon juice"]
+aliases = ["lemon juice", "fresh lemon juice", "freshly squeezed lemon juice"]
 
 [organism]
 taxon = "NCBITaxon_2708"

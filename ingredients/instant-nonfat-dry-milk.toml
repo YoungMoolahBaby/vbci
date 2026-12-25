@@ -1,0 +1,16 @@
+name = "Instant nonfat dry milk"
+aliases = ["instant nonfat dry milk"]
+
+# The cow whose milk it is dried from; the Foundation food is the milk.
+[organism]
+taxon = "NCBITaxon_9913"
+fdc_id = 746776
+description = "Milk, nonfat, fluid, with added vitamin A and vitamin D (fat free or skim)"
+
+[origin]
+made_from = ["nonfat-milk"]
+
+[[form]]
+state = "as_sold"
+fdc_id = 171272
+description = "Milk, dry, nonfat, instant, with added vitamin A and vitamin D"

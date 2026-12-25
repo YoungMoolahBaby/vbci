@@ -1,0 +1,20 @@
+name = "Dry bread crumbs"
+aliases = [
+    "dry bread crumbs",
+    "dry breadcrumbs",
+    "dried breadcrumbs",
+    "dried bread crumbs",
+    "plain bread crumbs",
+    "plain breadcrumbs",
+]
+
+[organism]
+none = "Mixed from several foods, which USDA's name does not list."
+
+[origin]
+none = "Mixed from several foods, which USDA's name does not list."
+
+[[form]]
+state = "as_sold"
+fdc_id = 174928
+description = "Bread, crumbs, dry, grated, plain"

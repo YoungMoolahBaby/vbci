@@ -1,0 +1,15 @@
+name = "Macadamia nuts"
+aliases = ["macadamia nuts", "macadamias"]
+
+[organism]
+taxon = "NCBITaxon_4329"
+fdc_id = 2515378
+description = "Nuts, macadamia nuts, raw"
+
+[origin]
+harvested = true
+
+[[form]]
+state = "raw"
+fdc_id = 170178
+description = "Nuts, macadamia nuts, raw"

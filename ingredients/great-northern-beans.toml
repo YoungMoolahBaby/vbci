@@ -1,0 +1,25 @@
+name = "Great northern beans"
+aliases = ["great northern beans"]
+
+[organism]
+taxon = "NCBITaxon_3885"
+fdc_id = 747446
+description = "Beans, Dry, Great Northern (0% moisture)"
+
+[origin]
+harvested = true
+
+[[form]]
+state = "dry"
+fdc_id = 175190
+description = "Beans, great northern, mature seeds, raw (Includes foods for USDA's Food Distribution Program)"
+
+[[form]]
+state = "cooked"
+fdc_id = 175191
+description = "Beans, great northern, mature seeds, cooked, boiled, without salt"
+
+[[form]]
+state = "canned"
+fdc_id = 175192
+description = "Beans, great northern, mature seeds, canned"

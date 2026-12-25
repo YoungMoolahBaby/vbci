@@ -1,0 +1,16 @@
+name = "Whole dry milk"
+aliases = ["whole dry milk", "whole milk powder", "dry whole milk"]
+
+# The cow whose milk it is dried from; the Foundation food is the milk.
+[organism]
+taxon = "NCBITaxon_9913"
+fdc_id = 746782
+description = "Milk, whole, 3.25% milkfat, with added vitamin D"
+
+[origin]
+made_from = ["milk"]
+
+[[form]]
+state = "as_sold"
+fdc_id = 170876
+description = "Milk, dry, whole, with added vitamin D"

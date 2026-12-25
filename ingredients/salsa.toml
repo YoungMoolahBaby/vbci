@@ -1,0 +1,13 @@
+name = "Salsa"
+aliases = ["salsa"]
+
+[organism]
+none = "Mixed from several foods, which USDA's name does not list."
+
+[origin]
+none = "Mixed from several foods, which USDA's name does not list."
+
+[[form]]
+state = "as_sold"
+fdc_id = 174524
+description = "Sauce, salsa, ready-to-serve"

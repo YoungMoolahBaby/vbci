@@ -1,0 +1,15 @@
+name = "Pumpkin"
+aliases = ["fresh pumpkin", "raw pumpkin"]
+
+[organism]
+taxon = "NCBITaxon_3663"
+fdc_id = 2727578
+description = "Squash, pie pumpkin, peeled, seeded, raw"
+
+[origin]
+harvested = true
+
+[[form]]
+state = "raw"
+fdc_id = 168448
+description = "Pumpkin, raw"

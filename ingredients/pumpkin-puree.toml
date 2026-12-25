@@ -7,7 +7,7 @@ fdc_id = 2727578
 description = "Squash, pie pumpkin, peeled, seeded, raw"
 
 [origin]
-none = "Cooked and mashed from pumpkin, which no ingredient is."
+made_from = ["pumpkin"]
 
 [[form]]
 state = "canned"

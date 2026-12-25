@@ -1,0 +1,16 @@
+name = "Milk, 2% fat"
+aliases = ["2% milk", "reduced-fat milk"]
+
+# The cow whose milk it is made from.
+[organism]
+taxon = "NCBITaxon_9913"
+fdc_id = 746778
+description = "Milk, reduced fat, fluid, 2% milkfat, with added vitamin A and vitamin D"
+
+[origin]
+made_from = ["milk"]
+
+[[form]]
+state = "as_sold"
+fdc_id = 171267
+description = "Milk, reduced fat, fluid, 2% milkfat, with added vitamin A and vitamin D"

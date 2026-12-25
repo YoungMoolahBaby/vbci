@@ -1,0 +1,14 @@
+name = "Dill seed"
+aliases = ["dill seed", "dill seeds"]
+
+[organism]
+taxon = "NCBITaxon_40922"
+wikidata = "Q26686"
+
+[origin]
+harvested = true
+
+[[form]]
+state = "dry"
+fdc_id = 170925
+description = "Spices, dill seed"

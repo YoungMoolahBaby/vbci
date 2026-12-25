@@ -1,0 +1,16 @@
+name = "Chicken broth"
+aliases = ["chicken broth"]
+
+# The chicken; the Foundation food is its breast.
+[organism]
+taxon = "NCBITaxon_9031"
+fdc_id = 2646170
+description = "Chicken, breast, boneless, skinless, raw"
+
+[origin]
+none = "Boiled from an animal's meat or bones and other foods, which USDA's name does not list."
+
+[[form]]
+state = "as_sold"
+fdc_id = 174536
+description = "Soup, chicken broth, ready-to-serve"

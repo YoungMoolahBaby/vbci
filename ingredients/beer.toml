@@ -1,0 +1,13 @@
+name = "Beer"
+aliases = ["beer"]
+
+[organism]
+none = "Brewed from grains and hops, which USDA's name does not list."
+
+[origin]
+none = "Brewed from grains and hops, which USDA's name does not list."
+
+[[form]]
+state = "as_sold"
+fdc_id = 168746
+description = "Alcoholic beverage, beer, regular, all"

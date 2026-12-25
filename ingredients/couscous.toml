@@ -1,0 +1,23 @@
+name = "Couscous"
+aliases = ["couscous"]
+
+# Wheat; the Foundation food is its flour.
+[organism]
+taxon = "NCBITaxon_4564"
+fdc_id = 789890
+description = "Flour, wheat, all-purpose, enriched, bleached"
+
+[origin]
+none = "Made from wheat, and no ingredient is wheat as harvested."
+
+[[form]]
+state = "dry"
+fdc_id = 169699
+description = "Couscous, dry"
+
+[[form]]
+state = "cooked"
+fdc_id = 169700
+description = "Couscous, cooked"
+# The other portion is a cup of dry couscous, cooked.
+only_portions = ["cup, cooked"]

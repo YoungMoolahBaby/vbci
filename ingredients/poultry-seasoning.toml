@@ -1,0 +1,13 @@
+name = "Poultry seasoning"
+aliases = ["poultry seasoning"]
+
+[organism]
+none = "Mixed from several foods, which USDA's name does not list."
+
+[origin]
+none = "Mixed from several foods, which USDA's name does not list."
+
+[[form]]
+state = "dry"
+fdc_id = 171331
+description = "Spices, poultry seasoning"

@@ -1,0 +1,15 @@
+name = "White bread"
+aliases = ["white bread", "white sandwich bread"]
+
+[organism]
+none = "Mixed from several foods, which USDA's name does not list."
+
+[origin]
+none = "Mixed from several foods, which USDA's name does not list."
+
+[[form]]
+state = "as_sold"
+fdc_id = 174924
+description = "Bread, white, commercially prepared (includes soft bread crumbs)"
+# A cup of its crumbs or cubes is of the bread cut up.
+if_named = ["cup, crumbs", "cup, cubes"]

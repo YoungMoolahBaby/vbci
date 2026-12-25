@@ -1,0 +1,15 @@
+name = "Flour tortillas"
+aliases = ["flour tortillas", "flour tortilla"]
+
+[organism]
+none = "Mixed from several foods, which USDA's name does not list."
+
+[origin]
+none = "Mixed from several foods, which USDA's name does not list."
+
+[[form]]
+state = "as_sold"
+fdc_id = 175037
+description = "Tortillas, ready-to-bake or -fry, flour, refrigerated"
+# USDA's package of them is 407 g and its text gives no size; they are sold in several.
+if_named = ["package"]

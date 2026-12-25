@@ -1,0 +1,16 @@
+name = "Evaporated milk"
+aliases = ["evaporated milk", "whole evaporated milk"]
+
+# The cow whose milk it is made from; Foundation foods have no evaporated milk.
+[organism]
+taxon = "NCBITaxon_9913"
+fdc_id = 746782
+description = "Milk, whole, 3.25% milkfat, with added vitamin D"
+
+[origin]
+made_from = ["milk"]
+
+[[form]]
+state = "as_sold"
+fdc_id = 171276
+description = "Milk, canned, evaporated, with added vitamin D and without added vitamin A"

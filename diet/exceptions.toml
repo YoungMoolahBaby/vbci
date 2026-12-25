@@ -500,3 +500,65 @@ description = "Leavening agents, yeast, baker's, compressed"
 vegan = "yes"
 vegetarian = "yes"
 why = "Its name gives baker's yeast alone, a fungus, which is no animal product."
+
+[[food]]
+fdc_id = 167587
+description = "Candies, milk chocolate"
+vegan = "no"
+why = "Its name gives milk."
+
+[[food]]
+fdc_id = 174529
+description = "Sauce, oyster, ready-to-serve"
+vegan = "no"
+vegetarian = "no"
+why = "Its name gives oyster, a shellfish."
+
+[[food]]
+fdc_id = 174531
+description = "Sauce, fish, ready-to-serve"
+vegan = "no"
+vegetarian = "no"
+why = "Its name gives fish."
+
+[[food]]
+fdc_id = 174536
+description = "Soup, chicken broth, ready-to-serve"
+vegan = "no"
+vegetarian = "no"
+why = "Its name gives chicken, whose meat or bones it is boiled from."
+
+[[food]]
+fdc_id = 172884
+description = "Soup, stock, chicken, home-prepared"
+vegan = "no"
+vegetarian = "no"
+why = "Its name gives chicken, whose meat or bones it is boiled from."
+
+[[food]]
+fdc_id = 171538
+description = "Soup, beef broth or bouillon canned, ready-to-serve"
+vegan = "no"
+vegetarian = "no"
+why = "Its name gives beef, whose meat or bones it is boiled from."
+
+[[food]]
+fdc_id = 172883
+description = "Soup, stock, beef, home-prepared"
+vegan = "no"
+vegetarian = "no"
+why = "Its name gives beef, whose meat or bones it is boiled from."
+
+[[food]]
+fdc_id = 171893
+description = "Beverages, coffee, instant, regular, powder"
+vegan = "yes"
+vegetarian = "yes"
+why = "Its name gives coffee alone, a plant."
+
+[[food]]
+fdc_id = 171890
+description = "Beverages, coffee, brewed, prepared with tap water"
+vegan = "yes"
+vegetarian = "yes"
+why = "Its name gives coffee and tap water alone."

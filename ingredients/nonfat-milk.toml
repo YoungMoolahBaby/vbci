@@ -1,0 +1,16 @@
+name = "Nonfat milk"
+aliases = ["nonfat milk", "fat-free milk", "skim milk", "skimmed milk"]
+
+# The cow whose milk it is made from.
+[organism]
+taxon = "NCBITaxon_9913"
+fdc_id = 746776
+description = "Milk, nonfat, fluid, with added vitamin A and vitamin D (fat free or skim)"
+
+[origin]
+made_from = ["milk"]
+
+[[form]]
+state = "as_sold"
+fdc_id = 171269
+description = "Milk, nonfat, fluid, with added vitamin A and vitamin D (fat free or skim)"

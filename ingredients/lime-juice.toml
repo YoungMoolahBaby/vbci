@@ -1,5 +1,5 @@
 name = "Lime juice"
-aliases = ["lime juice"]
+aliases = ["lime juice", "freshly squeezed lime juice", "fresh lime juice"]
 
 # The lime's, as USDA's "lime yields" is the juice of one.
 [organism]

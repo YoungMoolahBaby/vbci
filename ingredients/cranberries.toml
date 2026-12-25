@@ -1,0 +1,21 @@
+name = "Cranberries"
+aliases = ["cranberries", "whole cranberries"]
+
+# The Foundation food is their juice.
+[organism]
+taxon = "NCBITaxon_13749"
+fdc_id = 2003594
+description = "Cranberry juice, not fortified, from concentrate, shelf stable"
+
+[origin]
+harvested = true
+
+[[form]]
+state = "raw"
+fdc_id = 171722
+description = "Cranberries, raw"
+
+[[form]]
+state = "dry"
+fdc_id = 171723
+description = "Cranberries, dried, sweetened (Includes foods for USDA's Food Distribution Program)"

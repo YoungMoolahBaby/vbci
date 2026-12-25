@@ -1,0 +1,16 @@
+name = "Muenster"
+aliases = ["muenster", "muenster cheese"]
+
+# The cow whose milk it is made from; the Foundation food is provolone.
+[organism]
+taxon = "NCBITaxon_9913"
+fdc_id = 2647440
+description = "Cheese, provolone, sliced"
+
+[origin]
+made_from = ["milk"]
+
+[[form]]
+state = "as_sold"
+fdc_id = 171245
+description = "Cheese, muenster"

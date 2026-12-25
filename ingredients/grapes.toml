@@ -1,0 +1,15 @@
+name = "Grapes"
+aliases = ["grapes", "red grapes", "green grapes", "seedless grapes"]
+
+[organism]
+taxon = "NCBITaxon_29760"
+fdc_id = 2346412
+description = "Grapes, red, seedless, raw"
+
+[origin]
+harvested = true
+
+[[form]]
+state = "raw"
+fdc_id = 174683
+description = "Grapes, red or green (European type, such as Thompson seedless), raw"

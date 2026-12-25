@@ -1,0 +1,24 @@
+name = "Miso"
+aliases = [
+    "miso",
+    "miso paste",
+    "white miso",
+    "white miso paste",
+    "red miso",
+    "red miso paste",
+    "yellow miso paste",
+]
+
+# The soybean; the Foundation food is its milk.
+[organism]
+taxon = "NCBITaxon_3847"
+fdc_id = 1999630
+description = "Soy milk, unsweetened, plain, shelf stable"
+
+[origin]
+none = "Fermented from soybeans with a grain, which USDA's name does not list."
+
+[[form]]
+state = "as_sold"
+fdc_id = 172442
+description = "Miso"

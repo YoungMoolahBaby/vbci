@@ -1,0 +1,20 @@
+name = "Brewed coffee"
+aliases = [
+    "coffee",
+    "brewed coffee",
+    "hot coffee",
+    "strong coffee",
+    "hot strong coffee",
+    "strong hot coffee",
+]
+
+[organism]
+none = "Coffee is of two species, and USDA's name does not say which."
+
+[origin]
+none = "Brewed from roasted coffee beans, which no ingredient is."
+
+[[form]]
+state = "as_sold"
+fdc_id = 171890
+description = "Beverages, coffee, brewed, prepared with tap water"

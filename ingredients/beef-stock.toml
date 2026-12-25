@@ -1,0 +1,16 @@
+name = "Beef stock"
+aliases = ["beef stock"]
+
+# The cow; the Foundation food is its milk.
+[organism]
+taxon = "NCBITaxon_9913"
+fdc_id = 746782
+description = "Milk, whole, 3.25% milkfat, with added vitamin D"
+
+[origin]
+none = "Boiled from an animal's meat or bones and other foods, which USDA's name does not list."
+
+[[form]]
+state = "as_sold"
+fdc_id = 172883
+description = "Soup, stock, beef, home-prepared"

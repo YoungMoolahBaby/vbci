@@ -1,0 +1,15 @@
+name = "Cinnamon sticks"
+aliases = ["cinnamon stick", "cinnamon sticks"]
+
+[organism]
+none = "The bark of cassia or of Ceylon cinnamon, two species, and USDA's name does not say which."
+
+[origin]
+none = "Peeled from cinnamon trees, whose species USDA's name does not say."
+
+[[form]]
+state = "dry"
+fdc_id = 171320
+description = "Spices, cinnamon, ground"
+# USDA has it ground alone, and no stick's weight, so only a line's own weight gives its grams.
+only_portions = []

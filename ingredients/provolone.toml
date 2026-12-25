@@ -1,0 +1,16 @@
+name = "Provolone"
+aliases = ["provolone", "provolone cheese"]
+
+# The cow whose milk it is made from.
+[organism]
+taxon = "NCBITaxon_9913"
+fdc_id = 2647440
+description = "Cheese, provolone, sliced"
+
+[origin]
+made_from = ["milk"]
+
+[[form]]
+state = "as_sold"
+fdc_id = 170850
+description = "Cheese, provolone"

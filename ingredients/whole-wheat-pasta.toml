@@ -1,0 +1,21 @@
+name = "Whole wheat pasta"
+aliases = ["whole wheat pasta", "whole-wheat pasta", "wholemeal pasta", "whole wheat spaghetti"]
+
+# Wheat; the Foundation food is its flour.
+[organism]
+taxon = "NCBITaxon_4564"
+fdc_id = 790085
+description = "Flour, whole wheat, unenriched"
+
+[origin]
+none = "Made from wheat, and no ingredient is wheat as harvested."
+
+[[form]]
+state = "dry"
+fdc_id = 169738
+description = "Pasta, whole-wheat, dry (Includes foods for USDA's Food Distribution Program)"
+
+[[form]]
+state = "cooked"
+fdc_id = 168910
+description = "Pasta, whole-wheat, cooked (Includes foods for USDA's Food Distribution Program)"

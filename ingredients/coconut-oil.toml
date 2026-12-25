@@ -7,7 +7,7 @@ fdc_id = 330458
 description = "Oil, coconut"
 
 [origin]
-none = "Pressed from coconut, which no ingredient is."
+made_from = ["coconut-meat"]
 
 [[form]]
 state = "as_sold"

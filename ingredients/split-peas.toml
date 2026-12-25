@@ -1,0 +1,21 @@
+name = "Split peas"
+aliases = ["split peas", "green split peas"]
+
+# The pea; the Foundation food is green peas.
+[organism]
+taxon = "NCBITaxon_3888"
+fdc_id = 2644291
+description = "Peas, green, sweet, canned, sodium added, sugar added, drained and rinsed"
+
+[origin]
+harvested = true
+
+[[form]]
+state = "dry"
+fdc_id = 172428
+description = "Peas, green, split, mature seeds, raw"
+
+[[form]]
+state = "cooked"
+fdc_id = 172429
+description = "Peas, split, mature seeds, cooked, boiled, without salt"

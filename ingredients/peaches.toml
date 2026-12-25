@@ -1,0 +1,15 @@
+name = "Peaches"
+aliases = ["peaches", "peach"]
+
+[organism]
+taxon = "NCBITaxon_3760"
+fdc_id = 325430
+description = "Peaches, yellow, raw"
+
+[origin]
+harvested = true
+
+[[form]]
+state = "raw"
+fdc_id = 169928
+description = "Peaches, yellow, raw"

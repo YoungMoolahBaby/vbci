@@ -150,7 +150,8 @@ whole = true
 
 # One whole item of a food USDA names it by: "cherry" and "plum tomato" among its tomatoes' portions,
 # "date, pitted", "cucumber (8-1/4")", "sweetpotato, 5" long", "eggplant, peeled", "sprout" of
-# Brussels sprouts, "nuts" of pine nuts and "kernel" of pistachios.
+# Brussels sprouts, "nuts" of pine nuts, "kernel" of pistachios, "bulb" of fennel and "cracker" of
+# graham crackers. Not "olive": black olives are weighed by size, and "black olives" would count in it.
 [[unit]]
 key = "cherry"
 names = ["cherry", "cherries"]
@@ -189,6 +190,46 @@ whole = true
 [[unit]]
 key = "ear"
 names = ["ear", "ears"]
+whole = true
+
+[[unit]]
+key = "tortilla"
+names = ["tortilla", "tortillas"]
+whole = true
+
+[[unit]]
+key = "beet"
+names = ["beet", "beets"]
+whole = true
+
+[[unit]]
+key = "bulb"
+names = ["bulb", "bulbs"]
+whole = true
+
+[[unit]]
+key = "drumstick"
+names = ["drumstick", "drumsticks"]
+whole = true
+
+[[unit]]
+key = "cracker"
+names = ["cracker", "crackers"]
+whole = true
+
+[[unit]]
+key = "apricot"
+names = ["apricot", "apricots"]
+whole = true
+
+[[unit]]
+key = "fig"
+names = ["fig", "figs"]
+whole = true
+
+[[unit]]
+key = "prune"
+names = ["prune", "prunes"]
 whole = true
 
 [[unit]]
@@ -276,6 +317,12 @@ pack = true
 [[unit]]
 key = "package"
 names = ["package", "packages", "pkg", "pkgs"]
+pack = true
+
+# An envelope of gelatin, 7 g.
+[[unit]]
+key = "envelope"
+names = ["envelope", "envelopes"]
 pack = true
 
 [[unit]]

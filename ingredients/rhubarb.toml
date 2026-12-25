@@ -1,0 +1,19 @@
+name = "Rhubarb"
+aliases = ["rhubarb"]
+
+[organism]
+taxon = "NCBITaxon_3621"
+wikidata = "Q7535"
+
+[origin]
+harvested = true
+
+[[form]]
+state = "raw"
+fdc_id = 167758
+description = "Rhubarb, raw"
+
+[[form]]
+state = "frozen"
+fdc_id = 168168
+description = "Rhubarb, frozen, uncooked"

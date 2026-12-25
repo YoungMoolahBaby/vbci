@@ -1,0 +1,13 @@
+name = "Sriracha"
+aliases = ["sriracha", "sriracha sauce", "sriracha hot sauce"]
+
+[organism]
+none = "Mixed from several foods, which USDA's name does not list."
+
+[origin]
+none = "Mixed from several foods, which USDA's name does not list."
+
+[[form]]
+state = "as_sold"
+fdc_id = 171186
+description = "Sauce, hot chile, sriracha"

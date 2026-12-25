@@ -1,0 +1,17 @@
+name = "Cardamom pods"
+aliases = ["cardamom pods", "cardamom pod", "green cardamom pods"]
+
+[organism]
+taxon = "NCBITaxon_105181"
+wikidata = "Q33466"
+
+[origin]
+harvested = true
+
+[[form]]
+state = "dry"
+fdc_id = 170919
+description = "Spices, cardamom"
+# USDA weighs no pod: its spoons are of the spice out of the pod, so only a line's own weight
+# gives its grams.
+only_portions = []

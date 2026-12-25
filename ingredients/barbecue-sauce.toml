@@ -1,0 +1,13 @@
+name = "Barbecue sauce"
+aliases = ["barbecue sauce", "bbq sauce"]
+
+[organism]
+none = "Mixed from several foods, which USDA's name does not list."
+
+[origin]
+none = "Mixed from several foods, which USDA's name does not list."
+
+[[form]]
+state = "as_sold"
+fdc_id = 174523
+description = "Sauce, barbecue"

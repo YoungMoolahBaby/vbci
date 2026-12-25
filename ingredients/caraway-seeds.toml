@@ -1,0 +1,14 @@
+name = "Caraway seeds"
+aliases = ["caraway seeds", "caraway seed", "caraway"]
+
+[organism]
+taxon = "NCBITaxon_48032"
+wikidata = "Q26811"
+
+[origin]
+harvested = true
+
+[[form]]
+state = "dry"
+fdc_id = 170918
+description = "Spices, caraway seed"

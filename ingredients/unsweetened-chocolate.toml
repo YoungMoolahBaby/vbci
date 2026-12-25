@@ -1,0 +1,13 @@
+name = "Unsweetened chocolate"
+aliases = ["unsweetened chocolate", "baking chocolate", "unsweetened baking chocolate"]
+
+[organism]
+none = "Ground from cacao beans, and no Foundation food or pin is of the cacao tree."
+
+[origin]
+none = "Ground from cacao beans, which no ingredient is."
+
+[[form]]
+state = "as_sold"
+fdc_id = 167568
+description = "Baking chocolate, unsweetened, squares"

@@ -1,0 +1,27 @@
+name = "Pinto beans"
+aliases = ["pinto beans", "pinto bean"]
+
+[organism]
+taxon = "NCBITaxon_3885"
+fdc_id = 747445
+description = "Beans, Dry, Pinto (0% moisture)"
+
+[origin]
+harvested = true
+
+[[form]]
+state = "dry"
+fdc_id = 175199
+description = "Beans, pinto, mature seeds, raw (Includes foods for USDA's Food Distribution Program)"
+
+[[form]]
+state = "cooked"
+fdc_id = 175200
+description = "Beans, pinto, mature seeds, cooked, boiled, without salt"
+
+[[form]]
+state = "canned"
+fdc_id = 174286
+description = "Beans, pinto, canned, drained solids"
+# A can's stated weight counts its liquid: this is the same can with it.
+undrained = { fdc_id = 175201, description = "Beans, pinto, mature seeds, canned, solids and liquids" }

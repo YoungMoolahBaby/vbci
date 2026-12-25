@@ -1,0 +1,20 @@
+name = "Asparagus"
+aliases = ["asparagus", "asparagus spears"]
+
+[organism]
+taxon = "NCBITaxon_4685"
+fdc_id = 2710823
+description = "Asparagus, green, raw"
+
+[origin]
+harvested = true
+
+[[form]]
+state = "raw"
+fdc_id = 168389
+description = "Asparagus, raw"
+
+[[form]]
+state = "frozen"
+fdc_id = 169208
+description = "Asparagus, frozen, unprepared"
