@@ -416,6 +416,12 @@ A table. Each form of an ingredient: a state linked to one USDA food in the pinn
 
 Other columns: `ingredient` VARCHAR, `state` VARCHAR, `position` INTEGER, `fdc_id` INTEGER, `description` VARCHAR, `undrained_description` VARCHAR.
 
+### silver.ingredient_form_if_named
+
+A table. Each USDA portion of a form's food, by its text, that measures it in another shape than recipes mean by its name, as the ingredient's file lists them.
+
+Columns: `ingredient` VARCHAR, `state` VARCHAR, `portion` VARCHAR.
+
 ### silver.ingredient_made_from
 
 A table. Each ingredient an ingredient is made from, in its file's order. The records refuse one whose organism is not the ingredient's, where the ingredient has one, and one that leads back to it.
@@ -645,6 +651,12 @@ A view. Each form of each ingredient, with its USDA food, whether it is the defa
 | undrained_fdc_id | INTEGER | For a canned food USDA weighs drained, the same food with its liquid: each has one portion in a can, and the first's grams over the second's is the share of a can's contents that is the food. |
 
 Other columns: `ingredient` VARCHAR, `state` VARCHAR, `is_default` BOOLEAN, `fdc_id` INTEGER, `dataset` VARCHAR, `description` VARCHAR, `nutrients` BIGINT.
+
+### gold.ingredient_form_if_named
+
+A view. Each USDA portion of a form's food that weighs a recipe line only where the line's words name it, such as heavy cream's "cup, whipped": by its unit's text, and its modifier after a comma where that differs.
+
+Columns: `ingredient` VARCHAR, `state` VARCHAR, `portion` VARCHAR.
 
 ### gold.ingredient_made_from
 

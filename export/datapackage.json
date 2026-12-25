@@ -197,6 +197,16 @@
       "version": "2582175956"
     },
     {
+      "title": "Q51148, Wikidata",
+      "path": "https://www.wikidata.org/w/index.php?title=Q51148&oldid=2583284390",
+      "version": "2583284390"
+    },
+    {
+      "title": "Q1520920, Wikidata",
+      "path": "https://www.wikidata.org/w/index.php?title=Q1520920&oldid=2586284277",
+      "version": "2586284277"
+    },
+    {
       "title": "VBCI's records, at the sha256s _lineage gives",
       "path": "https://github.com/via-balaena/vbci"
     }
@@ -282,6 +292,12 @@
         "revision": 2583250437,
         "sha256": "328c1bdf03e05d1d243c525c50db22116e21d2d38b9e592f413e0130247bac7f",
         "bytes": 110895
+      },
+      {
+        "item": "Q1520920",
+        "revision": 2586284277,
+        "sha256": "d5c1800ee704f6b5c26d9776193423c641749e51ea7d0140529b71e25a493cfd",
+        "bytes": 31677
       },
       {
         "item": "Q193498",
@@ -398,6 +414,12 @@
         "bytes": 115704
       },
       {
+        "item": "Q51148",
+        "revision": 2583284390,
+        "sha256": "a906287f31f11e5b9d6929408b0ab7370185b889a39b91f4e965838c0c6fe2fd",
+        "bytes": 121254
+      },
+      {
         "item": "Q57328174",
         "revision": 2520829203,
         "sha256": "10679119924247f6f0e39cae26a59b8e66afcaa0fc4415b2edc6d4e2404d2c4d",
@@ -498,6 +520,10 @@
         "sha256": "56325d4172d6b10e185151374de498be2e19146678593597cbbe1e0414183346"
       },
       {
+        "path": "ingredients/avocado.toml",
+        "sha256": "e389d68304ce5fc8c236cb76b1a5110e72bbd1d46b28405cd64ba2d53612ddce"
+      },
+      {
         "path": "ingredients/baking-powder.toml",
         "sha256": "19ecac998afde9d3d3b8f51eb94ee00d6948e4310514acc19e6cc07bcc5bcf92"
       },
@@ -546,6 +572,10 @@
         "sha256": "5e7165187c2553b58411363e9ecad0bd28877c47af10b4f5251a839bb7ba93ea"
       },
       {
+        "path": "ingredients/cake-flour.toml",
+        "sha256": "36fd8b43c4e11bd2ad039c16b4baae9bdde906d830c06a4edc3d264478555c11"
+      },
+      {
         "path": "ingredients/canola-oil.toml",
         "sha256": "86bb8daf2e78d07c32ac68b5248f22b763795e5c1f398caae5377811c27c3211"
       },
@@ -570,6 +600,10 @@
         "sha256": "b29b8cef3f8eb9d5a4b8d8a41f2a4eac12f9609f2b1f0e2dfd53f1ffa2b06e81"
       },
       {
+        "path": "ingredients/chives.toml",
+        "sha256": "2870b4640da1a63f36b85860b28265dca03bd69c0bbbb7598a2aeb642be123fd"
+      },
+      {
         "path": "ingredients/cilantro.toml",
         "sha256": "e04fe5625c74b3ea2d189563c60475a18780cb134321170f8416da3b9a9853ee"
       },
@@ -587,7 +621,7 @@
       },
       {
         "path": "ingredients/cream-cheese.toml",
-        "sha256": "f247948bd53506b322e84a6e1446d018061aa0b740c37bfccdda1e915e151b81"
+        "sha256": "36fc7920914b8d86aabee9e3e9c3d98557f012325d0043463e0fa15e52518502"
       },
       {
         "path": "ingredients/cream-of-tartar.toml",
@@ -647,7 +681,7 @@
       },
       {
         "path": "ingredients/heavy-cream.toml",
-        "sha256": "66c23c4e57359ef349de4c5897136fd86001dee599efc90dadd8a89ce07df883"
+        "sha256": "9efe3b1ac04f33136532d7a7e0a3c5ef6145e9cf6194e263f9a190e6294adb9b"
       },
       {
         "path": "ingredients/honey.toml",
@@ -671,7 +705,11 @@
       },
       {
         "path": "ingredients/lime-juice.toml",
-        "sha256": "346ed91fe3a606c42f80339f0e11660625ca622308c3a1fbaa4bcbf5cb841b17"
+        "sha256": "797bbf64a6b889849549f7ec02ba4d66d09f35de23d971275ac71a9c2746614b"
+      },
+      {
+        "path": "ingredients/lime.toml",
+        "sha256": "d2d0ea5750be688590d2914ebc99a58b117145aa3eede74b1498e861f349966e"
       },
       {
         "path": "ingredients/maple-syrup.toml",
@@ -762,8 +800,16 @@
         "sha256": "3f50417cc4bf084bfc31375217503692d22c30b6a96903ea84658f36ce33f178"
       },
       {
+        "path": "ingredients/russet-potato.toml",
+        "sha256": "42a88e575067a22af9c47b7c41956055e5668fcaa5be348b9076368834bef7ec"
+      },
+      {
         "path": "ingredients/salt.toml",
         "sha256": "dd94701f7cbf07374363fc514130e77261541ff88c1e8cda2087f70995e27cec"
+      },
+      {
+        "path": "ingredients/salted-butter.toml",
+        "sha256": "c8544b6a1f29b814801cbfad877785bc1bfbe8d779d0a8542325d04eb0611351"
       },
       {
         "path": "ingredients/shallot.toml",
@@ -792,6 +838,14 @@
       {
         "path": "ingredients/sugar.toml",
         "sha256": "0947436ef4bb6d2be1d0025ad8c058e84313814872307cff25bfca2e0bc47abb"
+      },
+      {
+        "path": "ingredients/tahini.toml",
+        "sha256": "7c1e205b9542ec0e20df99faa6558263f55af312c9136ce22480fac338a708ad"
+      },
+      {
+        "path": "ingredients/tamari.toml",
+        "sha256": "d18fd150afb0fa3380be02681053e5247c969436ae172202fe4cb1b9e2860879"
       },
       {
         "path": "ingredients/thyme.toml",
@@ -827,7 +881,7 @@
       },
       {
         "path": "ingredients/walnuts.toml",
-        "sha256": "b0b53608217ae608d6c87afb51633602e74dc09dd509537cee8f0127c04efb67"
+        "sha256": "c4dbeb48bb904539572ec222b08ea1364d298b5454b79edf52e67e5d61325bea"
       },
       {
         "path": "ingredients/water.toml",
@@ -843,11 +897,11 @@
       },
       {
         "path": "sources.toml",
-        "sha256": "00391c698ae43e7e18c3425c5180ce194a22b8cbb2a80b81b91ba1d42513a63e"
+        "sha256": "93cf246d19f36e72b367bc5ec6456d0f574633a035962bd429a9d7b92975a50c"
       },
       {
         "path": "units/count.toml",
-        "sha256": "e5fb8abd15468ba3a75066369e76f6ae6e9159c23b4f1804514a6d7362188497"
+        "sha256": "648e1df913e11cefbb6843fa952e571e602d8b7f926644f6ffbc884a82a75d16"
       }
     ]
   },
@@ -126185,6 +126239,7 @@
         ["sr-legacy","82570",168155,1.0,"fruit","count",67.0,67.0,null,null,"fruit (2\" dia)","fruit (2\" dia)"],
         ["sr-legacy","82572",168156,1.0,"c","volume",242.0,242.0,1.0228741888924688,null,"cup","cup"],
         ["sr-legacy","82573",168156,1.0,"fl oz","volume",30.8,30.8,1.041471919025964,null,"fl oz","fl oz"],
+        ["sr-legacy","82574",168156,1.0,"lime","count",44.0,44.0,null,null,"lime yields","lime yields"],
         ["sr-legacy","82575",168157,1.0,"c","volume",246.0,246.0,1.0397812002791214,null,"cup","cup"],
         ["sr-legacy","82576",168157,1.0,"fl oz","volume",30.8,30.8,1.041471919025964,null,"fl oz","fl oz"],
         ["sr-legacy","82577",168158,0.25,"c","volume",40.0,160.0,0.6762804554660952,null,"cup","cup"],
@@ -128754,12 +128809,24 @@
         ["sr-legacy","85914",170024,1.0,"c","volume",115.0,115.0,0.48607657736625587,null,"cup chopped","cup chopped"],
         ["sr-legacy","85915",170025,1.0,"c","volume",154.0,154.0,0.6509199383861165,null,"cup","cup"],
         ["sr-legacy","85917",170026,0.5,"c","volume",75.0,150.0,0.6340129269994642,null,"cup, diced","cup, diced"],
+        ["sr-legacy","85918",170026,1.0,"large","count",369.0,369.0,null,null,"Potato large (3\" to 4-1/4\" dia)","Potato large (3\" to 4-1/4\" dia)"],
+        ["sr-legacy","85919",170026,1.0,"medium","count",213.0,213.0,null,null,"Potato medium (2-1/4\" to 3-1/4\" dia)","Potato medium (2-1/4\" to 3-1/4\" dia)"],
+        ["sr-legacy","85920",170026,1.0,"small","count",170.0,170.0,null,null,"Potato small (1-3/4\" to 2-1/2\" dia)","Potato small (1-3/4\" to 2-1/2\" dia)"],
         ["sr-legacy","85921",170027,0.5,"c","volume",75.0,150.0,0.6340129269994642,null,"cup, diced","cup, diced"],
+        ["sr-legacy","85922",170027,1.0,"large","count",369.0,369.0,null,null,"potato large (3\" to 4-1/4\" dia)","potato large (3\" to 4-1/4\" dia)"],
+        ["sr-legacy","85923",170027,1.0,"medium","count",213.0,213.0,null,null,"Potato medium (2-1/4\" to 3-1/4\" dia)","Potato medium (2-1/4\" to 3-1/4\" dia)"],
+        ["sr-legacy","85924",170027,1.0,"small","count",170.0,170.0,null,null,"Potato small (1-3/4\" to 2-1/4\" dia)","Potato small (1-3/4\" to 2-1/4\" dia)"],
         ["sr-legacy","85925",170028,0.5,"c","volume",75.0,150.0,0.6340129269994642,null,"cup, diced","cup, diced"],
         ["sr-legacy","85926",170028,1.0,"large","count",369.0,369.0,null,null,"large (3\" to 4-1/4\" dia.)","large (3\" to 4-1/4\" dia.)"],
         ["sr-legacy","85927",170028,1.0,"medium","count",213.0,213.0,null,null,"medium (2+-1/4\" to 3-1/4\" dia.)","medium (2+-1/4\" to 3-1/4\" dia.)"],
         ["sr-legacy","85928",170028,1.0,"small","count",92.0,92.0,null,null,"small (1-3/4\" to 2-1/4\" dia.)","small (1-3/4\" to 2-1/4\" dia.)"],
         ["sr-legacy","85929",170029,0.5,"c","volume",75.0,150.0,0.6340129269994642,null,"cup, diced","cup, diced"],
+        ["sr-legacy","85930",170029,1.0,"large","count",369.0,369.0,null,null,"potato large (3\" to 4-1/4\" dia)","potato large (3\" to 4-1/4\" dia)"],
+        ["sr-legacy","85931",170029,1.0,"medium","count",213.0,213.0,null,null,"potato medium (2-1/4\" to 3-1/4\" dia)","potato medium (2-1/4\" to 3-1/4\" dia)"],
+        ["sr-legacy","85932",170029,1.0,"small","count",170.0,170.0,null,null,"potato small (1-3/4\" to 2-1/4\" dia)","potato small (1-3/4\" to 2-1/4\" dia)"],
+        ["sr-legacy","85933",170030,1.0,"large","count",299.0,299.0,null,null,"potato large (3\" to 4-1/4\" dia.","potato large (3\" to 4-1/4\" dia."],
+        ["sr-legacy","85934",170030,1.0,"medium","count",173.0,173.0,null,null,"potato medium (2-1/4\" to 3-1/4\" dia.)","potato medium (2-1/4\" to 3-1/4\" dia.)"],
+        ["sr-legacy","85935",170030,1.0,"small","count",138.0,138.0,null,null,"potato small (1-3/4\" to 2-1/2\" dia.)","potato small (1-3/4\" to 2-1/2\" dia.)"],
         ["sr-legacy","85936",170031,3.0,"oz","mass",85.0,28.333333333333332,null,0.9994289219047784,"oz","oz"],
         ["sr-legacy","85938",170033,0.5,"c","volume",61.0,122.0,0.5156638472928975,null,"cup","cup"],
         ["sr-legacy","85942",170036,1.0,"c","volume",156.0,156.0,0.6593734440794428,null,"cup","cup"],
@@ -128837,6 +128904,9 @@
         ["sr-legacy","86023",170089,1.0,"c","volume",101.0,101.0,0.42690203751297257,null,"cup","cup"],
         ["sr-legacy","86025",170092,1.0,"small","count",22.0,22.0,null,null,"small 2-3/4 in. dia., 5/8 in. thick.","small 2-3/4 in. dia., 5/8 in. thick."],
         ["sr-legacy","86026",170092,1.0,"medium","count",37.0,37.0,null,null,"medium 3-1/4 in. x 3-5/8 in., 5/8 in. thick.","medium 3-1/4 in. x 3-5/8 in., 5/8 in. thick."],
+        ["sr-legacy","86028",170093,1.0,"large","count",299.0,299.0,null,null,"potato large","potato large"],
+        ["sr-legacy","86029",170093,1.0,"medium","count",173.0,173.0,null,null,"potato medium","potato medium"],
+        ["sr-legacy","86030",170093,1.0,"small","count",138.0,138.0,null,null,"potato small","potato small"],
         ["sr-legacy","86032",170095,1.0,"c","volume",38.0,38.0,0.1606166081731976,null,"cup","cup"],
         ["sr-legacy","86033",170096,1.0,"c","volume",139.0,139.0,0.5875186456861702,null,"cup, chopped","cup, chopped"],
         ["sr-legacy","86035",170097,1.0,"c","volume",145.0,145.0,0.6128791627661487,null,"cup pieces","cup pieces"],
@@ -128874,6 +128944,9 @@
         ["sr-legacy","86073",170110,1.0,"tbsp","volume",11.6,11.6,0.7844853681305793,null,"tbsp","tbsp"],
         ["sr-legacy","86074",170110,0.5,"c","volume",68.0,136.0,0.5748383871461809,null,"cup, chopped","cup, chopped"],
         ["sr-legacy","86075",170111,0.5,"c","volume",61.0,122.0,0.5156638472928975,null,"cup","cup"],
+        ["sr-legacy","86076",170111,1.0,"large","count",299.0,299.0,null,null,"potato large (3\" to 4-1/4\" dia)","potato large (3\" to 4-1/4\" dia)"],
+        ["sr-legacy","86077",170111,1.0,"medium","count",173.0,173.0,null,null,"potato medium (2-1/4\" to 3-1/4\" dia)","potato medium (2-1/4\" to 3-1/4\" dia)"],
+        ["sr-legacy","86078",170111,1.0,"small","count",138.0,138.0,null,null,"potato small (1-3/4\" to 2-1/2\" dia)","potato small (1-3/4\" to 2-1/2\" dia)"],
         ["sr-legacy","86080",170112,0.5,"c","volume",61.0,122.0,0.5156638472928975,null,"cup","cup"],
         ["sr-legacy","86083",170114,0.5,"c","volume",78.0,156.0,0.6593734440794428,null,"cup","cup"],
         ["sr-legacy","86087",170117,1.0,"package","count",198.0,198.0,null,null,"package (9 oz) yields","package (9 oz) yields"],
@@ -129229,6 +129302,12 @@
         ["sr-legacy","86636",170432,1.0,"c","volume",160.0,160.0,0.6762804554660952,null,"cup","cup"],
         ["sr-legacy","86637",170433,1.0,"c","volume",165.0,165.0,0.6974142196994106,null,"cup","cup"],
         ["sr-legacy","86638",170433,1.0,"tbsp","volume",10.0,10.0,0.6762804897677409,null,"tbsp","tbsp"],
+        ["sr-legacy","86639",170434,1.0,"large","count",299.0,299.0,null,null,"potato large (3\" to 4-1/4\" dia)","potato large (3\" to 4-1/4\" dia)"],
+        ["sr-legacy","86640",170434,1.0,"medium","count",173.0,173.0,null,null,"potato medium (2-1/4\" to 3-1/4\" dia)","potato medium (2-1/4\" to 3-1/4\" dia)"],
+        ["sr-legacy","86641",170434,1.0,"small","count",138.0,138.0,null,null,"potato small (1-3/4\" to 2-1/2\" dia)","potato small (1-3/4\" to 2-1/2\" dia)"],
+        ["sr-legacy","86642",170435,1.0,"large","count",299.0,299.0,null,null,"potato large (3\" to 4-1/4\" dia.","potato large (3\" to 4-1/4\" dia."],
+        ["sr-legacy","86643",170435,1.0,"medium","count",173.0,173.0,null,null,"potato medium (2-1/4\" to 3-1/4\" dia.)","potato medium (2-1/4\" to 3-1/4\" dia.)"],
+        ["sr-legacy","86644",170435,1.0,"small","count",138.0,138.0,null,null,"potato small (1-3/4\" to 2-1/2\" dia.)","potato small (1-3/4\" to 2-1/2\" dia.)"],
         ["sr-legacy","86646",170436,3.0,"oz","mass",85.0,28.333333333333332,null,0.9994289219047784,"oz","oz"],
         ["sr-legacy","86648",170438,0.5,"c","volume",78.0,156.0,0.6593734440794428,null,"cup","cup"],
         ["sr-legacy","86651",170440,0.5,"c","volume",78.0,156.0,0.6593734440794428,null,"cup","cup"],
@@ -131117,6 +131196,7 @@
         ["sr-legacy","89223",171705,1.0,"c","volume",150.0,150.0,0.6340129269994642,null,"cup, cubes","cup, cubes"],
         ["sr-legacy","89224",171705,1.0,"c","volume",230.0,230.0,0.9721531547325117,null,"cup, pureed","cup, pureed"],
         ["sr-legacy","89225",171705,1.0,"c","volume",146.0,146.0,0.6171059156128118,null,"cup, sliced","cup, sliced"],
+        ["sr-legacy","89226",171705,1.0,"avocado","count",201.0,201.0,null,null,"avocado, NS as to Florida or California","avocado, NS as to Florida or California"],
         ["sr-legacy","89228",171706,1.0,"c","volume",230.0,230.0,0.9721531547325117,null,"cup, pureed","cup, pureed"],
         ["sr-legacy","89229",171706,1.0,"fruit","count",136.0,136.0,null,null,"fruit, without skin and seed","fruit, without skin and seed"],
         ["sr-legacy","89231",171707,1.0,"c","volume",230.0,230.0,0.9721531547325117,null,"cup, pureed","cup, pureed"],
@@ -135901,6 +135981,7 @@
       },
       "data": [
         ["unit","whole","size","pack"],
+        ["avocado",true,false,false],
         ["bunch",false,false,false],
         ["can",false,false,true],
         ["clove",false,false,false],
@@ -135914,6 +135995,7 @@
         ["large",true,true,false],
         ["leaf",false,false,false],
         ["lemon",true,false,false],
+        ["lime",true,false,false],
         ["medium",true,true,false],
         ["package",false,false,true],
         ["piece",false,false,false],
@@ -135959,6 +136041,8 @@
       },
       "data": [
         ["name","unit"],
+        ["avocado","avocado"],
+        ["avocados","avocado"],
         ["bunch","bunch"],
         ["bunches","bunch"],
         ["can","can"],
@@ -135982,6 +136066,8 @@
         ["leaves","leaf"],
         ["lemon","lemon"],
         ["lemons","lemon"],
+        ["lime","lime"],
+        ["limes","lime"],
         ["medium","medium"],
         ["package","package"],
         ["packages","package"],
@@ -135991,6 +136077,9 @@
         ["pinches","pinch"],
         ["pkg","package"],
         ["pkgs","package"],
+        ["potato large","large"],
+        ["potato medium","medium"],
+        ["potato small","small"],
         ["slice","slice"],
         ["slices","slice"],
         ["small","small"],
@@ -136028,6 +136117,7 @@
       "data": [
         ["ingredient","name","wikidata"],
         ["apple-cider-vinegar","Apple cider vinegar",null],
+        ["avocado","Avocado",null],
         ["baking-powder","Baking powder",null],
         ["baking-soda","Baking soda",null],
         ["balsamic-vinegar","Balsamic vinegar",null],
@@ -136040,12 +136130,14 @@
         ["brown-sugar","Brown sugar",null],
         ["butter","Butter",null],
         ["buttermilk","Buttermilk",null],
+        ["cake-flour","Cake flour",null],
         ["canola-oil","Canola oil",null],
         ["carrot","Carrot",null],
         ["cayenne","Cayenne pepper",null],
         ["celery","Celery",null],
         ["chickpeas","Chickpeas",null],
         ["chili-powder","Chili powder",null],
+        ["chives","Chives",null],
         ["cilantro","Cilantro",null],
         ["cinnamon","Cinnamon",null],
         ["cocoa-powder","Cocoa powder",null],
@@ -136071,6 +136163,7 @@
         ["lemon-juice","Lemon juice",null],
         ["lemon-zest","Lemon zest",null],
         ["lentils","Lentils",null],
+        ["lime","Lime",null],
         ["lime-juice","Lime juice",null],
         ["maple-syrup","Maple syrup",null],
         ["mayonnaise","Mayonnaise",null],
@@ -136094,7 +136187,9 @@
         ["red-wine-vinegar","Red wine vinegar",null],
         ["rolled-oats","Rolled oats",null],
         ["rosemary","Rosemary",null],
+        ["russet-potato","Russet potato",null],
         ["salt","Salt",null],
+        ["salted-butter","Salted butter",null],
         ["shallot","Shallot",null],
         ["shortening","Vegetable shortening",null],
         ["sour-cream","Sour cream",null],
@@ -136102,6 +136197,8 @@
         ["soybeans","Soybeans",null],
         ["spinach","Spinach",null],
         ["sugar","Sugar",null],
+        ["tahini","Tahini",null],
+        ["tamari","Tamari",null],
         ["thyme","Thyme",null],
         ["tofu","Tofu",null],
         ["tomato","Tomato",null],
@@ -136152,6 +136249,8 @@
         ["all purpose flour","flour"],
         ["all-purpose flour","flour"],
         ["apple cider vinegar","apple-cider-vinegar"],
+        ["avocado","avocado"],
+        ["avocados","avocado"],
         ["baking powder","baking-powder"],
         ["baking soda","baking-soda"],
         ["balsamic vinegar","balsamic-vinegar"],
@@ -136171,6 +136270,7 @@
         ["butter","butter"],
         ["buttermilk","buttermilk"],
         ["button mushrooms","mushrooms"],
+        ["cake flour","cake-flour"],
         ["canola oil","canola-oil"],
         ["carrot","carrot"],
         ["carrots","carrot"],
@@ -136182,6 +136282,8 @@
         ["chickpea","chickpeas"],
         ["chickpeas","chickpeas"],
         ["chili powder","chili-powder"],
+        ["chive","chives"],
+        ["chives","chives"],
         ["cider vinegar","apple-cider-vinegar"],
         ["cilantro","cilantro"],
         ["cilantro leaves","cilantro"],
@@ -136269,7 +136371,9 @@
         ["lentil","lentils"],
         ["lentils","lentils"],
         ["light brown sugar","brown-sugar"],
+        ["lime","lime"],
         ["lime juice","lime-juice"],
+        ["limes","lime"],
         ["low-fat buttermilk","buttermilk"],
         ["lowfat buttermilk","buttermilk"],
         ["lukewarm water","water"],
@@ -136322,7 +136426,10 @@
         ["rolled oats","rolled-oats"],
         ["rosemary","rosemary"],
         ["rosemary leaves","rosemary"],
+        ["russet potato","russet-potato"],
+        ["russet potatoes","russet-potato"],
         ["salt","salt"],
+        ["salted butter","salted-butter"],
         ["scallion","green-onion"],
         ["scallions","green-onion"],
         ["shallot","shallot"],
@@ -136345,6 +136452,11 @@
         ["sugar","sugar"],
         ["sweet paprika","paprika"],
         ["table salt","salt"],
+        ["tahini","tahini"],
+        ["tahini paste","tahini"],
+        ["tamari","tamari"],
+        ["tamari sauce","tamari"],
+        ["tamari soy sauce","tamari"],
         ["thyme","thyme"],
         ["thyme leaves","thyme"],
         ["tofu","tofu"],
@@ -136519,6 +136631,7 @@
       "data": [
         ["ingredient","state","is_default","fdc_id","dataset","description","foodon","nutrients","undrained_fdc_id"],
         ["apple-cider-vinegar","as_sold",true,173469,"sr-legacy","Vinegar, cider",null,15,null],
+        ["avocado","raw",true,171705,"sr-legacy","Avocados, raw, all commercial varieties",null,16,null],
         ["baking-powder","as_sold",true,172803,"sr-legacy","Leavening agents, baking powder, double-acting, sodium aluminum sulfate",null,15,null],
         ["baking-soda","as_sold",true,175040,"sr-legacy","Leavening agents, baking soda",null,15,null],
         ["balsamic-vinegar","as_sold",true,172241,"sr-legacy","Vinegar, balsamic",null,11,null],
@@ -136535,6 +136648,7 @@
         ["brown-sugar","as_sold",true,168833,"sr-legacy","Sugars, brown",null,15,null],
         ["butter","as_sold",true,173430,"sr-legacy","Butter, without salt",null,16,null],
         ["buttermilk","as_sold",true,170874,"sr-legacy","Milk, buttermilk, fluid, cultured, lowfat",null,15,null],
+        ["cake-flour","as_sold",true,169723,"sr-legacy","Wheat flour, white, cake, enriched",null,15,null],
         ["canola-oil","as_sold",true,172336,"sr-legacy","Oil, canola",null,16,null],
         ["carrot","canned",false,170396,"sr-legacy","Carrots, canned, regular pack, drained solids",null,15,170395],
         ["carrot","cooked",false,170394,"sr-legacy","Carrots, cooked, boiled, drained, without salt",null,15,null],
@@ -136546,6 +136660,8 @@
         ["chickpeas","cooked",false,173757,"sr-legacy","Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt",null,15,null],
         ["chickpeas","dry",true,173756,"sr-legacy","Chickpeas (garbanzo beans, bengal gram), mature seeds, raw",null,15,null],
         ["chili-powder","dry",true,171319,"sr-legacy","Spices, chili powder",null,16,null],
+        ["chives","dry",false,170075,"sr-legacy","Chives, freeze-dried",null,14,null],
+        ["chives","raw",true,169994,"sr-legacy","Chives, raw",null,15,null],
         ["cilantro","dry",false,170921,"sr-legacy","Spices, coriander leaf, dried",null,15,null],
         ["cilantro","raw",true,169997,"sr-legacy","Coriander (cilantro) leaves, raw",null,15,null],
         ["cinnamon","dry",true,171320,"sr-legacy","Spices, cinnamon, ground",null,16,null],
@@ -136575,6 +136691,7 @@
         ["lemon-zest","raw",true,167749,"sr-legacy","Lemon peel, raw",null,15,null],
         ["lentils","cooked",false,172421,"sr-legacy","Lentils, mature seeds, cooked, boiled, without salt",null,15,null],
         ["lentils","dry",true,172420,"sr-legacy","Lentils, raw",null,15,null],
+        ["lime","raw",true,168155,"sr-legacy","Limes, raw",null,15,null],
         ["lime-juice","raw",true,168156,"sr-legacy","Lime juice, raw",null,15,null],
         ["maple-syrup","as_sold",true,169661,"sr-legacy","Syrups, maple",null,15,null],
         ["mayonnaise","as_sold",true,171009,"sr-legacy","Salad dressing, mayonnaise, regular",null,16,null],
@@ -136602,7 +136719,9 @@
         ["rolled-oats","dry",true,173904,"sr-legacy","Cereals, oats, regular and quick, not fortified, dry",null,15,null],
         ["rosemary","dry",false,171333,"sr-legacy","Spices, rosemary, dried",null,14,null],
         ["rosemary","raw",true,173473,"sr-legacy","Rosemary, fresh",null,14,null],
+        ["russet-potato","raw",true,170027,"sr-legacy","Potatoes, russet, flesh and skin, raw (Includes foods for USDA's Food Distribution Program)",null,15,null],
         ["salt","as_sold",true,173468,"sr-legacy","Salt, table",null,15,null],
+        ["salted-butter","as_sold",true,173410,"sr-legacy","Butter, salted",null,16,null],
         ["shallot","raw",true,170499,"sr-legacy","Shallots, raw",null,15,null],
         ["shortening","as_sold",true,173584,"sr-legacy","Shortening, vegetable, household, composite",null,16,null],
         ["sour-cream","as_sold",true,171257,"sr-legacy","Cream, sour, cultured",null,16,null],
@@ -136614,6 +136733,8 @@
         ["spinach","frozen",false,169287,"sr-legacy","Spinach, frozen, chopped or leaf, unprepared (Includes foods for USDA's Food Distribution Program)",null,15,null],
         ["spinach","raw",true,168462,"sr-legacy","Spinach, raw",null,15,null],
         ["sugar","as_sold",true,169655,"sr-legacy","Sugars, granulated",null,15,null],
+        ["tahini","as_sold",true,170189,"sr-legacy","Seeds, sesame butter, tahini, from roasted and toasted kernels (most common type)",null,15,null],
+        ["tamari","as_sold",true,174278,"sr-legacy","Soy sauce made from soy (tamari)",null,15,null],
         ["thyme","dry",true,170938,"sr-legacy","Spices, thyme, dried",null,15,null],
         ["thyme","raw",false,173470,"sr-legacy","Thyme, fresh",null,14,null],
         ["tofu","raw",true,172475,"sr-legacy","Tofu, raw, firm, prepared with calcium sulfate",null,14,null],
@@ -136628,6 +136749,53 @@
         ["walnuts","raw",true,170187,"sr-legacy","Nuts, walnuts, english",null,15,null],
         ["water","as_sold",true,173647,"sr-legacy","Beverages, water, tap, drinking",null,15,null],
         ["yellow-onion","raw",true,790646,"foundation","Onions, yellow, raw","FOODON_03311276",12,null]
+      ]
+    },
+    {
+      "name": "ingredient_form_if_named",
+      "type": "table",
+      "description": "Each USDA portion of a form's food that weighs a recipe line only where the line's words name it, such as heavy cream's \"cup, whipped\": by its unit's text, and its modifier after a comma where that differs.",
+      "schema": {
+        "fields": [
+          {
+            "name": "ingredient",
+            "type": "string"
+          },
+          {
+            "name": "state",
+            "type": "string"
+          },
+          {
+            "name": "portion",
+            "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "ingredient",
+          "state",
+          "portion"
+        ],
+        "foreignKeys": [
+          {
+            "fields": [
+              "ingredient",
+              "state"
+            ],
+            "reference": {
+              "resource": "ingredient_form",
+              "fields": [
+                "ingredient",
+                "state"
+              ]
+            }
+          }
+        ]
+      },
+      "data": [
+        ["ingredient","state","portion"],
+        ["cream-cheese","as_sold","tbsp, whipped"],
+        ["heavy-cream","as_sold","cup, whipped"],
+        ["walnuts","raw","cup, in shell, edible yield (7 nuts)"]
       ]
     },
     {
@@ -136686,6 +136854,7 @@
       "data": [
         ["ingredient","taxon","fdc_id","wikidata","taxon_item","none"],
         ["apple-cider-vinegar","NCBITaxon_3749",1750340,null,null,null],
+        ["avocado","NCBITaxon_3435",2710824,null,null,null],
         ["baking-powder",null,null,null,null,"Leavening salts and a filler, 27.7 g of carbohydrate in 100 g by USDA, whose source its name does not give."],
         ["baking-soda",null,null,null,null,"Sodium bicarbonate, a mineral salt, not from an organism."],
         ["balsamic-vinegar","NCBITaxon_29760",2346412,null,null,null],
@@ -136698,12 +136867,14 @@
         ["brown-sugar",null,null,null,null,"Refined from sugarcane or sugar beet, and USDA's name does not say which."],
         ["butter","NCBITaxon_9913",789828,null,null,null],
         ["buttermilk","NCBITaxon_9913",2259792,null,null,null],
+        ["cake-flour","NCBITaxon_4564",1104913,null,null,null],
         ["canola-oil","NCBITaxon_3708",748278,null,null,null],
         ["carrot","NCBITaxon_4039",2258586,null,null,null],
         ["cayenne",null,null,null,null,"Ground from hot red peppers, and USDA's name does not say of which species."],
         ["celery","NCBITaxon_4045",2346405,null,null,null],
         ["chickpeas","NCBITaxon_3827",2644282,null,null,null],
         ["chili-powder",null,null,null,null,"A mix of ground chilies and other spices, so no one organism."],
+        ["chives","NCBITaxon_74900",null,"Q51148","Q51148",null],
         ["cilantro","NCBITaxon_4047",null,"Q41611","Q41611",null],
         ["cinnamon",null,null,null,null,"The bark of cassia or of Ceylon cinnamon, two species, and USDA's name does not say which."],
         ["cocoa-powder","NCBITaxon_3641",null,"Q42385","Q42385",null],
@@ -136729,7 +136900,8 @@
         ["lemon-juice","NCBITaxon_2708",null,"Q1375049","Q500",null],
         ["lemon-zest","NCBITaxon_2708",null,"Q1093742","Q500",null],
         ["lentils","NCBITaxon_3864",2644283,null,null,null],
-        ["lime-juice",null,null,null,null,"Squeezed from limes of several species, and USDA's name does not say which."],
+        ["lime","NCBITaxon_200541",null,"Q1520920","Q1520920",null],
+        ["lime-juice","NCBITaxon_200541",null,"Q1520920","Q1520920",null],
         ["maple-syrup",null,null,null,null,"Boiled from the sap of sugar, black or red maples, and USDA's name does not say which."],
         ["mayonnaise",null,null,null,null,"Mixed from several foods, which USDA's name does not list."],
         ["milk","NCBITaxon_9913",746782,null,null,null],
@@ -136752,7 +136924,9 @@
         ["red-wine-vinegar","NCBITaxon_29760",2346412,null,null,null],
         ["rolled-oats","NCBITaxon_4498",2346396,null,null,null],
         ["rosemary","NCBITaxon_39367",null,"Q102240169","Q102240169",null],
+        ["russet-potato","NCBITaxon_4113",2346401,null,null,null],
         ["salt",null,null,null,null,"A mineral, not from an organism."],
+        ["salted-butter","NCBITaxon_9913",790508,null,null,null],
         ["shallot","NCBITaxon_1476995",null,"Q193498","Q193498",null],
         ["shortening",null,null,null,null,"Made from vegetable oils, which USDA's name does not give."],
         ["sour-cream","NCBITaxon_9913",2346387,null,null,null],
@@ -136760,6 +136934,8 @@
         ["soybeans","NCBITaxon_3847",1999630,null,null,null],
         ["spinach","NCBITaxon_3562",1999633,null,null,null],
         ["sugar",null,null,null,null,"Refined from sugarcane or sugar beet, and USDA's name does not say which."],
+        ["tahini","NCBITaxon_4182",2262073,null,null,null],
+        ["tamari","NCBITaxon_3847",1999630,null,null,null],
         ["thyme","NCBITaxon_49992",null,"Q148668","Q148668",null],
         ["tofu","NCBITaxon_3847",1999630,null,null,null],
         ["tomato","NCBITaxon_4081",1999634,null,null,null],
@@ -136814,6 +136990,7 @@
       "data": [
         ["ingredient","origin","none"],
         ["apple-cider-vinegar","none","Fermented from apples, which no ingredient is."],
+        ["avocado","harvested",null],
         ["baking-powder","none","Mixed from leavening salts and a filler; USDA's name gives sodium aluminum sulfate alone."],
         ["baking-soda","none","Manufactured, not grown or made from a food."],
         ["balsamic-vinegar","none","Fermented from grapes, which no ingredient is."],
@@ -136826,12 +137003,14 @@
         ["brown-sugar","none","Refined from sugarcane or sugar beet, which no ingredient is."],
         ["butter","made_from",null],
         ["buttermilk","made_from",null],
+        ["cake-flour","none","Milled from wheat, which no ingredient is."],
         ["canola-oil","none","Pressed from rapeseed, which no ingredient is."],
         ["carrot","harvested",null],
         ["cayenne","none","Ground from dried hot peppers, which no ingredient is."],
         ["celery","harvested",null],
         ["chickpeas","harvested",null],
         ["chili-powder","none","Mixed from ground chilies and other spices, which USDA's name does not list."],
+        ["chives","harvested",null],
         ["cilantro","harvested",null],
         ["cinnamon","none","Ground from the bark of cinnamon trees, which no ingredient is."],
         ["cocoa-powder","none","Ground from cacao beans, which no ingredient is."],
@@ -136857,7 +137036,8 @@
         ["lemon-juice","made_from",null],
         ["lemon-zest","made_from",null],
         ["lentils","harvested",null],
-        ["lime-juice","none","Squeezed from limes, which no ingredient is."],
+        ["lime","harvested",null],
+        ["lime-juice","made_from",null],
         ["maple-syrup","none","Boiled from maple sap, which no ingredient is."],
         ["mayonnaise","none","Mixed from several foods, which USDA's name does not list."],
         ["milk","harvested",null],
@@ -136880,7 +137060,9 @@
         ["red-wine-vinegar","none","Fermented from grapes, which no ingredient is."],
         ["rolled-oats","none","Rolled from oats, which no ingredient is."],
         ["rosemary","harvested",null],
+        ["russet-potato","harvested",null],
         ["salt","none","Evaporated from brine or mined, which no ingredient is."],
+        ["salted-butter","made_from",null],
         ["shallot","harvested",null],
         ["shortening","none","Made from vegetable oils, which USDA's name does not give."],
         ["sour-cream","made_from",null],
@@ -136888,6 +137070,8 @@
         ["soybeans","harvested",null],
         ["spinach","harvested",null],
         ["sugar","none","Refined from sugarcane or sugar beet, which no ingredient is."],
+        ["tahini","none","Ground from sesame seeds, which no ingredient is."],
+        ["tamari","made_from",null],
         ["thyme","harvested",null],
         ["tofu","made_from",null],
         ["tomato","harvested",null],
@@ -136961,10 +137145,13 @@
         ["heavy-cream",1,"milk"],
         ["lemon-juice",1,"lemon"],
         ["lemon-zest",1,"lemon"],
+        ["lime-juice",1,"lime"],
         ["onion-powder",1,"onion"],
         ["parmesan",1,"milk"],
         ["red-lentils",1,"lentils"],
+        ["salted-butter",1,"milk"],
         ["sour-cream",1,"milk"],
+        ["tamari",1,"soybeans"],
         ["tofu",1,"soybeans"],
         ["tomato-paste",1,"tomato"]
       ]

@@ -1,0 +1,16 @@
+name = "Salted butter"
+aliases = ["salted butter"]
+
+# The cow whose cream it is churned from.
+[organism]
+taxon = "NCBITaxon_9913"
+fdc_id = 790508
+description = "Butter, stick, salted"
+
+[origin]
+made_from = ["milk"]
+
+[[form]]
+state = "as_sold"
+fdc_id = 173410
+description = "Butter, salted"

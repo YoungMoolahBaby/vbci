@@ -1,0 +1,16 @@
+name = "Tahini"
+aliases = ["tahini", "tahini paste"]
+
+[organism]
+taxon = "NCBITaxon_4182"
+fdc_id = 2262073
+description = "Sesame butter, creamy"
+
+[origin]
+none = "Ground from sesame seeds, which no ingredient is."
+
+# USDA has five; this one its name calls the most common type.
+[[form]]
+state = "as_sold"
+fdc_id = 170189
+description = "Seeds, sesame butter, tahini, from roasted and toasted kernels (most common type)"

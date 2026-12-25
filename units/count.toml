@@ -60,21 +60,22 @@ key = "each"
 names = ["each"]
 whole = true
 
+# USDA writes the sizes of some potatoes "potato large (3" to 4-1/4" dia)".
 [[unit]]
 key = "small"
-names = ["small"]
+names = ["small", "potato small"]
 whole = true
 size = true
 
 [[unit]]
 key = "medium"
-names = ["medium"]
+names = ["medium", "potato medium"]
 whole = true
 size = true
 
 [[unit]]
 key = "large"
-names = ["large"]
+names = ["large", "potato large"]
 whole = true
 size = true
 
@@ -99,6 +100,18 @@ whole = true
 [[unit]]
 key = "lemon"
 names = ["lemon", "lemons"]
+whole = true
+
+# Lime juice's portion "lime yields", as lemon juice's is.
+[[unit]]
+key = "lime"
+names = ["lime", "limes"]
+whole = true
+
+# Avocado's portion "avocado, NS as to Florida or California".
+[[unit]]
+key = "avocado"
+names = ["avocado", "avocados"]
 whole = true
 
 [[unit]]

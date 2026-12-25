@@ -81,6 +81,11 @@ pub struct Form {
     /// can's stated weight counts the liquid, and the two foods' portions in a can give the share
     /// of it that is the food.
     pub undrained: Option<Undrained>,
+    /// USDA's portions of the food that measure it in another shape than recipes mean by its name,
+    /// by their text word for word, such as cream's "cup, whipped": each weighs a line only where
+    /// the line's words name it.
+    #[serde(default)]
+    pub if_named: Vec<String>,
 }
 
 /// A canned food with its liquid, beside the drained one a form links.
@@ -350,6 +355,18 @@ impl Ingredients {
                 if form.description.trim().is_empty() {
                     return Err(at(format!("{}: description is empty", form.fdc_id)));
                 }
+                let mut portions = BTreeSet::new();
+                for text in &form.if_named {
+                    if text.trim().is_empty() {
+                        return Err(at(format!("{}: if_named: a text is empty", form.fdc_id)));
+                    }
+                    if !portions.insert(text) {
+                        return Err(at(format!(
+                            "{}: if_named lists {text:?} twice",
+                            form.fdc_id
+                        )));
+                    }
+                }
                 if let Some(u) = &form.undrained {
                     if form.state != State::Canned {
                         return Err(at(format!(
@@ -608,6 +625,27 @@ description = "Onions, cooked, boiled, drained, without salt"
             ),
         ] {
             refused(&[("onion.toml", &undrained(state, food))], why);
+        }
+    }
+
+    #[test]
+    fn a_form_lists_each_portion_to_name_once() {
+        let named = |texts: &str| {
+            let form = format!("state = \"cooked\"\nfdc_id = 170001\nif_named = [{texts}]");
+            with("state = \"cooked\"\nfdc_id = 170001", &form)
+        };
+        let good = named("\"cup, whipped\", \"tbsp, whipped\"");
+        let i = Ingredients::parse(&files(&[("onion.toml", &good)])).unwrap();
+        assert!(i.ingredient[0].forms[0].if_named.is_empty());
+        assert_eq!(
+            i.ingredient[0].forms[1].if_named,
+            ["cup, whipped", "tbsp, whipped"]
+        );
+        for (texts, why) in [
+            ("\" \"", "170001: if_named: a text is empty"),
+            ("\"cup\", \"cup\"", "170001: if_named lists \"cup\" twice"),
+        ] {
+            refused(&[("onion.toml", &named(texts))], why);
         }
     }
 

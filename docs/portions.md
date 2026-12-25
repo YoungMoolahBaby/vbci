@@ -16,8 +16,8 @@ not guessed.
 |---|---|
 | mass | 3606 |
 | volume | 4331 |
-| count | 2412 |
-| not read | 4082 |
+| count | 2438 |
+| not read | 4056 |
 
 ## Foundation Foods 2026-04-30 (`foundation`): 187 portions
 
@@ -36,6 +36,7 @@ it.
 
 | count unit | sr-legacy | foundation |
 |---|---|---|
+| avocado | 1 | 0 |
 | bunch | 4 | 2 |
 | can | 273 | 2 |
 | clove | 2 | 0 |
@@ -46,15 +47,16 @@ it.
 | head | 27 | 0 |
 | jar | 348 | 0 |
 | jumbo | 3 | 0 |
-| large | 111 | 0 |
+| large | 119 | 0 |
 | leaf | 39 | 0 |
 | lemon | 1 | 0 |
-| medium | 106 | 0 |
+| lime | 1 | 0 |
+| medium | 114 | 0 |
 | package | 331 | 2 |
 | piece | 550 | 9 |
 | pinch | 0 | 0 |
 | slice | 391 | 12 |
-| small | 94 | 0 |
+| small | 102 | 0 |
 | sprig | 7 | 0 |
 | stalk | 17 | 0 |
 | stick | 19 | 0 |
@@ -139,9 +141,6 @@ A count unit added to `units/count.toml` reads the phrases that name it.
 | sr-legacy | croissant | 8 | croissant, large |
 | sr-legacy | crust | 8 | crust |
 | sr-legacy | frankfurter | 8 | frankfurter |
-| sr-legacy | potato large | 8 | Potato large (3" to 4-1/4" dia) |
-| sr-legacy | potato medium | 8 | Potato medium (2-1/4" to 3-1/4" dia) |
-| sr-legacy | potato small | 8 | Potato small (1-3/4" to 2-1/2" dia) |
 | sr-legacy | rack | 8 | rack |
 | sr-legacy | roast rump | 8 | roast rump |
 | sr-legacy | roast shank | 8 | roast shank |
@@ -380,7 +379,6 @@ A count unit added to `units/count.toml` reads the phrases that name it.
 | sr-legacy | anchovy | 1 | anchovy |
 | sr-legacy | apricot | 1 | apricot |
 | sr-legacy | arrowroot biscuit | 1 | Arrowroot biscuit (include Arrowroot cookie) |
-| sr-legacy | avocado | 1 | avocado, NS as to Florida or California |
 | sr-legacy | back bone and skin | 1 | back bone and skin |
 | sr-legacy | back bone and skin removed | 1 | back bone and skin removed |
 | sr-legacy | balsam-pear | 1 | balsam-pear |
@@ -507,7 +505,6 @@ A count unit added to `units/count.toml` reads the phrases that name it.
 | sr-legacy | kid's meal serving | 1 | kid's meal Serving |
 | sr-legacy | kidney | 1 | kidney |
 | sr-legacy | kids serving | 1 | kids serving |
-| sr-legacy | lime yields | 1 | lime yields |
 | sr-legacy | link 3 oz | 1 | link 3 oz |
 | sr-legacy | link cooked | 1 | link cooked |
 | sr-legacy | links | 1 | links |

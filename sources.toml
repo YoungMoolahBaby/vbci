@@ -266,3 +266,16 @@ item = "Q102240169"
 revision = 2582175956
 sha256 = "729b8f64fcf9f5c9f706c1bfdfe9ba5a5e1d02da50e552f624c1423db6ffdfdb"
 bytes = 102010
+
+# Pinned 2026-12-24 for step 19, each at its newest revision that day: chives, and the Persian lime.
+[[wikidata]]
+item = "Q51148"
+revision = 2583284390
+sha256 = "a906287f31f11e5b9d6929408b0ab7370185b889a39b91f4e965838c0c6fe2fd"
+bytes = 121254
+
+[[wikidata]]
+item = "Q1520920"
+revision = 2586284277
+sha256 = "d5c1800ee704f6b5c26d9776193423c641749e51ea7d0140529b71e25a493cfd"
+bytes = 31677

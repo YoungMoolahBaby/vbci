@@ -1,11 +1,13 @@
 name = "Lime juice"
 aliases = ["lime juice"]
 
+# The lime's, as USDA's "lime yields" is the juice of one.
 [organism]
-none = "Squeezed from limes of several species, and USDA's name does not say which."
+taxon = "NCBITaxon_200541"
+wikidata = "Q1520920"
 
 [origin]
-none = "Squeezed from limes, which no ingredient is."
+made_from = ["lime"]
 
 [[form]]
 state = "raw"

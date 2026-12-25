@@ -14,3 +14,5 @@ made_from = ["milk"]
 state = "as_sold"
 fdc_id = 173418
 description = "Cheese, cream"
+# Whipped cream cheese is sold as such, and is lighter by the spoon.
+if_named = ["tbsp, whipped"]

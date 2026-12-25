@@ -1,0 +1,15 @@
+name = "Lime"
+aliases = ["lime", "limes"]
+
+# The Persian lime: USDA's lime is 2 inches across and 67 g, larger than a Key lime.
+[organism]
+taxon = "NCBITaxon_200541"
+wikidata = "Q1520920"
+
+[origin]
+harvested = true
+
+[[form]]
+state = "raw"
+fdc_id = 168155
+description = "Limes, raw"

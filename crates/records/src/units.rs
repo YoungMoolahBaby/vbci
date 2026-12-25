@@ -252,7 +252,9 @@ mod tests {
                 "extralarge",
                 "jumbo",
                 "fruit",
-                "lemon"
+                "lemon",
+                "lime",
+                "avocado"
             ]
         );
     }

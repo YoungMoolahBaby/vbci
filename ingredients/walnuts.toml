@@ -13,3 +13,5 @@ harvested = true
 state = "raw"
 fdc_id = 170187
 description = "Nuts, walnuts, english"
+# A cup of walnuts is shelled: unshelled, it holds 28 g of them.
+if_named = ["cup, in shell, edible yield (7 nuts)"]

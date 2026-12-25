@@ -1,0 +1,16 @@
+name = "Tamari"
+aliases = ["tamari", "tamari sauce", "tamari soy sauce"]
+
+# USDA's name gives soy alone; its soy milk is made from soybeans.
+[organism]
+taxon = "NCBITaxon_3847"
+fdc_id = 1999630
+description = "Soy milk, unsweetened, plain, shelf stable"
+
+[origin]
+made_from = ["soybeans"]
+
+[[form]]
+state = "as_sold"
+fdc_id = 174278
+description = "Soy sauce made from soy (tamari)"

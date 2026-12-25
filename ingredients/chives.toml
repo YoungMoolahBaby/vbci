@@ -1,0 +1,19 @@
+name = "Chives"
+aliases = ["chives", "chive"]
+
+[organism]
+taxon = "NCBITaxon_74900"
+wikidata = "Q51148"
+
+[origin]
+harvested = true
+
+[[form]]
+state = "raw"
+fdc_id = 169994
+description = "Chives, raw"
+
+[[form]]
+state = "dry"
+fdc_id = 170075
+description = "Chives, freeze-dried"

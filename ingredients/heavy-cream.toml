@@ -14,3 +14,5 @@ made_from = ["milk"]
 state = "as_sold"
 fdc_id = 170859
 description = "Cream, fluid, heavy whipping"
+# Cream is measured as poured: a cup of it whipped is half a cup poured.
+if_named = ["cup, whipped"]

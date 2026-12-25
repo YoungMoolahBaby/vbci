@@ -647,6 +647,7 @@ mod tests {
                 "ingredient_alias",
                 "ingredient_alias_unit",
                 "ingredient_form",
+                "ingredient_form_if_named",
                 "ingredient_organism",
                 "ingredient_origin",
                 "ingredient_made_from",

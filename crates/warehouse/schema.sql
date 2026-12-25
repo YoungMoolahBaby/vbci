@@ -248,6 +248,15 @@ CREATE TABLE silver.ingredient_form (
 COMMENT ON TABLE silver.ingredient_form IS 'Each form of an ingredient: a state linked to one USDA food in the pinned release, with USDA''s name for it. Position 1 is the default.';
 COMMENT ON COLUMN silver.ingredient_form.undrained_fdc_id IS 'For a canned food USDA weighs drained, the same food with its liquid: the two foods'' portions in a can give the share of a can''s contents that is the food.';
 
+CREATE TABLE silver.ingredient_form_if_named (
+    ingredient TEXT NOT NULL,
+    state      TEXT NOT NULL,
+    portion    TEXT NOT NULL CHECK (trim(portion) <> ''),
+    PRIMARY KEY (ingredient, state, portion),
+    FOREIGN KEY (ingredient, state) REFERENCES silver.ingredient_form (ingredient, state)
+);
+COMMENT ON TABLE silver.ingredient_form_if_named IS 'Each USDA portion of a form''s food, by its text, that measures it in another shape than recipes mean by its name, as the ingredient''s file lists them.';
+
 CREATE TABLE silver.ingredient_organism (
     ingredient  TEXT PRIMARY KEY REFERENCES silver.ingredient (ingredient),
     taxon       TEXT CHECK (taxon IS NULL OR regexp_full_match(taxon, 'NCBITaxon_[0-9]+')),
@@ -441,6 +450,10 @@ JOIN silver.usda_food u ON u.fdc_id = f.fdc_id;
 COMMENT ON VIEW gold.ingredient_form IS 'Each form of each ingredient, with its USDA food, whether it is the default, the FoodOn ids that food carries, and how many of the nutrients VBCI reports it has a value for.';
 COMMENT ON COLUMN gold.ingredient_form.foodon IS 'Derived, never typed: the FoodOn ids USDA''s data gives the linked food.';
 COMMENT ON COLUMN gold.ingredient_form.undrained_fdc_id IS 'For a canned food USDA weighs drained, the same food with its liquid: each has one portion in a can, and the first''s grams over the second''s is the share of a can''s contents that is the food.';
+
+CREATE VIEW gold.ingredient_form_if_named AS
+SELECT ingredient, state, portion FROM silver.ingredient_form_if_named;
+COMMENT ON VIEW gold.ingredient_form_if_named IS 'Each USDA portion of a form''s food that weighs a recipe line only where the line''s words name it, such as heavy cream''s "cup, whipped": by its unit''s text, and its modifier after a comma where that differs.';
 
 CREATE VIEW gold.alias_candidate AS
 WITH named AS (

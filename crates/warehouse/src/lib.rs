@@ -200,7 +200,8 @@ pub fn load(root: &Path, cache: &Path) -> Result<Connection, String> {
 /// name cooklang knows; a portion whose amount or gram weight is not above 0 is rejected with its
 /// reason. Then reads each kept portion's unit from its text: one row per portion, with no unit
 /// where none is read. Last, a canned form with an undrained food is refused unless each of its two
-/// foods has one portion in a can.
+/// foods has one portion in a can, and a form whose `if_named` lists a text that is no portion of
+/// its food whose unit is read, or that leaves it no other.
 fn load_portions(conn: &Connection, counts: &CountUnits) -> Result<(), String> {
     let converter = balaena_core::units::converter();
     portions::check_count_units(counts, &converter)?;
@@ -293,6 +294,35 @@ fn load_portions(conn: &Connection, counts: &CountUnits) -> Result<(), String> {
          LEFT JOIN can ON can.fdc_id = x.fdc_id
          WHERE f.undrained_fdc_id IS NOT NULL AND coalesce(can.portions, 0) <> 1
          ORDER BY 1",
+    )?;
+    refuse_any(
+        conn,
+        "WITH portion AS (
+             SELECT f.ingredient, f.state, f.fdc_id,
+                    CASE WHEN p.modifier <> p.unit_text THEN p.unit_text || ', ' || p.modifier
+                         ELSE p.unit_text END AS text
+             FROM silver.ingredient_form f
+             JOIN silver.usda_portion p USING (fdc_id)
+             JOIN silver.usda_portion_unit u USING (dataset, id)
+             WHERE u.kind IS NOT NULL
+         )
+         SELECT i.record || ': if_named: food ' || f.fdc_id || ' has no portion ' || n.portion
+         FROM silver.ingredient_form_if_named n
+         JOIN silver.ingredient_form f USING (ingredient, state)
+         JOIN silver.ingredient i USING (ingredient)
+         WHERE NOT EXISTS (SELECT 1 FROM portion p WHERE p.ingredient = n.ingredient
+                           AND p.state = n.state AND p.text = n.portion)
+         UNION ALL
+         SELECT i.record || ': if_named lists every portion of food ' || f.fdc_id
+         FROM silver.ingredient_form f
+         JOIN silver.ingredient i USING (ingredient)
+         WHERE EXISTS (SELECT 1 FROM silver.ingredient_form_if_named n
+                       WHERE n.ingredient = f.ingredient AND n.state = f.state)
+           AND NOT EXISTS (SELECT 1 FROM portion p WHERE p.ingredient = f.ingredient
+                           AND p.state = f.state
+                           AND p.text NOT IN (SELECT portion FROM silver.ingredient_form_if_named n
+                                              WHERE n.ingredient = f.ingredient AND n.state = f.state))
+         ORDER BY 1",
     )
 }
 
@@ -342,6 +372,13 @@ fn load_ingredients(conn: &Connection, ingredients: &Ingredients) -> Result<(), 
                 ],
             )
             .map_err(|e| format!("{} {} {}: {e}", i.path, form.state.as_str(), form.fdc_id))?;
+            for portion in &form.if_named {
+                conn.execute(
+                    "INSERT INTO silver.ingredient_form_if_named VALUES (?, ?, ?)",
+                    params![i.id, form.state.as_str(), portion],
+                )
+                .map_err(|e| format!("{} if_named {portion:?}: {e}", i.path))?;
+            }
         }
     }
     for i in &ingredients.ingredient {
@@ -2307,6 +2344,18 @@ codes = ["269", "269.3"]
                 false,
             ),
             (
+                "INSERT INTO silver.ingredient_form_if_named VALUES ('a-food', 'raw', 'cup')",
+                true,
+            ),
+            (
+                "INSERT INTO silver.ingredient_form_if_named VALUES ('a-food', 'dry', 'cup')",
+                false,
+            ),
+            (
+                "INSERT INTO silver.ingredient_form_if_named VALUES ('a-food', 'raw', ' ')",
+                false,
+            ),
+            (
                 "INSERT INTO silver.count_unit VALUES ('x', true, true, false, 'x')",
                 true,
             ),
@@ -3035,6 +3084,65 @@ codes = ["269", "269.3"]
                 &files,
                 SYNTHETIC_COUNT_UNITS,
             ) else {
+                panic!("loaded, though it should refuse: {why}");
+            };
+            assert!(err.contains(why), "{err:?} does not say {why:?}");
+        }
+    }
+
+    /// Each portion a form weighs by only where a line names it is one of its food's, and leaves it
+    /// another; the synthetic food's one portion is its cup.
+    #[test]
+    fn the_load_refuses_a_portion_to_name_that_does_not_fit() {
+        let w = warehouse();
+        assert_eq!(
+            strings(
+                &w,
+                "SELECT ingredient || ' ' || state || ': ' || portion
+                 FROM gold.ingredient_form_if_named ORDER BY ALL",
+            ),
+            [
+                "cream-cheese as_sold: tbsp, whipped",
+                "heavy-cream as_sold: cup, whipped",
+                "walnuts raw: cup, in shell, edible yield (7 nuts)",
+            ]
+        );
+        drop(w);
+        let load = |a_food: &str, oil: &str| {
+            let [(a, a_text), (o, o_text)] = SYNTHETIC_INGREDIENTS;
+            let list = |text: &str, named: &str| match named {
+                "" => text.to_string(),
+                _ => format!("{text}if_named = [{named}]\n"),
+            };
+            let (a_text, o_text) = (list(a_text, a_food), list(o_text, oil));
+            synthetic_full(
+                SYNTHETIC_NUTRIENTS,
+                SYNTHETIC_DIET,
+                &[(a, a_text.as_str()), (o, o_text.as_str())],
+                SYNTHETIC_COUNT_UNITS,
+            )
+        };
+        assert!(load("\"cup, chopped\"", "").is_ok());
+        for (a_food, oil, why) in [
+            // Food 1's portion in a plain cup is rejected, as its amount is 0.
+            (
+                "\"cup\"",
+                "",
+                "ingredients/a-food.toml: if_named: food 1 has no portion cup",
+            ),
+            (
+                "\"cup, chopped\", \"oz\"",
+                "",
+                "ingredients/a-food.toml: if_named lists every portion of food 1",
+            ),
+            // The unit's name and the modifier beside it, as a Foundation food has them.
+            (
+                "",
+                "\"tablespoon, chopped\"",
+                "ingredients/olive-oil.toml: if_named lists every portion of food 6",
+            ),
+        ] {
+            let Err(err) = load(a_food, oil) else {
                 panic!("loaded, though it should refuse: {why}");
             };
             assert!(err.contains(why), "{err:?} does not say {why:?}");

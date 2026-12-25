@@ -123,6 +123,15 @@ pub const EXPORTED: &[Exported] = &[
         references: &[INGREDIENT, FOOD],
     },
     Exported {
+        view: "ingredient_form_if_named",
+        key: &["ingredient", "state", "portion"],
+        references: &[Reference {
+            columns: &["ingredient", "state"],
+            view: "ingredient_form",
+            to: &["ingredient", "state"],
+        }],
+    },
+    Exported {
         view: "ingredient_organism",
         key: &["ingredient"],
         references: &[INGREDIENT],
