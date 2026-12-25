@@ -3660,6 +3660,35 @@ mod tests {
         assert_eq!(of, ["rice vinegar", "white-vinegar"]);
     }
 
+    /// On the export: wine may be cleared with what is an animal's, so it, its vinegars and what is
+    /// made with it have one answer, whether USDA has the food or not. A vinegar of no wine is a
+    /// plant's.
+    #[test]
+    fn a_wine_and_its_vinegars_have_one_answer() {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+        let export = Export::load(&root).unwrap();
+        let of = |name: &str| {
+            let r = analyze(&format!("@{name}{{1%tsp}}"), &export).unwrap();
+            (r.vegan.answer, r.vegetarian.answer)
+        };
+        for name in [
+            "red wine",
+            "white wine",
+            "red wine vinegar",
+            "white wine vinegar",
+            "champagne vinegar",
+            "sherry vinegar",
+            "dijon mustard",
+            // Any of three, red wine's among them.
+            "vinegar",
+        ] {
+            assert_eq!(of(name), ("unknown", "unknown"), "{name}");
+        }
+        for name in ["white vinegar", "apple cider vinegar", "rice vinegar"] {
+            assert_eq!(of(name), ("yes", "yes"), "{name}");
+        }
+    }
+
     /// A choice has the range over its sides, and no grams where one side has none, as a cook may use
     /// that one: another name its food may go by, in `names.toml`, does not leave a side out so.
     #[test]

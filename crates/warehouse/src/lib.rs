@@ -5330,10 +5330,16 @@ codes = ["269", "269.3"]
              UNION ALL
              SELECT name || ': vegetarian' FROM linked JOIN told USING (fdc_id)
              GROUP BY name HAVING count(DISTINCT vegetarian) > 1",
-            &[(
-                "of milk chocolate or of dark, which no name says; it gives their grams",
-                &["chocolate chips: vegan", "mini chocolate chips: vegan"],
-            )],
+            &[
+                (
+                    "of milk chocolate or of dark, which no name says; it gives their grams",
+                    &["chocolate chips: vegan", "mini chocolate chips: vegan"],
+                ),
+                (
+                    "of wine, which may be cleared with what is an animal's, or of none",
+                    &["vinegar: vegan", "vinegar: vegetarian"],
+                ),
+            ],
         );
         let w = warehouse();
         assert_eq!(

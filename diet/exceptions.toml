@@ -562,3 +562,10 @@ description = "Beverages, coffee, brewed, prepared with tap water"
 vegan = "yes"
 vegetarian = "yes"
 why = "Its name gives coffee and tap water alone."
+
+[[food]]
+fdc_id = 172240
+description = "Vinegar, red wine"
+vegan = "unknown"
+vegetarian = "unknown"
+why = "Its name gives wine, which may be cleared with isinglass, gelatine, egg white or milk."

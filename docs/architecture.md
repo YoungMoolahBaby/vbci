@@ -397,8 +397,9 @@ Made in step 20, and Jon's to confirm.
     plants, fungi, minerals or water. So Dijon and whole grain mustard are unknown, as some makes
     hold white wine (Grey Poupon's label does, Maille's does not, read 2026-12-25), and wine may be
     cleared with isinglass; and vanilla paste and chipotles in adobo are unknown for their sugar.
-    White wine, champagne and sherry vinegar are unknown for the wine, where red wine vinegar is yes
-    by its USDA category: the two are at odds, and which is right is Jon's to say. Passed over: a
+    White wine, champagne and sherry vinegar are unknown for the wine, and red wine vinegar with them
+    since step 31 (Jon: "yes please", 2026-12-25), where its USDA category had made it yes. Plain
+    "vinegar", which may be it, is unknown too. Passed over: a
     near USDA food's numbers, which would be a guess. Left out for now: liquid smoke, as what its
     makes hold was not confirmed.
 25. **"Vegan" in a food's name is taken at its word** (step 30). A recipe that asks for vegan butter
@@ -743,6 +744,12 @@ The second arc, farm reference data, began on 2026-10-16.
     by a food's name and 40 by a label; no line lost or changed its ingredient or its grams. Vegan
     yes went from 70 recipes to 84 and vegetarian yes from 122 to 141, each newly yes read line by
     line; no answer became no, or left it. Done, with the tests in the rules above.
+31. **One answer for wine and its vinegars.** Red wine vinegar is unknown for both diets, by an
+    exception, as wine and the other wine vinegars are (24, above). Of the 1,461 recipes, vegan yes
+    went from 84 to 80 and vegetarian yes from 141 to 134, each by a line of red wine vinegar or of
+    plain vinegar; no other recipe's answer changed, and no line's ingredient or grams. Balsamic
+    vinegar stays yes by its USDA category, whose name says nothing of wine. Done, with
+    `a_wine_and_its_vinegars_have_one_answer`.
 
 **Later:** the rest of farm reference data. A grower's weight per bunch or head comes from harvests
 that record both a count and a weight, so it is measured, not typed; the 2026-10-11 search found
@@ -754,7 +761,7 @@ organism, such as a cultivar under a variety, is refused until a rule for it is 
 rice crops wait for a USDA food for each as harvested. A note with any word but those for size,
 state and preparation narrows a line's portions only where its words are in their texts as one run
 in their order: `@onion{1}(2)` names "medium (2-1/2" dia)". In the 1,461 recipes, 1,994 lines of
-VBCI's ingredients are still without grams after step 30: 978 have no amount, salt's and black
+VBCI's ingredients are still without grams after step 31: 978 have no amount, salt's and black
 pepper's most; 226 are measures of a food USDA has in another grain or size, salts' most; 148 are in
 a `pinch`, 87 of them of salt, which USDA has no portion of; 35 have an amount in words ("to taste")
 or as cooklang and VBCI read none ("1x400 g"); and most of the rest are in a unit USDA does not

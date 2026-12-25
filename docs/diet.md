@@ -16,16 +16,16 @@ food only as far as its USDA name shows what is in it.
 
 | answer | vegan | vegetarian |
 |---|---|---|
-| yes | 1855 | 2096 |
+| yes | 1854 | 2095 |
 | no | 2945 | 2605 |
-| unknown | 2993 | 3092 |
+| unknown | 2994 | 3093 |
 
 | decided by | vegan | vegetarian |
 |---|---|---|
-| an exception | 77 | 39 |
+| an exception | 78 | 40 |
 | a naming rule | 118 | 193 |
 | an animal organism | 0 | 0 |
-| the category | 7598 | 7561 |
+| the category | 7597 | 7560 |
 
 ## Foundation Foods 2026-04-30 (`foundation`): 469 foods
 
@@ -64,7 +64,7 @@ for a matched food still overrides the rule.
 | Vegetables and Vegetable Products | Potatoes, au gratin | unknown | unknown | 4 |
 | Vegetables and Vegetable Products | Potatoes, scalloped | unknown | - | 4 |
 
-87 foods have an exception, each with its reason, in `diet/exceptions.toml`.
+88 foods have an exception, each with its reason, in `diet/exceptions.toml`.
 
 ## Names in a recipe
 

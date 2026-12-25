@@ -681,7 +681,7 @@
       },
       {
         "path": "diet/exceptions.toml",
-        "sha256": "a662113a197fef7d066d67ffeb37c47abdb83d31596859c07c0e018435811a5f"
+        "sha256": "9989a08e8a8b2f5b9251d4e6a66b604074af4f94a9a90b5db70056ca3ee06495"
       },
       {
         "path": "diet/names.toml",
@@ -6997,7 +6997,7 @@
         [172237,"sr-legacy","Vinegar, distilled","Spices and Herbs","yes","category: plant","yes","category: plant"],
         [172238,"sr-legacy","Capers, canned","Spices and Herbs","yes","category: plant","yes","category: plant"],
         [172239,"sr-legacy","Spearmint, dried","Spices and Herbs","yes","category: plant","yes","category: plant"],
-        [172240,"sr-legacy","Vinegar, red wine","Spices and Herbs","yes","category: plant","yes","category: plant"],
+        [172240,"sr-legacy","Vinegar, red wine","Spices and Herbs","unknown","exception","unknown","exception"],
         [172241,"sr-legacy","Vinegar, balsamic","Spices and Herbs","yes","category: plant","yes","category: plant"],
         [172242,"sr-legacy","Seasoning mix, dry, sazon, coriander & annatto","Spices and Herbs","yes","category: plant","yes","category: plant"],
         [172243,"sr-legacy","Seasoning mix, dry, taco, original","Spices and Herbs","yes","category: plant","yes","category: plant"],
