@@ -16,8 +16,8 @@ not guessed.
 |---|---|
 | mass | 3606 |
 | volume | 4331 |
-| count | 2875 |
-| not read | 3619 |
+| count | 3048 |
+| not read | 3446 |
 
 ## Foundation Foods 2026-04-30 (`foundation`): 187 portions
 
@@ -25,8 +25,8 @@ not guessed.
 |---|---|
 | mass | 5 |
 | volume | 78 |
-| count | 60 |
-| not read | 44 |
+| count | 62 |
+| not read | 42 |
 
 ## Count units
 
@@ -42,15 +42,18 @@ it.
 | berry | 3 | 0 |
 | block | 14 | 0 |
 | bunch | 4 | 2 |
+| cake | 42 | 0 |
 | can | 273 | 2 |
 | carrot | 2 | 0 |
 | carton | 4 | 0 |
 | cherry | 3 | 0 |
 | clove | 2 | 0 |
+| container | 102 | 2 |
 | cucumber | 1 | 0 |
 | dash | 2 | 0 |
 | date | 2 | 0 |
 | each | 88 | 19 |
+| ear | 29 | 0 |
 | eggplant | 2 | 0 |
 | extralarge | 8 | 0 |
 | extrasmall | 2 | 0 |
@@ -103,7 +106,6 @@ A count unit added to `units/count.toml` reads the phrases that name it.
 | sr-legacy | unit | 184 | unit |
 | sr-legacy | fillet | 165 | fillet |
 | sr-legacy | chop | 94 | chop |
-| sr-legacy | container | 94 | container |
 | sr-legacy | cubic inch | 64 | cubic inch |
 | sr-legacy | cookie | 56 | cookie |
 | sr-legacy | breast | 47 | breast |
@@ -121,9 +123,7 @@ A count unit added to `units/count.toml` reads the phrases that name it.
 | sr-legacy | portion | 33 | portion ( yield from 1/2 lb raw meat ) |
 | sr-legacy | thigh | 27 | thigh |
 | sr-legacy | bag | 26 | Bag |
-| sr-legacy | cake | 24 | cake |
 | sr-legacy | link | 24 | link |
-| sr-legacy | ear | 23 | ear |
 | sr-legacy | pie | 23 | pie |
 | sr-legacy | serving 1/2 cup | 23 | serving 1/2 cup |
 | sr-legacy | biscuit | 22 | biscuit |
@@ -138,7 +138,6 @@ A count unit added to `units/count.toml` reads the phrases that name it.
 | sr-legacy | thigh without skin | 15 | thigh without skin |
 | sr-legacy | bird | 14 | bird |
 | sr-legacy | bottle | 14 | bottle |
-| sr-legacy | cakes | 14 | cakes |
 | sr-legacy | cookies | 14 | cookies |
 | sr-legacy | drumstick with skin | 14 | drumstick  with skin |
 | sr-legacy | ribs | 14 | ribs |
@@ -230,7 +229,6 @@ A count unit added to `units/count.toml` reads the phrases that name it.
 | sr-legacy | bottle beech-nut stage 2 | 3 | bottle Beech-Nut Stage 2 (4 fl oz) |
 | sr-legacy | breast bone and skin removed | 3 | breast bone and skin removed |
 | sr-legacy | breast without skin | 3 | breast without skin |
-| sr-legacy | container refrigerated 4 oz | 3 | container refrigerated 4 oz |
 | sr-legacy | crab | 3 | crab |
 | sr-legacy | crackers 1 serving | 3 | crackers 1 serving |
 | sr-legacy | drink box | 3 | drink box (8.45 fl oz) |
@@ -258,7 +256,6 @@ A count unit added to `units/count.toml` reads the phrases that name it.
 | sr-legacy | steak without refuse | 3 | steak without refuse (Yield from 1 cooked steak, with refuse, weighing 249g) |
 | sr-legacy | sundae | 3 | sundae |
 | sr-legacy | tamale | 3 | tamale |
-| foundation | container | 2 | container |
 | foundation | drumstick | 2 | drumstick |
 | foundation | fillet | 2 | fillet |
 | foundation | order | 2 | order |
@@ -277,8 +274,6 @@ A count unit added to `units/count.toml` reads the phrases that name it.
 | sr-legacy | breadstick | 2 | breadstick |
 | sr-legacy | breakfast treat | 2 | breakfast treat (approx 4" x 2" x 7/8") |
 | sr-legacy | bulb | 2 | bulb |
-| sr-legacy | cake 1 serving | 2 | cake 1 serving |
-| sr-legacy | cake square | 2 | cake square |
 | sr-legacy | chop boneless | 2 | chop boneless |
 | sr-legacy | cocktail | 2 | cocktail (2 fl oz) |
 | sr-legacy | cone | 2 | cone |
@@ -292,9 +287,6 @@ A count unit added to `units/count.toml` reads the phrases that name it.
 | sr-legacy | doughnut medium | 2 | doughnut medium (3-1/4" dia) |
 | sr-legacy | doughnut oval | 2 | doughnut oval (3-1/2" x 2-1/2") |
 | sr-legacy | doughnut stick | 2 | doughnut stick |
-| sr-legacy | ear large | 2 | ear large (7-3/4" to 9" long) |
-| sr-legacy | ear medium | 2 | ear medium (6-3/4" to 7-1/2" long) |
-| sr-legacy | ear small | 2 | ear small (5-1/2" to 6-1/2" long) |
 | sr-legacy | eclair | 2 | eclair (5" x 2" x 1-3/4") |
 | sr-legacy | envelope swiss miss | 2 | envelope  Swiss Miss (.53 oz) |
 | sr-legacy | filet | 2 | filet |
@@ -392,11 +384,6 @@ A count unit added to `units/count.toml` reads the phrases that name it.
 | sr-legacy | chiclets | 1 | Chiclets |
 | sr-legacy | chip | 1 | chip |
 | sr-legacy | coconut yields | 1 | coconut yields |
-| sr-legacy | container 32 oz | 1 | container 32 oz |
-| sr-legacy | container ghirardelli label 2011 | 1 | container Ghirardelli label 2011 |
-| sr-legacy | container refrigerated | 1 | container refrigerated, 4 oz |
-| sr-legacy | container shelf stable | 1 | container shelf stable, 3.5 oz |
-| sr-legacy | container shelf stable 3.5 oz | 1 | container shelf stable 3.5 oz |
 | sr-legacy | cookie 1 rolled cookie dough | 1 | cookie 1 rolled cookie dough |
 | sr-legacy | cookie 2011 label | 1 | cookie 2011 label |
 | sr-legacy | cookie dough for 1rolled cookie | 1 | cookie dough for 1rolled cookie |

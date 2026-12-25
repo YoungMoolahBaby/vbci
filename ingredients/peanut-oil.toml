@@ -1,0 +1,15 @@
+name = "Peanut oil"
+aliases = ["peanut oil"]
+
+[organism]
+taxon = "NCBITaxon_3818"
+fdc_id = 1750348
+description = "Oil, peanut"
+
+[origin]
+made_from = ["peanuts"]
+
+[[form]]
+state = "as_sold"
+fdc_id = 171410
+description = "Oil, peanut, salad or cooking"

@@ -335,10 +335,7 @@ impl Ingredients {
             }
             let mut own = BTreeSet::new();
             for alias in &f.aliases {
-                let plain = !alias.is_empty()
-                    && *alias == alias.to_lowercase()
-                    && *alias == alias.split_whitespace().collect::<Vec<_>>().join(" ");
-                if !plain {
+                if !crate::is_name(alias) {
                     return Err(at(format!(
                         "alias {alias:?} is not lowercase with single spaces"
                     )));

@@ -7,7 +7,8 @@ pub mod usda;
 pub mod wikidata;
 
 use balaena_records::{
-    CountUnits, Crops, Diet, IngredientOrganism, IngredientOrigin, Ingredients, Nutrients, Sources,
+    CountUnits, Crops, Diet, IngredientOrganism, IngredientOrigin, Ingredients, Nutrients,
+    SharedNames, Sources,
 };
 use duckdb::{Connection, params};
 use std::collections::{BTreeMap, BTreeSet};
@@ -110,6 +111,7 @@ pub fn load(root: &Path, cache: &Path) -> Result<Connection, String> {
     let (nutrients, nutrients_text) = Nutrients::load(root)?;
     let diet = Diet::load(root)?;
     let ingredients = Ingredients::load(root)?;
+    let (names, names_text) = SharedNames::load(root, &ingredients)?;
     let crops = Crops::load(root)?;
     let (counts, counts_text) = CountUnits::load(root)?;
     let conn = Connection::open_in_memory().map_err(sql)?;
@@ -120,6 +122,7 @@ pub fn load(root: &Path, cache: &Path) -> Result<Connection, String> {
     ];
     records.extend(diet.files.iter().cloned());
     records.push((CountUnits::PATH.to_string(), counts_text));
+    records.push((SharedNames::PATH.to_string(), names_text));
     records.extend(
         ingredients
             .ingredient
@@ -191,6 +194,7 @@ pub fn load(root: &Path, cache: &Path) -> Result<Connection, String> {
     load_silver(&conn, &nutrients)?;
     load_diet(&conn, &diet)?;
     load_ingredients(&conn, &ingredients)?;
+    load_shared_names(&conn, &names)?;
     load_organisms(&conn, &ingredients, &crops)?;
     load_portions(&conn, &counts)?;
     Ok(conn)
@@ -341,6 +345,25 @@ fn load_portions(conn: &Connection, counts: &CountUnits) -> Result<(), String> {
                                               WHERE n.ingredient = f.ingredient AND n.state = f.state))
          ORDER BY 1",
     )
+}
+
+/// Loads the names recipes use for any of several ingredients into silver.
+fn load_shared_names(conn: &Connection, names: &SharedNames) -> Result<(), String> {
+    for shared in &names.shared {
+        for name in &shared.names {
+            let at = |e: duckdb::Error| format!("{} {name:?}: {e}", SharedNames::PATH);
+            conn.execute("INSERT INTO silver.shared_name VALUES (?)", params![name])
+                .map_err(at)?;
+            for (position, ingredient) in shared.ingredients.iter().enumerate() {
+                conn.execute(
+                    "INSERT INTO silver.shared_name_ingredient VALUES (?, ?, ?)",
+                    params![name, position as i64 + 1, ingredient],
+                )
+                .map_err(at)?;
+            }
+        }
+    }
+    Ok(())
 }
 
 /// Loads the FoodOn ids and common names USDA's data gives foods, and the ingredients with their
@@ -1212,6 +1235,29 @@ pub fn ingredients_report(conn: &Connection) -> Result<String, String> {
          {harvested}; other ingredients (`gold.ingredient_made_from`), for {made}; or something that\n\
          is no ingredient, saying why, for {made_of_none}. A crop yields only a harvested ingredient.\n"
     );
+    out.push_str(
+        "\n## Names of several ingredients\n\n\
+         A recipe line with one of these names (`names.toml`) is read as each ingredient it may mean:\n\
+         its diet answer is the one they share, else unknown, and its grams the range over them. Where\n\
+         a word says it is cut, one that is dry by default is left out.\n\n\
+         | names | any of |\n|---|---|\n",
+    );
+    let shared = rows(
+        conn,
+        "WITH of AS (
+             SELECT s.name || coalesce(' (counts in `' || u.unit || '`)', '') AS name,
+                    (SELECT string_agg('`' || i.ingredient || '`', ', ' ORDER BY i.position)
+                     FROM gold.shared_name_ingredient i WHERE i.name = s.name) AS any_of
+             FROM gold.shared_name s LEFT JOIN gold.shared_name_unit u USING (name)
+         )
+         SELECT '| ' || string_agg(name, ', ' ORDER BY name) || ' | ' || any_of || ' |'
+         FROM of GROUP BY any_of ORDER BY min(name)",
+        |r| r.get::<_, String>(0),
+    )?;
+    for line in shared {
+        out.push_str(&line);
+        out.push('\n');
+    }
     let ids = rows(
         conn,
         "SELECT ingredient, name FROM silver.ingredient ORDER BY ingredient",
@@ -3237,6 +3283,7 @@ codes = ["269", "269.3"]
                 "tomato raw: cup cherry tomatoes",
                 "tomato raw: plum tomato",
                 "walnuts raw: cup, in shell, edible yield (7 nuts)",
+                "yellow-corn frozen: package",
             ]
         );
         drop(w);
@@ -3305,6 +3352,7 @@ codes = ["269", "269.3"]
                 "plum-tomatoes raw: Italian tomato; plum tomato",
                 "red-pepper-flakes dry: none",
                 "sea-salt as_sold: none",
+                "whole-cloves dry: none",
             ]
         );
         let not_by = "SELECT portion FROM gold.ingredient_form_not_by WHERE ingredient = ";
@@ -3907,9 +3955,11 @@ codes = ["269", "269.3"]
                         "cilantro: fresh",
                         "coriander-seed: ground",
                         "cumin: ground",
+                        "fresh-yeast: fresh",
                         "ginger: fresh",
                         "lemon-juice: fresh",
                         "lemon-zest: grated",
+                        "medjool-dates: pitted",
                         "nutmeg: freshly",
                         "nutmeg: grated",
                         "orange-zest: grated",
@@ -3923,6 +3973,7 @@ codes = ["269", "269.3"]
                         "water: ice",
                         "water: lukewarm",
                         "water: warm",
+                        "whole-cloves: whole",
                         "white-chocolate: chip",
                         "white-pepper: ground",
                     ],
@@ -3938,10 +3989,12 @@ codes = ["269", "269.3"]
                         "garlic: clove",
                         "oregano: leaf",
                         "parsley: leaf",
+                        "peppermint: leaf",
                         "pecans: half",
                         "peppercorns: peppercorn",
                         "rosemary: leaf",
                         "saffron: thread",
+                        "spearmint: leaf",
                         "thyme: leaf",
                         "walnuts: half",
                     ],
@@ -3949,6 +4002,17 @@ codes = ["269", "269.3"]
                 (
                     "another word for the same food",
                     &[
+                        "fresh-yeast: cake",
+                        "grapeseed-oil: grape",
+                        "grapeseed-oil: seed",
+                        "lowfat-greek-yogurt: fat",
+                        "lowfat-greek-yogurt: low",
+                        "lowfat-yogurt: lowfat",
+                        "nonfat-yogurt: fat",
+                        "nonfat-yogurt: free",
+                        "nonfat-yogurt: nonfat",
+                        "whole-milk-greek-yogurt: fat",
+                        "whole-milk-greek-yogurt: full",
                         "active-dry-yeast: dried",
                         "almond-flour: meal",
                         "apple-cider-vinegar: apple",
@@ -4289,6 +4353,7 @@ codes = ["269", "269.3"]
                         "cabbage raw",
                         "carrot canned",
                         "green-bell-pepper raw",
+                        "iceberg-lettuce raw",
                         "mushrooms raw",
                         "onion raw",
                         "oregano dry",
@@ -4347,6 +4412,10 @@ codes = ["269", "269.3"]
                     &["active-dry-yeast dry: packet"],
                 ),
                 ("390 g, a 14-oz can's", &["vegetable-broth as_sold: can"]),
+                (
+                    "170 g, a 6-oz container's",
+                    &["nonfat-greek-yogurt as_sold: container"],
+                ),
                 (
                     "a packet for one, of 3 to 10 g",
                     &[
@@ -4823,6 +4892,50 @@ codes = ["269", "269.3"]
         );
     }
 
+    /// A line with a shared name is told a diet only where all its foods share the answer, so where
+    /// they do not no line so named is ever told: each such name is here with why it is worth having.
+    /// One whose last word is a count unit counts in it, as an alias does.
+    #[test]
+    fn a_shared_name_s_foods_share_their_diets_or_have_a_reason() {
+        found_only_where_listed(
+            "WITH linked AS MATERIALIZED (
+                 SELECT s.name, f.fdc_id
+                 FROM gold.shared_name_ingredient s JOIN gold.ingredient_form f USING (ingredient)
+             ), told AS MATERIALIZED (
+                 SELECT fdc_id, vegan, vegetarian FROM gold.food_diet
+             )
+             SELECT name || ': vegan' FROM linked JOIN told USING (fdc_id)
+             GROUP BY name HAVING count(DISTINCT vegan) > 1
+             UNION ALL
+             SELECT name || ': vegetarian' FROM linked JOIN told USING (fdc_id)
+             GROUP BY name HAVING count(DISTINCT vegetarian) > 1",
+            &[],
+        );
+        let w = warehouse();
+        assert_eq!(
+            count(&w, "SELECT count(*) FROM gold.shared_name_ingredient"),
+            count(&w, "SELECT count(*) FROM silver.shared_name_ingredient")
+        );
+        assert_eq!(
+            strings(
+                &w,
+                "SELECT name || ': ' || unit FROM gold.shared_name_unit ORDER BY name"
+            ),
+            [
+                "corn kernels: kernel",
+                "lettuce leaves: leaf",
+                "mint leaves: leaf",
+                "pitted dates: date",
+                "sweet corn kernels: kernel",
+            ]
+        );
+        let twice = strings(
+            &w,
+            "SELECT name FROM silver.shared_name JOIN silver.ingredient_alias ON alias = name",
+        );
+        assert!(twice.is_empty(), "{twice:?} name one ingredient too");
+    }
+
     /// An alias of two or more words whose last word is a count unit's name counts in that unit,
     /// and one whose first words are a size's name in that size (`gold.ingredient_alias_unit`): the
     /// records' four, and, on rows inserted for the purpose and rolled back, a plural, a name of one
@@ -4851,6 +4964,8 @@ codes = ["269", "269.3"]
                 "celery stalks stalk",
                 "cilantro leaves leaf",
                 "coriander leaves leaf",
+                "deglet noor date date",
+                "deglet noor dates date",
                 "garlic clove clove",
                 "garlic cloves clove",
                 "ground clove clove",
@@ -4861,9 +4976,14 @@ codes = ["269", "269.3"]
                 "medjool dates date",
                 "oregano leaves leaf",
                 "parsley leaves leaf",
+                "peppermint leaves leaf",
                 "pine nuts nut",
+                "pitted medjool dates date",
                 "rosemary leaves leaf",
-                "thyme leaves leaf"
+                "spearmint leaves leaf",
+                "thyme leaves leaf",
+                "whole clove clove",
+                "whole cloves clove"
             ]
         );
         let inserted = w.execute_batch(
@@ -4890,6 +5010,8 @@ codes = ["269", "269.3"]
                 "cilantro leaves leaf",
                 "coriander leaves leaf",
                 "curry leaves leaf",
+                "deglet noor date date",
+                "deglet noor dates date",
                 "extra large eggs extralarge",
                 "garlic clove clove",
                 "garlic cloves clove",
@@ -4903,9 +5025,14 @@ codes = ["269", "269.3"]
                 "medjool dates date",
                 "oregano leaves leaf",
                 "parsley leaves leaf",
+                "peppermint leaves leaf",
                 "pine nuts nut",
+                "pitted medjool dates date",
                 "rosemary leaves leaf",
-                "thyme leaves leaf"
+                "spearmint leaves leaf",
+                "thyme leaves leaf",
+                "whole clove clove",
+                "whole cloves clove"
             ]
         );
     }

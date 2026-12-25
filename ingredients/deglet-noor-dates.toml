@@ -1,0 +1,14 @@
+name = "Deglet noor dates"
+aliases = ["deglet noor dates", "deglet noor date"]
+
+[organism]
+taxon = "NCBITaxon_42345"
+wikidata = "Q25292"
+
+[origin]
+harvested = true
+
+[[form]]
+state = "as_sold"
+fdc_id = 171726
+description = "Dates, deglet noor"

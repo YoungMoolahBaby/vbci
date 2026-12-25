@@ -248,6 +248,20 @@ CREATE TABLE silver.ingredient_alias (
 );
 COMMENT ON TABLE silver.ingredient_alias IS 'Each name a recipe may call an ingredient by; an alias names one ingredient.';
 
+CREATE TABLE silver.shared_name (
+    name TEXT PRIMARY KEY CHECK (name <> '' AND name = lower(name) AND name = trim(name))
+);
+COMMENT ON TABLE silver.shared_name IS 'Each name recipes use for any of several ingredients, as names.toml lists them: "oil", "coriander". None is an ingredient''s alias.';
+
+CREATE TABLE silver.shared_name_ingredient (
+    name       TEXT NOT NULL REFERENCES silver.shared_name (name),
+    position   INTEGER NOT NULL CHECK (position >= 1),
+    ingredient TEXT NOT NULL REFERENCES silver.ingredient (ingredient),
+    PRIMARY KEY (name, ingredient),
+    UNIQUE (name, position)
+);
+COMMENT ON TABLE silver.shared_name_ingredient IS 'Each ingredient a shared name may mean, in the order names.toml lists them.';
+
 CREATE TABLE silver.ingredient_unclear_if (
     ingredient TEXT NOT NULL REFERENCES silver.ingredient (ingredient),
     word       TEXT NOT NULL CHECK (word <> '' AND word = lower(word) AND word NOT LIKE '% %'),
@@ -602,22 +616,41 @@ CREATE VIEW gold.ingredient_alias AS
 SELECT alias, ingredient FROM silver.ingredient_alias;
 COMMENT ON VIEW gold.ingredient_alias IS 'Each name a recipe may call an ingredient by, and the ingredient it names.';
 
-CREATE VIEW gold.ingredient_alias_unit AS
-WITH last_word AS (
+CREATE VIEW gold.name_unit AS
+WITH every AS (
+    SELECT alias FROM silver.ingredient_alias UNION ALL SELECT name FROM silver.shared_name
+), last_word AS (
     SELECT a.alias, n.unit
-    FROM silver.ingredient_alias a
+    FROM every a
     JOIN silver.count_unit_name n ON n.name = regexp_extract(a.alias, ' ([^ ]+)$', 1)
     JOIN silver.count_unit u ON u.unit = n.unit
     -- In "green onion" the last word is the food, as onion is an ingredient, not a unit of it.
     WHERE NOT (u.whole AND n.name IN (SELECT alias FROM silver.ingredient_alias))
 )
-SELECT alias, unit FROM last_word
+SELECT alias AS name, unit FROM last_word
 UNION ALL
 SELECT a.alias, n.unit
-FROM silver.ingredient_alias a
+FROM every a
 JOIN silver.count_unit_name n ON starts_with(a.alias, n.name || ' ')
 JOIN silver.count_unit u ON u.unit = n.unit AND u.size
 WHERE a.alias NOT IN (SELECT alias FROM last_word);
+COMMENT ON VIEW gold.name_unit IS 'The count unit a line with no unit counts in by its name, for each alias and shared name that has one: gold.ingredient_alias_unit says which do.';
+
+CREATE VIEW gold.shared_name AS
+SELECT name FROM silver.shared_name;
+COMMENT ON VIEW gold.shared_name IS 'Each name recipes use for any of several ingredients: gold.shared_name_ingredient says which.';
+
+CREATE VIEW gold.shared_name_unit AS
+SELECT name, unit FROM gold.name_unit WHERE name IN (SELECT name FROM silver.shared_name);
+COMMENT ON VIEW gold.shared_name_unit IS 'Each shared name that ends in a count unit''s name or starts with a size''s, and that unit, as gold.ingredient_alias_unit gives an alias''s: "lettuce leaves" counts leaves.';
+
+CREATE VIEW gold.shared_name_ingredient AS
+SELECT name, position, ingredient FROM silver.shared_name_ingredient;
+COMMENT ON VIEW gold.shared_name_ingredient IS 'Each ingredient a shared name may mean, in the record''s order. A recipe line so named is read as each of them: its diet answer is the one they share, else unknown, and its grams the range over them.';
+
+CREATE VIEW gold.ingredient_alias_unit AS
+SELECT name AS alias, unit FROM gold.name_unit
+WHERE name IN (SELECT alias FROM silver.ingredient_alias);
 COMMENT ON VIEW gold.ingredient_alias_unit IS 'Each alias of two or more words whose last word is a count unit''s name, and that unit, unless the unit is of whole items and the word is itself an ingredient''s alias, as in "green onion"; or else whose first words are a size''s name, and that size: a recipe line with no unit that calls its ingredient by the alias counts in it, as @garlic cloves{2} counts cloves and @large eggs{2} counts large ones.';
 
 CREATE VIEW gold.count_unit AS

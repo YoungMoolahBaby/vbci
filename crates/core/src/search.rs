@@ -18,7 +18,8 @@ pub struct FoodFound {
     pub forms: Vec<(String, String)>,
 }
 
-/// What a search found: each ingredient with the aliases that match, by id; and the foods whose
+/// What a search found: each ingredient with the aliases that match, by id, and after them the names
+/// that match and may mean another too (`names.toml`), marked "(or another)"; and the foods whose
 /// names match, the simplest first, those of fewest words, then by fdc_id.
 #[derive(Debug, Clone, PartialEq)]
 pub struct Found {
@@ -59,6 +60,19 @@ pub fn search(export: &Export, query: &str) -> Result<Found, String> {
                 .entry(i.to_string())
                 .or_default()
                 .push(a.to_string());
+        }
+    }
+    let (t, [name, ingredient]) =
+        columns(export, "shared_name_ingredient", ["name", "ingredient"])?;
+    for (n, r) in t.rows.iter().enumerate() {
+        let (Some(a), Some(i)) = (text(&r[name]), text(&r[ingredient])) else {
+            return Err(bad("shared_name_ingredient", n));
+        };
+        if matches(&query, a) {
+            ingredients
+                .entry(i.to_string())
+                .or_default()
+                .push(format!("{a} (or another)"));
         }
     }
     let (t, [ingredient, state, fdc_id]) =

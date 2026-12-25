@@ -1,0 +1,22 @@
+name = "Whole milk Greek yogurt"
+aliases = [
+    "whole milk greek yogurt",
+    "whole-milk greek yogurt",
+    "full-fat greek yogurt",
+    "full fat greek yogurt",
+    "plain whole milk greek yogurt",
+]
+
+# The cow whose milk it is made from.
+[organism]
+taxon = "NCBITaxon_9913"
+fdc_id = 2259794
+description = "Yogurt, Greek, plain, whole milk"
+
+[origin]
+made_from = ["milk"]
+
+[[form]]
+state = "as_sold"
+fdc_id = 171304
+description = "Yogurt, Greek, plain, whole milk"

@@ -481,6 +481,18 @@ A table. Each USDA nutrient_nbr a nutrient is found by, first choice first.
 
 Columns: `nutrient` VARCHAR, `priority` INTEGER, `code` VARCHAR.
 
+### silver.shared_name
+
+A table. Each name recipes use for any of several ingredients, as names.toml lists them: "oil", "coriander". None is an ingredient's alias.
+
+Columns: `name` VARCHAR.
+
+### silver.shared_name_ingredient
+
+A table. Each ingredient a shared name may mean, in the order names.toml lists them.
+
+Columns: `name` VARCHAR, `position` INTEGER, `ingredient` VARCHAR.
+
 ### silver.usda_category
 
 A table. Each food category of each dataset, from food_category.csv.
@@ -738,6 +750,12 @@ A view. Each word that, in a recipe line's name, leaves unclear which food the i
 
 Columns: `ingredient` VARCHAR, `word` VARCHAR.
 
+### gold.name_unit
+
+A view. The count unit a line with no unit counts in by its name, for each alias and shared name that has one: gold.ingredient_alias_unit says which do.
+
+Columns: `name` VARCHAR, `unit` VARCHAR.
+
 ### gold.nutrient
 
 A view. Each nutrient VBCI reports, from nutrients.toml, with its position in the record, its name and the unit its amounts are in.
@@ -777,3 +795,21 @@ Columns: `dataset` VARCHAR, `id` VARCHAR, `fdc_id` INTEGER, `amount` DOUBLE, `un
 A view. The portions whose unit no mass, volume or count unit reads, by the leading phrase of their text.
 
 Columns: `dataset` VARCHAR, `phrase` VARCHAR, `portions` BIGINT, `example` VARCHAR.
+
+### gold.shared_name
+
+A view. Each name recipes use for any of several ingredients: gold.shared_name_ingredient says which.
+
+Columns: `name` VARCHAR.
+
+### gold.shared_name_ingredient
+
+A view. Each ingredient a shared name may mean, in the record's order. A recipe line so named is read as each of them: its diet answer is the one they share, else unknown, and its grams the range over them.
+
+Columns: `name` VARCHAR, `position` INTEGER, `ingredient` VARCHAR.
+
+### gold.shared_name_unit
+
+A view. Each shared name that ends in a count unit's name or starts with a size's, and that unit, as gold.ingredient_alias_unit gives an alias's: "lettuce leaves" counts leaves.
+
+Columns: `name` VARCHAR, `unit` VARCHAR.

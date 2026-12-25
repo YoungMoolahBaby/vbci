@@ -128,6 +128,39 @@ pub const EXPORTED: &[Exported] = &[
         ],
     },
     Exported {
+        view: "shared_name",
+        key: &["name"],
+        references: &[],
+    },
+    Exported {
+        view: "shared_name_unit",
+        key: &["name"],
+        references: &[
+            Reference {
+                columns: &["name"],
+                view: "shared_name",
+                to: &["name"],
+            },
+            Reference {
+                columns: &["unit"],
+                view: "count_unit",
+                to: &["unit"],
+            },
+        ],
+    },
+    Exported {
+        view: "shared_name_ingredient",
+        key: &["name", "ingredient"],
+        references: &[
+            Reference {
+                columns: &["name"],
+                view: "shared_name",
+                to: &["name"],
+            },
+            INGREDIENT,
+        ],
+    },
+    Exported {
         view: "ingredient_form",
         key: &["ingredient", "state"],
         references: &[INGREDIENT, FOOD],

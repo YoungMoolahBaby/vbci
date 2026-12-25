@@ -329,3 +329,10 @@ item = "Q131584"
 revision = 2583244837
 sha256 = "397fbd15f0e819bd72d05b4e6cd2f211ece3ad03b1b9133257ed6b5dc389a289"
 bytes = 146744
+
+# Pinned 2026-12-25 for step 27, at its newest revision that day: spearmint.
+[[wikidata]]
+item = "Q160114"
+revision = 2583250920
+sha256 = "4546c212c34da8106ee1868bcaff6634cb53d0920ff430e2fbb5d22790fd6c68"
+bytes = 199228

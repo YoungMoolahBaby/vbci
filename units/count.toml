@@ -187,6 +187,11 @@ names = ["sprout", "sprouts"]
 whole = true
 
 [[unit]]
+key = "ear"
+names = ["ear", "ears"]
+whole = true
+
+[[unit]]
 key = "leek"
 names = ["leek", "leeks"]
 whole = true
@@ -242,6 +247,11 @@ names = ["pat", "pats"]
 key = "block"
 names = ["block", "blocks"]
 
+# A cake of fresh yeast, 17 g.
+[[unit]]
+key = "cake"
+names = ["cake", "cakes"]
+
 # A bar of white chocolate, 85 g.
 [[unit]]
 key = "bar"
@@ -266,6 +276,11 @@ pack = true
 [[unit]]
 key = "package"
 names = ["package", "packages", "pkg", "pkgs"]
+pack = true
+
+[[unit]]
+key = "container"
+names = ["container", "containers"]
 pack = true
 
 [[unit]]

@@ -168,6 +168,14 @@ impl Range {
         }
     }
 
+    /// The range that holds both.
+    fn over(self, o: Range) -> Range {
+        Range {
+            low: self.low.min(o.low),
+            high: self.high.max(o.high),
+        }
+    }
+
     fn plus(self, o: Range) -> Range {
         Range {
             low: self.low + o.low,
@@ -175,6 +183,9 @@ impl Range {
         }
     }
 }
+
+/// A line's grams with how they were reached, or why it has none.
+pub type Weighed = Result<(Range, How), NoGrams>;
 
 /// How a line's grams were reached.
 #[derive(Debug, Clone, PartialEq)]
@@ -218,6 +229,9 @@ pub enum How {
     /// Its amount has no unit, and its name is an alias ending in a count unit's name, or starting
     /// with a size's: the food's USDA portions in that unit, as `Portions` or `PortionsByNote` say.
     Named(String, Box<How>),
+    /// It may be any of several foods, whose grams differ: the range over them, with what each has,
+    /// by its ingredient, in the line's order. One with no USDA portion for the line gives none.
+    AnyOf(Vec<(String, Weighed)>),
 }
 
 /// Why a line has no grams.
@@ -280,12 +294,13 @@ pub struct Line {
     pub note: Option<String>,
     /// Whether the recipe can be made without it, as it says.
     pub optional: bool,
-    /// The food it is; none when its name or note finds none.
-    pub food: Option<Food>,
+    /// The food it is: none when its name or note finds none, and each it may be when its name is of
+    /// several (`names.toml`).
+    pub foods: Vec<Food>,
     /// What its name says where it finds no food, if anything.
     pub told: Option<Told>,
     /// Its grams and how they were reached, or why it has none.
-    pub grams: Result<(Range, How), NoGrams>,
+    pub grams: Weighed,
 }
 
 /// What a line's name says where it finds no food: the names of foods from animals it is made of
@@ -517,7 +532,8 @@ struct Portion {
 
 /// What a line is read against, from the export's tables.
 struct Kitchen {
-    aliases: BTreeMap<String, String>,
+    /// Each alias with its ingredient, and each shared name with every ingredient it may mean.
+    aliases: BTreeMap<String, Vec<String>>,
     /// Each ingredient with each word that, in its name, leaves unclear which food it is.
     unclear: BTreeSet<(String, String)>,
     forms: Vec<Form>,
@@ -538,7 +554,8 @@ struct Kitchen {
     /// The count units that are sizes, and those that are packs whose label gives a weight.
     sizes: BTreeSet<String>,
     packs: BTreeSet<String>,
-    /// Each alias ending in a count unit's name, or starting with a size's, with that unit.
+    /// Each alias or shared name ending in a count unit's name, or starting with a size's, with that
+    /// unit.
     alias_units: BTreeMap<String, String>,
     converter: Converter,
 }
@@ -554,7 +571,24 @@ impl Kitchen {
             let (Some(a), Some(i)) = (text(&r[alias]), text(&r[ingredient])) else {
                 return Err(bad("ingredient_alias", n));
             };
-            aliases.insert(a.to_string(), i.to_string());
+            aliases.insert(a.to_string(), vec![i.to_string()]);
+        }
+        let (t, [name, position, ingredient]) = columns(
+            export,
+            "shared_name_ingredient",
+            ["name", "position", "ingredient"],
+        )?;
+        let mut shared: BTreeMap<&str, BTreeMap<i64, String>> = BTreeMap::new();
+        for (n, r) in t.rows.iter().enumerate() {
+            let (Some(name), Some(at), Some(i)) =
+                (text(&r[name]), integer(&r[position]), text(&r[ingredient]))
+            else {
+                return Err(bad("shared_name_ingredient", n));
+            };
+            shared.entry(name).or_default().insert(at, i.to_string());
+        }
+        for (name, of) in shared {
+            aliases.insert(name.to_string(), of.into_values().collect());
         }
         let (t, [name, vegan, vegetarian]) =
             columns(export, "diet_name", ["name", "vegan", "vegetarian"])?;
@@ -800,6 +834,13 @@ impl Kitchen {
             };
             alias_units.insert(a.to_string(), u.to_string());
         }
+        let (t, [name, unit]) = columns(export, "shared_name_unit", ["name", "unit"])?;
+        for (n, r) in t.rows.iter().enumerate() {
+            let (Some(a), Some(u)) = (text(&r[name]), text(&r[unit])) else {
+                return Err(bad("shared_name_unit", n));
+            };
+            alias_units.insert(a.to_string(), u.to_string());
+        }
         Ok(Kitchen {
             aliases,
             unclear,
@@ -998,11 +1039,41 @@ impl Kitchen {
         (said && (told.not_vegan || told.not_vegetarian)).then_some(told)
     }
 
-    /// The form a line's name and note find, or why there is none. A state its name gives comes
-    /// before its note's. A line in cans that names no state is of the canned form, where the
-    /// ingredient has one.
-    fn food(&self, name: &Name, note: &str, unit: Option<&LineUnit>) -> Result<Food, NoGrams> {
-        let ingredient = &self.aliases[&name.alias];
+    /// The food a line's name and note find, or each it may be where its name is of several
+    /// ingredients, or why there is none: each must be found. Of several, a word for a cut leaves out
+    /// those dry by default, as only a fresh one is cut: "grated ginger" is the root.
+    fn foods(
+        &self,
+        name: &Name,
+        note: &str,
+        unit: Option<&LineUnit>,
+    ) -> Result<Vec<Food>, NoGrams> {
+        let all = &self.aliases[&name.alias];
+        let cut = name.words.iter().any(|w| CUT_WORDS.contains(w));
+        let dry = |i: &String| {
+            let mut forms = self.forms.iter();
+            forms.any(|f| &f.ingredient == i && f.is_default && f.state == "dry")
+        };
+        let fresh: Vec<&String> = all.iter().filter(|i| !(cut && dry(i))).collect();
+        let of = match fresh.is_empty() {
+            true => all.iter().collect(),
+            false => fresh,
+        };
+        of.into_iter()
+            .map(|i| self.food(i, name, note, unit))
+            .collect()
+    }
+
+    /// The form of an ingredient a line's name and note find, or why there is none. A state its name
+    /// gives comes before its note's. A line in cans that names no state is of the canned form,
+    /// where the ingredient has one.
+    fn food(
+        &self,
+        ingredient: &String,
+        name: &Name,
+        note: &str,
+        unit: Option<&LineUnit>,
+    ) -> Result<Food, NoGrams> {
         let named = name.state.map_or_else(|| states_in(note), |s| vec![s]);
         let in_state = |state: &str| {
             self.forms
@@ -1065,14 +1136,7 @@ impl Kitchen {
 
     /// The grams an amount of whole items of `food` gives, or of the unit the line's name has, and
     /// how. A size in the line's name or note is the item's: no other size's portion weighs it.
-    fn bare(
-        &self,
-        food: &Food,
-        amount: Range,
-        note: &str,
-        noted: &Name,
-        name: &Name,
-    ) -> Result<(Range, How), NoGrams> {
+    fn bare(&self, food: &Food, amount: Range, note: &str, noted: &Name, name: &Name) -> Weighed {
         let choosers = choosing(note, noted, name);
         let words: Vec<&str> = choosers.iter().map(|(w, _)| *w).collect();
         let size = name.size.as_deref().or(noted.size.as_deref());
@@ -1120,6 +1184,51 @@ impl Kitchen {
         Ok((amount.times(per), how))
     }
 
+    /// A line's grams, of the food it is, or over those it may be. Where they have the same, by a mass
+    /// say, those; else the range over those USDA has a portion for the line of, which another having
+    /// none does not widen: nobody counts ground ginger in slices. One that has none for another
+    /// reason, as whole cloves have no teaspoon of ground ones, leaves the line none.
+    fn grams_of(
+        &self,
+        foods: &[Food],
+        quantity: Option<&Quantity>,
+        unit: Option<&LineUnit>,
+        note: &str,
+        name: &Name,
+    ) -> Weighed {
+        let each: Vec<Weighed> = foods
+            .iter()
+            .map(|f| self.grams(f, quantity, unit, note, name))
+            .collect();
+        if each.windows(2).all(|w| w[0] == w[1]) {
+            return each
+                .into_iter()
+                .next()
+                .unwrap_or(Err(NoGrams::NoIngredient));
+        }
+        let no_portion = |e: &NoGrams| {
+            matches!(
+                e,
+                NoGrams::NoPortion(_) | NoGrams::NoWhole | NoGrams::NoNamedPortion(_)
+            )
+        };
+        let mut why = each.iter().filter_map(|g| g.as_ref().err());
+        if let Some(e) = why.find(|e| !no_portion(e)) {
+            return Err(e.clone());
+        }
+        let ranges = each.iter().filter_map(|g| g.as_ref().ok().map(|(r, _)| *r));
+        match ranges.reduce(Range::over) {
+            Some(range) => {
+                let names = foods.iter().map(|f| f.ingredient.clone());
+                Ok((range, How::AnyOf(names.zip(each).collect())))
+            }
+            None => each
+                .into_iter()
+                .next()
+                .unwrap_or(Err(NoGrams::NoIngredient)),
+        }
+    }
+
     /// The grams of `food` a line's quantity gives, and how, or why it gives none. `name` is the
     /// line's name, which found the food, and `unit` its unit, where one is read. Words narrow the
     /// food's portions in this order: its unit's, its note's, its name's.
@@ -1130,7 +1239,7 @@ impl Kitchen {
         unit: Option<&LineUnit>,
         note: &str,
         name: &Name,
-    ) -> Result<(Range, How), NoGrams> {
+    ) -> Weighed {
         let q = quantity.ok_or(NoGrams::NoAmount)?;
         let amount = match q.value() {
             Amount::Number(n) => Range::one(n.value()),
@@ -1339,8 +1448,9 @@ impl Kitchen {
 
 /// The weakest of the answers of the lines a recipe is not made without: no if one is, else unknown
 /// if one is, else yes; with the lines that decided it, and the optional ones that would weaken it.
-/// A line with no food is no where its name rules the diet out, else unknown. Where every line is
-/// optional each decides, and a recipe with no line is unknown.
+/// A line that may be one of several foods is what they all are, else unknown; one with no food is no
+/// where its name rules the diet out, else unknown. Where every line is optional each decides, and a
+/// recipe with no line is unknown.
 fn weakest(
     lines: &[Line],
     answer: impl Fn(&Food) -> &str,
@@ -1349,9 +1459,9 @@ fn weakest(
     const WEAKEST: [&str; 3] = ["no", "unknown", "yes"];
     let answers: Vec<usize> = lines
         .iter()
-        .map(|l| match (&l.food, &l.told) {
-            (Some(f), _) => answer(f),
-            (None, Some(t)) if ruled_out(t) => "no",
+        .map(|l| match (&l.foods[..], &l.told) {
+            ([f, others @ ..], _) if others.iter().all(|o| answer(o) == answer(f)) => answer(f),
+            ([], Some(t)) if ruled_out(t) => "no",
             _ => "unknown",
         })
         .map(|a| WEAKEST.iter().position(|w| *w == a).unwrap_or(1))
@@ -1408,20 +1518,20 @@ pub fn analyze(text: &str, export: &Export) -> Result<Report, String> {
         let defined_unit = unit_of(defined.quantity.as_ref());
         let named = kitchen.name(&ing.name).ok_or(NoGrams::NoIngredient);
         let found = named.and_then(|name| {
-            let food = kitchen.food(&name, &note, defined_unit.as_ref())?;
-            Ok((name, food))
+            let foods = kitchen.foods(&name, &note, defined_unit.as_ref())?;
+            Ok((name, foods))
         });
-        let (food, grams) = match found {
-            Ok((name, f)) => {
+        let (foods, grams) = match found {
+            Ok((name, foods)) => {
                 let q = ing.quantity.as_ref();
-                let g = kitchen.grams(&f, q, unit_of(q).as_ref(), &note, &name);
-                (Some(f), g)
+                let g = kitchen.grams_of(&foods, q, unit_of(q).as_ref(), &note, &name);
+                (foods, g)
             }
-            Err(why) => (None, Err(why)),
+            Err(why) => (Vec::new(), Err(why)),
         };
-        let told = match &food {
-            Some(_) => None,
-            None => kitchen.told(&ing.name),
+        let told = match foods.is_empty() {
+            true => kitchen.told(&ing.name),
+            false => None,
         };
         let optional = [ing, defined].iter().any(|i| {
             i.modifiers().contains(Modifiers::OPT)
@@ -1433,7 +1543,7 @@ pub fn analyze(text: &str, export: &Export) -> Result<Report, String> {
             amount: ing.quantity.as_ref().map(|q| q.to_string()),
             note: ing.note.clone(),
             optional,
-            food,
+            foods,
             told,
             grams,
         });
@@ -1443,11 +1553,22 @@ pub fn analyze(text: &str, export: &Export) -> Result<Report, String> {
         let mut amount = Range::one(0.0);
         let mut covered = 0;
         for l in &lines {
-            let (Some(food), Ok((grams, _))) = (&l.food, &l.grams) else {
+            let Ok((grams, how)) = &l.grams else {
                 continue;
             };
-            if let Some(per_100) = kitchen.amounts.get(&food.fdc_id).and_then(|a| a.get(key)) {
-                amount = amount.plus(grams.times(Range::one(per_100 / 100.0)));
+            // What it has of the nutrient, by its food; by each it may be, in its own grams, where it
+            // has any, over all of them.
+            let of = |(n, food): (usize, &Food)| {
+                let own = match how {
+                    How::AnyOf(each) => each[n].1.as_ref().map_or(*grams, |(g, _)| *g),
+                    _ => *grams,
+                };
+                let per_100 = kitchen.amounts.get(&food.fdc_id)?.get(key)?;
+                Some(own.times(Range::one(per_100 / 100.0)))
+            };
+            let each: Option<Vec<Range>> = l.foods.iter().enumerate().map(of).collect();
+            if let Some(has) = each.and_then(|e| e.into_iter().reduce(Range::over)) {
+                amount = amount.plus(has);
                 covered += 1;
             }
         }
@@ -1568,6 +1689,16 @@ impl How {
                 )
             }
             How::Named(u, how) => format!("`{u}`, its name's unit: {}", how.said()),
+            How::AnyOf(each) => {
+                let of = |(i, g): &(String, Weighed)| match g {
+                    Ok((g, how)) => format!("{i} {}, {}", shown_range(*g), how.said()),
+                    Err(why) => format!("{i} none, as {}", why.said()),
+                };
+                format!(
+                    "the range over what it may be: {}",
+                    each.iter().map(of).collect::<Vec<_>>().join("; ")
+                )
+            }
         }
     }
 }
@@ -1645,9 +1776,10 @@ impl Report {
              Vegan is The Vegan Society's definition and vegetarian the Vegetarian Society's\n\
              criteria (`docs/architecture.md`, \"Decided\"). A recipe's answer is the weakest of\n\
              its lines': no if one is, else unknown if one is, else yes. A line with no food is no\n\
-             where its name is of a food from an animal (`diet/names.toml`), else unknown. An\n\
-             optional line decides nothing: where it would make the answer weaker, the answer names\n\
-             it as left out.\n\n\
+             where its name is of a food from an animal (`diet/names.toml`), else unknown. A line\n\
+             whose name is of several foods (`names.toml`) is what all of them are, else unknown.\n\
+             An optional line decides nothing: where it would make the answer weaker, the answer\n\
+             names it as left out.\n\n\
              | diet | answer | decided by |\n|---|---|---|\n",
             self.lines.len()
         ));
@@ -1655,10 +1787,20 @@ impl Report {
             let because = |i: &usize| {
                 let l = &self.lines[*i];
                 let vegan = diet == "vegan";
-                let why = match (&l.food, &l.told) {
-                    (Some(f), _) if vegan => f.vegan_basis.clone(),
-                    (Some(f), _) => f.vegetarian_basis.clone(),
-                    (None, Some(t)) if vegan && t.not_vegan || !vegan && t.not_vegetarian => {
+                let of = |f: &Food| match vegan {
+                    true => (f.vegan.clone(), f.vegan_basis.clone()),
+                    false => (f.vegetarian.clone(), f.vegetarian_basis.clone()),
+                };
+                let why = match (&l.foods[..], &l.told) {
+                    ([f], _) => of(f).1,
+                    ([_, _, ..], _) => {
+                        let may_be = l.foods.iter().map(|f| {
+                            let (answer, basis) = of(f);
+                            format!("{}: {answer}, {basis}", f.ingredient)
+                        });
+                        format!("may be {}", may_be.collect::<Vec<_>>().join("; "))
+                    }
+                    (_, Some(t)) if vegan && t.not_vegan || !vegan && t.not_vegetarian => {
                         format!("name: {}", t.names.join(", "))
                     }
                     _ => "no food".into(),
@@ -1686,15 +1828,13 @@ impl Report {
         out.push_str("\n## Lines\n\n| line | food | grams | how the grams were reached |\n");
         out.push_str("|---|---|---|---|\n");
         for l in &self.lines {
-            let food = match &l.food {
-                Some(f) => format!(
-                    "{}, {}: {} ({})",
-                    f.ingredient,
-                    state(&f.state),
-                    f.description,
-                    f.fdc_id
-                ),
-                None => "none".into(),
+            let shown = |f: &Food| {
+                let (i, state) = (&f.ingredient, state(&f.state));
+                format!("{i}, {state}: {} ({})", f.description, f.fdc_id)
+            };
+            let food = match &l.foods[..] {
+                [] => "none".into(),
+                foods => foods.iter().map(shown).collect::<Vec<_>>().join("; or "),
             };
             let (grams, how) = match &l.grams {
                 Ok((g, how)) => (shown_range(*g), how.said()),
@@ -2111,6 +2251,33 @@ mod tests {
             .map(|(a, u)| vec![s(a), s(u)])
             .collect(),
         );
+        let shared_name_unit = table(
+            "shared_name_unit",
+            &[("name", Text), ("unit", Text)],
+            vec![vec![s("bulb slices"), s("slice")]],
+        );
+        let shared_name_ingredient = table(
+            "shared_name_ingredient",
+            &[("name", Text), ("position", Integer), ("ingredient", Text)],
+            // Listed out of order: a line's foods follow position.
+            [
+                ("bulbs", 2, "onion"),
+                ("bulbs", 1, "garlic"),
+                ("bulb slices", 1, "garlic"),
+                ("bulb slices", 2, "onion"),
+                ("granules", 1, "granulated-garlic"),
+                ("granules", 2, "garlic"),
+                ("dry things", 1, "granulated-garlic"),
+                ("dry things", 2, "red-lentils"),
+                ("hard cheese", 1, "parmesan"),
+                ("hard cheese", 2, "cream"),
+                ("topping", 1, "parmesan"),
+                ("topping", 2, "garlic"),
+            ]
+            .iter()
+            .map(|(n, at, of)| vec![s(n), i(*at), s(of)])
+            .collect(),
+        );
         let ingredient_form = table(
             "ingredient_form",
             &[
@@ -2221,6 +2388,8 @@ mod tests {
                 count_unit_name,
                 ingredient_alias,
                 ingredient_alias_unit,
+                shared_name_unit,
+                shared_name_ingredient,
                 ingredient_form,
                 ingredient_form_if_named,
                 ingredient_form_not_by,
@@ -2233,6 +2402,12 @@ mod tests {
         analyze(src, &kitchen()).unwrap()
     }
 
+    /// The one food a line is, if it has one.
+    fn the_food(foods: Vec<Food>) -> Option<Food> {
+        assert!(foods.len() < 2, "{foods:?}");
+        foods.into_iter().next()
+    }
+
     /// The one line of a one-line recipe.
     fn line(src: &str) -> Line {
         let r = report(src);
@@ -2240,7 +2415,7 @@ mod tests {
         r.lines[0].clone()
     }
 
-    fn grams(src: &str) -> Result<(Range, How), NoGrams> {
+    fn grams(src: &str) -> Weighed {
         line(src).grams
     }
 
@@ -2250,7 +2425,10 @@ mod tests {
 
     #[test]
     fn a_line_s_food_is_its_alias_s_ingredient_in_the_note_s_state() {
-        let food = |src: &str| line(src).food.map(|f| (f.ingredient, f.state, f.fdc_id));
+        let food = |src: &str| {
+            let found = the_food(line(src).foods);
+            found.map(|f| (f.ingredient, f.state, f.fdc_id))
+        };
         let is = |i: &str, st: &str, f: i64| Some((i.to_string(), st.to_string(), f));
         assert_eq!(
             food("@Onion{1%medium}"),
@@ -2277,11 +2455,11 @@ mod tests {
         );
         let none = |src: &str, why: NoGrams| {
             let l = line(src);
-            assert_eq!((l.food, l.grams), (None, Err(why)), "{src}");
+            assert_eq!((the_food(l.foods), l.grams), (None, Err(why)), "{src}");
         };
         let referred = report("@onion{1%medium}(cooked), then @&onion{1%medium}.").lines;
         assert_eq!(
-            referred[1].food.as_ref().map(|f| f.state.as_str()),
+            referred[1].foods.first().map(|f| f.state.as_str()),
             Some("cooked"),
             "a reference reads its definition's note"
         );
@@ -2563,11 +2741,8 @@ mod tests {
     /// state with no form is not another's: fresh lentils are not dry ones.
     #[test]
     fn a_name_s_first_word_may_name_its_state() {
-        let state = |src: &str| {
-            line(src)
-                .food
-                .map(|f| format!("{} {}", f.ingredient, f.state))
-        };
+        let state =
+            |src: &str| the_food(line(src).foods).map(|f| format!("{} {}", f.ingredient, f.state));
         for (src, want) in [
             ("@fresh onion{1%medium}", Some("onion raw")),
             ("@Cooked  Onion{1%medium}", Some("onion cooked")),
@@ -2659,7 +2834,7 @@ mod tests {
         ] {
             let l = line(src);
             assert_eq!(l.grams, Err(NoGrams::NoIngredient), "{src}");
-            assert!(l.food.is_none(), "{src}");
+            assert!(l.foods.is_empty(), "{src}");
         }
     }
 
@@ -2669,7 +2844,7 @@ mod tests {
     fn a_name_whose_word_leaves_its_food_unclear_finds_none() {
         let found = |src: &str| {
             let l = line(src);
-            l.food
+            the_food(l.foods)
                 .map(|f| format!("{} {}", f.ingredient, f.state))
                 .ok_or_else(|| l.grams.unwrap_err())
         };
@@ -2709,7 +2884,10 @@ mod tests {
     #[test]
     fn a_line_in_cans_is_of_the_canned_form() {
         let state = |src: &str| {
-            let states = report(src).lines.into_iter().map(|l| l.food.unwrap().state);
+            let states = report(src)
+                .lines
+                .into_iter()
+                .map(|l| the_food(l.foods).unwrap().state);
             states.collect::<Vec<_>>()
         };
         for (src, expected) in [
@@ -2804,7 +2982,7 @@ mod tests {
     fn a_line_without_grams_says_why() {
         let why = |src: &str, no: NoGrams| {
             let l = line(src);
-            assert!(l.food.is_some(), "{src} has a food");
+            assert!(!l.foods.is_empty(), "{src} has a food");
             assert_eq!(l.grams, Err(no), "{src}");
         };
         why("@garlic{}", NoGrams::NoAmount);
@@ -2822,6 +3000,95 @@ mod tests {
         why("@parmesan{1%cup}", NoGrams::NoPortion("cup".into()));
         let err = analyze("@onion{1}(a) and @&onion{1}(b).", &kitchen()).unwrap_err();
         assert!(err.contains("Note not allowed in reference"), "{err}");
+    }
+
+    /// A line whose name is of several foods is each of them, in the state it gives, less one dry by
+    /// default where a word says it is cut. Its grams are the one they share, or the range over those
+    /// with a portion for it, and none where one of them is known to weigh otherwise.
+    #[test]
+    fn a_shared_name_is_each_food_it_may_mean() {
+        let of = |src: &str| {
+            let foods = line(src).foods.into_iter();
+            foods.map(|f| f.ingredient).collect::<Vec<_>>().join(" ")
+        };
+        for (src, want) in [
+            ("@bulbs{1}", "garlic onion"),
+            ("@chopped bulbs{1}", "garlic onion"),
+            ("@raw bulbs{1}", "garlic onion"),
+            ("@granules{1%g}", "granulated-garlic garlic"),
+            ("@minced granules{1%g}", "garlic"),
+        ] {
+            assert_eq!(of(src), want, "{src}");
+        }
+        assert_eq!(
+            line("@cooked bulbs{1}").grams,
+            Err(NoGrams::NoForm("cooked".into())),
+            "garlic has no cooked form"
+        );
+        assert_eq!(of("@dry things{1%g}"), "granulated-garlic red-lentils");
+        assert_eq!(
+            line("@chopped dry things{1%g}").grams,
+            Err(NoGrams::Unclear("chopped".into())),
+            "none is fresh"
+        );
+        assert_eq!(grams("@bulbs{30%g}"), Ok((Range::one(30.0), How::Mass)));
+        let (range, how) = grams("@bulbs{2%cloves}").unwrap();
+        assert_eq!(range, Range::one(6.0));
+        let clove = How::Portions(texts(&["clove", "cloves"]));
+        let none = NoGrams::NoPortion("cloves".into());
+        assert_eq!(
+            how,
+            How::AnyOf(vec![
+                ("garlic".into(), Ok((Range::one(6.0), clove))),
+                ("onion".into(), Err(none.clone())),
+            ])
+        );
+        // A teaspoon: garlic's portion, 2.8 g, within the onion's cups, sliced to chopped.
+        let (range, _) = grams("@bulbs{1%tsp}").unwrap();
+        assert!((range.low - 2.4).abs() < 0.01 && (range.high - 3.33).abs() < 0.01);
+        let slices = Range {
+            low: 28.0,
+            high: 76.0,
+        };
+        assert_eq!(grams("@bulb slices{2}").unwrap().0, slices, "its unit");
+        for (src, why) in [
+            ("@bulbs{1%can}", NoGrams::NoPortion("can".into())),
+            ("@bulbs", NoGrams::NoAmount),
+            ("@granules{1%tsp}", NoGrams::OtherShape(Some("tsp".into()))),
+        ] {
+            assert_eq!(line(src).grams, Err(why), "{src}");
+        }
+    }
+
+    /// Its answer is the one its foods share, else unknown; and a total counts it over all of them,
+    /// each in its own grams, where each has a value.
+    #[test]
+    fn a_shared_name_answers_where_its_foods_agree() {
+        let answers = |src: &str| {
+            let r = report(src);
+            (r.vegan.answer, r.vegetarian.answer)
+        };
+        assert_eq!(answers("@bulbs{1}"), ("yes", "yes"));
+        assert_eq!(answers("@topping{1%g}"), ("unknown", "unknown"));
+        assert_eq!(answers("@hard cheese{1%g}"), ("no", "unknown"));
+        let energy = |src: &str| {
+            let t = report(src).totals.remove(0);
+            (t.nutrient, shown_range(t.amount), t.lines)
+        };
+        let is = |g: &str, n| ("energy".to_string(), g.to_string(), n);
+        assert_eq!(energy("@bulbs{100%g}"), is("40.0–149.0", 1));
+        assert_eq!(energy("@hard cheese{100%g}"), is("0.0", 0));
+        // 2.8 g of garlic, or 2.4 to 3.3 g of onion.
+        assert_eq!(energy("@bulbs{1%tsp}"), is("1.0–4.2", 1));
+        let text = report("@topping{1%clove}").markdown("a.cook", "");
+        for said in [
+            "topping (may be parmesan: no, category: dairy_and_egg; garlic: yes, category: plant)",
+            "parmesan, as sold: Cheese, parmesan, grated (5); or garlic, raw: Garlic, raw (1)",
+            "the range over what it may be: parmesan none, as the food has no USDA portion to use in",
+            "garlic 3.0, USDA's portions",
+        ] {
+            assert!(text.contains(said), "{said:?} is not in {text}");
+        }
     }
 
     #[test]
@@ -2950,7 +3217,7 @@ mod tests {
     fn a_line_with_no_food_is_told_by_the_animal_in_its_name() {
         let told = |name: &str| {
             let l = line(&format!("@{name}{{}}"));
-            assert_eq!(l.food, None, "{name}");
+            assert!(l.foods.is_empty(), "{name}");
             l.told
                 .map(|t| (t.names.join("+"), t.not_vegan, t.not_vegetarian))
         };
@@ -3029,12 +3296,11 @@ mod tests {
             );
         }
         assert!(n >= 100, "{n} of USDA's names are told no");
-        let (t, [alias]) = columns(&export, "ingredient_alias", ["alias"]).unwrap();
-        for r in &t.rows {
-            let alias = text(&r[alias]).unwrap();
-            let food = kitchen.food(&kitchen.name(alias).unwrap(), "", None);
+        for alias in kitchen.aliases.keys() {
+            let foods = kitchen.foods(&kitchen.name(alias).unwrap(), "", None);
             let told = kitchen.told(alias).is_some_and(|t| t.not_vegan);
-            assert!(!(told && food.unwrap().vegan == "yes"), "{alias}");
+            let yes = foods.unwrap().iter().any(|f| f.vegan == "yes");
+            assert!(!(told && yes), "{alias}");
         }
         for name in kitchen.animals.keys() {
             assert!(kitchen.told(name).is_some(), "{name}");
@@ -3263,7 +3529,11 @@ mod tests {
             ("@carrots{1%15-oz can}", 170396, "266.0"),
         ] {
             let l = &analyze(src, &export).unwrap().lines[0];
-            assert_eq!(l.food.as_ref().map(|f| f.fdc_id), Some(food), "{src}");
+            assert_eq!(
+                the_food(l.foods.clone()).map(|f| f.fdc_id),
+                Some(food),
+                "{src}"
+            );
             let (g, _) = l.grams.as_ref().unwrap_or_else(|e| panic!("{src}: {e:?}"));
             assert_eq!(shown_range(*g), grams, "{src}");
         }
@@ -3365,7 +3635,7 @@ mod tests {
             .lines
             .iter()
             .map(|l| {
-                let i = l.food.as_ref().map_or("no food", |f| f.ingredient.as_str());
+                let i = l.foods.first().map_or("no food", |f| f.ingredient.as_str());
                 match &l.grams {
                     Ok((g, _)) => format!("{i} {}", shown_range(*g)),
                     Err(NoGrams::NoWhole) => format!("{i} none"),
@@ -3400,6 +3670,7 @@ mod tests {
                 "brown-sugar none",
                 "brussels-sprouts 19.0",
                 "butter none",
+                "butterhead-lettuce 163.0",
                 "buttermilk none",
                 "butternut-squash none",
                 "cabbage 714.0–1248.0",
@@ -3427,6 +3698,7 @@ mod tests {
                 "coconut-milk none",
                 "coconut-oil none",
                 "coriander-seed none",
+                "corn-oil none",
                 "cornstarch none",
                 "cream-cheese none",
                 "cream-of-tartar none",
@@ -3434,6 +3706,7 @@ mod tests {
                 "cucumber 301.0",
                 "cumin none",
                 "curry-powder none",
+                "deglet-noor-dates 7.1",
                 "dill none",
                 "egg-white 33.0",
                 "egg-yolk 17.0",
@@ -3444,20 +3717,24 @@ mod tests {
                 "fennel-seed none",
                 "feta none",
                 "flour none",
+                "fresh-yeast none",
                 "garlic none",
                 "garlic-powder none",
                 "ginger none",
                 "gold-potato none",
                 "granulated-garlic none",
                 "grape-tomatoes 9.9",
+                "grapeseed-oil none",
                 "green-beans none",
                 "green-bell-pepper 74.0–164.0",
+                "green-leaf-lettuce 360.0",
                 "green-onion 5.0–25.0",
                 "ground-cloves NoNamedPortion(\"clove\")",
                 "ground-ginger none",
                 "heavy-cream none",
                 "honey none",
                 "hot-sauce none",
+                "iceberg-lettuce 324.0–755.0",
                 "instant-yeast none",
                 "jalapeno 14.0",
                 "kale none",
@@ -3472,6 +3749,8 @@ mod tests {
                 "light-corn-syrup none",
                 "lime 67.0",
                 "lime-juice 44.0",
+                "lowfat-greek-yogurt none",
+                "lowfat-yogurt none",
                 "maple-syrup none",
                 "marjoram none",
                 "mayonnaise none",
@@ -3480,11 +3759,14 @@ mod tests {
                 "molasses none",
                 "mushrooms 10.0–23.0",
                 "mustard-powder none",
+                "nonfat-greek-yogurt none",
+                "nonfat-yogurt none",
                 "nutmeg none",
                 "olive-oil none",
                 "onion 70.0–150.0",
                 "onion-powder none",
                 "orange 96.0–184.0",
+                "orange-bell-pepper none",
                 "orange-juice 86.0",
                 "orange-zest none",
                 "oregano none",
@@ -3492,10 +3774,12 @@ mod tests {
                 "parmesan none",
                 "parsley none",
                 "peanut-butter none",
+                "peanut-oil none",
                 "peanuts none",
                 "peas none",
                 "pecans none",
                 "peppercorns none",
+                "peppermint none",
                 "pine-nuts 0.2",
                 "pineapple 905.0",
                 "pistachios 0.7",
@@ -3511,12 +3795,14 @@ mod tests {
                 "raspberries 1.9",
                 "red-bell-pepper 74.0–164.0",
                 "red-cabbage 567.0–1134.0",
+                "red-leaf-lettuce 309.0",
                 "red-lentils none",
                 "red-onion 197.0",
                 "red-pepper-flakes none",
                 "red-wine none",
                 "red-wine-vinegar none",
                 "rolled-oats none",
+                "romaine-lettuce 626.0",
                 "rosemary none",
                 "russet-potato 170.0–369.0",
                 "saffron none",
@@ -3531,6 +3817,7 @@ mod tests {
                 "sour-cream none",
                 "soy-sauce none",
                 "soybeans none",
+                "spearmint none",
                 "spinach none",
                 "strawberries 7.0–27.0",
                 "sugar none",
@@ -3551,13 +3838,18 @@ mod tests {
                 "walnuts none",
                 "water none",
                 "white-chocolate none",
+                "white-corn 73.0–143.0",
                 "white-onion none",
                 "white-pepper none",
                 "white-vinegar none",
                 "white-wine none",
+                "whole-cloves NoNamedPortion(\"clove\")",
+                "whole-milk-greek-yogurt none",
+                "whole-milk-yogurt none",
                 "whole-wheat-flour none",
                 "worcestershire-sauce none",
                 "yellow-bell-pepper 186.0",
+                "yellow-corn 73.0–143.0",
                 "yellow-mustard none",
                 "yellow-onion 143.0",
                 "zucchini 118.0–323.0",

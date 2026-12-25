@@ -1,0 +1,13 @@
+name = "Peppermint"
+aliases = ["peppermint", "peppermint leaves"]
+
+[organism]
+none = "Its Wikidata item gives no NCBI Taxonomy id, and no Foundation food is of it."
+
+[origin]
+none = "Picked from peppermint, whose organism no source here gives."
+
+[[form]]
+state = "raw"
+fdc_id = 173474
+description = "Peppermint, fresh"

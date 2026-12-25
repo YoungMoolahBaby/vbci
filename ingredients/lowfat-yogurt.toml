@@ -1,0 +1,16 @@
+name = "Lowfat plain yogurt"
+aliases = ["lowfat plain yogurt", "low-fat plain yogurt", "plain lowfat yogurt"]
+
+# The cow whose milk it is made from; the Foundation food is the whole milk kind.
+[organism]
+taxon = "NCBITaxon_9913"
+fdc_id = 2259793
+description = "Yogurt, plain, whole milk"
+
+[origin]
+made_from = ["milk"]
+
+[[form]]
+state = "as_sold"
+fdc_id = 170886
+description = "Yogurt, plain, low fat"

@@ -1,5 +1,5 @@
 name = "Medjool dates"
-aliases = ["medjool dates", "medjool date"]
+aliases = ["medjool dates", "medjool date", "pitted medjool dates"]
 
 [organism]
 taxon = "NCBITaxon_42345"

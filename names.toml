@@ -1,0 +1,81 @@
+# Names recipes use for any of several ingredients. A line so named is read as each of them, and
+# nothing picks one: its diet answer is the one they share, else unknown; its grams are the range over
+# them; and a word for a cut leaves out those dry by default ("grated ginger" is the root).
+#
+# An entry lists each food USDA has that recipes commonly mean by its names, so a name one of whose
+# common meanings USDA has no food for is not here: "mustard" may be Dijon mustard, and "sage" the
+# fresh leaf. A name is lowercase with single spaces, is in one entry, and is no ingredient's alias,
+# as an alias names one ingredient alone. Read by crates/records (src/names.rs).
+
+[[shared]]
+names = ["oil", "cooking oil"]
+ingredients = [
+    "vegetable-oil", "canola-oil", "corn-oil", "peanut-oil", "grapeseed-oil", "avocado-oil",
+    "olive-oil", "coconut-oil",
+]
+
+# The oils with little taste of their own.
+[[shared]]
+names = ["neutral oil", "neutral cooking oil"]
+ingredients = [
+    "vegetable-oil", "canola-oil", "corn-oil", "peanut-oil", "grapeseed-oil", "avocado-oil",
+]
+
+[[shared]]
+names = ["ginger"]
+ingredients = ["ginger", "ground-ginger"]
+
+# The leaf in Britain, the seed in America, and either in both.
+[[shared]]
+names = ["coriander"]
+ingredients = ["cilantro", "coriander-seed"]
+
+# The spice, ground or whole, or garlic's.
+[[shared]]
+names = ["cloves", "clove"]
+ingredients = ["ground-cloves", "whole-cloves", "garlic"]
+
+[[shared]]
+names = ["bell pepper", "bell peppers", "sweet bell peppers"]
+ingredients = [
+    "red-bell-pepper", "green-bell-pepper", "yellow-bell-pepper", "orange-bell-pepper",
+]
+
+[[shared]]
+names = ["yeast"]
+ingredients = ["active-dry-yeast", "instant-yeast", "fresh-yeast"]
+
+[[shared]]
+names = ["dry yeast", "dried yeast"]
+ingredients = ["active-dry-yeast", "instant-yeast"]
+
+[[shared]]
+names = ["vinegar"]
+ingredients = ["white-vinegar", "apple-cider-vinegar", "red-wine-vinegar"]
+
+[[shared]]
+names = ["corn", "corn kernels", "sweet corn", "sweet corn kernels", "sweetcorn"]
+ingredients = ["yellow-corn", "white-corn"]
+
+[[shared]]
+names = ["lettuce", "lettuce leaves"]
+ingredients = [
+    "iceberg-lettuce", "romaine-lettuce", "green-leaf-lettuce", "red-leaf-lettuce",
+    "butterhead-lettuce",
+]
+
+[[shared]]
+names = ["mint", "mint leaves"]
+ingredients = ["spearmint", "peppermint"]
+
+[[shared]]
+names = ["dates", "pitted dates"]
+ingredients = ["medjool-dates", "deglet-noor-dates"]
+
+[[shared]]
+names = ["greek yogurt", "greek yoghurt", "plain greek yogurt"]
+ingredients = ["nonfat-greek-yogurt", "lowfat-greek-yogurt", "whole-milk-greek-yogurt"]
+
+[[shared]]
+names = ["plain yogurt", "plain yoghurt", "natural yogurt", "natural yoghurt"]
+ingredients = ["nonfat-yogurt", "lowfat-yogurt", "whole-milk-yogurt"]

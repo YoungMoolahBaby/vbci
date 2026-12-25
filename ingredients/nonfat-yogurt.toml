@@ -1,0 +1,16 @@
+name = "Nonfat plain yogurt"
+aliases = ["nonfat plain yogurt", "plain nonfat yogurt", "fat-free plain yogurt"]
+
+# The cow whose milk it is made from.
+[organism]
+taxon = "NCBITaxon_9913"
+fdc_id = 2647437
+description = "Yogurt, plain, nonfat"
+
+[origin]
+made_from = ["milk"]
+
+[[form]]
+state = "as_sold"
+fdc_id = 170887
+description = "Yogurt, plain, skim milk"

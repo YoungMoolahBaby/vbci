@@ -1,0 +1,16 @@
+name = "Grapeseed oil"
+aliases = ["grapeseed oil", "grape seed oil"]
+
+# The grapevine's species; Foundation foods have no grapeseed oil.
+[organism]
+taxon = "NCBITaxon_29760"
+fdc_id = 2346412
+description = "Grapes, red, seedless, raw"
+
+[origin]
+none = "Pressed from grapes' seeds, which no ingredient is."
+
+[[form]]
+state = "as_sold"
+fdc_id = 171028
+description = "Oil, grapeseed"

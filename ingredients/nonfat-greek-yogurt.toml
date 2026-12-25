@@ -1,0 +1,16 @@
+name = "Nonfat Greek yogurt"
+aliases = ["nonfat greek yogurt", "plain nonfat greek yogurt", "nonfat plain greek yogurt"]
+
+# The cow whose milk it is made from.
+[organism]
+taxon = "NCBITaxon_9913"
+fdc_id = 330137
+description = "Yogurt, Greek, plain, nonfat"
+
+[origin]
+made_from = ["milk"]
+
+[[form]]
+state = "as_sold"
+fdc_id = 170894
+description = "Yogurt, Greek, plain, nonfat (Includes foods for USDA's Food Distribution Program)"

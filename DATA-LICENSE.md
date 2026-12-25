@@ -11,6 +11,7 @@ The records, in these paths.
 
 - `sources.toml`
 - `nutrients.toml`
+- `names.toml`
 - `ingredients/`
 - `crops/`
 - `diet/`

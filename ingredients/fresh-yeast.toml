@@ -1,0 +1,14 @@
+name = "Fresh yeast"
+aliases = ["fresh yeast", "compressed yeast", "cake yeast"]
+
+[organism]
+taxon = "NCBITaxon_4932"
+wikidata = "Q719725"
+
+[origin]
+none = "Grown from a strain of baker's yeast, which no ingredient is."
+
+[[form]]
+state = "as_sold"
+fdc_id = 175042
+description = "Leavening agents, yeast, baker's, compressed"

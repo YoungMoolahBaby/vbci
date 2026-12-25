@@ -1,0 +1,19 @@
+name = "Spearmint"
+aliases = ["spearmint", "spearmint leaves"]
+
+[organism]
+taxon = "NCBITaxon_29719"
+wikidata = "Q160114"
+
+[origin]
+harvested = true
+
+[[form]]
+state = "raw"
+fdc_id = 173475
+description = "Spearmint, fresh"
+
+[[form]]
+state = "dry"
+fdc_id = 172239
+description = "Spearmint, dried"

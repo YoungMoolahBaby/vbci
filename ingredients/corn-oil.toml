@@ -1,0 +1,15 @@
+name = "Corn oil"
+aliases = ["corn oil"]
+
+[organism]
+taxon = "NCBITaxon_4577"
+fdc_id = 748323
+description = "Oil, corn"
+
+[origin]
+none = "Pressed from corn's germ; no ingredient is field corn."
+
+[[form]]
+state = "as_sold"
+fdc_id = 171029
+description = "Oil, corn, industrial and retail, all purpose salad or cooking"

@@ -231,7 +231,7 @@ mod tests {
         );
         assert_eq!(
             marked(CountUnit::is_pack),
-            ["packet", "carton", "can", "package", "jar"]
+            ["packet", "carton", "can", "package", "container", "jar"]
         );
     }
 
@@ -278,6 +278,7 @@ mod tests {
                 "sweetpotato",
                 "eggplant",
                 "sprout",
+                "ear",
                 "leek",
                 "tomato",
                 "nut",

@@ -85,6 +85,11 @@ fn search_finds_aliases_and_foods_simplest_first() {
     let (_, out, _) = balaena(&["search", "-n", "2", "onion"]);
     assert_eq!(rows(&out, "USDA foods").len(), 2, "{out}");
     assert!(out.contains(", the 2 simplest shown\n"), "{out}");
+    let (_, out, _) = balaena(&["search", "ginger"]);
+    assert!(
+        rows(&out, "Ingredients")[1].ends_with(", powdered ginger, ginger (or another) |"),
+        "a name of several ingredients is each one's: {out}"
+    );
     let (_, out, _) = balaena(&["search", "tempeh"]);
     assert!(out.contains("## Ingredients: 0\n\nNone.\n"), "{out}");
 }

@@ -4,6 +4,7 @@
 pub mod crops;
 pub mod diet;
 pub mod ingredients;
+pub mod names;
 pub mod nutrients;
 pub mod sources;
 pub mod units;
@@ -11,6 +12,7 @@ pub mod units;
 pub use crops::{Crop, Crops};
 pub use diet::{Answer, Class, Diet, DietCategory, Exception, Organism, Rule, Taxon};
 pub use ingredients::{Form, Ingredient, IngredientOrganism, IngredientOrigin, Ingredients, State};
+pub use names::{SharedName, SharedNames};
 pub use nutrients::{Nutrient, Nutrients};
 pub use sources::{Dataset, Publisher, Sources, WikidataItem};
 pub use units::{CountUnit, CountUnits};
@@ -25,6 +27,13 @@ fn is_id(s: &str) -> bool {
                     .chars()
                     .all(|c| c.is_ascii_lowercase() || c.is_ascii_digit())
         })
+}
+
+/// Whether `s` is written as a name a recipe's line is looked up by: lowercase, with single spaces.
+fn is_name(s: &str) -> bool {
+    !s.is_empty()
+        && s == s.to_lowercase()
+        && s == s.split_whitespace().collect::<Vec<_>>().join(" ")
 }
 
 /// Every file in the folder `dir` under `root`, as (file name, text), sorted by name.
