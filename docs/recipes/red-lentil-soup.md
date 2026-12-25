@@ -24,7 +24,8 @@ ingredient is where its words leave open which it is, else unknown. A line
 whose name is of several foods (`names.toml`) is what all of them are, else unknown.
 An optional line decides nothing: where it would make the answer weaker, the answer
 names it as left out. Where an answer is unknown, the list after the table says what to
-check to settle it.
+check to settle it. What a few makes of a food hold, to look for on its label, comes
+last, and changes no answer.
 
 | diet | answer | decided by |
 |---|---|---|

@@ -823,6 +823,15 @@ fn load_diet(conn: &Connection, diet: &Diet) -> Result<(), String> {
             .map_err(|e| format!("{checks} {}: {e}", f.fdc_id))?;
         }
     }
+    for n in &diet.notes {
+        for f in &n.foods {
+            conn.execute(
+                "INSERT INTO silver.diet_note VALUES (?, ?, ?, ?)",
+                params![f.fdc_id, f.description, n.says, checks],
+            )
+            .map_err(|e| format!("{checks} {}: {e}", f.fdc_id))?;
+        }
+    }
     refuse_any(
         conn,
         &format!(
@@ -873,7 +882,11 @@ fn load_diet(conn: &Connection, diet: &Diet) -> Result<(), String> {
              FROM ({matches}) GROUP BY fdc_id HAVING count(*) > 1 ORDER BY 1"
         ),
     )?;
-    for (record, table) in [(exceptions, "diet_exception"), (checks, "diet_check")] {
+    for (record, table) in [
+        (&exceptions, "diet_exception"),
+        (&checks, "diet_check"),
+        (&checks, "diet_note"),
+    ] {
         refuse_any(
             conn,
             &format!(
@@ -1305,6 +1318,21 @@ pub fn diet_report(conn: &Connection, sources: &Sources) -> Result<String, Strin
     for line in rows(conn, checks, |r| {
         let cell = |n: usize| r.get::<_, String>(n);
         Ok(format!("| {} | {} | {} |\n", cell(0)?, cell(1)?, cell(2)?))
+    })? {
+        out.push_str(&line);
+    }
+    out.push_str(
+        "\n## What to look for on a label\n\n\
+         Each of these foods is a yes for both diets, and a few makes of it hold what is said here\n\
+         (`diet/checks.toml`). A recipe's report says it of each line that is one; no answer turns\n\
+         on it.\n\n\
+         | foods | on the label |\n|---|---|\n",
+    );
+    let notes = "SELECT string_agg(description, '; ' ORDER BY description), says
+                 FROM silver.diet_note GROUP BY says ORDER BY 1";
+    for line in rows(conn, notes, |r| {
+        let cell = |n: usize| r.get::<_, String>(n);
+        Ok(format!("| {} | {} |\n", cell(0)?, cell(1)?))
     })? {
         out.push_str(&line);
     }
@@ -2859,8 +2887,15 @@ codes = ["269", "269.3"]
                 "diet/checks.toml: food 6 is Oil, olive in USDA's data, not Oil",
             ),
             ("fdc_id = 6", "fdc_id = 3", "diet/checks.toml 3:"),
+            (
+                "\"Potatoes, mashed, with milk\"",
+                "\"Potatoes\"",
+                "diet/checks.toml: food 8 is Potatoes, mashed, with milk in USDA's data, not Potatoes",
+            ),
+            ("fdc_id = 8", "fdc_id = 3", "diet/checks.toml 3:"),
         ] {
-            let checks = checks.replace(old, new);
+            let note = "\n[[note]]\nsays = \"some hold sugar\"\nfoods = [{ fdc_id = 8, description = \"Potatoes, mashed, with milk\" }]\n";
+            let checks = format!("{checks}{note}").replace(old, new);
             let texts = [categories, taxa, rules, exceptions, names, checks.as_str()];
             let err = synthetic_with(SYNTHETIC_NUTRIENTS, texts).unwrap_err();
             assert!(err.contains(why), "{err:?} does not say {why:?}");
@@ -4014,6 +4049,7 @@ codes = ["269", "269.3"]
             "diet_name",
             "diet_name_beside",
             "diet_check",
+            "diet_note",
             "food_without_usda",
             "diet_label",
             "ingredient",
@@ -5722,6 +5758,22 @@ codes = ["269", "269.3"]
         );
         assert!(unknown.len() >= 100, "{}", unknown.len());
         assert_eq!(checked, unknown);
+    }
+
+    /// A note is said of a line beside a yes, so each is of a food some ingredient links and whose
+    /// answers are yes: of another it would never be said, or would read as if it decided something.
+    #[test]
+    fn each_note_is_of_a_linked_food_answered_yes() {
+        let w = warehouse();
+        let noted = count(&w, "SELECT count(*) FROM gold.diet_note");
+        assert!(noted >= 4, "{noted}");
+        let fit = count(
+            &w,
+            "SELECT count(*) FROM gold.diet_note JOIN gold.food_diet USING (fdc_id)
+             WHERE vegan = 'yes' AND vegetarian = 'yes'
+               AND fdc_id IN (SELECT fdc_id FROM gold.ingredient_form)",
+        );
+        assert_eq!(fit, noted);
     }
 
     #[test]

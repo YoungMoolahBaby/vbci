@@ -229,6 +229,14 @@ CREATE TABLE silver.diet_check (
 );
 COMMENT ON TABLE silver.diet_check IS 'What to check in each food left unknown for a diet, from diet/checks.toml: where it holds of the food, the food is fit for the diet.';
 
+CREATE TABLE silver.diet_note (
+    fdc_id      INTEGER PRIMARY KEY REFERENCES silver.usda_food (fdc_id),
+    description TEXT NOT NULL,
+    says        TEXT NOT NULL CHECK (says <> ''),
+    record      TEXT NOT NULL
+);
+COMMENT ON TABLE silver.diet_note IS 'What a few makes of a food answered yes hold, to look for on the label, from diet/checks.toml. It changes no answer.';
+
 CREATE TABLE silver.food_without_usda (
     name       TEXT PRIMARY KEY CHECK (name <> '' AND name = lower(name)),
     food       TEXT NOT NULL,
@@ -529,6 +537,10 @@ COMMENT ON COLUMN gold.food_diet.vegetarian IS 'By the Vegetarian Society''s cri
 CREATE VIEW gold.diet_check AS
 SELECT fdc_id, vegan_if, vegetarian_if FROM silver.diet_check;
 COMMENT ON VIEW gold.diet_check IS 'What to check in a food left unknown for a diet: where it holds of the food, such as sugar not filtered through bone char, the food is fit for the diet. The answer itself stays unknown.';
+
+CREATE VIEW gold.diet_note AS
+SELECT fdc_id, says FROM silver.diet_note;
+COMMENT ON VIEW gold.diet_note IS 'What a few makes of a food hold, to look for on the label, such as sugar in canned beans. The food is answered yes for both diets, and the answer stands.';
 
 CREATE VIEW gold.diet_name AS
 SELECT name, vegan, vegetarian, vegetarian_if FROM silver.diet_name;

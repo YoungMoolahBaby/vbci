@@ -736,7 +736,7 @@
       },
       {
         "path": "diet/checks.toml",
-        "sha256": "75b55b04effe05b6cdeb0c435c7164b5e5f681563da7b490486d0844ebe8d2ef"
+        "sha256": "3bbff24416430d03a4abe056a401660be801b3a9f1e1a5b4dac4bba6ce5b84ad"
       },
       {
         "path": "diet/exceptions.toml",
@@ -11045,6 +11045,46 @@
         [175041,"its label or maker says it is vegan","its label or maker says it is vegetarian or vegan"],
         [2257044,"its label or maker says it is vegan, as some hold vitamin D from wool, or sugar, which may be filtered through bone char","its label or maker says it is vegetarian or vegan, as some hold sugar, which may be filtered through bone char"],
         [2257046,"its label or maker says it is vegan, as some hold vitamin D from wool","its label or maker says it is vegetarian or vegan"]
+      ]
+    },
+    {
+      "name": "diet_note",
+      "type": "table",
+      "description": "What a few makes of a food hold, to look for on the label, such as sugar in canned beans. The food is answered yes for both diets, and the answer stands.",
+      "schema": {
+        "fields": [
+          {
+            "name": "fdc_id",
+            "type": "integer"
+          },
+          {
+            "name": "says",
+            "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "fdc_id"
+        ],
+        "foreignKeys": [
+          {
+            "fields": [
+              "fdc_id"
+            ],
+            "reference": {
+              "resource": "food_diet",
+              "fields": [
+                "fdc_id"
+              ]
+            }
+          }
+        ]
+      },
+      "data": [
+        ["fdc_id","says"],
+        [173800,"a few makes hold sugar, which may be filtered through bone char, so check the label"],
+        [174286,"a few makes hold sugar, which may be filtered through bone char, so check the label"],
+        [175192,"a few makes hold sugar, which may be filtered through bone char, so check the label"],
+        [175238,"a few makes hold sugar, which may be filtered through bone char, so check the label"]
       ]
     },
     {

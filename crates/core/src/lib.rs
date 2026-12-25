@@ -639,6 +639,7 @@ mod tests {
             [
                 "food_diet",
                 "diet_check",
+                "diet_note",
                 "diet_name",
                 "diet_name_beside",
                 "food_without_usda",

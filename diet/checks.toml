@@ -8,6 +8,9 @@
 # turns on. A food has one for each diet it is unknown for, and none for another; every food an
 # ingredient links has its own, or a test fails. `description` is USDA's name for the food, word for
 # word, or the warehouse refuses to load. Read by crates/records (src/diet.rs).
+#
+# A `[[note]]`, at the end, is of foods answered yes for both diets, of which a few makes hold something
+# to look for on the label. A report says it of each line that is one of them; it changes no answer.
 
 [[check]]
 vegan_if = "not filtered through bone char, as beet sugar and USDA organic sugar are not"
@@ -290,4 +293,15 @@ vegan_if = "its label or maker says it is vegan, as some hold milk, or sugar, wh
 vegetarian_if = "its label or maker says it is vegetarian or vegan, as some hold sugar, which may be filtered through bone char"
 foods = [
     { fdc_id = 174289, description = "Hummus, commercial" },
+]
+
+# By the labels USDA publishes, searched on 2026-12-25: of black beans 1 lists sugar, of chickpeas 2, of
+# pinto beans 3 and of great northern beans 4, each of 128 labels or more. None of cannellini beans does.
+[[note]]
+says = "a few makes hold sugar, which may be filtered through bone char, so check the label"
+foods = [
+    { fdc_id = 173800, description = "Chickpeas (garbanzo beans, bengal gram), mature seeds, canned, drained solids" },
+    { fdc_id = 174286, description = "Beans, pinto, canned, drained solids" },
+    { fdc_id = 175192, description = "Beans, great northern, mature seeds, canned" },
+    { fdc_id = 175238, description = "Beans, black, mature seeds, canned, low sodium" },
 ]

@@ -500,6 +500,8 @@ pub struct Food {
     /// What to check where an answer is unknown (`diet/checks.toml`): if it holds, the food is fit.
     pub vegan_if: Option<String>,
     pub vegetarian_if: Option<String>,
+    /// What a few makes of it hold, to look for on the label (`diet/checks.toml`): its answers stand.
+    pub on_label: Option<String>,
 }
 
 /// One ingredient line of a recipe.
@@ -534,6 +536,8 @@ pub struct Known {
     /// What to check where an answer is unknown: if it holds, the food is fit.
     pub vegan_if: Option<String>,
     pub vegetarian_if: Option<String>,
+    /// What a few makes of it, in some form the line may be of, hold: its answers stand.
+    pub on_label: Option<String>,
     pub why: String,
 }
 
@@ -548,12 +552,27 @@ pub struct Told {
     pub vegetarian_if: Vec<String>,
 }
 
-/// Something to check, and the lines it is to be checked of, as a report names them.
+/// Something to check, or to look for on a label, and the lines it is of, as a report names them.
 #[derive(Debug, Clone, PartialEq)]
 pub struct Check {
     pub of: Vec<String>,
-    /// What must hold, read after the names: "not filtered through bone char".
+    /// What must hold, or what a few makes hold, read after the names: "not filtered through bone
+    /// char".
     pub holds: String,
+}
+
+impl Check {
+    /// Puts `of` under what `holds` of it, each once.
+    fn add(checks: &mut Vec<Check>, of: String, holds: String) {
+        match checks.iter_mut().find(|c| c.holds == holds) {
+            Some(c) if c.of.contains(&of) => {}
+            Some(c) => c.of.push(of),
+            None => checks.push(Check {
+                of: vec![of],
+                holds,
+            }),
+        }
+    }
 }
 
 /// The two diets a recipe is answered for.
@@ -613,6 +632,8 @@ pub struct Report {
     pub lines: Vec<Line>,
     pub vegan: Answer,
     pub vegetarian: Answer,
+    /// What a few makes of the lines' foods hold, to look for on a label: no answer turns on it.
+    pub on_labels: Vec<Check>,
     /// One per nutrient, in the export's order.
     pub totals: Vec<Total>,
 }
@@ -860,7 +881,24 @@ impl Known {
             vegetarian: food.vegetarian.clone(),
             vegan_if: food.vegan_if.clone(),
             vegetarian_if: food.vegetarian_if.clone(),
+            on_label: food.on_label.clone(),
             why: String::new(),
+        }
+    }
+
+    /// Puts this among `known`, unless it is there: one alike but for having nothing on a label is
+    /// the same, with what the other has.
+    fn add_to(self, known: &mut Vec<Known>) {
+        let bare = |k: &Known| Known {
+            on_label: None,
+            ..k.clone()
+        };
+        let fits = |k: &Known| {
+            k.on_label.is_none() || self.on_label.is_none() || k.on_label == self.on_label
+        };
+        match known.iter_mut().find(|k| fits(k) && bare(k) == bare(&self)) {
+            Some(k) => k.on_label = k.on_label.take().or(self.on_label),
+            None => known.push(self),
         }
     }
 }
@@ -930,6 +968,7 @@ impl Kitchen {
                 vegetarian: vegetarian?,
                 vegan_if,
                 vegetarian_if,
+                on_label: None,
                 why: why?,
             })
         };
@@ -1073,6 +1112,7 @@ impl Kitchen {
                     vegetarian_basis: gb,
                     vegan_if: None,
                     vegetarian_if: None,
+                    on_label: None,
                 },
             );
         }
@@ -1086,6 +1126,14 @@ impl Kitchen {
             let food = food.ok_or_else(|| bad("diet_check", n))?;
             food.vegan_if = text(&r[vegan_if]).map(str::to_string);
             food.vegetarian_if = text(&r[vegetarian_if]).map(str::to_string);
+        }
+        let (t, [fdc_id, says]) = columns(export, "diet_note", ["fdc_id", "says"])?;
+        for (n, r) in t.rows.iter().enumerate() {
+            let food = integer(&r[fdc_id]).and_then(|f| foods.get_mut(&f));
+            let (Some(food), Some(says)) = (food, text(&r[says])) else {
+                return Err(bad("diet_note", n));
+            };
+            food.on_label = Some(says.to_string());
         }
         let (t, [fdc_id, nutrient, amount]) =
             columns(export, "food_nutrient", ["fdc_id", "nutrient", "amount"])?;
@@ -1607,9 +1655,7 @@ impl Kitchen {
                 },
             };
             for one in of {
-                if !known.contains(&one) {
-                    known.push(one);
-                }
+                one.add_to(&mut known);
             }
         }
         known.retain(|_| unlisted);
@@ -1648,9 +1694,7 @@ impl Kitchen {
                     name: i.clone(),
                     ..Known::of(self.foods.get(&form.fdc_id)?)
                 };
-                if !any.contains(&known) {
-                    any.push(known);
-                }
+                known.add_to(&mut any);
             }
         }
         Some(any)
@@ -2177,14 +2221,7 @@ fn weakest(lines: &[Line], diet: Diet) -> Answer {
                 Some(food) => format!("{name}, if {food}"),
                 None => name.clone(),
             };
-            match checks.iter_mut().find(|c| c.holds == holds) {
-                Some(c) if c.of.contains(&of) => {}
-                Some(c) => c.of.push(of),
-                None => checks.push(Check {
-                    of: vec![of],
-                    holds,
-                }),
-            }
+            Check::add(&mut checks, of, holds);
         }
     }
     Answer {
@@ -2197,6 +2234,34 @@ fn weakest(lines: &[Line], diet: Diet) -> Answer {
         checks,
         unanswered,
     }
+}
+
+/// What a few makes of the lines' foods hold, each once with every line it is of: with the food,
+/// where the line may be another too, and only if it is used, where the line is optional.
+fn on_labels(lines: &[Line]) -> Vec<Check> {
+    let mut found = Vec::new();
+    for l in lines {
+        let mut each: Vec<(&str, &Option<String>)> = Vec::new();
+        each.extend(l.foods.iter().map(|f| (f.ingredient.as_str(), &f.on_label)));
+        if each.is_empty() {
+            each.extend(l.known.iter().map(|k| (k.name.as_str(), &k.on_label)));
+        }
+        let one = each.iter().all(|(_, says)| *says == each[0].1);
+        for (food, says) in &each {
+            let Some(says) = says else {
+                continue;
+            };
+            let mut of = l.name.clone();
+            if !one {
+                of.push_str(&format!(", if {}", food.replace('-', " ")));
+            }
+            if l.optional {
+                of.push_str(", if used");
+            }
+            Check::add(&mut found, of, says.clone());
+        }
+    }
+    found
 }
 
 /// Whether a line's text says it is optional: "Parmesan (optional)", and not "not optional".
@@ -2318,6 +2383,7 @@ pub fn analyze(text: &str, export: &Export) -> Result<Report, String> {
         },
         vegan: weakest(&lines, Diet::Vegan),
         vegetarian: weakest(&lines, Diet::Vegetarian),
+        on_labels: on_labels(&lines),
         lines,
         totals,
     })
@@ -2581,7 +2647,8 @@ impl Report {
              whose name is of several foods (`names.toml`) is what all of them are, else unknown.\n\
              An optional line decides nothing: where it would make the answer weaker, the answer\n\
              names it as left out. Where an answer is unknown, the list after the table says what to\n\
-             check to settle it.\n\n\
+             check to settle it. What a few makes of a food hold, to look for on its label, comes\n\
+             last, and changes no answer.\n\n\
              | diet | answer | decided by |\n|---|---|---|\n",
             self.lines.len()
         ));
@@ -2660,6 +2727,13 @@ impl Report {
                 let of = a.unanswered.join("; ");
                 let holds = "VBCI does not know, so its label or maker must say it is";
                 out.push_str(&format!("- {of}: {holds} {}\n", diet.name()));
+            }
+        }
+        // A recipe that is no for both diets has nothing for a label to change.
+        if !self.on_labels.is_empty() && diets.iter().any(|(_, a)| a.answer != "no") {
+            out.push_str("\nTo look for on a label, though no answer turns on it:\n\n");
+            for c in &self.on_labels {
+                out.push_str(&format!("- {}: {}\n", c.of.join("; "), c.holds));
             }
         }
         out.push_str("\n## Lines\n\n| line | food | grams | how the grams were reached |\n");
@@ -3220,6 +3294,11 @@ mod tests {
                 vec![i(7), s("labelled vegan"), s("labelled vegetarian")],
             ],
         );
+        let diet_note = table(
+            "diet_note",
+            &[("fdc_id", Integer), ("says", Text)],
+            vec![vec![i(9), s("some makes hold sugar")]],
+        );
         let diet_name = table(
             "diet_name",
             &[
@@ -3318,6 +3397,7 @@ mod tests {
             tables: vec![
                 food_diet,
                 diet_check,
+                diet_note,
                 diet_name,
                 diet_name_beside,
                 food_without_usda,
@@ -4611,6 +4691,78 @@ mod tests {
         assert!(said.contains(list), "{said}");
         let said = report("@garlic{1%clove}").markdown("x.cook", "Printed.");
         assert!(!said.contains("if all of this holds"), "{said}");
+    }
+
+    #[test]
+    fn a_report_says_what_a_few_makes_hold() {
+        let of = |src: &str| {
+            let r = report(src);
+            let said = r
+                .on_labels
+                .iter()
+                .map(|c| format!("{}: {}", c.of.join("; "), c.holds));
+            (r.vegan.answer, said.collect::<Vec<_>>().join(" / "))
+        };
+        for (src, expected) in [
+            ("@chickpeas{1%can}", "chickpeas"),
+            ("@chickpeas{15%oz%can}", "chickpeas"),
+            // Each line once, with every other it is of.
+            ("@chickpeas{1%can} @chickpeas{2%cans}", "chickpeas"),
+            ("@garlic{1} @?chickpeas{1%can}", "chickpeas, if used"),
+            (
+                "@chickpeas or garlic{1%can}",
+                "chickpeas or garlic, if chickpeas",
+            ),
+            // Of which form, its words leave open: one of them has it.
+            ("@chickpeas{1%cup}(drained)", "chickpeas"),
+        ] {
+            let said = format!("{expected}: some makes hold sugar");
+            assert_eq!(of(src), ("yes", said), "{src}");
+        }
+        assert_eq!(report("@chickpeas{1%cup}(drained)").lines[0].known.len(), 1);
+        // Dry ones have none.
+        for src in ["@chickpeas{1%cup}", "@dried chickpeas{1%cup}"] {
+            assert_eq!(of(src), ("yes", String::new()), "{src}");
+        }
+        let md = |src: &str| report(src).markdown("x.cook", "Printed.");
+        let said = md("@chickpeas{1%can} @garlic{1%clove}");
+        let list = "\n\nTo look for on a label, though no answer turns on it:\n\n\
+                    - chickpeas: some makes hold sugar\n\n## Lines\n";
+        assert!(said.contains(list), "{said}");
+        // Nor has a recipe that is no whatever the label says.
+        for src in ["@garlic{1%clove}", "@chickpeas{1%can} @chicken thighs{2}"] {
+            assert!(!md(src).contains("To look for on a label"), "{src}");
+        }
+    }
+
+    /// On the export: a few makes of these canned beans hold sugar, and their answer is yes still.
+    #[test]
+    fn canned_beans_a_few_makes_of_which_hold_sugar_say_so() {
+        let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+        let export = Export::load(&root).unwrap();
+        let of = |src: &str| {
+            let r = analyze(src, &export).unwrap();
+            let sugar = r.on_labels.iter().any(|c| c.holds.contains("sugar"));
+            (r.vegan.answer, r.vegetarian.answer, sugar)
+        };
+        for bean in [
+            "black beans",
+            "chickpeas",
+            "pinto beans",
+            "great northern beans",
+        ] {
+            assert_eq!(
+                of(&format!("@{bean}{{1%can}}")),
+                ("yes", "yes", true),
+                "{bean}"
+            );
+            assert_eq!(
+                of(&format!("@dried {bean}{{1%cup}}")),
+                ("yes", "yes", false),
+                "{bean}"
+            );
+        }
+        assert_eq!(of("@cannellini beans{1%can}"), ("yes", "yes", false));
     }
 
     /// Every name VBCI reads, on the export: each left unknown has something to check, and no other.

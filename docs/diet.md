@@ -302,3 +302,13 @@ each line that leaves an answer unknown; the answer itself stays unknown.
 | vinaigrette | its label or maker says it is vegan, as some hold honey, or wine vinegar, whose wine may be cleared with isinglass, gelatine, egg white or milk | its label or maker says it is vegetarian or vegan, as some hold wine vinegar, whose wine may be cleared with isinglass or gelatine |
 | whole grain mustard | its label or maker says it is vegan, as some hold honey, or wine, which may be cleared with isinglass, gelatine, egg white or milk | its label or maker says it is vegetarian or vegan, as some hold wine, which may be cleared with isinglass or gelatine |
 | xanthan gum | its label or maker says it is vegan, as some are made with an enzyme from egg white, or with whey, which is milk | - |
+
+## What to look for on a label
+
+Each of these foods is a yes for both diets, and a few makes of it hold what is said here
+(`diet/checks.toml`). A recipe's report says it of each line that is one; no answer turns
+on it.
+
+| foods | on the label |
+|---|---|
+| Beans, black, mature seeds, canned, low sodium; Beans, great northern, mature seeds, canned; Beans, pinto, canned, drained solids; Chickpeas (garbanzo beans, bengal gram), mature seeds, canned, drained solids | a few makes hold sugar, which may be filtered through bone char, so check the label |

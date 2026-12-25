@@ -412,6 +412,12 @@ A table. Each word that may stand beside a name of silver.diet_name in a recipe 
 
 Columns: `word` VARCHAR, `record` VARCHAR.
 
+### silver.diet_note
+
+A table. What a few makes of a food answered yes hold, to look for on the label, from diet/checks.toml. It changes no answer.
+
+Columns: `fdc_id` INTEGER, `description` VARCHAR, `says` VARCHAR, `record` VARCHAR.
+
 ### silver.diet_rule
 
 A table. Each naming rule, from diet/rules.toml: within its category, a food whose USDA name starts with starts_with takes the answers the rule gives.
@@ -692,6 +698,12 @@ Columns: `name` VARCHAR, `vegan` VARCHAR, `vegetarian` VARCHAR, `vegetarian_if` 
 A view. Each word a recipe line's name may give beside a name of gold.diet_name, such as "thighs" beside "chicken"; beside any word that is not one of these or one every name is read past, the name answers nothing.
 
 Columns: `word` VARCHAR.
+
+### gold.diet_note
+
+A view. What a few makes of a food hold, to look for on the label, such as sugar in canned beans. The food is answered yes for both diets, and the answer stands.
+
+Columns: `fdc_id` INTEGER, `says` VARCHAR.
 
 ### gold.food_diet
 

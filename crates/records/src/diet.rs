@@ -129,7 +129,15 @@ pub struct Check {
     pub foods: Vec<Checked>,
 }
 
-/// A food a check is of.
+/// What a few makes of foods hold, for a cook to look for on the label. Each food's answer stands.
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Note {
+    pub says: String,
+    pub foods: Vec<Checked>,
+}
+
+/// A food a check or a note is of.
 #[derive(Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Checked {
@@ -148,6 +156,8 @@ pub(crate) fn is_condition(text: &str) -> bool {
 #[serde(deny_unknown_fields)]
 struct ChecksFile {
     check: Vec<Check>,
+    #[serde(default)]
+    note: Vec<Note>,
 }
 
 #[derive(Debug, Deserialize)]
@@ -192,6 +202,7 @@ pub struct Diet {
     /// The words that may stand beside an animal's name and leave it that food.
     pub beside: Vec<String>,
     pub checks: Vec<Check>,
+    pub notes: Vec<Note>,
     /// Each file's path, relative to the repo root, and its text.
     pub files: Vec<(String, String)>,
 }
@@ -257,6 +268,7 @@ impl Diet {
             animals: n.animal,
             beside: n.beside,
             checks: k.check,
+            notes: k.note,
             files: Self::FILES
                 .iter()
                 .zip(texts)
@@ -386,6 +398,23 @@ impl Diet {
                 return Err((checks, format!("{first}: a check is not written as one")));
             }
             for f in &c.foods {
+                if f.description.trim().is_empty() {
+                    return Err((checks, format!("{}: description is empty", f.fdc_id)));
+                }
+                if !seen.insert(f.fdc_id) {
+                    return Err((checks, format!("{} is listed twice", f.fdc_id)));
+                }
+            }
+        }
+        // A food with a check is left unknown, so it has no note.
+        for n in &self.notes {
+            let Some(first) = n.foods.first().map(|f| f.fdc_id) else {
+                return Err((checks, "a note is of no food".into()));
+            };
+            if !is_condition(&n.says) {
+                return Err((checks, format!("{first}: a note is not written as one")));
+            }
+            for f in &n.foods {
                 if f.description.trim().is_empty() {
                     return Err((checks, format!("{}: description is empty", f.fdc_id)));
                 }
@@ -653,6 +682,42 @@ mod tests {
             ("vegan_if", "why = \"x\"\nvegan_if", "unknown field `why`"),
         ] {
             let k = with(CHECKS, old, new);
+            let texts = [CATEGORIES, TAXA, RULES, EXCEPTIONS, NAMES, &k];
+            refused(texts, "checks.toml", why);
+        }
+    }
+
+    #[test]
+    fn a_note_says_what_a_few_makes_hold_and_of_which_foods() {
+        let noted = format!(
+            "{CHECKS}\n[[note]]\nsays = \"some hold sugar\"\nfoods = [{{ fdc_id = 3, description = \"C\" }}]\n"
+        );
+        let texts = [CATEGORIES, TAXA, RULES, EXCEPTIONS, NAMES, &noted];
+        let d = Diet::parse(texts).unwrap();
+        assert_eq!(d.notes[0].says, "some hold sugar");
+        assert_eq!(d.notes[0].foods[0].fdc_id, 3);
+        let food = "{ fdc_id = 3, description = \"C\" }";
+        let twice = format!("{food}, {food}");
+        for (old, new, why) in [
+            ("says = \"some hold sugar\"\n", "", "missing field `says`"),
+            (
+                "hold sugar\"",
+                "hold sugar.\"",
+                "3: a note is not written as one",
+            ),
+            (
+                "\"some hold sugar\"",
+                "\"\"",
+                "3: a note is not written as one",
+            ),
+            (food, "", "a note is of no food"),
+            (food, twice.as_str(), "3 is listed twice"),
+            // One with something to check is unknown, and a note is of a yes.
+            ("fdc_id = 3", "fdc_id = 2", "2 is listed twice"),
+            ("\"C\"", "\" \"", "3: description is empty"),
+            ("says", "vegan = \"yes\"\nsays", "unknown field `vegan`"),
+        ] {
+            let k = with(&noted, old, new);
             let texts = [CATEGORIES, TAXA, RULES, EXCEPTIONS, NAMES, &k];
             refused(texts, "checks.toml", why);
         }
