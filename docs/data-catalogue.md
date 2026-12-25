@@ -444,6 +444,12 @@ A table. What each ingredient is made from, from its file's [origin] table: noth
 
 Columns: `ingredient` VARCHAR, `origin` VARCHAR, `none` VARCHAR.
 
+### silver.ingredient_unclear_if
+
+A table. Each word for how a food is prepared that leaves unclear which food an ingredient's name means, as the ingredient's file lists them.
+
+Columns: `ingredient` VARCHAR, `word` VARCHAR.
+
 ### silver.nutrient
 
 A table. Each nutrient VBCI reports, from nutrients.toml, in the record's order.
@@ -688,6 +694,12 @@ A view. What each ingredient is made from: harvested, a food as harvested, made 
 | none | VARCHAR | Why what the ingredient is made from is no ingredient, as its file says; NULL unless origin is none. |
 
 Other columns: `ingredient` VARCHAR.
+
+### gold.ingredient_unclear_if
+
+A view. Each word that, in a recipe line's name, leaves unclear which food the ingredient is, such as "chopped" for tomatoes: the line finds the ingredient only where it gives which of its forms.
+
+Columns: `ingredient` VARCHAR, `word` VARCHAR.
 
 ### gold.nutrient
 

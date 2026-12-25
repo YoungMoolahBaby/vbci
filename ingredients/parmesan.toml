@@ -1,5 +1,7 @@
 name = "Parmesan"
 aliases = ["parmesan", "parmesan cheese", "parmigiano reggiano", "parmigiano-reggiano"]
+# USDA has a food of its own for it shredded; the form below is grated.
+unclear_if = ["shredded"]
 
 # The cow whose milk it is made from.
 [organism]

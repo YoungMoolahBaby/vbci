@@ -1,5 +1,7 @@
 name = "Lime"
 aliases = ["lime", "limes"]
+# Its zest, not its flesh.
+unclear_if = ["grated"]
 
 # The Persian lime: USDA's lime is 2 inches across and 67 g, larger than a Key lime.
 [organism]

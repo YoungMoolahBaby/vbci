@@ -30,6 +30,83 @@ pub const STATES: [&str; 6] = ["raw", "dry", "cooked", "canned", "frozen", "as_s
 /// Other words recipes write for a state, each with the state it names.
 const STATE_WORDS: [(&str, &str); 3] = [("fresh", "raw"), ("dried", "dry"), ("tinned", "canned")];
 
+/// Words a name is read past, for how the food is cut. A name after one of them is of its fresh food
+/// as often as its dry one, "chopped thyme", so an ingredient whose default form is dry needs its
+/// state too.
+pub const CUT_WORDS: [&str; 10] = [
+    "chopped",
+    "cubed",
+    "diced",
+    "grated",
+    "julienned",
+    "minced",
+    "shredded",
+    "sliced",
+    "slivered",
+    "torn",
+];
+
+/// Other words a name is read past, for how the food is prepared. None makes another food of one:
+/// "soft" and "hot" would ("soft tofu", "hot pepper"), so they are not here.
+pub const OTHER_WORDS: [&str; 11] = [
+    "beaten", "chilled", "cold", "cool", "ice-cold", "melted", "packed", "ripe", "sifted",
+    "softened", "warm",
+];
+
+/// Words read before one of those: "finely chopped".
+const ADVERBS: [&str; 7] = [
+    "coarsely", "finely", "freshly", "lightly", "roughly", "thinly", "very",
+];
+
+/// The word of `CUT_WORDS` or `OTHER_WORDS` that `word` is.
+pub fn preparation(word: &str) -> Option<&'static str> {
+    CUT_WORDS
+        .into_iter()
+        .chain(OTHER_WORDS)
+        .find(|w| *w == word)
+}
+
+/// The state `word` names: its own word, or one of `STATE_WORDS`.
+fn state_of(word: &str) -> Option<&'static str> {
+    let said = STATE_WORDS.iter().find(|(w, _)| *w == word);
+    said.map(|(_, state)| *state)
+        .or_else(|| STATES.into_iter().find(|s| *s == word))
+}
+
+/// A line's name, as read: "frozen chopped spinach" is the alias "spinach", the state frozen and
+/// the word "chopped".
+#[derive(Debug, Default)]
+struct Name {
+    alias: String,
+    state: Option<&'static str>,
+    /// Its words of `CUT_WORDS` and `OTHER_WORDS`, in order.
+    words: Vec<&'static str>,
+}
+
+impl Name {
+    /// The rest of `text` after the state or the words for how a food is prepared that it starts
+    /// with, which this keeps. None where it starts with another word, or a second state.
+    fn past<'a>(&mut self, text: &'a str) -> Option<&'a str> {
+        let warm = text.strip_prefix("at ").unwrap_or(text);
+        if let Some(rest) = warm.strip_prefix("room temperature")
+            && (rest.is_empty() || rest.starts_with(' '))
+        {
+            return Some(rest.trim_start());
+        }
+        let (first, rest) = text.split_once(' ').unwrap_or((text, ""));
+        if let Some(state) = state_of(first) {
+            let same = self.state.is_none_or(|s| s == state);
+            self.state = Some(state);
+            return same.then_some(rest);
+        }
+        if ADVERBS.contains(&first) {
+            return preparation(rest.split(' ').next()?).map(|_| rest);
+        }
+        self.words.push(preparation(first)?);
+        Some(rest)
+    }
+}
+
 /// An amount that may not be one number: its least and its greatest, equal when it is one. Every
 /// amount here is 0 or more.
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -79,6 +156,9 @@ pub enum How {
     /// Of the food's USDA portions in its unit, which disagree, those whose text holds the words
     /// its unit has beside the unit's name ("large slices") as one run, in their order.
     PortionsByUnit(Vec<String>),
+    /// Of the food's USDA portions in its unit, which disagree, those whose text holds a word its
+    /// name has for how the food is prepared ("chopped onion").
+    PortionsByName(Vec<String>),
     /// Its unit gives a size before a count unit's name ("large cloves"), and no text of the food's
     /// USDA portions in that unit tells them apart by it: all of them, as the other says.
     Unsized(String, Box<How>),
@@ -99,6 +179,9 @@ pub enum How {
     /// Of the food's USDA portions of one whole item, which disagree, those whose text holds its
     /// note's words as one run, in their order.
     WholeByNote(Vec<String>),
+    /// Of the food's USDA portions of one whole item, which disagree, those whose text holds a word
+    /// its name has for how the food is prepared.
+    WholeByName(Vec<String>),
     /// Its amount has no unit, and its name is an alias ending in a count unit's name, or starting
     /// with a size's: the food's USDA portions in that unit, as `Portions` or `PortionsByNote` say.
     Named(String, Box<How>),
@@ -109,6 +192,8 @@ pub enum How {
 pub enum NoGrams {
     /// Its name is no ingredient's alias.
     NoIngredient,
+    /// This word in its name leaves unclear which food it is, and nothing else in the line says.
+    Unclear(String),
     /// Its note names a state its ingredient has no form in.
     NoForm(String),
     /// Its note names more than one state.
@@ -346,6 +431,8 @@ struct Portion {
 /// What a line is read against, from the export's tables.
 struct Kitchen {
     aliases: BTreeMap<String, String>,
+    /// Each ingredient with each word that, in its name, leaves unclear which food it is.
+    unclear: BTreeSet<(String, String)>,
     forms: Vec<Form>,
     foods: BTreeMap<i64, Food>,
     /// Each food's amount per 100 g of each nutrient it has a value for.
@@ -377,6 +464,15 @@ impl Kitchen {
                 return Err(bad("ingredient_alias", n));
             };
             aliases.insert(a.to_string(), i.to_string());
+        }
+        let (t, [ingredient, word]) =
+            columns(export, "ingredient_unclear_if", ["ingredient", "word"])?;
+        let mut unclear = BTreeSet::new();
+        for (n, r) in t.rows.iter().enumerate() {
+            let (Some(i), Some(w)) = (text(&r[ingredient]), text(&r[word])) else {
+                return Err(bad("ingredient_unclear_if", n));
+            };
+            unclear.insert((i.to_string(), w.to_string()));
         }
         let (t, [ingredient, state, is_default, fdc_id, undrained]) = columns(
             export,
@@ -584,6 +680,7 @@ impl Kitchen {
         }
         Ok(Kitchen {
             aliases,
+            unclear,
             forms,
             foods,
             amounts,
@@ -666,29 +763,40 @@ impl Kitchen {
         read(Unit::Count(unit.clone()), Some(before), rest)
     }
 
-    /// The alias a line's name is, and the state its first word names where only the words after it
-    /// are an alias: "dried oregano" is "oregano", dry. A name that is an alias as written is read
-    /// whole: "fresh lemon juice".
-    fn alias(&self, name: &str) -> Option<(String, Option<&'static str>)> {
+    /// A line's name, read. One that is an alias as written is read whole: "fresh lemon juice".
+    /// Else it is an alias after words for its state or how it is prepared, "frozen chopped
+    /// spinach", and before a comma or a parenthesis with nothing after it but such words, "and"
+    /// and "optional". Any other word, and the name is not read.
+    fn name(&self, name: &str) -> Option<Name> {
         let name = key(name);
-        if self.aliases.contains_key(&name) {
-            return Some((name, None));
+        let mut read = Name::default();
+        let cut = match self.aliases.contains_key(&name) {
+            true => name.len(),
+            false => name.find([',', '(']).unwrap_or(name.len()),
+        };
+        let mut lead = name[..cut].trim();
+        while !self.aliases.contains_key(lead) {
+            lead = read.past(lead)?;
         }
-        let (first, rest) = name.split_once(' ')?;
-        let word = |(_, state): &(&str, &'static str)| *state;
-        let said = STATE_WORDS.iter().find(|(w, _)| *w == first).map(word);
-        let state = said.or_else(|| STATES.into_iter().find(|s| *s == first))?;
-        let known = self.aliases.contains_key(rest);
-        known.then(|| (rest.to_string(), Some(state)))
+        read.alias = lead.to_string();
+        let after = phrase(&name[cut..]);
+        let mut after = after.trim();
+        while !after.is_empty() {
+            let (first, rest) = after.split_once(' ').unwrap_or((after, ""));
+            after = match first {
+                "and" | "optional" => rest,
+                _ => read.past(after)?,
+            };
+        }
+        Some(read)
     }
 
     /// The form a line's name and note find, or why there is none. A state its name gives comes
     /// before its note's. A line in cans that names no state is of the canned form, where the
     /// ingredient has one.
-    fn food(&self, name: &str, note: &str, unit: Option<&LineUnit>) -> Result<Food, NoGrams> {
-        let (alias, state) = self.alias(name).ok_or(NoGrams::NoIngredient)?;
-        let ingredient = &self.aliases[&alias];
-        let named = state.map_or_else(|| states_in(note), |s| vec![s]);
+    fn food(&self, name: &Name, note: &str, unit: Option<&LineUnit>) -> Result<Food, NoGrams> {
+        let ingredient = &self.aliases[&name.alias];
+        let named = name.state.map_or_else(|| states_in(note), |s| vec![s]);
         let in_state = |state: &str| {
             self.forms
                 .iter()
@@ -696,6 +804,20 @@ impl Kitchen {
         };
         let in_cans =
             unit.is_some_and(|u| matches!(&u.unit, Unit::Count(c) | Unit::Pack(c, _) if c == CAN));
+        // A word in the name that leaves the food unclear does so for the ingredient's forms, where
+        // it has several, until the line gives one; an ingredient of one form, for another food.
+        let given = !named.is_empty() || (in_cans && in_state("canned").is_some());
+        let mut forms = self.forms.iter().filter(|f| &f.ingredient == ingredient);
+        let several = forms.clone().count() > 1;
+        let dry = forms.any(|f| f.is_default && f.state == "dry");
+        let unclear = name.words.iter().find(|w| {
+            let listed = (ingredient.clone(), w.to_string());
+            (self.unclear.contains(&listed) && !(given && several))
+                || (dry && CUT_WORDS.contains(w) && !given)
+        });
+        if let Some(word) = unclear {
+            return Err(NoGrams::Unclear(word.to_string()));
+        }
         let form = match named[..] {
             [] => in_cans.then(|| in_state("canned")).flatten().or_else(|| {
                 self.forms
@@ -722,14 +844,15 @@ impl Kitchen {
     }
 
     /// The grams of `food` a line's quantity gives, and how, or why it gives none. `name` is the
-    /// line's name, which found the food, and `unit` its unit, where one is read.
+    /// line's name, which found the food, and `unit` its unit, where one is read. Words narrow the
+    /// food's portions in this order: its unit's, its note's, its name's.
     fn grams(
         &self,
         food: &Food,
         quantity: Option<&Quantity>,
         unit: Option<&LineUnit>,
         note: &str,
-        name: &str,
+        name: &Name,
     ) -> Result<(Range, How), NoGrams> {
         let q = quantity.ok_or(NoGrams::NoAmount)?;
         let amount = match q.value() {
@@ -741,22 +864,24 @@ impl Kitchen {
             Amount::Text(t) => return Err(NoGrams::TextAmount(t.clone())),
         };
         let Some(text) = q.unit() else {
-            let alias = self.alias(name).map(|(alias, _)| alias);
-            if let Some(named) = alias.and_then(|a| self.alias_units.get(&a)) {
+            let words: Vec<&str> = [note].into_iter().chain(name.words.clone()).collect();
+            if let Some(named) = self.alias_units.get(&name.alias) {
                 let (per, texts, by) = self
-                    .portions(food, "count", |u| u == named, &[note])
+                    .portions(food, "count", |u| u == named, &words)
                     .ok_or_else(|| NoGrams::NoNamedPortion(named.clone()))?;
                 let how = match by {
-                    Some(_) => How::PortionsByNote(texts),
+                    Some(0) => How::PortionsByNote(texts),
+                    Some(_) => How::PortionsByName(texts),
                     None => How::Portions(texts),
                 };
                 return Ok((amount.times(per), How::Named(named.clone(), Box::new(how))));
             }
             let (per, texts, by) = self
-                .portions(food, "count", |u| self.whole.contains(u), &[note])
+                .portions(food, "count", |u| self.whole.contains(u), &words)
                 .ok_or(NoGrams::NoWhole)?;
             let how = match by {
-                Some(_) => How::WholeByNote(texts),
+                Some(0) => How::WholeByNote(texts),
+                Some(_) => How::WholeByName(texts),
                 None => How::Whole(texts),
             };
             return Ok((amount.times(per), how));
@@ -765,10 +890,12 @@ impl Kitchen {
         // What the unit's own text says beside the unit's name comes before the note.
         let size = unit.size.as_deref().unwrap_or_default();
         let words = [size, unit.rest.as_str(), note];
+        let words: Vec<&str> = words.into_iter().chain(name.words.clone()).collect();
         let in_unit = |texts: Vec<String>, by: Option<usize>| {
             let how = match by {
+                Some(0 | 1) => How::PortionsByUnit(texts),
                 Some(2) => How::PortionsByNote(texts),
-                Some(_) => How::PortionsByUnit(texts),
+                Some(_) => How::PortionsByName(texts),
                 None => How::Portions(texts),
             };
             match &unit.size {
@@ -955,10 +1082,15 @@ pub fn analyze(text: &str, export: &Export) -> Result<Report, String> {
         let note = defined.note.clone().unwrap_or_default();
         let unit_of = |q: Option<&Quantity>| q.and_then(|q| q.unit()).and_then(|u| kitchen.unit(u));
         let defined_unit = unit_of(defined.quantity.as_ref());
-        let (food, grams) = match kitchen.food(&ing.name, &note, defined_unit.as_ref()) {
-            Ok(f) => {
+        let named = kitchen.name(&ing.name).ok_or(NoGrams::NoIngredient);
+        let found = named.and_then(|name| {
+            let food = kitchen.food(&name, &note, defined_unit.as_ref())?;
+            Ok((name, food))
+        });
+        let (food, grams) = match found {
+            Ok((name, f)) => {
                 let q = ing.quantity.as_ref();
-                let g = kitchen.grams(&f, q, unit_of(q).as_ref(), &note, &ing.name);
+                let g = kitchen.grams(&f, q, unit_of(q).as_ref(), &note, &name);
                 (Some(f), g)
             }
             Err(why) => (None, Err(why)),
@@ -1053,6 +1185,12 @@ impl How {
                 format!("USDA's portion the note names, {}", code(t))
             }
             How::PortionsByNote(t) => format!("USDA's portions the note names, {}", code(t)),
+            How::PortionsByName(t) if t.len() == 1 => {
+                format!("USDA's portion its name's words name, {}", code(t))
+            }
+            How::PortionsByName(t) => {
+                format!("USDA's portions its name's words name, {}", code(t))
+            }
             How::PortionsByUnit(t) if t.len() == 1 => {
                 format!("USDA's portion the unit's words name, {}", code(t))
             }
@@ -1082,6 +1220,18 @@ impl How {
                     code(t)
                 )
             }
+            How::WholeByName(t) if t.len() == 1 => {
+                format!(
+                    "whole items, by USDA's portion its name's words name, {}",
+                    code(t)
+                )
+            }
+            How::WholeByName(t) => {
+                format!(
+                    "whole items, by USDA's portions its name's words name, {}",
+                    code(t)
+                )
+            }
             How::Named(u, how) => format!("`{u}`, its name's unit: {}", how.said()),
         }
     }
@@ -1091,6 +1241,7 @@ impl NoGrams {
     fn said(&self) -> String {
         match self {
             NoGrams::NoIngredient => "its name is no ingredient's alias".into(),
+            NoGrams::Unclear(w) => format!("`{w}` in its name leaves unclear which food it is"),
             NoGrams::NoForm(s) => format!("its ingredient has no form {}", state(s)),
             NoGrams::States(s) => format!(
                 "its note names more than one state: {}",
@@ -1641,6 +1792,14 @@ mod tests {
             &[("ingredient", Text), ("state", Text), ("portion", Text)],
             vec![vec![s("cream"), s("as_sold"), s("cup, whipped")]],
         );
+        let ingredient_unclear_if = table(
+            "ingredient_unclear_if",
+            &[("ingredient", Text), ("word", Text)],
+            vec![
+                vec![s("spinach"), s("chopped")],
+                vec![s("parmesan"), s("shredded")],
+            ],
+        );
         Export {
             name: "kitchen".into(),
             title: String::new(),
@@ -1663,6 +1822,7 @@ mod tests {
                 ingredient_alias_unit,
                 ingredient_form,
                 ingredient_form_if_named,
+                ingredient_unclear_if,
             ],
         }
     }
@@ -2009,6 +2169,105 @@ mod tests {
         let whole = grams("@garlic cloves{2}");
         assert!(whole.is_ok());
         assert_eq!(grams("@fresh garlic cloves{2}"), whole);
+    }
+
+    /// A name is read past words for how its food is prepared, before it or after a comma or in
+    /// parentheses, and they choose among the food's portions as a note's do. A name with any other
+    /// word is not read.
+    #[test]
+    fn a_name_is_read_past_how_its_food_is_prepared() {
+        let chopped = grams("@onion{1%cup}(chopped)").unwrap().0;
+        let by_name = How::PortionsByName(texts(&["cup, chopped"]));
+        for src in [
+            "@chopped onion{1%cup}",
+            "@finely chopped onion{1%cup}",
+            "@fresh chopped onion{1%cup}",
+            "@chopped fresh onion{1%cup}",
+            "@onion, finely chopped{1%cup}",
+            "@onion (chopped){1%cup}",
+            "@onion (optional, chopped and chilled){1%cup}",
+            "@cold onion (fresh, chopped){1%cup}",
+        ] {
+            assert_eq!(grams(src), Ok((chopped, by_name.clone())), "{src}");
+        }
+        // A word no portion's text has chooses none, and the note's words come before the name's.
+        let any = grams("@onion{1%cup}");
+        assert!(any.is_ok());
+        for src in [
+            "@onion (optional){1%cup}",
+            "@room temperature onion{1%cup}",
+            "@onion, at room temperature{1%cup}",
+            "@very cold onion{1%cup}",
+        ] {
+            assert_eq!(grams(src), any, "{src}");
+        }
+        assert_eq!(
+            grams("@chilled onion{1%cup}(chopped)"),
+            grams("@onion{1%cup}(chopped)")
+        );
+        // The alias in it keeps its unit.
+        assert_eq!(
+            grams("@garlic cloves, minced{2}"),
+            grams("@garlic cloves{2}")
+        );
+        for src in [
+            "@onion (alternative){1%cup}",
+            "@onion, chopped with its skin{1%cup}",
+            "@onion (2 cups){1%cup}",
+            "@onion or garlic{1%cup}",
+            "@onion (or garlic){1%cup}",
+            "@finely onion{1%cup}",
+            "@soft onion{1%cup}",
+            "@optional onion{1%cup}",
+            "@fresh cooked onion{1%cup}",
+            "@chopped{1%cup}",
+            "@(chopped){1%cup}",
+        ] {
+            let l = line(src);
+            assert_eq!(l.grams, Err(NoGrams::NoIngredient), "{src}");
+            assert!(l.food.is_none(), "{src}");
+        }
+    }
+
+    /// Where a word leaves unclear which food a name means, the line has none until it says: an
+    /// ingredient's own such words, and a word for how a food is cut where its default form is dry.
+    #[test]
+    fn a_name_whose_word_leaves_its_food_unclear_finds_none() {
+        let found = |src: &str| {
+            let l = line(src);
+            l.food
+                .map(|f| format!("{} {}", f.ingredient, f.state))
+                .ok_or_else(|| l.grams.unwrap_err())
+        };
+        for (src, word) in [
+            ("@chopped spinach{1%cup}", "chopped"),
+            ("@spinach, chopped{1%cup}", "chopped"),
+            // A state does not make shredded parmesan the grated one: it has one form.
+            ("@shredded parmesan{1%cup}", "shredded"),
+            ("@shredded parmesan{1%cup}(as sold)", "shredded"),
+            ("@sliced chickpeas{1%cup}", "sliced"),
+            ("@chopped red lentils{1%cup}", "chopped"),
+        ] {
+            assert_eq!(found(src), Err(NoGrams::Unclear(word.into())), "{src}");
+        }
+        for (src, form) in [
+            ("@frozen chopped spinach{1%cup}", "spinach frozen"),
+            ("@chopped frozen spinach{1%cup}", "spinach frozen"),
+            ("@chopped spinach{1%cup}(frozen)", "spinach frozen"),
+            ("@chopped spinach{1%can}", "spinach canned"),
+            ("@sliced spinach{1%cup}", "spinach frozen"),
+            ("@grated parmesan{1%cup}", "parmesan as_sold"),
+            ("@chopped chickpeas{1%can}", "chickpeas canned"),
+            ("@chopped dried chickpeas{1%cup}", "chickpeas dry"),
+            // Not a word for a cut.
+            ("@cold chickpeas{1%cup}", "chickpeas dry"),
+        ] {
+            assert_eq!(found(src).as_deref(), Ok(form), "{src}");
+        }
+        assert_eq!(
+            NoGrams::Unclear("chopped".into()).said(),
+            "`chopped` in its name leaves unclear which food it is"
+        );
     }
 
     /// A line in cans is of its ingredient's canned form, where it has one and the note names no

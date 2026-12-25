@@ -232,6 +232,13 @@ CREATE TABLE silver.ingredient_alias (
 );
 COMMENT ON TABLE silver.ingredient_alias IS 'Each name a recipe may call an ingredient by; an alias names one ingredient.';
 
+CREATE TABLE silver.ingredient_unclear_if (
+    ingredient TEXT NOT NULL REFERENCES silver.ingredient (ingredient),
+    word       TEXT NOT NULL CHECK (word <> '' AND word = lower(word) AND word NOT LIKE '% %'),
+    PRIMARY KEY (ingredient, word)
+);
+COMMENT ON TABLE silver.ingredient_unclear_if IS 'Each word for how a food is prepared that leaves unclear which food an ingredient''s name means, as the ingredient''s file lists them.';
+
 CREATE TABLE silver.ingredient_form (
     ingredient  TEXT NOT NULL REFERENCES silver.ingredient (ingredient),
     state       TEXT NOT NULL CHECK (state IN ('raw', 'dry', 'cooked', 'canned', 'frozen', 'as_sold')),
@@ -454,6 +461,10 @@ COMMENT ON COLUMN gold.ingredient_form.undrained_fdc_id IS 'For a canned food US
 CREATE VIEW gold.ingredient_form_if_named AS
 SELECT ingredient, state, portion FROM silver.ingredient_form_if_named;
 COMMENT ON VIEW gold.ingredient_form_if_named IS 'Each USDA portion of a form''s food that weighs a recipe line only where the line''s words name it, such as heavy cream''s "cup, whipped": by its unit''s text, and its modifier after a comma where that differs.';
+
+CREATE VIEW gold.ingredient_unclear_if AS
+SELECT ingredient, word FROM silver.ingredient_unclear_if;
+COMMENT ON VIEW gold.ingredient_unclear_if IS 'Each word that, in a recipe line''s name, leaves unclear which food the ingredient is, such as "chopped" for tomatoes: the line finds the ingredient only where it gives which of its forms.';
 
 CREATE VIEW gold.alias_candidate AS
 WITH named AS (

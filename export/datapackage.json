@@ -569,7 +569,7 @@
       },
       {
         "path": "ingredients/butter.toml",
-        "sha256": "8ac945a2d416c04b96b04409cec7ad34ef19e7a72b0a58807123e091aa3d13b4"
+        "sha256": "97c093c35952029f77f7310dae2fe52a852a518ea895a28caf87259ce4243ad5"
       },
       {
         "path": "ingredients/buttermilk.toml",
@@ -705,7 +705,7 @@
       },
       {
         "path": "ingredients/lemon.toml",
-        "sha256": "ce685b63435be230b6eb4b87da9311cf85727f88a214c8177dfa6b0480c83bba"
+        "sha256": "3fede46bb2e0a8444aa2ae160a0af4243bd1477e181138433dfe84fc05ac4833"
       },
       {
         "path": "ingredients/lentils.toml",
@@ -717,7 +717,7 @@
       },
       {
         "path": "ingredients/lime.toml",
-        "sha256": "d2d0ea5750be688590d2914ebc99a58b117145aa3eede74b1498e861f349966e"
+        "sha256": "dacd1016774c06eb6e6b9b0137b994a2a24a27893ee0d0683066e4d917f34824"
       },
       {
         "path": "ingredients/maple-syrup.toml",
@@ -765,7 +765,7 @@
       },
       {
         "path": "ingredients/parmesan.toml",
-        "sha256": "d776e735f52d9b25f672511455e7c79f20468d20aa0ebc80363be7255678c355"
+        "sha256": "7b7adbf902b83c97a376589b67fa81dc753a9d0c7d2643cfba14b9b021466a2d"
       },
       {
         "path": "ingredients/parsley.toml",
@@ -853,7 +853,7 @@
       },
       {
         "path": "ingredients/spinach.toml",
-        "sha256": "0f6139d30e95b9a8e4d1df6f5cff1bf6e685c28cf36b6d2c433c17029d4c6a2e"
+        "sha256": "93c8503b88598fc1477b9995abcffb82c647c8e160df1952498cedf75f6669c5"
       },
       {
         "path": "ingredients/strawberries.toml",
@@ -885,7 +885,7 @@
       },
       {
         "path": "ingredients/tomato.toml",
-        "sha256": "ff23d08c6a9a9439b76dffe7586b97bc906714a2728ace647415f91c019c4d59"
+        "sha256": "518f70bc9550271b9d6884b77a4f88ee9a0418efa35c85c3f8876bd00b0762cc"
       },
       {
         "path": "ingredients/turmeric.toml",
@@ -136685,6 +136685,8 @@
         ["shortening","shortening"],
         ["shoyu","soy-sauce"],
         ["smooth peanut butter","peanut-butter"],
+        ["soft butter","butter"],
+        ["soft unsalted butter","butter"],
         ["softened butter","butter"],
         ["sour cream","sour-cream"],
         ["soy beans","soybeans"],
@@ -137060,6 +137062,49 @@
         ["raisins","dry","small box (1.5 oz)"],
         ["strawberries","raw","cup, pureed"],
         ["walnuts","raw","cup, in shell, edible yield (7 nuts)"]
+      ]
+    },
+    {
+      "name": "ingredient_unclear_if",
+      "type": "table",
+      "description": "Each word that, in a recipe line's name, leaves unclear which food the ingredient is, such as \"chopped\" for tomatoes: the line finds the ingredient only where it gives which of its forms.",
+      "schema": {
+        "fields": [
+          {
+            "name": "ingredient",
+            "type": "string"
+          },
+          {
+            "name": "word",
+            "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "ingredient",
+          "word"
+        ],
+        "foreignKeys": [
+          {
+            "fields": [
+              "ingredient"
+            ],
+            "reference": {
+              "resource": "ingredient",
+              "fields": [
+                "ingredient"
+              ]
+            }
+          }
+        ]
+      },
+      "data": [
+        ["ingredient","word"],
+        ["lemon","grated"],
+        ["lime","grated"],
+        ["parmesan","shredded"],
+        ["spinach","chopped"],
+        ["tomato","chopped"],
+        ["tomato","diced"]
       ]
     },
     {

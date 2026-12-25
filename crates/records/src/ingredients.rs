@@ -5,7 +5,8 @@
 //!
 //! An alias is another name for its ingredient's foods, not for a near one: a name USDA gives a food
 //! of its own, such as Foundation's "Spinach, baby" or "Oil, olive, extra virgin", belongs to an
-//! ingredient of its own. A review holds that, not a test.
+//! ingredient of its own. A review holds that, and a test in crates/warehouse stops an alias with a
+//! word USDA's names for the foods do not have until one reads it.
 //!
 //! Every ingredient says, in its `[organism]` table, the organism it comes from by its NCBI
 //! Taxonomy id and where that id is read from, or why it has none (decided with Jon, 2026-10-16):
@@ -103,6 +104,8 @@ struct IngredientFile {
     name: String,
     wikidata: Option<String>,
     aliases: Vec<String>,
+    #[serde(default)]
+    unclear_if: Vec<String>,
     organism: OrganismFile,
     origin: OriginFile,
     form: Vec<Form>,
@@ -270,6 +273,10 @@ pub struct Ingredient {
     pub wikidata: Option<String>,
     /// Lowercase, with single spaces; each names this ingredient alone.
     pub aliases: Vec<String>,
+    /// Words for how a food is prepared that leave unclear which food its name means, such as
+    /// "chopped" for tomatoes, sold in cans as often as cut fresh: a name with one finds the
+    /// ingredient only where the line gives which of its forms.
+    pub unclear_if: Vec<String>,
     pub organism: IngredientOrganism,
     pub origin: IngredientOrigin,
     /// First form first: the default.
@@ -341,6 +348,18 @@ impl Ingredients {
                     )));
                 }
             }
+            let mut words = BTreeSet::new();
+            for word in &f.unclear_if {
+                if word.is_empty()
+                    || word.contains(char::is_whitespace)
+                    || *word != word.to_lowercase()
+                {
+                    return Err(at(format!("unclear_if {word:?} is not one lowercase word")));
+                }
+                if !words.insert(word) {
+                    return Err(at(format!("unclear_if lists {word:?} twice")));
+                }
+            }
             if f.form.is_empty() {
                 return Err(at("no form".into()));
             }
@@ -389,6 +408,7 @@ impl Ingredients {
                 name: f.name,
                 wikidata: f.wikidata,
                 aliases: f.aliases,
+                unclear_if: f.unclear_if,
                 organism,
                 origin,
                 forms: f.form,
@@ -646,6 +666,31 @@ description = "Onions, cooked, boiled, drained, without salt"
             ("\"cup\", \"cup\"", "170001: if_named lists \"cup\" twice"),
         ] {
             refused(&[("onion.toml", &named(texts))], why);
+        }
+    }
+
+    /// An ingredient lists each word that leaves its name unclear once, as one lowercase word.
+    #[test]
+    fn an_ingredient_lists_each_unclear_word_once() {
+        let listed = |words: &str| {
+            let aliases = "aliases = [\"onion\", \"onions\"]\n";
+            with(aliases, &format!("{aliases}unclear_if = [{words}]\n"))
+        };
+        let good = listed("\"chopped\", \"diced\"");
+        let i = Ingredients::parse(&files(&[("onion.toml", &good)])).unwrap();
+        assert_eq!(i.ingredient[0].unclear_if, ["chopped", "diced"]);
+        let none = Ingredients::parse(&files(&[("onion.toml", ONION)])).unwrap();
+        assert!(none.ingredient[0].unclear_if.is_empty());
+        for (words, why) in [
+            ("\"\"", "unclear_if \"\" is not one lowercase word"),
+            (
+                "\"Diced\"",
+                "unclear_if \"Diced\" is not one lowercase word",
+            ),
+            ("\"finely diced\"", "is not one lowercase word"),
+            ("\"diced\", \"diced\"", "unclear_if lists \"diced\" twice"),
+        ] {
+            refused(&[("onion.toml", &listed(words))], why);
         }
     }
 

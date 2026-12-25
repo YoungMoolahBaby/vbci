@@ -132,6 +132,11 @@ pub const EXPORTED: &[Exported] = &[
         }],
     },
     Exported {
+        view: "ingredient_unclear_if",
+        key: &["ingredient", "word"],
+        references: &[INGREDIENT],
+    },
+    Exported {
         view: "ingredient_organism",
         key: &["ingredient"],
         references: &[INGREDIENT],

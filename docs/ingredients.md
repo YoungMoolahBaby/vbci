@@ -15,6 +15,11 @@ as `green onion`'s does, or whose first is a size's (`gold.ingredient_alias_unit
 with that unit: a recipe line that uses it with no unit, such as `@garlic cloves{2}` or
 `@large eggs{2}`, counts in it.
 
+A line's name is read past words for how its food is prepared, before it or after a comma or
+in parentheses. For a cut, which an ingredient whose default form is dry reads only with a
+state: chopped, cubed, diced, grated, julienned, minced, shredded, sliced, slivered, torn.
+Others: beaten, chilled, cold, cool, ice-cold, melted, packed, ripe, sifted, softened, warm.
+
 Each ingredient's organism (`gold.ingredient_organism`) is an NCBI Taxonomy id read from one
 place: the "NCBI Taxon" USDA's data gives a Foundation food, for 58 ingredients; a
 Wikidata item `sources.toml` pins, for 26; or none, saying why, for 17.
@@ -185,7 +190,7 @@ Origin: none. Refined from sugarcane or sugar beet, which no ingredient is.
 
 ## Butter (`butter`)
 
-Aliases: butter, cold butter, cold unsalted butter, melted butter, melted unsalted butter, softened butter, unsalted butter.
+Aliases: butter, cold butter, cold unsalted butter, melted butter, melted unsalted butter, soft butter, soft unsalted butter, softened butter, unsalted butter.
 
 Organism: `NCBITaxon_9913`, from Foundation food 789828, Butter, stick, unsalted.
 
@@ -587,7 +592,7 @@ Origin: harvested.
 
 ## Lemon (`lemon`)
 
-Aliases: lemon, lemons.
+Aliases: lemon, lemons. Unclear with `grated` in its name.
 
 Organism: `NCBITaxon_2708`, from Wikidata item Q1093742 through its natural product of taxon, Q500.
 
@@ -637,7 +642,7 @@ Origin: harvested.
 
 ## Lime (`lime`)
 
-Aliases: lime, limes.
+Aliases: lime, limes. Unclear with `grated` in its name.
 
 Organism: `NCBITaxon_200541`, from Wikidata item Q1520920.
 
@@ -794,7 +799,7 @@ Origin: none. Ground from dried red peppers, which no ingredient is.
 
 ## Parmesan (`parmesan`)
 
-Aliases: parmesan, parmesan cheese, parmigiano reggiano, parmigiano-reggiano.
+Aliases: parmesan, parmesan cheese, parmigiano reggiano, parmigiano-reggiano. Unclear with `shredded` in its name.
 
 Organism: `NCBITaxon_9913`, from Foundation food 325036, Cheese, parmesan, grated.
 
@@ -1064,7 +1069,7 @@ Origin: harvested.
 
 ## Spinach (`spinach`)
 
-Aliases: spinach.
+Aliases: spinach. Unclear with `chopped` in its name.
 
 Organism: `NCBITaxon_3562`, from Foundation food 1999633, Spinach, mature.
 
@@ -1157,7 +1162,7 @@ Origin: made from Soybeans (`soybeans`).
 
 ## Tomato (`tomato`)
 
-Aliases: tomato, tomatoes.
+Aliases: tomato, tomatoes. Unclear with `chopped` or `diced` in its name.
 
 Organism: `NCBITaxon_4081`, from Foundation food 1999634, Tomato, roma.
 

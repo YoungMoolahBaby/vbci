@@ -7,6 +7,8 @@ aliases = [
     "cold butter",
     "cold unsalted butter",
     "softened butter",
+    "soft butter",
+    "soft unsalted butter",
 ]
 
 # The cow whose cream it is churned from.

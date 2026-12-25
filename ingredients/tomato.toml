@@ -1,5 +1,7 @@
 name = "Tomato"
 aliases = ["tomato", "tomatoes"]
+# Sold so in cans, and cut so fresh: 19 of the 22 lines in the public recipes were in cans.
+unclear_if = ["chopped", "diced"]
 
 [organism]
 taxon = "NCBITaxon_4081"

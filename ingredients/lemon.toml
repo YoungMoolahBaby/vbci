@@ -1,5 +1,7 @@
 name = "Lemon"
 aliases = ["lemon", "lemons"]
+# Its zest, not its flesh.
+unclear_if = ["grated"]
 
 [organism]
 taxon = "NCBITaxon_2708"
