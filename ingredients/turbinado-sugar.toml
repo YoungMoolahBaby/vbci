@@ -1,0 +1,13 @@
+name = "Turbinado sugar"
+aliases = ["turbinado sugar", "turbinado"]
+
+[organism]
+none = "Refined from sugarcane, which USDA's name does not say."
+
+[origin]
+none = "Refined from sugarcane, which no ingredient is."
+
+[[form]]
+state = "as_sold"
+fdc_id = 170674
+description = "Sugar, turbinado"

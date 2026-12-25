@@ -1,5 +1,5 @@
 name = "Chickpea flour"
-aliases = ["chickpea flour", "gram flour", "besan", "garbanzo bean flour"]
+aliases = ["chickpea flour", "gram flour", "besan", "garbanzo bean flour", "chickpea bean flour"]
 
 [organism]
 taxon = "NCBITaxon_3827"

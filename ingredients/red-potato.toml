@@ -1,0 +1,15 @@
+name = "Red potato"
+aliases = ["red potato", "red potatoes", "red-skinned potatoes", "red skinned potatoes"]
+
+[organism]
+taxon = "NCBITaxon_4113"
+fdc_id = 2346402
+description = "Potatoes, red, without skin, raw"
+
+[origin]
+harvested = true
+
+[[form]]
+state = "raw"
+fdc_id = 170029
+description = "Potatoes, red, flesh and skin, raw"

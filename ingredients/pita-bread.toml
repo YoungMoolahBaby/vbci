@@ -1,0 +1,13 @@
+name = "Pita bread"
+aliases = ["pita bread", "pita breads", "pita", "pitas"]
+
+[organism]
+none = "Mixed from several foods, which USDA's name does not list."
+
+[origin]
+none = "Mixed from several foods, which USDA's name does not list."
+
+[[form]]
+state = "as_sold"
+fdc_id = 174915
+description = "Bread, pita, white, enriched"

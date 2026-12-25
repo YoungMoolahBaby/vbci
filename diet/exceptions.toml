@@ -632,3 +632,31 @@ description = "Milk, canned, condensed, sweetened"
 vegan = "no"
 vegetarian = "unknown"
 why = "Milk, and its name says it is sweetened: sugar may be filtered through bone char."
+
+[[food]]
+fdc_id = 169215
+description = "Corn, sweet, yellow, canned, cream style, regular pack"
+vegan = "unknown"
+vegetarian = "unknown"
+why = "Canned corn in a sauce that mostly holds sugar, which may be filtered through bone char."
+
+[[food]]
+fdc_id = 173961
+description = "Cranberry sauce, canned, sweetened"
+vegan = "unknown"
+vegetarian = "unknown"
+why = "Its name says it is sweetened, and sugar may be filtered through bone char."
+
+[[food]]
+fdc_id = 168561
+description = "Pickle relish, sweet"
+vegan = "unknown"
+vegetarian = "unknown"
+why = "Its name says it is sweet, and sugar may be filtered through bone char."
+
+[[food]]
+fdc_id = 170160
+description = "Nuts, almond paste"
+vegan = "unknown"
+vegetarian = "unknown"
+why = "Ground almonds and sugar, which may be filtered through bone char."

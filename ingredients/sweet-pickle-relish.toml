@@ -1,0 +1,15 @@
+name = "Sweet pickle relish"
+aliases = ["sweet pickle relish", "sweet relish"]
+
+[organism]
+taxon = "NCBITaxon_3659"
+fdc_id = 324653
+description = "Pickles, cucumber, dill or kosher dill"
+
+[origin]
+none = "Mixed from several foods, which USDA's name does not list."
+
+[[form]]
+state = "as_sold"
+fdc_id = 168561
+description = "Pickle relish, sweet"

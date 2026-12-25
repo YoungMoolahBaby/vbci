@@ -1,0 +1,20 @@
+name = "Burger buns"
+aliases = [
+    "burger buns",
+    "burger bun",
+    "hamburger buns",
+    "hamburger bun",
+    "hot dog buns",
+    "hot dog bun",
+]
+
+[organism]
+none = "Mixed from several foods, which USDA's name does not list."
+
+[origin]
+none = "Mixed from several foods, which USDA's name does not list."
+
+[[form]]
+state = "as_sold"
+fdc_id = 172796
+description = "Rolls, hamburger or hotdog, plain"

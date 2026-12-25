@@ -1,0 +1,16 @@
+name = "Whole wheat pastry flour"
+aliases = ["whole wheat pastry flour", "whole-wheat pastry flour"]
+
+# Milled whole from soft wheat, as USDA's food is.
+[organism]
+taxon = "NCBITaxon_4564"
+fdc_id = 790085
+description = "Flour, whole wheat, unenriched"
+
+[origin]
+none = "Milled from wheat, which no ingredient is."
+
+[[form]]
+state = "as_sold"
+fdc_id = 168944
+description = "Wheat flour, whole-grain, soft wheat"

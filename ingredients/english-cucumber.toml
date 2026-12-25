@@ -1,5 +1,12 @@
 name = "English cucumber"
-aliases = ["english cucumber", "english cucumbers", "hothouse cucumber"]
+aliases = [
+    "english cucumber",
+    "english cucumbers",
+    "hothouse cucumber",
+    "hot house cucumber",
+    "hot house cucumbers",
+    "hothouse cucumbers",
+]
 
 [organism]
 taxon = "NCBITaxon_3659"

@@ -385,3 +385,27 @@ item = "Q155814"
 revision = 2583273361
 sha256 = "23542d1b8beaf596a4b4f4987db1554f98d5cf035f5c271255f26798b4062af8"
 bytes = 122551
+
+[[wikidata]]
+item = "Q13188"
+revision = 2585284786
+sha256 = "9fa7e70259441bafdeeeecdc615019b108e83051501719b15914da02ae95c3cc"
+bytes = 168392
+
+[[wikidata]]
+item = "Q843942"
+revision = 2583279173
+sha256 = "2c0254b9841afafe10de62a7815c710c74bf0bfbbc610913f5aa2c52fca7fb33"
+bytes = 69413
+
+[[wikidata]]
+item = "Q150452"
+revision = 2586337863
+sha256 = "bf781ae2e9b5f94095ac0e1b24696e168007837455033d671cd83e0879568439"
+bytes = 176730
+
+[[wikidata]]
+item = "Q28692"
+revision = 2583275384
+sha256 = "68e2b40d0e4634d4d2afbadf4e6d69a2638559ca2bdc153c3482978eab4287d5"
+bytes = 113487

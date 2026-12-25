@@ -1,5 +1,5 @@
 name = "Garlic"
-aliases = ["garlic", "garlic clove", "garlic cloves"]
+aliases = ["garlic", "garlic clove", "garlic cloves", "garlic bulb", "garlic bulbs"]
 
 [organism]
 taxon = "NCBITaxon_4682"

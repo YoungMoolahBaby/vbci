@@ -1,5 +1,11 @@
 name = "Cilantro"
-aliases = ["cilantro", "cilantro leaves", "coriander leaves", "fresh coriander"]
+aliases = [
+    "cilantro",
+    "cilantro leaves",
+    "coriander leaves",
+    "fresh coriander",
+    "cilantro leaves and tender stems",
+]
 
 [organism]
 taxon = "NCBITaxon_4047"

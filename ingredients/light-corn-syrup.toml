@@ -1,5 +1,5 @@
 name = "Light corn syrup"
-aliases = ["light corn syrup"]
+aliases = ["light corn syrup", "light karo corn syrup", "light karo syrup"]
 
 [organism]
 taxon = "NCBITaxon_4577"

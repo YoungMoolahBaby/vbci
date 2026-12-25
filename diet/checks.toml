@@ -16,6 +16,7 @@ foods = [
     { fdc_id = 168833, description = "Sugars, brown" },
     { fdc_id = 169655, description = "Sugars, granulated" },
     { fdc_id = 169656, description = "Sugars, powdered" },
+    { fdc_id = 170674, description = "Sugar, turbinado" },
 ]
 
 [[check]]
@@ -149,6 +150,7 @@ vegan_if = "its label or maker says it is vegan, as some hold vitamin D from woo
 vegetarian_if = "its label or maker says it is vegetarian or vegan"
 foods = [
     { fdc_id = 174832, description = "Beverages, almond milk, unsweetened, shelf stable" },
+    { fdc_id = 2257046, description = "Oat milk, unsweetened, plain, refrigerated" },
 ]
 
 [[check]]
@@ -156,7 +158,10 @@ vegan_if = "its label or maker says it is vegan, as some hold milk, egg, honey o
 vegetarian_if = "its label or maker says it is vegetarian or vegan, as some hold sugar, which may be filtered through bone char"
 foods = [
     { fdc_id = 172675, description = "Bread, french or vienna (includes sourdough)" },
+    { fdc_id = 172684, description = "Bread, rye" },
     { fdc_id = 172688, description = "Bread, whole-wheat, commercially prepared" },
+    { fdc_id = 172796, description = "Rolls, hamburger or hotdog, plain" },
+    { fdc_id = 174915, description = "Bread, pita, white, enriched" },
     { fdc_id = 174924, description = "Bread, white, commercially prepared (includes soft bread crumbs)" },
     { fdc_id = 174928, description = "Bread, crumbs, dry, grated, plain" },
 ]
@@ -165,6 +170,7 @@ foods = [
 vegan_if = "its label or maker says it is vegan, as some are made with lard"
 vegetarian_if = "its label or maker says it is vegetarian or vegan, as some are made with lard"
 foods = [
+    { fdc_id = 172438, description = "Refried beans, canned, traditional style" },
     { fdc_id = 175024, description = "Pie crust, standard-type, frozen, ready-to-bake, enriched" },
     { fdc_id = 175037, description = "Tortillas, ready-to-bake or -fry, flour, refrigerated" },
 ]
@@ -205,6 +211,7 @@ foods = [
     { fdc_id = 168836, description = "Syrups, corn, dark" },
     { fdc_id = 168837, description = "Syrups, corn, light" },
     { fdc_id = 170277, description = "Sweetener, syrup, agave" },
+    { fdc_id = 172791, description = "Phyllo dough" },
     { fdc_id = 173143, description = "Tortilla chips, yellow, plain, salted" },
     { fdc_id = 173584, description = "Shortening, vegetable, household, composite" },
     { fdc_id = 174527, description = "Sauce, ready-to-serve, pepper or hot" },
@@ -243,9 +250,27 @@ foods = [
 vegan_if = "its label or maker says it is vegan, as its sugar may be filtered through bone char"
 vegetarian_if = "its label or maker says it is vegetarian or vegan, as its sugar may be filtered through bone char"
 foods = [
+    { fdc_id = 168561, description = "Pickle relish, sweet" },
     { fdc_id = 168586, description = "Nuts, coconut meat, dried (desiccated), sweetened, shredded" },
+    { fdc_id = 169215, description = "Corn, sweet, yellow, canned, cream style, regular pack" },
     { fdc_id = 169378, description = "Pickles, cucumber, sweet (includes bread and butter pickles)" },
+    { fdc_id = 170160, description = "Nuts, almond paste" },
     { fdc_id = 170577, description = "Nuts, coconut meat, dried (desiccated), sweetened, flaked, packaged" },
     { fdc_id = 171696, description = "Applesauce, canned, sweetened, without salt" },
     { fdc_id = 171723, description = "Cranberries, dried, sweetened (Includes foods for USDA's Food Distribution Program)" },
+    { fdc_id = 173961, description = "Cranberry sauce, canned, sweetened" },
+]
+
+[[check]]
+vegan_if = "its label or maker says it is vegan, as some hold egg"
+vegetarian_if = "its label or maker says it is vegetarian or vegan"
+foods = [
+    { fdc_id = 172802, description = "Wonton wrappers (includes egg roll wrappers)" },
+]
+
+[[check]]
+vegan_if = "its label or maker says it is vegan, as most hold milk and egg"
+vegetarian_if = "its label or maker says it is vegetarian or vegan"
+foods = [
+    { fdc_id = 173592, description = "Salad dressing, ranch dressing, regular" },
 ]

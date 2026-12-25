@@ -1,0 +1,13 @@
+name = "Vegetarian refried beans"
+aliases = ["vegetarian refried beans", "vegan refried beans"]
+
+[organism]
+none = "Mixed from several foods, which USDA's name does not list."
+
+[origin]
+none = "Mixed from several foods, which USDA's name does not list."
+
+[[form]]
+state = "canned"
+fdc_id = 174296
+description = "Refried beans, canned, vegetarian"

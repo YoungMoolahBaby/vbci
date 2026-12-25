@@ -1,0 +1,14 @@
+name = "Traditional refried beans"
+aliases = ["traditional refried beans"]
+
+# Often fried in lard, and USDA's name does not say: its diets stay unknown.
+[organism]
+none = "Mixed from several foods, which USDA's name does not list."
+
+[origin]
+none = "Mixed from several foods, which USDA's name does not list."
+
+[[form]]
+state = "canned"
+fdc_id = 172438
+description = "Refried beans, canned, traditional style"

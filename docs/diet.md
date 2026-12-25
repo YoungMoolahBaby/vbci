@@ -16,16 +16,16 @@ food only as far as its USDA name shows what is in it.
 
 | answer | vegan | vegetarian |
 |---|---|---|
-| yes | 1849 | 2089 |
+| yes | 1845 | 2085 |
 | no | 2945 | 2605 |
-| unknown | 2999 | 3099 |
+| unknown | 3003 | 3103 |
 
 | decided by | vegan | vegetarian |
 |---|---|---|
-| an exception | 86 | 48 |
+| an exception | 90 | 52 |
 | a naming rule | 118 | 193 |
 | an animal organism | 0 | 0 |
-| the category | 7589 | 7552 |
+| the category | 7585 | 7548 |
 
 ## Foundation Foods 2026-04-30 (`foundation`): 469 foods
 
@@ -64,7 +64,7 @@ for a matched food still overrides the rule.
 | Vegetables and Vegetable Products | Potatoes, au gratin | unknown | unknown | 4 |
 | Vegetables and Vegetable Products | Potatoes, scalloped | unknown | - | 4 |
 
-97 foods have an exception, each with its reason, in `diet/exceptions.toml`.
+101 foods have an exception, each with its reason, in `diet/exceptions.toml`.
 
 ## Names in a recipe
 
@@ -94,60 +94,113 @@ gave (`without_usda.toml`), and no nutrients: nothing of it is in the recipe's t
 | names | vegan | vegetarian | why |
 |---|---|---|---|
 | adobo sauce | unknown | unknown | It usually holds sugar, which may be filtered through bone char. |
-| almond extract, almond extracts, pure almond extract | yes | yes | Oil of bitter almonds, or of peach or apricot kernels, in alcohol and water. |
+| almond extract, almond essence, almond extracts, pure almond extract | yes | yes | Oil of bitter almonds, or of peach or apricot kernels, in alcohol and water. |
 | aquafaba | yes | yes | The water chickpeas or other beans were cooked or canned in. |
+| balsamic glaze, balsamic reduction | unknown | unknown | Balsamic vinegar boiled down, whose wine vinegar may be of wine cleared with isinglass, gelatine, egg white or milk, and some makes hold sugar. |
+| barberries, dried barberries | yes | yes | The fruit of a shrub. |
 | black salt, kala namak | yes | yes | A mineral. |
+| brandy, cognac | unknown | unknown | Distilled from wine, and VBCI has not seen what each make adds to it. |
 | broccolini | yes | yes | A vegetable, bred from broccoli and Chinese broccoli. |
+| cajun seasoning | unknown | unknown | Spices and salt, and in some makes sugar, which may be filtered through bone char. |
+| caper berries, caperberries | unknown | unknown | The pickled fruit of a shrub. Some makes hold wine vinegar, whose wine may be cleared with isinglass, gelatine, egg white or milk. |
 | celery salt | yes | yes | Salt and ground celery seed. |
 | champagne vinegar | unknown | unknown | Made from wine, which may be cleared with isinglass, gelatine, egg white or milk. |
-| chipotle peppers in adobo sauce, chipotle chile in adobo sauce, chipotle chiles in adobo, chipotle chiles in adobo sauce, chipotle chili in adobo sauce, chipotle pepper in adobo sauce, chipotle peppers in adobo | unknown | unknown | The sauce usually holds sugar, which may be filtered through bone char. |
+| chili garlic sauce | unknown | unknown | Chiles, garlic, vinegar and salt, and in some makes sugar, which may be filtered through bone char. |
+| chili oil, chile crisp, chile oil, chili crisp | unknown | unknown | Chiles in oil, and in some makes sugar, which may be filtered through bone char. |
+| chimichurri, chimichurri sauce | unknown | unknown | Herbs, garlic and oil, and mostly red wine vinegar, whose wine may be cleared with isinglass, gelatine, egg white or milk. |
+| chipotle peppers in adobo sauce, chipotle chile in adobo sauce, chipotle chiles in adobo, chipotle chiles in adobo sauce, chipotle chili in adobo sauce, chipotle in adobo, chipotle in adobo sauce, chipotle pepper in adobo sauce, chipotle peppers in adobo, chipotles in adobo, chipotles in adobo sauce | unknown | unknown | The sauce usually holds sugar, which may be filtered through bone char. |
 | chipotle powder, chipotle chile powder, chipotle chili powder, ground chipotle, ground chipotle chile | yes | yes | Smoked, dried jalapeños, ground. |
+| ciabatta, ciabatta bread | unknown | unknown | Its makes differ, and some hold milk or sugar. |
+| cinnamon sugar | unknown | unknown | Sugar, which may be filtered through bone char, with cinnamon. |
+| clearjel, instant clearjel | yes | yes | A starch made from corn. |
 | coconut aminos | yes | yes | The sap of the coconut palm, aged with salt. |
 | coconut sugar, coconut palm sugar | yes | yes | The sap of the coconut palm, boiled until dry and not refined, so not filtered through bone char. |
+| date sugar | yes | yes | Dates, dried and ground. |
+| delicata squash | yes | yes | A vegetable. |
+| demerara sugar | unknown | unknown | A sugar, which may be filtered through bone char. |
 | dijon mustard, dijon, grainy dijon mustard, smooth dijon mustard | unknown | unknown | Some makes hold white wine, which may be cleared with isinglass, gelatine, egg white or milk. |
+| dulse, dulse flakes | yes | yes | A seaweed, dried. |
+| einkorn flour | yes | yes | An old kind of wheat, ground. |
+| espresso beans, coffee bean, coffee beans, espresso bean | yes | yes | The seed of a plant, roasted. |
 | everything bagel topping, everything bagel seasoning | yes | yes | Seeds, dried garlic, dried onion and salt. |
+| filé powder, gumbo file, gumbo filé | yes | yes | The ground leaf of the sassafras tree. |
 | flax egg, flax eggs | yes | yes | Ground flaxseed and water, in place of an egg. |
-| freeze-dried strawberries, freeze dried strawberries | yes | yes | Strawberries, dried. |
+| food coloring, food coloring paste, food colouring, gel food coloring, natural food coloring | unknown | unknown | Its makes differ, and some red ones are carmine, which is made of insects. |
+| freeze-dried strawberries, freeze dried strawberries, freeze-dried strawberry | yes | yes | Strawberries, dried. |
 | fresh marjoram, fresh marjoram leaves | yes | yes | The leaf of a plant. USDA has it dried alone. |
 | fresh oregano, fresh oregano leaves | yes | yes | The leaf of a plant. USDA has it dried alone. |
 | fresh sage, fresh sage leaves, sage leaves | yes | yes | The leaf of a plant. USDA has it dried and ground alone. |
 | fresh tarragon, fresh tarragon leaves, tarragon leaves | yes | yes | The leaf of a plant. USDA has it dried alone. |
+| fresno chile, fresno chiles, fresno chili, fresno pepper, fresno peppers | yes | yes | A fresh chile. |
 | garam masala, garam masala powder | yes | yes | Ground spices. |
+| garlic paste | unknown | unknown | Garlic, and in some tubes whey, which is milk, or glycerin, which may be made from animal fat. |
 | garlic salt | yes | yes | Salt and dried garlic. |
+| gluten-free flour blend, gluten free all purpose flour, gluten free flour blend, gluten-free all-purpose flour | unknown | unknown | Flours and starches of plants, and in some makes dried milk. |
+| gnocchi, potato gnocchi | unknown | unknown | Potato and flour, and in some makes egg or cheese. |
+| graham flour | yes | yes | Whole wheat, ground coarse. |
 | green curry paste, thai green curry paste | unknown | unknown | Many makes hold shrimp paste, and some hold nothing from an animal. |
+| guacamole | unknown | unknown | Mashed avocado, and in some bought ones milk or sugar. |
 | guajillo chiles, guajillo chile, guajillo chilies, guajillo peppers | yes | yes | A dried chile. |
+| habanero, habanero chile, habanero chiles, habanero pepper, habanero peppers, habaneros | yes | yes | A fresh chile. |
+| hazelnut flour, ground hazelnuts, hazelnut meal | yes | yes | Hazelnuts, ground. |
 | herbes de provence, herbs de provence, provence herbs | yes | yes | Dried herbs. |
+| instant brown rice | yes | yes | Brown rice, cooked and dried. |
+| instant tapioca, quick-cooking tapioca | yes | yes | Starch washed from cassava root, cooked and dried. |
 | italian seasoning, italian herb seasoning, italian herbs | yes | yes | Dried herbs. |
 | juniper berries | yes | yes | The cone of a shrub, dried. |
 | kalamata olives, kalamata olive, pitted kalamata olives | unknown | unknown | Some makes hold red wine vinegar, whose wine may be cleared with isinglass, gelatine, egg white or milk. |
+| key lime juice, fresh key lime juice | yes | yes | The juice of a small lime. |
 | lemon extract, pure lemon extract | yes | yes | Oil of lemon peel in alcohol or a plant oil. |
 | lime leaves, kaffir lime leaves, makrut lime leaves | yes | yes | The leaf of a tree. |
 | lime zest, lime peel | yes | yes | The peel of a fruit. |
+| liquid smoke | unknown | unknown | Smoke caught in water. Some makes hold molasses, a syrup left from making sugar, which may be filtered through bone char. |
+| low-sodium vegetable broth, low sodium vegetable broth, low sodium vegetable stock, low-sodium vegetable stock | unknown | unknown | Several vegetables, and in some makes sugar, which may be filtered through bone char. USDA's vegetable broth holds more salt. |
 | malt vinegar | yes | yes | Vinegar fermented from malted barley. |
+| marsala, dry marsala, dry marsala wine, marsala wine | unknown | unknown | A wine, which may be cleared with isinglass, gelatine, egg white or milk. |
+| mirin | unknown | unknown | A sweet wine of rice. Some makes hold sugar, which may be filtered through bone char. |
+| mixed peppercorns | yes | yes | The dried fruit of the pepper vine, and in some makes that of the pink pepper tree. |
+| muscovado sugar, dark muscovado sugar, light muscovado sugar, muscavado sugar | unknown | unknown | A sugar, which may be filtered through bone char. |
+| mushroom powder | yes | yes | Dried mushrooms, ground. |
 | nigella seeds, kalonji, whole nigella seeds | yes | yes | The seed of a plant. |
+| nori, nori sheet, nori sheets | yes | yes | A seaweed, pressed into sheets and dried. USDA has it raw alone. |
 | nutritional yeast, nooch, nutritional yeast flakes | yes | yes | A yeast, which is a fungus, grown on molasses and heated until it is inactive. |
 | onion salt | yes | yes | Salt and dried onion. |
 | orange extract, pure orange extract | yes | yes | Oil of orange peel in alcohol or a plant oil. |
 | orange flower water, orange blossom water | yes | yes | Water distilled with the flowers of the bitter orange. |
 | panko breadcrumbs, panko, panko bread crumbs | unknown | unknown | Bread crumbs whose makes often hold sugar, which may be filtered through bone char. |
 | pasta water, pasta cooking water, reserved pasta water | yes | yes | Water, salt and the starch of the pasta cooked in it, whose own line answers for it. |
+| pearl couscous, israeli couscous | yes | yes | Wheat flour and water. |
 | peppermint extract, mint extract, pure peppermint extract | yes | yes | Oil of mint in alcohol and water. |
 | pico de gallo | yes | yes | Tomatoes, onions, chiles, cilantro, lime juice and salt, chopped. |
+| pizza dough | unknown | unknown | Its makes differ, and some hold milk, honey or sugar. |
 | potato starch | yes | yes | Starch washed from potatoes. |
 | red curry paste, thai red curry paste | unknown | unknown | Many makes hold shrimp paste, and some hold nothing from an animal. |
 | red lentil pasta | yes | yes | Flour of red lentils, and of rice in some makes. |
+| rice paper, rice paper sheets, rice paper wrapper, rice paper wrappers | yes | yes | Rice or tapioca starch, water and salt. |
 | rice vinegar, rice wine vinegar | yes | yes | Vinegar fermented from rice. |
+| roasted red peppers, jarred roasted red peppers, roasted red bell peppers | unknown | unknown | Red peppers, and in some jars wine vinegar, whose wine may be cleared with isinglass, gelatine, egg white or milk. |
+| romanesco, romanesco broccoli, romanesco cauliflower | yes | yes | A vegetable, near to cauliflower. |
 | rose water, rosewater | yes | yes | Water distilled with rose petals. |
+| sanding sugar | unknown | unknown | A coarse sugar, which may be filtered through bone char. |
+| scottish oatmeal | yes | yes | Oats, ground between stones. |
 | sherry vinegar | unknown | unknown | Made from wine, which may be cleared with isinglass, gelatine, egg white or milk. |
 | shichimi togarashi | yes | yes | Ground chiles with sesame seeds, orange peel, seaweed and spices. |
 | sourdough starter, active sourdough starter, ripe sourdough starter | yes | yes | Flour and water, fermented. |
+| soy chorizo, soyrizo | unknown | unknown | Mostly soy, oil, vinegar and spices, and VBCI has not seen what each make holds. |
+| sparkling water, seltzer, seltzer water | yes | yes | Water and carbon dioxide. |
+| sprinkles, chocolate sprinkles, rainbow sprinkles | unknown | unknown | Mostly sugar, which may be filtered through bone char, and many are glazed with shellac, which is made by insects. |
 | star anise, star anise pods, whole star anise | yes | yes | The dried fruit of a tree. USDA's anise seed is another plant's. |
-| sumac, ground sumac | yes | yes | The dried, ground fruit of a shrub. |
+| sumac, ground sumac, sumac seasoning | yes | yes | The dried, ground fruit of a shrub. |
+| tamarind concentrate, tamarind juice concentrate, tamarind paste | yes | yes | The pulp of a fruit, and water. |
+| tipo 0 flour, tipo zero flour | yes | yes | White wheat flour. |
 | vanilla bean, vanilla bean pod, vanilla beans, vanilla pod, vanilla pods | yes | yes | The dried pod of an orchid. |
 | vanilla bean paste, vanilla paste | unknown | unknown | Usually thickened with sugar, which may be filtered through bone char. |
+| vanilla sugar | unknown | unknown | Sugar, which may be filtered through bone char, with vanilla. |
+| white balsamic vinegar | unknown | unknown | Grape must with white wine vinegar, whose wine may be cleared with isinglass, gelatine, egg white or milk. |
 | white wine vinegar | unknown | unknown | Made from wine, which may be cleared with isinglass, gelatine, egg white or milk. |
 | whole grain mustard, coarse-grain mustard, grainy mustard, whole-grain mustard, wholegrain mustard | unknown | unknown | Some makes hold wine, which may be cleared with isinglass, gelatine, egg white or milk, or honey. |
 | whole wheat couscous, whole-wheat couscous | yes | yes | Whole wheat and water. |
+| xanthan gum | unknown | yes | Made by a bacterium fed sugar. Some makes are cleared with an enzyme from egg white, or are fed whey, which is milk. |
 | za'atar, zaatar, za’atar | yes | yes | Dried herbs, sumac, sesame seeds and salt. |
 
 Nor is one food meant by these names, each for any of a kind. The answers are true of all
@@ -155,16 +208,28 @@ of them, and a line so named has no nutrients either:
 
 | names | vegan | vegetarian | why |
 |---|---|---|---|
+| artichoke hearts, artichoke heart | yes | yes | A part of a plant, fresh, frozen or canned. |
+| beans, frozen beans | yes | yes | Each is the seed or pod of a plant. |
 | berries, mixed berries | yes | yes | Each is the fruit of a plant. |
+| butter beans, lima beans | yes | yes | The seed of a plant, fresh, dried or canned. |
+| currants | yes | yes | Small raisins, or the fresh red, white or black berry: each the fruit of a plant. |
+| dried mushrooms, mixed mushrooms, wild mushrooms | yes | yes | Each is a fungus. |
+| fava beans, broad beans, fava bean | yes | yes | The seed of a plant, fresh, dried or canned. |
 | fruit, fruits | yes | yes | Each is the fruit of a plant. |
+| granola | unknown | unknown | Oats and nuts, sweetened, often with honey, or sugar, which may be filtered through bone char. |
 | herbs, mixed herbs | yes | yes | Each is the leaf of a plant. |
+| jackfruit, young jackfruit | yes | yes | The fruit of a tree, ripe, or young in a can. |
 | mustard, mustard of choice | unknown | unknown | Yellow, dry or Dijon, among others, and some makes of Dijon hold white wine. |
 | nuts, mixed nuts | yes | yes | Each is the nut of a plant. |
+| pectin, apple pectin, fruit pectin | unknown | unknown | Liquid or dry, drawn out of the peel of citrus fruit or the flesh of apples. Some makes hold sugar, which may be filtered through bone char. |
 | plant milk, dairy-free milk, non-dairy milk, nondairy milk, plant-based milk | unknown | unknown | Milk of soy, almonds, oats or another plant. Some makes hold sugar, which may be filtered through bone char, or vitamin D from wool. |
 | sage | yes | yes | The leaf of a plant, fresh or dried. |
 | salad leaves, mixed greens, mixed salad greens, salad greens | yes | yes | Each is the leaf of a plant. |
+| seeds, mixed seeds, seeds of choice | yes | yes | Each is the seed of a plant. |
 | tarragon | yes | yes | The leaf of a plant, fresh or dried. |
+| tin tomatoes | yes | yes | The fruit of a plant, in a can, whole or cut. |
 | vegetables, mixed vegetables | yes | yes | Each is a part of a plant. |
+| vinaigrette, vinaigrette dressing | unknown | unknown | An oil and vinegar dressing of no set recipe: some hold honey, sugar, or wine vinegar, whose wine may be cleared with isinglass, gelatine, egg white or milk. |
 
 A line whose name finds no food, and starts with one of these words before the name of one
 food, has the word's answers:
@@ -183,40 +248,55 @@ each line that leaves an answer unknown; the answer itself stays unknown.
 | foods | vegan if | vegetarian if |
 |---|---|---|
 | Alcoholic beverage, beer, regular, all | not cleared with isinglass or gelatine, as some beer is | not cleared with isinglass or gelatine, as some beer is |
-| Alcoholic beverage, distilled, rum, 80 proof; Alcoholic beverage, distilled, vodka, 80 proof; Alcoholic beverage, distilled, whiskey, 86 proof; Leavening agents, cream of tartar; Molasses; Sauce, ready-to-serve, pepper or hot; Shortening, vegetable, household, composite; Sweetener, syrup, agave; Syrups, corn, dark; Syrups, corn, light; Tortilla chips, yellow, plain, salted; Tortillas, ready-to-bake or -fry, corn | its label or maker says it is vegan | its label or maker says it is vegetarian or vegan |
-| Alcoholic beverage, wine, table, red; Alcoholic beverage, wine, table, white | not cleared with isinglass, gelatine, egg white or milk, as some wine is | not cleared with isinglass or gelatine, as some wine is |
-| Applesauce, canned, sweetened, without salt; Cranberries, dried, sweetened (Includes foods for USDA's Food Distribution Program); Nuts, coconut meat, dried (desiccated), sweetened, flaked, packaged; Nuts, coconut meat, dried (desiccated), sweetened, shredded; Pickles, cucumber, sweet (includes bread and butter pickles) | its label or maker says it is vegan, as its sugar may be filtered through bone char | its label or maker says it is vegetarian or vegan, as its sugar may be filtered through bone char |
+| Alcoholic beverage, distilled, rum, 80 proof; Alcoholic beverage, distilled, vodka, 80 proof; Alcoholic beverage, distilled, whiskey, 86 proof; Leavening agents, cream of tartar; Molasses; Phyllo dough; Sauce, ready-to-serve, pepper or hot; Shortening, vegetable, household, composite; Sweetener, syrup, agave; Syrups, corn, dark; Syrups, corn, light; Tortilla chips, yellow, plain, salted; Tortillas, ready-to-bake or -fry, corn; brandy; soy chorizo | its label or maker says it is vegan | its label or maker says it is vegetarian or vegan |
+| Alcoholic beverage, wine, table, red; Alcoholic beverage, wine, table, white; marsala | not cleared with isinglass, gelatine, egg white or milk, as some wine is | not cleared with isinglass or gelatine, as some wine is |
+| Applesauce, canned, sweetened, without salt; Corn, sweet, yellow, canned, cream style, regular pack; Cranberries, dried, sweetened (Includes foods for USDA's Food Distribution Program); Cranberry sauce, canned, sweetened; Nuts, almond paste; Nuts, coconut meat, dried (desiccated), sweetened, flaked, packaged; Nuts, coconut meat, dried (desiccated), sweetened, shredded; Pickle relish, sweet; Pickles, cucumber, sweet (includes bread and butter pickles) | its label or maker says it is vegan, as its sugar may be filtered through bone char | its label or maker says it is vegetarian or vegan, as its sugar may be filtered through bone char |
 | Baking chocolate, unsweetened, squares | made of cacao alone | made of cacao alone |
 | Beverages, almond milk, sweetened, vanilla flavor, ready-to-drink; Soy milk, sweetened, plain, refrigerated; plant milk | its label or maker says it is vegan, as some hold vitamin D from wool, or sugar, which may be filtered through bone char | its label or maker says it is vegetarian or vegan, as some hold sugar, which may be filtered through bone char |
-| Beverages, almond milk, unsweetened, shelf stable | its label or maker says it is vegan, as some hold vitamin D from wool | its label or maker says it is vegetarian or vegan |
-| Bread, crumbs, dry, grated, plain; Bread, french or vienna (includes sourdough); Bread, white, commercially prepared (includes soft bread crumbs); Bread, whole-wheat, commercially prepared | its label or maker says it is vegan, as some hold milk, egg, honey or sugar | its label or maker says it is vegetarian or vegan, as some hold sugar, which may be filtered through bone char |
+| Beverages, almond milk, unsweetened, shelf stable; Oat milk, unsweetened, plain, refrigerated | its label or maker says it is vegan, as some hold vitamin D from wool | its label or maker says it is vegetarian or vegan |
+| Bread, crumbs, dry, grated, plain; Bread, french or vienna (includes sourdough); Bread, pita, white, enriched; Bread, rye; Bread, white, commercially prepared (includes soft bread crumbs); Bread, whole-wheat, commercially prepared; Rolls, hamburger or hotdog, plain; ciabatta; pizza dough | its label or maker says it is vegan, as some hold milk, egg, honey or sugar | its label or maker says it is vegetarian or vegan, as some hold sugar, which may be filtered through bone char |
 | Candies, marshmallows | its label or maker says it is vegan, as most hold gelatine | its label or maker says it is vegetarian or vegan, as most hold gelatine |
 | Candies, milk chocolate; Milk, canned, condensed, sweetened; condensed milk; ice cream; milk chocolate | - | its label or maker says it is vegetarian or vegan, as its sugar may be filtered through bone char |
 | Candies, semisweet chocolate; Chocolate, dark, 45- 59% cacao solids; Chocolate, dark, 60-69% cacao solids; Chocolate, dark, 70-85% cacao solids | its label or maker says it is vegan, as some hold milk, and its sugar may be filtered through bone char | its label or maker says it is vegetarian or vegan, as its sugar may be filtered through bone char |
 | Candies, white chocolate | its label or maker says it is vegan, as most hold milk | its label or maker says it is vegetarian or vegan, as its sugar may be filtered through bone char |
 | Cheese, cheddar (Includes foods for USDA's Food Distribution Program); Cheese, cottage, creamed, large or small curd; Cheese, cottage, lowfat, 1% milkfat; Cheese, cottage, lowfat, 2% milkfat; Cheese, cream; Cheese, feta; Cheese, goat, hard type; Cheese, goat, semisoft type; Cheese, goat, soft type; Cheese, gruyere; Cheese, monterey; Cheese, mozzarella, low moisture, part-skim; Cheese, mozzarella, whole milk; Cheese, muenster; Cheese, parmesan, grated; Cheese, provolone; Cheese, ricotta, part skim milk; Cheese, ricotta, whole milk; Cheese, swiss; american cheese; blue cheese; brie; camembert; cheddar; cheese; cotija; cottage cheese; curd cheese; emmental; feta; goat cheese; gorgonzola; gouda; gruyere; gruyère; halloumi; havarti; jack cheese; manchego; mascarpone; monterey jack; mozzarella; muenster; paneer; parmesan; parmigiano; parmigiano-reggiano; pecorino; pepper jack; provolone; queso fresco; ricotta; romano; stilton; whey | - | made without animal rennet |
 | Cookies, graham crackers, plain or honey (includes cinnamon); Sauce, barbecue | its label or maker says it is vegan, as some hold honey, or sugar, which may be filtered through bone char | its label or maker says it is vegetarian or vegan, as some hold sugar, which may be filtered through bone char |
-| Jams and preserves; Jams and preserves, apricot; Sauce, enchilada, red, mild, ready to serve; Sauce, hot chile, sriracha; Sauce, pasta, spaghetti/marinara, ready-to-serve; Sauce, salsa, ready-to-serve; Sauce, salsa, verde, ready-to-serve; Soup, vegetable broth, ready to serve | its label or maker says it is vegan, as some hold sugar, which may be filtered through bone char | its label or maker says it is vegetarian or vegan, as some hold sugar, which may be filtered through bone char |
+| Jams and preserves; Jams and preserves, apricot; Sauce, enchilada, red, mild, ready to serve; Sauce, hot chile, sriracha; Sauce, pasta, spaghetti/marinara, ready-to-serve; Sauce, salsa, ready-to-serve; Sauce, salsa, verde, ready-to-serve; Soup, vegetable broth, ready to serve; cajun seasoning; chili garlic sauce; chili oil; low-sodium vegetable broth; mirin; pectin | its label or maker says it is vegan, as some hold sugar, which may be filtered through bone char | its label or maker says it is vegetarian or vegan, as some hold sugar, which may be filtered through bone char |
 | Leavening agents, baking powder, double-acting, sodium aluminum sulfate | its label gives a starch as the filler, as most do | its label gives a starch as the filler, as most do |
 | Margarine, regular, 80% fat, composite, stick, with salt | its label or maker says it is vegan, as some hold milk, or vitamin D from wool | its label or maker says it is vegetarian or vegan |
-| Pie crust, standard-type, frozen, ready-to-bake, enriched; Tortillas, ready-to-bake or -fry, flour, refrigerated | its label or maker says it is vegan, as some are made with lard | its label or maker says it is vegetarian or vegan, as some are made with lard |
+| Pie crust, standard-type, frozen, ready-to-bake, enriched; Refried beans, canned, traditional style; Tortillas, ready-to-bake or -fry, flour, refrigerated | its label or maker says it is vegan, as some are made with lard | its label or maker says it is vegetarian or vegan, as some are made with lard |
 | Puff pastry, frozen, ready-to-bake | its label or maker says it is vegan, as some are made with butter | its label or maker says it is vegetarian or vegan |
 | Salad dressing, mayonnaise, regular | its label or maker says it is vegan, as most hold egg | its label or maker says it is vegetarian or vegan |
+| Salad dressing, ranch dressing, regular | its label or maker says it is vegan, as most hold milk and egg | its label or maker says it is vegetarian or vegan |
 | Sauce, pesto, ready-to-serve, refrigerated; Sauce, pesto, ready-to-serve, shelf stable | its label or maker says it is vegan, as most hold cheese | its label or maker says it is vegetarian or vegan, as its cheese may be made with animal rennet |
 | Sauce, worcestershire | its label or maker says it is vegan, as most hold anchovies | its label or maker says it is vegetarian or vegan, as most hold anchovies |
 | Seasoning mix, dry, taco, original | its label or maker says it is vegan, as some hold whey, which is milk, or sugar, which may be filtered through bone char | its label or maker says it is vegetarian or vegan, as some hold sugar, which may be filtered through bone char |
-| Sugars, brown; Sugars, granulated; Sugars, powdered | not filtered through bone char, as beet sugar and USDA organic sugar are not | not filtered through bone char, as beet sugar and USDA organic sugar are not |
+| Sugar, turbinado; Sugars, brown; Sugars, granulated; Sugars, powdered | not filtered through bone char, as beet sugar and USDA organic sugar are not | not filtered through bone char, as beet sugar and USDA organic sugar are not |
 | Syrups, maple | boiled with no butter, lard, milk or cream to keep it from foaming, as a few makers use | boiled with no lard to keep it from foaming, as a few makers use |
 | Toppings, marshmallow cream | its label or maker says it is vegan, as most hold egg white | its label or maker says it is vegetarian or vegan, as its sugar may be filtered through bone char |
 | Vinegar, red wine; champagne vinegar; sherry vinegar; white wine vinegar | made from wine not cleared with isinglass, gelatine, egg white or milk, as some is | made from wine not cleared with isinglass or gelatine, as some is |
+| Wonton wrappers (includes egg roll wrappers) | its label or maker says it is vegan, as some hold egg | its label or maker says it is vegetarian or vegan |
 | adobo sauce; chipotle peppers in adobo sauce; vanilla bean paste | its label or maker says it is vegan, as most hold sugar, which may be filtered through bone char | its label or maker says it is vegetarian or vegan, as most hold sugar, which may be filtered through bone char |
+| balsamic glaze; chimichurri; white balsamic vinegar | its label or maker says it is vegan, as most hold wine vinegar, whose wine may be cleared with isinglass, gelatine, egg white or milk | its label or maker says it is vegetarian or vegan, as most hold wine vinegar, whose wine may be cleared with isinglass or gelatine |
 | butter; buttermilk; cream; creme fraiche; crème fraîche; evaporated milk; ghee; half and half; half-and-half; kefir; milk; yoghurt; yogurt | - | its label gives nothing from an animal but milk |
+| caper berries; kalamata olives | its label or maker says it is vegan, as some hold wine vinegar, whose wine may be cleared with isinglass, gelatine, egg white or milk | its label or maker says it is vegetarian or vegan, as some hold wine vinegar, whose wine may be cleared with isinglass or gelatine |
+| cinnamon sugar; demerara sugar; muscovado sugar; sanding sugar; vanilla sugar | its sugar is not filtered through bone char | its sugar is not filtered through bone char |
 | dijon mustard | its label or maker says it is vegan, as some hold wine, which may be cleared with isinglass, gelatine, egg white or milk | its label or maker says it is vegetarian or vegan, as some hold wine, which may be cleared with isinglass or gelatine |
 | egg; egg noodles; egg white; egg whites; egg yolk; egg yolks; eggs | - | its label gives nothing from an animal but egg |
+| food coloring | its label or maker says it is vegan, as some red ones are carmine, which is made of insects | its label or maker says it is vegetarian or vegan, as some red ones are carmine, which is made of insects |
+| garlic paste | its label or maker says it is vegan, as some hold whey, which is milk, or glycerin, which may be from animal fat | its label or maker says it is vegetarian or vegan, as some hold glycerin, which may be from animal fat |
+| gluten-free flour blend | its label or maker says it is vegan, as some hold milk | its label or maker says it is vegetarian or vegan |
+| gnocchi | its label or maker says it is vegan, as some hold egg or cheese | its label or maker says it is vegetarian or vegan, as some hold cheese, which may be made with animal rennet |
+| granola | its label or maker says it is vegan, as most hold honey, or sugar, which may be filtered through bone char | its label or maker says it is vegetarian or vegan, as most hold sugar, which may be filtered through bone char |
 | green curry paste; red curry paste | its label or maker says it is vegan, as many hold shrimp paste | its label or maker says it is vegetarian or vegan, as many hold shrimp paste |
+| guacamole | its label or maker says it is vegan, as some bought ones hold milk, or sugar, which may be filtered through bone char | its label or maker says it is vegetarian or vegan, as some bought ones hold sugar, which may be filtered through bone char |
 | honey | - | its label gives nothing from an animal but honey |
-| kalamata olives | its label or maker says it is vegan, as some hold wine vinegar, whose wine may be cleared with isinglass, gelatine, egg white or milk | its label or maker says it is vegetarian or vegan, as some hold wine vinegar, whose wine may be cleared with isinglass or gelatine |
+| liquid smoke | its label or maker says it is vegan, as some hold molasses | its label or maker says it is vegetarian or vegan, as some hold molasses |
 | mustard | its label or maker says it is vegan, as some Dijon holds wine, which may be cleared with isinglass, gelatine, egg white or milk | its label or maker says it is vegetarian or vegan, as some Dijon holds wine, which may be cleared with isinglass or gelatine |
 | panko breadcrumbs | its label or maker says it is vegan, as many hold sugar, which may be filtered through bone char | its label or maker says it is vegetarian or vegan, as many hold sugar, which may be filtered through bone char |
+| roasted red peppers | its label or maker says it is vegan, as some jars hold wine vinegar, whose wine may be cleared with isinglass, gelatine, egg white or milk | its label or maker says it is vegetarian or vegan, as some jars hold wine vinegar, whose wine may be cleared with isinglass or gelatine |
+| sprinkles | its label or maker says it is vegan, as many are glazed with shellac, which is made by insects | its label or maker says it is vegetarian or vegan, as many are glazed with shellac, which is made by insects |
 | vegetarian (a label) | its label or maker says it is vegan | - |
+| vinaigrette | its label or maker says it is vegan, as some hold honey, or wine vinegar, whose wine may be cleared with isinglass, gelatine, egg white or milk | its label or maker says it is vegetarian or vegan, as some hold wine vinegar, whose wine may be cleared with isinglass or gelatine |
 | whole grain mustard | its label or maker says it is vegan, as some hold honey, or wine, which may be cleared with isinglass, gelatine, egg white or milk | its label or maker says it is vegetarian or vegan, as some hold wine, which may be cleared with isinglass or gelatine |
+| xanthan gum | its label or maker says it is vegan, as some are made with an enzyme from egg white, or with whey, which is milk | - |

@@ -1,0 +1,15 @@
+name = "Egg roll wrappers"
+aliases = ["egg roll wrappers", "egg roll wrapper"]
+
+[organism]
+none = "Mixed from several foods, which USDA's name does not list."
+
+[origin]
+none = "Mixed from several foods, which USDA's name does not list."
+
+[[form]]
+state = "as_sold"
+fdc_id = 172802
+description = "Wonton wrappers (includes egg roll wrappers)"
+# USDA's food is of two sizes, and this is the one named.
+only_portions = ["wrapper, eggroll (7\" square)"]

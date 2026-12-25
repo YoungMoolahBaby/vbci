@@ -1,5 +1,5 @@
 name = "Marjoram"
-aliases = ["marjoram"]
+aliases = ["marjoram", "dried marjoram leaves"]
 
 [organism]
 taxon = "NCBITaxon_268884"

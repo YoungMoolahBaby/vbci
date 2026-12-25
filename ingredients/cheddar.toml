@@ -1,5 +1,11 @@
 name = "Cheddar"
-aliases = ["cheddar", "cheddar cheese"]
+aliases = [
+    "cheddar",
+    "cheddar cheese",
+    "mature cheddar",
+    "english cheddar",
+    "english cheddar cheese",
+]
 
 # The cow whose milk it is made from.
 [organism]

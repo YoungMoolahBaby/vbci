@@ -1,0 +1,14 @@
+name = "Anise seed"
+aliases = ["anise seed", "anise seeds", "aniseed"]
+
+[organism]
+taxon = "NCBITaxon_271192"
+wikidata = "Q28692"
+
+[origin]
+harvested = true
+
+[[form]]
+state = "dry"
+fdc_id = 171316
+description = "Spices, anise seed"

@@ -16,8 +16,8 @@ not guessed.
 |---|---|
 | mass | 3606 |
 | volume | 4331 |
-| count | 3229 |
-| not read | 3265 |
+| count | 3281 |
+| not read | 3213 |
 
 ## Foundation Foods 2026-04-30 (`foundation`): 187 portions
 
@@ -85,10 +85,16 @@ it.
 | pepper | 14 | 0 |
 | piece | 550 | 9 |
 | pinch | 0 | 0 |
+| pita | 5 | 0 |
+| plantain | 2 | 0 |
 | plumtomato | 2 | 0 |
+| pomegranate | 1 | 0 |
 | prune | 2 | 0 |
+| radish | 2 | 0 |
 | raisin | 1 | 0 |
 | ring | 8 | 0 |
+| roll | 37 | 0 |
+| sheet | 3 | 0 |
 | slice | 391 | 12 |
 | small | 102 | 0 |
 | spear | 20 | 1 |
@@ -101,6 +107,7 @@ it.
 | tomato | 2 | 1 |
 | tortilla | 13 | 0 |
 | wedge | 11 | 6 |
+| wrapper | 2 | 0 |
 
 ## Not read
 
@@ -127,7 +134,6 @@ A count unit added to `units/count.toml` reads the phrases that name it.
 | sr-legacy | pizza | 37 | pizza |
 | sr-legacy | wing | 36 | wing |
 | sr-legacy | sandwich | 35 | sandwich |
-| sr-legacy | roll | 34 | Roll |
 | sr-legacy | portion | 33 | portion ( yield from 1/2 lb raw meat ) |
 | sr-legacy | thigh | 27 | thigh |
 | sr-legacy | bag | 26 | Bag |
@@ -192,7 +198,6 @@ A count unit added to `units/count.toml` reads the phrases that name it.
 | sr-legacy | liver | 5 | liver |
 | sr-legacy | medallion | 5 | medallion |
 | sr-legacy | pie 12" diameter | 5 | pie 12" diameter |
-| sr-legacy | pita | 5 | pita, large (6-1/2" dia) |
 | sr-legacy | serving 5 pieces | 5 | serving 5 pieces |
 | sr-legacy | serving fun size | 5 | serving fun size |
 | sr-legacy | shoot | 5 | shoot |
@@ -303,11 +308,9 @@ A count unit added to `units/count.toml` reads the phrases that name it.
 | sr-legacy | pheasant | 2 | pheasant |
 | sr-legacy | pizza 12" diameter | 2 | pizza 12" diameter |
 | sr-legacy | plant | 2 | plant |
-| sr-legacy | plantain | 2 | plantain |
 | sr-legacy | pouch | 2 | pouch |
 | sr-legacy | pretzel | 2 | pretzel |
 | sr-legacy | quail | 2 | quail |
-| sr-legacy | radish | 2 | radish (7" long) |
 | sr-legacy | rusk | 2 | rusk |
 | sr-legacy | saltines | 2 | saltines |
 | sr-legacy | serving 0.25 cup | 2 | serving 0.25 cup |
@@ -341,7 +344,6 @@ A count unit added to `units/count.toml` reads the phrases that name it.
 | sr-legacy | wing bone and skin removed | 2 | wing bone and skin removed |
 | sr-legacy | wing without skin | 2 | wing without skin |
 | sr-legacy | wrap | 2 | wrap |
-| sr-legacy | wrapper | 2 | wrapper, eggroll (7" square) |
 | foundation | cookie | 1 | cookie |
 | foundation | olive | 1 | olive |
 | sr-legacy | anchovies | 1 | anchovies |
@@ -453,7 +455,6 @@ A count unit added to `units/count.toml` reads the phrases that name it.
 | sr-legacy | pie 24.8 oz | 1 | pie 24.8 oz |
 | sr-legacy | pimiento | 1 | pimiento, whole |
 | sr-legacy | pizza whole | 1 | pizza whole |
-| sr-legacy | pomegranate | 1 | pomegranate (4" dia) |
 | sr-legacy | puff | 1 | puff |
 | sr-legacy | puffs | 1 | puffs |
 | sr-legacy | quesadilla 5-6 inch diameter | 1 | quesadilla 5-6 inch diameter |
@@ -462,9 +463,6 @@ A count unit added to `units/count.toml` reads the phrases that name it.
 | sr-legacy | raw liver | 1 | raw liver |
 | sr-legacy | rib | 1 | rib |
 | sr-legacy | roast whole | 1 | roast whole |
-| sr-legacy | roll 1 serving | 1 | roll 1 serving |
-| sr-legacy | roll medium submarine | 1 | roll medium submarine, hoagie |
-| sr-legacy | rolls | 1 | rolls |
 | sr-legacy | round piece | 1 | round piece |
 | sr-legacy | sapodilla | 1 | sapodilla |
 | sr-legacy | sardine | 1 | sardine |
@@ -577,9 +575,6 @@ A count unit added to `units/count.toml` reads the phrases that name it.
 | sr-legacy | serving varied from 2-3 tacos per serving | 1 | serving varied from 2-3 tacos per serving |
 | sr-legacy | serving varied from 7-9 ravioli per serving | 1 | serving varied from 7-9 ravioli per serving |
 | sr-legacy | serving varied from 8 to 10 ravioli per serving | 1 | serving varied from 8 to 10 ravioli per serving |
-| sr-legacy | sheet | 1 | sheet |
-| sr-legacy | sheet dough | 1 | sheet dough |
-| sr-legacy | sheets | 1 | sheets |
 | sr-legacy | shrimp | 1 | shrimp |
 | sr-legacy | snack stick | 1 | snack stick |
 | sr-legacy | spice drop | 1 | spice drop |

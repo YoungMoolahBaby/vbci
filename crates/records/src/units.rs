@@ -298,6 +298,12 @@ mod tests {
                 "prune",
                 "leek",
                 "tomato",
+                "pita",
+                "plantain",
+                "pomegranate",
+                "radish",
+                "wrapper",
+                "roll",
                 "nut",
                 "kernel",
                 "pepper"

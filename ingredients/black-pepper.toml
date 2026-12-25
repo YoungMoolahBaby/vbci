@@ -1,5 +1,13 @@
 name = "Black pepper"
-aliases = ["black pepper", "pepper", "ground black pepper", "freshly ground black pepper", "freshly ground pepper", "ground pepper"]
+aliases = [
+    "black pepper",
+    "pepper",
+    "ground black pepper",
+    "freshly ground black pepper",
+    "freshly ground pepper",
+    "ground pepper",
+    "freshly-cracked black pepper",
+]
 
 [organism]
 taxon = "NCBITaxon_13216"

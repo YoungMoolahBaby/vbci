@@ -1,0 +1,15 @@
+name = "Self-rising flour"
+aliases = ["self-rising flour", "self rising flour", "self-raising flour", "self raising flour"]
+
+[organism]
+taxon = "NCBITaxon_4564"
+fdc_id = 789890
+description = "Flour, wheat, all-purpose, enriched, bleached"
+
+[origin]
+none = "Wheat flour with salt and leavening, which USDA's name does not list."
+
+[[form]]
+state = "as_sold"
+fdc_id = 168895
+description = "Wheat flour, white, all-purpose, self-rising, enriched"

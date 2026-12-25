@@ -1,0 +1,15 @@
+name = "Rye bread"
+aliases = ["rye bread"]
+
+[organism]
+none = "Mixed from several foods, which USDA's name does not list."
+
+[origin]
+none = "Mixed from several foods, which USDA's name does not list."
+
+[[form]]
+state = "as_sold"
+fdc_id = 172684
+description = "Bread, rye"
+# A thin or a small slice is so named.
+if_named = ["slice, thin", "slice, snack-size"]

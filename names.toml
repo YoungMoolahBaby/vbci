@@ -9,7 +9,7 @@
 #
 # `complete` lists names that are complete as they stand, alone or ending a longer one, for a line
 # that gives a choice: in "butter or vegetable oil" butter is butter. Any other name beside a longer
-# one may be cut short, and then the line has no food: "cashew" in "cashew or almond butter",
+# one may be cut short, and then the line has no food: "walnut" in "walnut or almond butter",
 # "pumpkin" in "pumpkin or butternut squash", "cream" in "coconut milk or cream". So a name is here
 # where neither end of another name goes with it to make a food VBCI has no name for: "rice", "wine",
 # "almond", "garlic", "cream", "yogurt", "flour" and "salt" are not. Where VBCI has the name, it is
@@ -88,7 +88,7 @@ names = ["mint", "mint leaves"]
 ingredients = ["spearmint", "peppermint"]
 
 [[shared]]
-names = ["dates", "pitted dates"]
+names = ["dates", "pitted dates", "soft dates", "soft pitted dates"]
 ingredients = ["medjool-dates", "deglet-noor-dates"]
 
 [[shared]]
@@ -163,7 +163,7 @@ names = ["white rice"]
 ingredients = ["long-grain-white-rice", "medium-grain-white-rice", "short-grain-white-rice"]
 
 [[shared]]
-names = ["cornmeal"]
+names = ["cornmeal", "corn meal"]
 ingredients = [
     "yellow-cornmeal", "white-cornmeal", "degermed-yellow-cornmeal", "degermed-white-cornmeal",
 ]
@@ -238,7 +238,7 @@ ingredients = ["red-chili", "green-chili"]
 
 # Chilies alone in Britain, and a mix with other spices in America.
 [[shared]]
-names = ["chilli powder"]
+names = ["chilli powder", "chile powder"]
 ingredients = ["chili-powder", "cayenne"]
 
 # The bulb or the seed.
@@ -294,5 +294,22 @@ names = ["sweetened coconut"]
 ingredients = ["sweetened-shredded-coconut", "sweetened-flaked-coconut"]
 
 [[shared]]
-names = ["bread"]
+names = ["bread", "bread cubes", "sandwich bread"]
 ingredients = ["white-bread", "whole-wheat-bread", "french-bread"]
+
+# White or brown.
+[[shared]]
+names = ["long-grain rice", "long grain rice"]
+ingredients = ["long-grain-white-rice", "brown-rice"]
+
+[[shared]]
+names = ["melon", "melons"]
+ingredients = ["cantaloupe", "honeydew", "watermelon"]
+
+[[shared]]
+names = ["plantain", "plantains"]
+ingredients = ["green-plantain", "ripe-plantain"]
+
+[[shared]]
+names = ["refried beans"]
+ingredients = ["traditional-refried-beans", "vegetarian-refried-beans", "fat-free-refried-beans"]

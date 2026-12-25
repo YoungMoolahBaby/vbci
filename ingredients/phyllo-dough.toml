@@ -1,0 +1,21 @@
+name = "Phyllo dough"
+aliases = [
+    "phyllo dough",
+    "phyllo",
+    "phyllo pastry",
+    "phyllo sheets",
+    "filo",
+    "filo dough",
+    "filo pastry",
+]
+
+[organism]
+none = "Mixed from several foods, which USDA's name does not list."
+
+[origin]
+none = "Mixed from several foods, which USDA's name does not list."
+
+[[form]]
+state = "as_sold"
+fdc_id = 172791
+description = "Phyllo dough"

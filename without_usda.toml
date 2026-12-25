@@ -37,7 +37,7 @@ vegetarian = "yes"
 why = "A yeast, which is a fungus, grown on molasses and heated until it is inactive."
 
 [[food]]
-names = ["almond extract", "almond extracts", "pure almond extract"]
+names = ["almond extract", "almond extracts", "pure almond extract", "almond essence"]
 vegan = "yes"
 vegetarian = "yes"
 why = "Oil of bitter almonds, or of peach or apricot kernels, in alcohol and water."
@@ -105,7 +105,7 @@ vegetarian = "yes"
 why = "The seed of a plant."
 
 [[food]]
-names = ["sumac", "ground sumac"]
+names = ["sumac", "ground sumac", "sumac seasoning"]
 vegan = "yes"
 vegetarian = "yes"
 why = "The dried, ground fruit of a shrub."
@@ -139,9 +139,17 @@ why = "Smoked, dried jalapeños, ground."
 
 [[food]]
 names = [
-    "chipotle peppers in adobo sauce", "chipotle pepper in adobo sauce",
-    "chipotle chiles in adobo sauce", "chipotle chile in adobo sauce",
-    "chipotle chili in adobo sauce", "chipotle peppers in adobo", "chipotle chiles in adobo",
+    "chipotle peppers in adobo sauce",
+    "chipotle pepper in adobo sauce",
+    "chipotle chiles in adobo sauce",
+    "chipotle chile in adobo sauce",
+    "chipotle chili in adobo sauce",
+    "chipotle peppers in adobo",
+    "chipotle chiles in adobo",
+    "chipotles in adobo sauce",
+    "chipotles in adobo",
+    "chipotle in adobo sauce",
+    "chipotle in adobo",
 ]
 vegan = "unknown"
 vegetarian = "unknown"
@@ -313,7 +321,7 @@ vegetarian = "yes"
 why = "Tomatoes, onions, chiles, cilantro, lime juice and salt, chopped."
 
 [[food]]
-names = ["freeze-dried strawberries", "freeze dried strawberries"]
+names = ["freeze-dried strawberries", "freeze dried strawberries", "freeze-dried strawberry"]
 vegan = "yes"
 vegetarian = "yes"
 why = "Strawberries, dried."
@@ -400,6 +408,402 @@ vegan_if = "its label or maker says it is vegan, as many hold shrimp paste"
 vegetarian_if = "its label or maker says it is vegetarian or vegan, as many hold shrimp paste"
 why = "Many makes hold shrimp paste, and some hold nothing from an animal."
 
+[[food]]
+names = [
+    "habanero",
+    "habaneros",
+    "habanero pepper",
+    "habanero peppers",
+    "habanero chile",
+    "habanero chiles",
+]
+vegan = "yes"
+vegetarian = "yes"
+why = "A fresh chile."
+
+[[food]]
+names = ["fresno chile", "fresno chiles", "fresno chili", "fresno pepper", "fresno peppers"]
+vegan = "yes"
+vegetarian = "yes"
+why = "A fresh chile."
+
+[[food]]
+names = ["delicata squash"]
+vegan = "yes"
+vegetarian = "yes"
+why = "A vegetable."
+
+[[food]]
+names = ["romanesco", "romanesco cauliflower", "romanesco broccoli"]
+vegan = "yes"
+vegetarian = "yes"
+why = "A vegetable, near to cauliflower."
+
+[[food]]
+names = ["nori", "nori sheet", "nori sheets"]
+vegan = "yes"
+vegetarian = "yes"
+why = "A seaweed, pressed into sheets and dried. USDA has it raw alone."
+
+[[food]]
+names = ["dulse", "dulse flakes"]
+vegan = "yes"
+vegetarian = "yes"
+why = "A seaweed, dried."
+
+[[food]]
+names = ["barberries", "dried barberries"]
+vegan = "yes"
+vegetarian = "yes"
+why = "The fruit of a shrub."
+
+[[food]]
+names = ["mixed peppercorns"]
+vegan = "yes"
+vegetarian = "yes"
+why = "The dried fruit of the pepper vine, and in some makes that of the pink pepper tree."
+
+[[food]]
+names = ["date sugar"]
+vegan = "yes"
+vegetarian = "yes"
+why = "Dates, dried and ground."
+
+[[food]]
+names = ["tamarind concentrate", "tamarind juice concentrate", "tamarind paste"]
+vegan = "yes"
+vegetarian = "yes"
+why = "The pulp of a fruit, and water."
+
+[[food]]
+names = ["espresso beans", "espresso bean", "coffee beans", "coffee bean"]
+vegan = "yes"
+vegetarian = "yes"
+why = "The seed of a plant, roasted."
+
+[[food]]
+names = ["mushroom powder"]
+vegan = "yes"
+vegetarian = "yes"
+why = "Dried mushrooms, ground."
+
+[[food]]
+names = ["rice paper", "rice paper wrapper", "rice paper wrappers", "rice paper sheets"]
+vegan = "yes"
+vegetarian = "yes"
+why = "Rice or tapioca starch, water and salt."
+
+[[food]]
+names = ["pearl couscous", "israeli couscous"]
+vegan = "yes"
+vegetarian = "yes"
+why = "Wheat flour and water."
+
+[[food]]
+names = ["instant brown rice"]
+vegan = "yes"
+vegetarian = "yes"
+why = "Brown rice, cooked and dried."
+
+[[food]]
+names = ["graham flour"]
+vegan = "yes"
+vegetarian = "yes"
+why = "Whole wheat, ground coarse."
+
+[[food]]
+names = ["einkorn flour"]
+vegan = "yes"
+vegetarian = "yes"
+why = "An old kind of wheat, ground."
+
+[[food]]
+names = ["tipo 0 flour", "tipo zero flour"]
+vegan = "yes"
+vegetarian = "yes"
+why = "White wheat flour."
+
+[[food]]
+names = ["hazelnut flour", "hazelnut meal", "ground hazelnuts"]
+vegan = "yes"
+vegetarian = "yes"
+why = "Hazelnuts, ground."
+
+[[food]]
+names = ["scottish oatmeal"]
+vegan = "yes"
+vegetarian = "yes"
+why = "Oats, ground between stones."
+
+[[food]]
+names = ["instant tapioca", "quick-cooking tapioca"]
+vegan = "yes"
+vegetarian = "yes"
+why = "Starch washed from cassava root, cooked and dried."
+
+[[food]]
+names = ["clearjel", "instant clearjel"]
+vegan = "yes"
+vegetarian = "yes"
+why = "A starch made from corn."
+
+[[food]]
+names = ["filé powder", "gumbo filé", "gumbo file"]
+vegan = "yes"
+vegetarian = "yes"
+why = "The ground leaf of the sassafras tree."
+
+[[food]]
+names = ["key lime juice", "fresh key lime juice"]
+vegan = "yes"
+vegetarian = "yes"
+why = "The juice of a small lime."
+
+[[food]]
+names = ["sparkling water", "seltzer", "seltzer water"]
+vegan = "yes"
+vegetarian = "yes"
+why = "Water and carbon dioxide."
+
+[[food]]
+names = ["roasted red peppers", "roasted red bell peppers", "jarred roasted red peppers"]
+vegan = "unknown"
+vegetarian = "unknown"
+vegan_if = "its label or maker says it is vegan, as some jars hold wine vinegar, whose wine may be cleared with isinglass, gelatine, egg white or milk"
+vegetarian_if = "its label or maker says it is vegetarian or vegan, as some jars hold wine vinegar, whose wine may be cleared with isinglass or gelatine"
+why = "Red peppers, and in some jars wine vinegar, whose wine may be cleared with isinglass, gelatine, egg white or milk."
+
+[[food]]
+names = ["caper berries", "caperberries"]
+vegan = "unknown"
+vegetarian = "unknown"
+vegan_if = "its label or maker says it is vegan, as some hold wine vinegar, whose wine may be cleared with isinglass, gelatine, egg white or milk"
+vegetarian_if = "its label or maker says it is vegetarian or vegan, as some hold wine vinegar, whose wine may be cleared with isinglass or gelatine"
+why = "The pickled fruit of a shrub. Some makes hold wine vinegar, whose wine may be cleared with isinglass, gelatine, egg white or milk."
+
+[[food]]
+names = ["balsamic glaze", "balsamic reduction"]
+vegan = "unknown"
+vegetarian = "unknown"
+vegan_if = "its label or maker says it is vegan, as most hold wine vinegar, whose wine may be cleared with isinglass, gelatine, egg white or milk"
+vegetarian_if = "its label or maker says it is vegetarian or vegan, as most hold wine vinegar, whose wine may be cleared with isinglass or gelatine"
+why = "Balsamic vinegar boiled down, whose wine vinegar may be of wine cleared with isinglass, gelatine, egg white or milk, and some makes hold sugar."
+
+[[food]]
+names = ["white balsamic vinegar"]
+vegan = "unknown"
+vegetarian = "unknown"
+vegan_if = "its label or maker says it is vegan, as most hold wine vinegar, whose wine may be cleared with isinglass, gelatine, egg white or milk"
+vegetarian_if = "its label or maker says it is vegetarian or vegan, as most hold wine vinegar, whose wine may be cleared with isinglass or gelatine"
+why = "Grape must with white wine vinegar, whose wine may be cleared with isinglass, gelatine, egg white or milk."
+
+[[food]]
+names = ["chimichurri", "chimichurri sauce"]
+vegan = "unknown"
+vegetarian = "unknown"
+vegan_if = "its label or maker says it is vegan, as most hold wine vinegar, whose wine may be cleared with isinglass, gelatine, egg white or milk"
+vegetarian_if = "its label or maker says it is vegetarian or vegan, as most hold wine vinegar, whose wine may be cleared with isinglass or gelatine"
+why = "Herbs, garlic and oil, and mostly red wine vinegar, whose wine may be cleared with isinglass, gelatine, egg white or milk."
+
+[[food]]
+names = ["liquid smoke"]
+vegan = "unknown"
+vegetarian = "unknown"
+vegan_if = "its label or maker says it is vegan, as some hold molasses"
+vegetarian_if = "its label or maker says it is vegetarian or vegan, as some hold molasses"
+why = "Smoke caught in water. Some makes hold molasses, a syrup left from making sugar, which may be filtered through bone char."
+
+[[food]]
+names = ["soy chorizo", "soyrizo"]
+vegan = "unknown"
+vegetarian = "unknown"
+vegan_if = "its label or maker says it is vegan"
+vegetarian_if = "its label or maker says it is vegetarian or vegan"
+why = "Mostly soy, oil, vinegar and spices, and VBCI has not seen what each make holds."
+
+[[food]]
+names = ["cajun seasoning"]
+vegan = "unknown"
+vegetarian = "unknown"
+vegan_if = "its label or maker says it is vegan, as some hold sugar, which may be filtered through bone char"
+vegetarian_if = "its label or maker says it is vegetarian or vegan, as some hold sugar, which may be filtered through bone char"
+why = "Spices and salt, and in some makes sugar, which may be filtered through bone char."
+
+[[food]]
+names = ["chili garlic sauce"]
+vegan = "unknown"
+vegetarian = "unknown"
+vegan_if = "its label or maker says it is vegan, as some hold sugar, which may be filtered through bone char"
+vegetarian_if = "its label or maker says it is vegetarian or vegan, as some hold sugar, which may be filtered through bone char"
+why = "Chiles, garlic, vinegar and salt, and in some makes sugar, which may be filtered through bone char."
+
+[[food]]
+names = ["chili oil", "chile oil", "chili crisp", "chile crisp"]
+vegan = "unknown"
+vegetarian = "unknown"
+vegan_if = "its label or maker says it is vegan, as some hold sugar, which may be filtered through bone char"
+vegetarian_if = "its label or maker says it is vegetarian or vegan, as some hold sugar, which may be filtered through bone char"
+why = "Chiles in oil, and in some makes sugar, which may be filtered through bone char."
+
+[[food]]
+names = [
+    "low-sodium vegetable broth",
+    "low-sodium vegetable stock",
+    "low sodium vegetable broth",
+    "low sodium vegetable stock",
+]
+vegan = "unknown"
+vegetarian = "unknown"
+vegan_if = "its label or maker says it is vegan, as some hold sugar, which may be filtered through bone char"
+vegetarian_if = "its label or maker says it is vegetarian or vegan, as some hold sugar, which may be filtered through bone char"
+why = "Several vegetables, and in some makes sugar, which may be filtered through bone char. USDA's vegetable broth holds more salt."
+
+[[food]]
+names = ["xanthan gum"]
+vegan = "unknown"
+vegetarian = "yes"
+vegan_if = "its label or maker says it is vegan, as some are made with an enzyme from egg white, or with whey, which is milk"
+why = "Made by a bacterium fed sugar. Some makes are cleared with an enzyme from egg white, or are fed whey, which is milk."
+
+[[food]]
+names = ["garlic paste"]
+vegan = "unknown"
+vegetarian = "unknown"
+vegan_if = "its label or maker says it is vegan, as some hold whey, which is milk, or glycerin, which may be from animal fat"
+vegetarian_if = "its label or maker says it is vegetarian or vegan, as some hold glycerin, which may be from animal fat"
+why = "Garlic, and in some tubes whey, which is milk, or glycerin, which may be made from animal fat."
+
+[[food]]
+names = [
+    "gluten-free flour blend",
+    "gluten free flour blend",
+    "gluten-free all-purpose flour",
+    "gluten free all purpose flour",
+]
+vegan = "unknown"
+vegetarian = "unknown"
+vegan_if = "its label or maker says it is vegan, as some hold milk"
+vegetarian_if = "its label or maker says it is vegetarian or vegan"
+why = "Flours and starches of plants, and in some makes dried milk."
+
+[[food]]
+names = ["guacamole"]
+vegan = "unknown"
+vegetarian = "unknown"
+vegan_if = "its label or maker says it is vegan, as some bought ones hold milk, or sugar, which may be filtered through bone char"
+vegetarian_if = "its label or maker says it is vegetarian or vegan, as some bought ones hold sugar, which may be filtered through bone char"
+why = "Mashed avocado, and in some bought ones milk or sugar."
+
+[[food]]
+names = ["ciabatta", "ciabatta bread"]
+vegan = "unknown"
+vegetarian = "unknown"
+vegan_if = "its label or maker says it is vegan, as some hold milk, egg, honey or sugar"
+vegetarian_if = "its label or maker says it is vegetarian or vegan, as some hold sugar, which may be filtered through bone char"
+why = "Its makes differ, and some hold milk or sugar."
+
+[[food]]
+names = ["pizza dough"]
+vegan = "unknown"
+vegetarian = "unknown"
+vegan_if = "its label or maker says it is vegan, as some hold milk, egg, honey or sugar"
+vegetarian_if = "its label or maker says it is vegetarian or vegan, as some hold sugar, which may be filtered through bone char"
+why = "Its makes differ, and some hold milk, honey or sugar."
+
+[[food]]
+names = ["gnocchi", "potato gnocchi"]
+vegan = "unknown"
+vegetarian = "unknown"
+vegan_if = "its label or maker says it is vegan, as some hold egg or cheese"
+vegetarian_if = "its label or maker says it is vegetarian or vegan, as some hold cheese, which may be made with animal rennet"
+why = "Potato and flour, and in some makes egg or cheese."
+
+[[food]]
+names = [
+    "food coloring",
+    "food colouring",
+    "natural food coloring",
+    "gel food coloring",
+    "food coloring paste",
+]
+vegan = "unknown"
+vegetarian = "unknown"
+vegan_if = "its label or maker says it is vegan, as some red ones are carmine, which is made of insects"
+vegetarian_if = "its label or maker says it is vegetarian or vegan, as some red ones are carmine, which is made of insects"
+why = "Its makes differ, and some red ones are carmine, which is made of insects."
+
+[[food]]
+names = ["sprinkles", "rainbow sprinkles", "chocolate sprinkles"]
+vegan = "unknown"
+vegetarian = "unknown"
+vegan_if = "its label or maker says it is vegan, as many are glazed with shellac, which is made by insects"
+vegetarian_if = "its label or maker says it is vegetarian or vegan, as many are glazed with shellac, which is made by insects"
+why = "Mostly sugar, which may be filtered through bone char, and many are glazed with shellac, which is made by insects."
+
+[[food]]
+names = ["demerara sugar"]
+vegan = "unknown"
+vegetarian = "unknown"
+vegan_if = "its sugar is not filtered through bone char"
+vegetarian_if = "its sugar is not filtered through bone char"
+why = "A sugar, which may be filtered through bone char."
+
+[[food]]
+names = ["muscovado sugar", "muscavado sugar", "light muscovado sugar", "dark muscovado sugar"]
+vegan = "unknown"
+vegetarian = "unknown"
+vegan_if = "its sugar is not filtered through bone char"
+vegetarian_if = "its sugar is not filtered through bone char"
+why = "A sugar, which may be filtered through bone char."
+
+[[food]]
+names = ["sanding sugar"]
+vegan = "unknown"
+vegetarian = "unknown"
+vegan_if = "its sugar is not filtered through bone char"
+vegetarian_if = "its sugar is not filtered through bone char"
+why = "A coarse sugar, which may be filtered through bone char."
+
+[[food]]
+names = ["vanilla sugar"]
+vegan = "unknown"
+vegetarian = "unknown"
+vegan_if = "its sugar is not filtered through bone char"
+vegetarian_if = "its sugar is not filtered through bone char"
+why = "Sugar, which may be filtered through bone char, with vanilla."
+
+[[food]]
+names = ["cinnamon sugar"]
+vegan = "unknown"
+vegetarian = "unknown"
+vegan_if = "its sugar is not filtered through bone char"
+vegetarian_if = "its sugar is not filtered through bone char"
+why = "Sugar, which may be filtered through bone char, with cinnamon."
+
+[[food]]
+names = ["marsala", "marsala wine", "dry marsala", "dry marsala wine"]
+vegan = "unknown"
+vegetarian = "unknown"
+vegan_if = "not cleared with isinglass, gelatine, egg white or milk, as some wine is"
+vegetarian_if = "not cleared with isinglass or gelatine, as some wine is"
+why = "A wine, which may be cleared with isinglass, gelatine, egg white or milk."
+
+[[food]]
+names = ["brandy", "cognac"]
+vegan = "unknown"
+vegetarian = "unknown"
+vegan_if = "its label or maker says it is vegan"
+vegetarian_if = "its label or maker says it is vegetarian or vegan"
+why = "Distilled from wine, and VBCI has not seen what each make adds to it."
+
+[[food]]
+names = ["mirin"]
+vegan = "unknown"
+vegetarian = "unknown"
+vegan_if = "its label or maker says it is vegan, as some hold sugar, which may be filtered through bone char"
+vegetarian_if = "its label or maker says it is vegetarian or vegan, as some hold sugar, which may be filtered through bone char"
+why = "A sweet wine of rice. Some makes hold sugar, which may be filtered through bone char."
+
 [[kind]]
 names = ["mustard", "mustard of choice"]
 vegan = "unknown"
@@ -463,3 +867,81 @@ vegetarian = "unknown"
 vegan_if = "its label or maker says it is vegan, as some hold vitamin D from wool, or sugar, which may be filtered through bone char"
 vegetarian_if = "its label or maker says it is vegetarian or vegan, as some hold sugar, which may be filtered through bone char"
 why = "Milk of soy, almonds, oats or another plant. Some makes hold sugar, which may be filtered through bone char, or vitamin D from wool."
+
+[[kind]]
+names = ["vinaigrette", "vinaigrette dressing"]
+vegan = "unknown"
+vegetarian = "unknown"
+vegan_if = "its label or maker says it is vegan, as some hold honey, or wine vinegar, whose wine may be cleared with isinglass, gelatine, egg white or milk"
+vegetarian_if = "its label or maker says it is vegetarian or vegan, as some hold wine vinegar, whose wine may be cleared with isinglass or gelatine"
+why = "An oil and vinegar dressing of no set recipe: some hold honey, sugar, or wine vinegar, whose wine may be cleared with isinglass, gelatine, egg white or milk."
+
+[[kind]]
+names = ["beans", "frozen beans"]
+vegan = "yes"
+vegetarian = "yes"
+why = "Each is the seed or pod of a plant."
+
+[[kind]]
+names = ["fava beans", "fava bean", "broad beans"]
+vegan = "yes"
+vegetarian = "yes"
+why = "The seed of a plant, fresh, dried or canned."
+
+[[kind]]
+names = ["butter beans", "lima beans"]
+vegan = "yes"
+vegetarian = "yes"
+why = "The seed of a plant, fresh, dried or canned."
+
+[[kind]]
+names = ["artichoke hearts", "artichoke heart"]
+vegan = "yes"
+vegetarian = "yes"
+why = "A part of a plant, fresh, frozen or canned."
+
+[[kind]]
+names = ["jackfruit", "young jackfruit"]
+vegan = "yes"
+vegetarian = "yes"
+why = "The fruit of a tree, ripe, or young in a can."
+
+[[kind]]
+names = ["currants"]
+vegan = "yes"
+vegetarian = "yes"
+why = "Small raisins, or the fresh red, white or black berry: each the fruit of a plant."
+
+[[kind]]
+names = ["seeds", "mixed seeds", "seeds of choice"]
+vegan = "yes"
+vegetarian = "yes"
+why = "Each is the seed of a plant."
+
+[[kind]]
+names = ["dried mushrooms", "wild mushrooms", "mixed mushrooms"]
+vegan = "yes"
+vegetarian = "yes"
+why = "Each is a fungus."
+
+[[kind]]
+names = ["granola"]
+vegan = "unknown"
+vegetarian = "unknown"
+vegan_if = "its label or maker says it is vegan, as most hold honey, or sugar, which may be filtered through bone char"
+vegetarian_if = "its label or maker says it is vegetarian or vegan, as most hold sugar, which may be filtered through bone char"
+why = "Oats and nuts, sweetened, often with honey, or sugar, which may be filtered through bone char."
+
+[[kind]]
+names = ["pectin", "fruit pectin", "apple pectin"]
+vegan = "unknown"
+vegetarian = "unknown"
+vegan_if = "its label or maker says it is vegan, as some hold sugar, which may be filtered through bone char"
+vegetarian_if = "its label or maker says it is vegetarian or vegan, as some hold sugar, which may be filtered through bone char"
+why = "Liquid or dry, drawn out of the peel of citrus fruit or the flesh of apples. Some makes hold sugar, which may be filtered through bone char."
+
+[[kind]]
+names = ["tin tomatoes"]
+vegan = "yes"
+vegetarian = "yes"
+why = "The fruit of a plant, in a can, whole or cut."

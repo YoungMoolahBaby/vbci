@@ -1,0 +1,14 @@
+name = "Watercress"
+aliases = ["watercress"]
+
+[organism]
+taxon = "NCBITaxon_65948"
+wikidata = "Q150452"
+
+[origin]
+harvested = true
+
+[[form]]
+state = "raw"
+fdc_id = 170068
+description = "Watercress, raw"

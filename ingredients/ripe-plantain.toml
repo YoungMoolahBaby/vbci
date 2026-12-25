@@ -1,0 +1,15 @@
+name = "Ripe plantain"
+aliases = ["ripe plantain", "ripe plantains", "yellow plantain", "yellow plantains"]
+
+[organism]
+taxon = "NCBITaxon_89151"
+fdc_id = 2710817
+description = "Plantains, ripe, raw"
+
+[origin]
+harvested = true
+
+[[form]]
+state = "raw"
+fdc_id = 169130
+description = "Plantains, yellow, raw"

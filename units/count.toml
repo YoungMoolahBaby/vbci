@@ -250,6 +250,38 @@ names = ["tomato", "tomatoes"]
 whole = true
 
 [[unit]]
+key = "pita"
+names = ["pita", "pitas"]
+whole = true
+
+[[unit]]
+key = "plantain"
+names = ["plantain", "plantains"]
+whole = true
+
+[[unit]]
+key = "pomegranate"
+names = ["pomegranate", "pomegranates"]
+whole = true
+
+# One daikon.
+[[unit]]
+key = "radish"
+names = ["radish", "radishes"]
+whole = true
+
+[[unit]]
+key = "wrapper"
+names = ["wrapper", "wrappers"]
+whole = true
+
+# A burger bun, in USDA's portion "roll 1 serving".
+[[unit]]
+key = "roll"
+names = ["roll", "rolls", "roll 1 serving"]
+whole = true
+
+[[unit]]
 key = "nut"
 names = ["nut", "nuts"]
 whole = true
@@ -264,6 +296,11 @@ whole = true
 key = "pepper"
 names = ["pepper"]
 whole = true
+
+# One sheet of phyllo dough, 19 g.
+[[unit]]
+key = "sheet"
+names = ["sheet", "sheets", "sheet dough"]
 
 [[unit]]
 key = "spear"

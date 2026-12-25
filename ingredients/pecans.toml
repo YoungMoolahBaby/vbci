@@ -1,5 +1,5 @@
 name = "Pecans"
-aliases = ["pecans", "pecan", "pecan halves"]
+aliases = ["pecans", "pecan", "pecan halves", "pecan pieces", "pecans halves"]
 
 [organism]
 taxon = "NCBITaxon_32201"

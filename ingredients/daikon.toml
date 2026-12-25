@@ -1,0 +1,16 @@
+name = "Daikon"
+aliases = ["daikon", "daikon radish", "daikon radishes"]
+
+# A radish of the same species as the red ones, whose Foundation food this is.
+[organism]
+taxon = "NCBITaxon_3726"
+fdc_id = 2747665
+description = "Radishes, red, raw"
+
+[origin]
+harvested = true
+
+[[form]]
+state = "raw"
+fdc_id = 168451
+description = "Radishes, oriental, raw"

@@ -1,5 +1,5 @@
 name = "Cumin"
-aliases = ["cumin", "ground cumin", "cumin seed", "cumin seeds"]
+aliases = ["cumin", "ground cumin", "cumin seed", "cumin seeds", "cumin ground"]
 
 [organism]
 taxon = "NCBITaxon_52462"

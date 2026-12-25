@@ -1,0 +1,17 @@
+name = "Creamed corn"
+aliases = ["creamed corn", "cream-style corn", "cream style corn"]
+
+[organism]
+taxon = "NCBITaxon_4577"
+fdc_id = 2710826
+description = "Corn, sweet, yellow and white kernels,  fresh, raw"
+
+[origin]
+none = "Mixed from several foods, which USDA's name does not list."
+
+[[form]]
+state = "canned"
+fdc_id = 169215
+description = "Corn, sweet, yellow, canned, cream style, regular pack"
+# USDA's can is of one size, and they are sold in several.
+if_named = ["can (303 x 406)"]

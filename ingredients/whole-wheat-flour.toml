@@ -1,5 +1,12 @@
 name = "Whole wheat flour"
-aliases = ["whole wheat flour", "whole-wheat flour", "wholewheat flour", "wholemeal flour"]
+aliases = [
+    "whole wheat flour",
+    "whole-wheat flour",
+    "wholewheat flour",
+    "wholemeal flour",
+    "stone ground whole wheat flour",
+    "stone-ground whole wheat flour",
+]
 
 [organism]
 taxon = "NCBITaxon_4564"
