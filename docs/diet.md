@@ -71,13 +71,15 @@ for a matched food still overrides the rule.
 A recipe line whose name finds no ingredient has no food to answer for it. Where its name is
 one of these, beside nothing but the words after the table and those any name is read past,
 it answers no for each diet the name rules out (`diet/names.toml`), and is unknown for the
-other. None of these names answers yes.
+other, until what to check (below) is known. None of these names answers yes.
 
 | names | vegan | vegetarian | why |
 |---|---|---|---|
-| american cheese, blue cheese, brie, butter, buttermilk, camembert, cheddar, cheese, condensed milk, cotija, cottage cheese, cream, creme fraiche, crème fraîche, curd cheese, emmental, evaporated milk, feta, ghee, goat cheese, gorgonzola, gouda, gruyere, gruyère, half and half, half-and-half, halloumi, havarti, ice cream, jack cheese, kefir, manchego, mascarpone, milk, milk chocolate, monterey jack, mozzarella, muenster, paneer, parmesan, parmigiano, parmigiano-reggiano, pecorino, pepper jack, provolone, queso fresco, ricotta, romano, stilton, whey, yoghurt, yogurt | no | - | Each is milk, or made of it. No answer for vegetarian: a cheese's rennet may be an animal's, and the name does not say. |
+| american cheese, blue cheese, brie, camembert, cheddar, cheese, cotija, cottage cheese, curd cheese, emmental, feta, goat cheese, gorgonzola, gouda, gruyere, gruyère, halloumi, havarti, jack cheese, manchego, mascarpone, monterey jack, mozzarella, muenster, paneer, parmesan, parmigiano, parmigiano-reggiano, pecorino, pepper jack, provolone, queso fresco, ricotta, romano, stilton, whey | no | - | Each is made of milk. No answer for vegetarian: a cheese's rennet may be an animal's, and the name does not say. |
 | anchovies, anchovy, anchovy paste, bream, calamari, clam, clam juice, clams, cod, crab, fish, fish sauce, haddock, halibut, herring, king crab, king prawns, lobster, mackerel, mussel, mussels, octopus, oyster, oyster sauce, oysters, prawn, prawns, salmon, sardine, sardines, scallop, scallops, sea bass, shrimp, shrimp paste, shrimps, squid, tiger prawns, tilapia, trout, tuna | no | no | Each is a fish or a shellfish, or made of one. |
 | bacon, beef, bison, bone broth, chicken, chickens, chorizo, corn beef, corned beef, duck, gammon, goose, ham, hen, lamb, lardons, mutton, pancetta, parma ham, pepperoni, pork, prosciutto, rabbit, salami, sausage, sausages, steak, steaks, turkey, veal, venison | no | no | Each is an animal's flesh, or made of it. |
+| butter, buttermilk, cream, creme fraiche, crème fraîche, evaporated milk, ghee, half and half, half-and-half, kefir, milk, yoghurt, yogurt | no | - | Each is milk, or made of it. No answer for vegetarian: some makes hold gelatine, and the name does not say. |
+| condensed milk, ice cream, milk chocolate | no | - | Each is made of milk. No answer for vegetarian: its sugar may be filtered through bone char, and the name does not say. |
 | egg, egg noodles, egg white, egg whites, egg yolk, egg yolks, eggs | no | - | Each is an egg, or made with one. |
 | gelatin, gelatine, isinglass, lard, suet, tallow | no | no | The Vegetarian Society's criteria exclude gelatine, isinglass and animal carcass fats by name (docs/architecture.md, "Decided"). |
 | honey | no | - | The Vegan Society's definition excludes honey by name (docs/architecture.md, "Decided"). |
@@ -171,3 +173,49 @@ food, has the word's answers:
 |---|---|---|---|
 | vegan | yes | yes | The recipe asks for one that is vegan, and what holds nothing from an animal is vegetarian. |
 | vegetarian | unknown | yes | The recipe asks for one that is vegetarian, which may hold milk, eggs or honey. |
+
+## What to check in a food left unknown
+
+Where this holds of the food, the food is fit for the diet (`diet/checks.toml`, and beside
+the answers in `diet/names.toml` and `without_usda.toml`). A recipe's report lists it for
+each line that leaves an answer unknown; the answer itself stays unknown.
+
+| foods | vegan if | vegetarian if |
+|---|---|---|
+| Alcoholic beverage, beer, regular, all | not cleared with isinglass or gelatine, as some beer is | not cleared with isinglass or gelatine, as some beer is |
+| Alcoholic beverage, distilled, rum, 80 proof; Alcoholic beverage, distilled, vodka, 80 proof; Alcoholic beverage, distilled, whiskey, 86 proof; Leavening agents, cream of tartar; Molasses; Sauce, ready-to-serve, pepper or hot; Shortening, vegetable, household, composite; Sweetener, syrup, agave; Syrups, corn, dark; Syrups, corn, light; Tortilla chips, yellow, plain, salted; Tortillas, ready-to-bake or -fry, corn | its label or maker says it is vegan | its label or maker says it is vegetarian or vegan |
+| Alcoholic beverage, wine, table, red; Alcoholic beverage, wine, table, white | not cleared with isinglass, gelatine, egg white or milk, as some wine is | not cleared with isinglass or gelatine, as some wine is |
+| Baking chocolate, unsweetened, squares | made of cacao alone | made of cacao alone |
+| Beverages, almond milk, sweetened, vanilla flavor, ready-to-drink; plant milk | its label or maker says it is vegan, as some hold vitamin D from wool, or sugar, which may be filtered through bone char | its label or maker says it is vegetarian or vegan, as some hold sugar, which may be filtered through bone char |
+| Beverages, almond milk, unsweetened, shelf stable | its label or maker says it is vegan, as some hold vitamin D from wool | its label or maker says it is vegetarian or vegan |
+| Bread, crumbs, dry, grated, plain; Bread, french or vienna (includes sourdough); Bread, white, commercially prepared (includes soft bread crumbs); Bread, whole-wheat, commercially prepared | its label or maker says it is vegan, as some hold milk, egg, honey or sugar | its label or maker says it is vegetarian or vegan, as some hold sugar, which may be filtered through bone char |
+| Candies, marshmallows | its label or maker says it is vegan, as most hold gelatine | its label or maker says it is vegetarian or vegan, as most hold gelatine |
+| Candies, milk chocolate; condensed milk; ice cream; milk chocolate | - | its label or maker says it is vegetarian or vegan, as its sugar may be filtered through bone char |
+| Candies, semisweet chocolate; Chocolate, dark, 45- 59% cacao solids; Chocolate, dark, 60-69% cacao solids; Chocolate, dark, 70-85% cacao solids | its label or maker says it is vegan, as some hold milk, and its sugar may be filtered through bone char | its label or maker says it is vegetarian or vegan, as its sugar may be filtered through bone char |
+| Candies, white chocolate | its label or maker says it is vegan, as most hold milk | its label or maker says it is vegetarian or vegan, as its sugar may be filtered through bone char |
+| Cheese, cheddar (Includes foods for USDA's Food Distribution Program); Cheese, cottage, creamed, large or small curd; Cheese, cottage, lowfat, 1% milkfat; Cheese, cottage, lowfat, 2% milkfat; Cheese, cream; Cheese, feta; Cheese, goat, hard type; Cheese, goat, semisoft type; Cheese, goat, soft type; Cheese, gruyere; Cheese, monterey; Cheese, mozzarella, low moisture, part-skim; Cheese, mozzarella, whole milk; Cheese, muenster; Cheese, parmesan, grated; Cheese, provolone; Cheese, ricotta, part skim milk; Cheese, ricotta, whole milk; Cheese, swiss; american cheese; blue cheese; brie; camembert; cheddar; cheese; cotija; cottage cheese; curd cheese; emmental; feta; goat cheese; gorgonzola; gouda; gruyere; gruyère; halloumi; havarti; jack cheese; manchego; mascarpone; monterey jack; mozzarella; muenster; paneer; parmesan; parmigiano; parmigiano-reggiano; pecorino; pepper jack; provolone; queso fresco; ricotta; romano; stilton; whey | - | made without animal rennet |
+| Cookies, graham crackers, plain or honey (includes cinnamon); Sauce, barbecue | its label or maker says it is vegan, as some hold honey, or sugar, which may be filtered through bone char | its label or maker says it is vegetarian or vegan, as some hold sugar, which may be filtered through bone char |
+| Jams and preserves; Jams and preserves, apricot; Sauce, enchilada, red, mild, ready to serve; Sauce, hot chile, sriracha; Sauce, pasta, spaghetti/marinara, ready-to-serve; Sauce, salsa, ready-to-serve; Sauce, salsa, verde, ready-to-serve; Soup, vegetable broth, ready to serve | its label or maker says it is vegan, as some hold sugar, which may be filtered through bone char | its label or maker says it is vegetarian or vegan, as some hold sugar, which may be filtered through bone char |
+| Leavening agents, baking powder, double-acting, sodium aluminum sulfate | its label gives a starch as the filler, as most do | its label gives a starch as the filler, as most do |
+| Margarine, regular, 80% fat, composite, stick, with salt | its label or maker says it is vegan, as some hold milk, or vitamin D from wool | its label or maker says it is vegetarian or vegan |
+| Pie crust, standard-type, frozen, ready-to-bake, enriched; Tortillas, ready-to-bake or -fry, flour, refrigerated | its label or maker says it is vegan, as some are made with lard | its label or maker says it is vegetarian or vegan, as some are made with lard |
+| Puff pastry, frozen, ready-to-bake | its label or maker says it is vegan, as some are made with butter | its label or maker says it is vegetarian or vegan |
+| Salad dressing, mayonnaise, regular | its label or maker says it is vegan, as most hold egg | its label or maker says it is vegetarian or vegan |
+| Sauce, pesto, ready-to-serve, refrigerated; Sauce, pesto, ready-to-serve, shelf stable | its label or maker says it is vegan, as most hold cheese | its label or maker says it is vegetarian or vegan, as its cheese may be made with animal rennet |
+| Sauce, worcestershire | its label or maker says it is vegan, as most hold anchovies | its label or maker says it is vegetarian or vegan, as most hold anchovies |
+| Seasoning mix, dry, taco, original | its label or maker says it is vegan, as some hold whey, which is milk, or sugar, which may be filtered through bone char | its label or maker says it is vegetarian or vegan, as some hold sugar, which may be filtered through bone char |
+| Sugars, brown; Sugars, granulated; Sugars, powdered | not filtered through bone char, as beet sugar and USDA organic sugar are not | not filtered through bone char, as beet sugar and USDA organic sugar are not |
+| Syrups, maple | boiled with no butter, lard, milk or cream to keep it from foaming, as a few makers use | boiled with no lard to keep it from foaming, as a few makers use |
+| Toppings, marshmallow cream | its label or maker says it is vegan, as most hold egg white | its label or maker says it is vegetarian or vegan, as its sugar may be filtered through bone char |
+| Vinegar, red wine; champagne vinegar; sherry vinegar; white wine vinegar | made from wine not cleared with isinglass, gelatine, egg white or milk, as some is | made from wine not cleared with isinglass or gelatine, as some is |
+| adobo sauce; chipotle peppers in adobo sauce; vanilla bean paste | its label or maker says it is vegan, as most hold sugar, which may be filtered through bone char | its label or maker says it is vegetarian or vegan, as most hold sugar, which may be filtered through bone char |
+| butter; buttermilk; cream; creme fraiche; crème fraîche; evaporated milk; ghee; half and half; half-and-half; kefir; milk; yoghurt; yogurt | - | its label gives nothing from an animal but milk |
+| dijon mustard | its label or maker says it is vegan, as some hold wine, which may be cleared with isinglass, gelatine, egg white or milk | its label or maker says it is vegetarian or vegan, as some hold wine, which may be cleared with isinglass or gelatine |
+| egg; egg noodles; egg white; egg whites; egg yolk; egg yolks; eggs | - | its label gives nothing from an animal but egg |
+| green curry paste; red curry paste | its label or maker says it is vegan, as many hold shrimp paste | its label or maker says it is vegetarian or vegan, as many hold shrimp paste |
+| honey | - | its label gives nothing from an animal but honey |
+| kalamata olives | its label or maker says it is vegan, as some hold wine vinegar, whose wine may be cleared with isinglass, gelatine, egg white or milk | its label or maker says it is vegetarian or vegan, as some hold wine vinegar, whose wine may be cleared with isinglass or gelatine |
+| mustard | its label or maker says it is vegan, as some Dijon holds wine, which may be cleared with isinglass, gelatine, egg white or milk | its label or maker says it is vegetarian or vegan, as some Dijon holds wine, which may be cleared with isinglass or gelatine |
+| panko breadcrumbs | its label or maker says it is vegan, as many hold sugar, which may be filtered through bone char | its label or maker says it is vegetarian or vegan, as many hold sugar, which may be filtered through bone char |
+| vegetarian (a label) | its label or maker says it is vegan | - |
+| whole grain mustard | its label or maker says it is vegan, as some hold honey, or wine, which may be cleared with isinglass, gelatine, egg white or milk | its label or maker says it is vegetarian or vegan, as some hold wine, which may be cleared with isinglass or gelatine |

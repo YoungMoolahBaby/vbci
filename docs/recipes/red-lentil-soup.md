@@ -22,12 +22,18 @@ where its name is of a food from an animal (`diet/names.toml`), what a review an
 where it is of one USDA lacks (`without_usda.toml`), else unknown. A line
 whose name is of several foods (`names.toml`) is what all of them are, else unknown.
 An optional line decides nothing: where it would make the answer weaker, the answer
-names it as left out.
+names it as left out. Where an answer is unknown, the list after the table says what to
+check to settle it.
 
 | diet | answer | decided by |
 |---|---|---|
 | vegan | no | parmesan (category: dairy_and_egg) |
 | vegetarian | unknown | vegetable broth (category: mixed); parmesan (rule: Cheese) |
+
+Vegetarian if all of this holds:
+
+- vegetable broth: its label or maker says it is vegetarian or vegan, as some hold sugar, which may be filtered through bone char
+- parmesan: made without animal rennet
 
 ## Lines
 

@@ -11,7 +11,9 @@ pub mod units;
 pub mod without_usda;
 
 pub use crops::{Crop, Crops};
-pub use diet::{Answer, Class, Diet, DietCategory, Exception, Organism, Rule, Taxon};
+pub use diet::{
+    Answer, Check, Checked, Class, Diet, DietCategory, Exception, Organism, Rule, Taxon,
+};
 pub use ingredients::{Form, Ingredient, IngredientOrganism, IngredientOrigin, Ingredients, State};
 pub use names::{SharedName, SharedNames};
 pub use nutrients::{Nutrient, Nutrients};

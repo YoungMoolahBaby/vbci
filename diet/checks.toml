@@ -1,0 +1,238 @@
+# What to check in a food whose answer is unknown: where `vegan_if` holds of it, it is vegan, and
+# where `vegetarian_if` does, it is vegetarian. A report lists them for the lines that leave a
+# recipe's answer unknown, so a cook can settle it; the answer itself stays unknown.
+#
+# Each reads on from the food's name, "sugar: not filtered through bone char", with no full stop, and
+# is enough by itself: nothing else VBCI knows of could keep the food from the diet. Where VBCI does not know
+# all a food may hold, the label or the maker is what to ask, with the ingredient it most often
+# turns on. A food has one for each diet it is unknown for, and none for another; every food an
+# ingredient links has its own, or a test fails. `description` is USDA's name for the food, word for
+# word, or the warehouse refuses to load. Read by crates/records (src/diet.rs).
+
+[[check]]
+vegan_if = "not filtered through bone char, as beet sugar and USDA organic sugar are not"
+vegetarian_if = "not filtered through bone char, as beet sugar and USDA organic sugar are not"
+foods = [
+    { fdc_id = 168833, description = "Sugars, brown" },
+    { fdc_id = 169655, description = "Sugars, granulated" },
+    { fdc_id = 169656, description = "Sugars, powdered" },
+]
+
+[[check]]
+vegan_if = "its label gives a starch as the filler, as most do"
+vegetarian_if = "its label gives a starch as the filler, as most do"
+foods = [
+    { fdc_id = 172803, description = "Leavening agents, baking powder, double-acting, sodium aluminum sulfate" },
+]
+
+[[check]]
+vegan_if = "boiled with no butter, lard, milk or cream to keep it from foaming, as a few makers use"
+vegetarian_if = "boiled with no lard to keep it from foaming, as a few makers use"
+foods = [
+    { fdc_id = 169661, description = "Syrups, maple" },
+]
+
+[[check]]
+vegan_if = "made of cacao alone"
+vegetarian_if = "made of cacao alone"
+foods = [
+    { fdc_id = 167568, description = "Baking chocolate, unsweetened, squares" },
+]
+
+[[check]]
+vegan_if = "its label or maker says it is vegan, as some hold milk, and its sugar may be filtered through bone char"
+vegetarian_if = "its label or maker says it is vegetarian or vegan, as its sugar may be filtered through bone char"
+foods = [
+    { fdc_id = 167976, description = "Candies, semisweet chocolate" },
+    { fdc_id = 170271, description = "Chocolate, dark, 45- 59% cacao solids" },
+    { fdc_id = 170272, description = "Chocolate, dark, 60-69% cacao solids" },
+    { fdc_id = 170273, description = "Chocolate, dark, 70-85% cacao solids" },
+]
+
+[[check]]
+vegan_if = "its label or maker says it is vegan, as most hold milk"
+vegetarian_if = "its label or maker says it is vegetarian or vegan, as its sugar may be filtered through bone char"
+foods = [
+    { fdc_id = 167571, description = "Candies, white chocolate" },
+]
+
+[[check]]
+vegetarian_if = "its label or maker says it is vegetarian or vegan, as its sugar may be filtered through bone char"
+foods = [
+    { fdc_id = 167587, description = "Candies, milk chocolate" },
+]
+
+[[check]]
+vegan_if = "not cleared with isinglass, gelatine, egg white or milk, as some wine is"
+vegetarian_if = "not cleared with isinglass or gelatine, as some wine is"
+foods = [
+    { fdc_id = 173190, description = "Alcoholic beverage, wine, table, red" },
+    { fdc_id = 174837, description = "Alcoholic beverage, wine, table, white" },
+]
+
+[[check]]
+vegan_if = "made from wine not cleared with isinglass, gelatine, egg white or milk, as some is"
+vegetarian_if = "made from wine not cleared with isinglass or gelatine, as some is"
+foods = [
+    { fdc_id = 172240, description = "Vinegar, red wine" },
+]
+
+[[check]]
+vegan_if = "not cleared with isinglass or gelatine, as some beer is"
+vegetarian_if = "not cleared with isinglass or gelatine, as some beer is"
+foods = [
+    { fdc_id = 168746, description = "Alcoholic beverage, beer, regular, all" },
+]
+
+[[check]]
+vegan_if = "its label or maker says it is vegan, as some hold sugar, which may be filtered through bone char"
+vegetarian_if = "its label or maker says it is vegetarian or vegan, as some hold sugar, which may be filtered through bone char"
+foods = [
+    { fdc_id = 169641, description = "Jams and preserves" },
+    { fdc_id = 170645, description = "Jams and preserves, apricot" },
+    { fdc_id = 171186, description = "Sauce, hot chile, sriracha" },
+    { fdc_id = 171192, description = "Sauce, pasta, spaghetti/marinara, ready-to-serve" },
+    { fdc_id = 171583, description = "Soup, vegetable broth, ready to serve" },
+    { fdc_id = 171824, description = "Sauce, salsa, verde, ready-to-serve" },
+    { fdc_id = 174074, description = "Sauce, enchilada, red, mild, ready to serve" },
+    { fdc_id = 174524, description = "Sauce, salsa, ready-to-serve" },
+]
+
+[[check]]
+vegan_if = "its label or maker says it is vegan, as most hold anchovies"
+vegetarian_if = "its label or maker says it is vegetarian or vegan, as most hold anchovies"
+foods = [
+    { fdc_id = 171610, description = "Sauce, worcestershire" },
+]
+
+[[check]]
+vegan_if = "its label or maker says it is vegan, as some hold honey, or sugar, which may be filtered through bone char"
+vegetarian_if = "its label or maker says it is vegetarian or vegan, as some hold sugar, which may be filtered through bone char"
+foods = [
+    { fdc_id = 174523, description = "Sauce, barbecue" },
+    { fdc_id = 174957, description = "Cookies, graham crackers, plain or honey (includes cinnamon)" },
+]
+
+[[check]]
+vegan_if = "its label or maker says it is vegan, as most hold cheese"
+vegetarian_if = "its label or maker says it is vegetarian or vegan, as its cheese may be made with animal rennet"
+foods = [
+    { fdc_id = 171579, description = "Sauce, pesto, ready-to-serve, refrigerated" },
+    { fdc_id = 171580, description = "Sauce, pesto, ready-to-serve, shelf stable" },
+]
+
+[[check]]
+vegan_if = "its label or maker says it is vegan, as most hold egg"
+vegetarian_if = "its label or maker says it is vegetarian or vegan"
+foods = [
+    { fdc_id = 171009, description = "Salad dressing, mayonnaise, regular" },
+]
+
+[[check]]
+vegan_if = "its label or maker says it is vegan, as some hold milk, or vitamin D from wool"
+vegetarian_if = "its label or maker says it is vegetarian or vegan"
+foods = [
+    { fdc_id = 172346, description = "Margarine, regular, 80% fat, composite, stick, with salt" },
+]
+
+[[check]]
+vegan_if = "its label or maker says it is vegan, as some hold vitamin D from wool, or sugar, which may be filtered through bone char"
+vegetarian_if = "its label or maker says it is vegetarian or vegan, as some hold sugar, which may be filtered through bone char"
+foods = [
+    { fdc_id = 168751, description = "Beverages, almond milk, sweetened, vanilla flavor, ready-to-drink" },
+]
+
+[[check]]
+vegan_if = "its label or maker says it is vegan, as some hold vitamin D from wool"
+vegetarian_if = "its label or maker says it is vegetarian or vegan"
+foods = [
+    { fdc_id = 174832, description = "Beverages, almond milk, unsweetened, shelf stable" },
+]
+
+[[check]]
+vegan_if = "its label or maker says it is vegan, as some hold milk, egg, honey or sugar"
+vegetarian_if = "its label or maker says it is vegetarian or vegan, as some hold sugar, which may be filtered through bone char"
+foods = [
+    { fdc_id = 172675, description = "Bread, french or vienna (includes sourdough)" },
+    { fdc_id = 172688, description = "Bread, whole-wheat, commercially prepared" },
+    { fdc_id = 174924, description = "Bread, white, commercially prepared (includes soft bread crumbs)" },
+    { fdc_id = 174928, description = "Bread, crumbs, dry, grated, plain" },
+]
+
+[[check]]
+vegan_if = "its label or maker says it is vegan, as some are made with lard"
+vegetarian_if = "its label or maker says it is vegetarian or vegan, as some are made with lard"
+foods = [
+    { fdc_id = 175024, description = "Pie crust, standard-type, frozen, ready-to-bake, enriched" },
+    { fdc_id = 175037, description = "Tortillas, ready-to-bake or -fry, flour, refrigerated" },
+]
+
+[[check]]
+vegan_if = "its label or maker says it is vegan, as some are made with butter"
+vegetarian_if = "its label or maker says it is vegetarian or vegan"
+foods = [
+    { fdc_id = 172790, description = "Puff pastry, frozen, ready-to-bake" },
+]
+
+[[check]]
+vegan_if = "its label or maker says it is vegan, as most hold gelatine"
+vegetarian_if = "its label or maker says it is vegetarian or vegan, as most hold gelatine"
+foods = [
+    { fdc_id = 167995, description = "Candies, marshmallows" },
+]
+
+[[check]]
+vegan_if = "its label or maker says it is vegan, as most hold egg white"
+vegetarian_if = "its label or maker says it is vegetarian or vegan, as its sugar may be filtered through bone char"
+foods = [
+    { fdc_id = 169664, description = "Toppings, marshmallow cream" },
+]
+
+[[check]]
+vegan_if = "its label or maker says it is vegan, as some hold whey, which is milk, or sugar, which may be filtered through bone char"
+vegetarian_if = "its label or maker says it is vegetarian or vegan, as some hold sugar, which may be filtered through bone char"
+foods = [
+    { fdc_id = 172243, description = "Seasoning mix, dry, taco, original" },
+]
+
+[[check]]
+vegan_if = "its label or maker says it is vegan"
+vegetarian_if = "its label or maker says it is vegetarian or vegan"
+foods = [
+    { fdc_id = 168820, description = "Molasses" },
+    { fdc_id = 168836, description = "Syrups, corn, dark" },
+    { fdc_id = 168837, description = "Syrups, corn, light" },
+    { fdc_id = 170277, description = "Sweetener, syrup, agave" },
+    { fdc_id = 173143, description = "Tortilla chips, yellow, plain, salted" },
+    { fdc_id = 173584, description = "Shortening, vegetable, household, composite" },
+    { fdc_id = 174527, description = "Sauce, ready-to-serve, pepper or hot" },
+    { fdc_id = 174817, description = "Alcoholic beverage, distilled, rum, 80 proof" },
+    { fdc_id = 174818, description = "Alcoholic beverage, distilled, vodka, 80 proof" },
+    { fdc_id = 174819, description = "Alcoholic beverage, distilled, whiskey, 86 proof" },
+    { fdc_id = 175036, description = "Tortillas, ready-to-bake or -fry, corn" },
+    { fdc_id = 175041, description = "Leavening agents, cream of tartar" },
+]
+
+[[check]]
+vegetarian_if = "made without animal rennet"
+foods = [
+    { fdc_id = 170844, description = "Cheese, monterey" },
+    { fdc_id = 170845, description = "Cheese, mozzarella, whole milk" },
+    { fdc_id = 170850, description = "Cheese, provolone" },
+    { fdc_id = 170851, description = "Cheese, ricotta, whole milk" },
+    { fdc_id = 171242, description = "Cheese, gruyere" },
+    { fdc_id = 171244, description = "Cheese, mozzarella, low moisture, part-skim" },
+    { fdc_id = 171245, description = "Cheese, muenster" },
+    { fdc_id = 171247, description = "Cheese, parmesan, grated" },
+    { fdc_id = 171248, description = "Cheese, ricotta, part skim milk" },
+    { fdc_id = 171251, description = "Cheese, swiss" },
+    { fdc_id = 172179, description = "Cheese, cottage, creamed, large or small curd" },
+    { fdc_id = 172182, description = "Cheese, cottage, lowfat, 2% milkfat" },
+    { fdc_id = 172197, description = "Cheese, goat, hard type" },
+    { fdc_id = 173414, description = "Cheese, cheddar (Includes foods for USDA's Food Distribution Program)" },
+    { fdc_id = 173417, description = "Cheese, cottage, lowfat, 1% milkfat" },
+    { fdc_id = 173418, description = "Cheese, cream" },
+    { fdc_id = 173420, description = "Cheese, feta" },
+    { fdc_id = 173433, description = "Cheese, goat, semisoft type" },
+    { fdc_id = 173435, description = "Cheese, goat, soft type" },
+]

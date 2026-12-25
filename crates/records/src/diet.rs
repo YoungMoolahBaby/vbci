@@ -1,7 +1,7 @@
-//! `diet/`: what decides each food's vegan and vegetarian answers. Five files, each with its own
+//! `diet/`: what decides each food's vegan and vegetarian answers. Six files, each with its own
 //! schema: the class of each USDA category, the groups of the organisms Foundation foods record,
-//! naming rules within a category, exceptions for single foods, and the names of foods from animals
-//! in a recipe line that finds no food.
+//! naming rules within a category, exceptions for single foods, the names of foods from animals
+//! in a recipe line that finds no food, and what to check in a food left unknown.
 
 use serde::Deserialize;
 use std::collections::BTreeSet;
@@ -115,7 +115,39 @@ pub struct Animal {
     pub names: Vec<String>,
     pub vegan: Option<Answer>,
     pub vegetarian: Option<Answer>,
+    /// What to check of such a food, where `vegetarian` gives no answer: if it holds, it is.
+    pub vegetarian_if: Option<String>,
     pub why: String,
+}
+
+/// What to check in foods left unknown: a food each of these holds of is fit for its diet.
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Check {
+    pub vegan_if: Option<String>,
+    pub vegetarian_if: Option<String>,
+    pub foods: Vec<Checked>,
+}
+
+/// A food a check is of.
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Checked {
+    pub fdc_id: u32,
+    /// USDA's name for the food, word for word.
+    pub description: String,
+}
+
+/// Whether `text` is written as a report reads it, after a food's name and a colon: one line, with
+/// no space at its ends and no full stop.
+pub(crate) fn is_condition(text: &str) -> bool {
+    !text.is_empty() && text == text.trim() && !text.contains('\n') && !text.ends_with('.')
+}
+
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+struct ChecksFile {
+    check: Vec<Check>,
 }
 
 #[derive(Debug, Deserialize)]
@@ -149,7 +181,7 @@ struct ExceptionsFile {
     food: Vec<Exception>,
 }
 
-/// The five records of `diet/`, parsed and checked, with the text each was parsed from.
+/// The six records of `diet/`, parsed and checked, with the text each was parsed from.
 #[derive(Debug)]
 pub struct Diet {
     pub categories: Vec<DietCategory>,
@@ -159,6 +191,7 @@ pub struct Diet {
     pub animals: Vec<Animal>,
     /// The words that may stand beside an animal's name and leave it that food.
     pub beside: Vec<String>,
+    pub checks: Vec<Check>,
     /// Each file's path, relative to the repo root, and its text.
     pub files: Vec<(String, String)>,
 }
@@ -167,12 +200,13 @@ impl Diet {
     /// The folder, relative to the repo root.
     pub const DIR: &'static str = "diet";
     /// The files the folder holds, and no others.
-    pub const FILES: [&'static str; 5] = [
+    pub const FILES: [&'static str; 6] = [
         "categories.toml",
         "taxa.toml",
         "rules.toml",
         "exceptions.toml",
         "names.toml",
+        "checks.toml",
     ];
 
     /// Reads `diet/` under `root`, refusing a file the folder should not hold.
@@ -200,10 +234,10 @@ impl Diet {
         Self::parse(std::array::from_fn(|i| texts[i].as_str()))
     }
 
-    /// Parses the five records' texts, in the order of `FILES`, and checks the rules their
+    /// Parses the six records' texts, in the order of `FILES`, and checks the rules their
     /// comments state.
-    pub fn parse(texts: [&str; 5]) -> Result<Diet, String> {
-        let [categories, taxa, rules, exceptions, names] = texts;
+    pub fn parse(texts: [&str; 6]) -> Result<Diet, String> {
+        let [categories, taxa, rules, exceptions, names, checks] = texts;
         let path = |file: &str| format!("{}/{file}", Self::DIR);
         let at = |file: &str, e: String| format!("{}: {e}", path(file));
         let c: CategoriesFile =
@@ -213,6 +247,8 @@ impl Diet {
         let x: ExceptionsFile =
             toml::from_str(exceptions).map_err(|e| at(Self::FILES[3], e.to_string()))?;
         let n: NamesFile = toml::from_str(names).map_err(|e| at(Self::FILES[4], e.to_string()))?;
+        let k: ChecksFile =
+            toml::from_str(checks).map_err(|e| at(Self::FILES[5], e.to_string()))?;
         let diet = Diet {
             categories: c.category,
             taxa: t.taxon,
@@ -220,6 +256,7 @@ impl Diet {
             exceptions: x.food,
             animals: n.animal,
             beside: n.beside,
+            checks: k.check,
             files: Self::FILES
                 .iter()
                 .zip(texts)
@@ -231,7 +268,7 @@ impl Diet {
     }
 
     fn check(&self) -> Result<(), (&'static str, String)> {
-        let [categories, taxa, rules, exceptions, names] = Self::FILES;
+        let [categories, taxa, rules, exceptions, names, checks] = Self::FILES;
         let mut seen = BTreeSet::new();
         for c in &self.categories {
             if c.description.trim().is_empty() {
@@ -317,6 +354,16 @@ impl Diet {
             if a.why.trim().is_empty() {
                 return Err((names, format!("{first:?}: why is empty")));
             }
+            if a.vegetarian_if.is_some() != a.vegetarian.is_none() {
+                let e = "vegetarian_if is given where vegetarian is not, and only there";
+                return Err((names, format!("{first:?}: {e}")));
+            }
+            if a.vegetarian_if.as_deref().is_some_and(|c| !is_condition(c)) {
+                return Err((
+                    names,
+                    format!("{first:?}: vegetarian_if is not written as one"),
+                ));
+            }
         }
         for w in &self.beside {
             if !written(w) || w.contains(' ') || w == "or" {
@@ -324,6 +371,27 @@ impl Diet {
             }
             if !seen.insert(w.as_str()) {
                 return Err((names, format!("{w:?} is listed twice")));
+            }
+        }
+        let mut seen = BTreeSet::new();
+        for c in &self.checks {
+            let Some(first) = c.foods.first().map(|f| f.fdc_id) else {
+                return Err((checks, "a check is of no food".into()));
+            };
+            let ifs = [&c.vegan_if, &c.vegetarian_if];
+            if ifs.iter().all(|c| c.is_none()) {
+                return Err((checks, format!("{first}: says nothing to check")));
+            }
+            if ifs.into_iter().flatten().any(|c| !is_condition(c)) {
+                return Err((checks, format!("{first}: a check is not written as one")));
+            }
+            for f in &c.foods {
+                if f.description.trim().is_empty() {
+                    return Err((checks, format!("{}: description is empty", f.fdc_id)));
+                }
+                if !seen.insert(f.fdc_id) {
+                    return Err((checks, format!("{} is listed twice", f.fdc_id)));
+                }
             }
         }
         Ok(())
@@ -343,7 +411,9 @@ mod tests {
 
     const NAMES: &str = "beside = [\"thighs\"]\n\n[[animal]]\nnames = [\"chicken\", \"sea bass\"]\nvegan = \"no\"\nvegetarian = \"no\"\nwhy = \"Flesh.\"\n";
 
-    fn refused(texts: [&str; 5], file: &str, why: &str) {
+    const CHECKS: &str = "[[check]]\nvegan_if = \"made without milk\"\nfoods = [{ fdc_id = 2, description = \"B\" }]\n";
+
+    fn refused(texts: [&str; 6], file: &str, why: &str) {
         let err = Diet::parse(texts).expect_err("refused");
         assert!(
             err.starts_with(&format!("diet/{file}")),
@@ -359,7 +429,7 @@ mod tests {
 
     #[test]
     fn good_diet_records_load() {
-        let d = Diet::parse([CATEGORIES, TAXA, RULES, EXCEPTIONS, NAMES]).unwrap();
+        let d = Diet::parse([CATEGORIES, TAXA, RULES, EXCEPTIONS, NAMES, CHECKS]).unwrap();
         assert_eq!(d.categories[0].class, Class::Plant);
         assert_eq!(d.taxa[0].group, Organism::Animal);
         assert_eq!(d.rules[0].vegan, Some(Answer::Unknown));
@@ -367,6 +437,8 @@ mod tests {
         assert_eq!(d.animals[0].names, ["chicken", "sea bass"]);
         assert_eq!(d.beside, ["thighs"]);
         assert_eq!(d.files[4].0, "diet/names.toml");
+        assert_eq!(d.checks[0].vegan_if.as_deref(), Some("made without milk"));
+        assert_eq!(d.checks[0].foods[0].fdc_id, 2);
     }
 
     #[test]
@@ -377,25 +449,25 @@ mod tests {
             "class = \"plant\"\nnote = \"x\"",
         );
         refused(
-            [&c, TAXA, RULES, EXCEPTIONS, NAMES],
+            [&c, TAXA, RULES, EXCEPTIONS, NAMES, CHECKS],
             "categories.toml",
             "unknown field `note`",
         );
         let c = with(CATEGORIES, "\"plant\"", "\"vegetable\"");
         refused(
-            [&c, TAXA, RULES, EXCEPTIONS, NAMES],
+            [&c, TAXA, RULES, EXCEPTIONS, NAMES, CHECKS],
             "categories.toml",
             "unknown variant",
         );
         let t = with(TAXA, "\"animal\"", "\"bird\"");
         refused(
-            [CATEGORIES, &t, RULES, EXCEPTIONS, NAMES],
+            [CATEGORIES, &t, RULES, EXCEPTIONS, NAMES, CHECKS],
             "taxa.toml",
             "unknown variant",
         );
         let r = with(RULES, "\"unknown\"", "\"maybe\"");
         refused(
-            [CATEGORIES, TAXA, &r, EXCEPTIONS, NAMES],
+            [CATEGORIES, TAXA, &r, EXCEPTIONS, NAMES, CHECKS],
             "rules.toml",
             "unknown variant",
         );
@@ -405,13 +477,13 @@ mod tests {
             "vegan = \"no\"\nreviewed = true",
         );
         refused(
-            [CATEGORIES, TAXA, RULES, &x, NAMES],
+            [CATEGORIES, TAXA, RULES, &x, NAMES, CHECKS],
             "exceptions.toml",
             "unknown field `reviewed`",
         );
         let n = with(NAMES, "names = ", "note = \"x\"\nnames = ");
         refused(
-            [CATEGORIES, TAXA, RULES, EXCEPTIONS, &n],
+            [CATEGORIES, TAXA, RULES, EXCEPTIONS, &n, CHECKS],
             "names.toml",
             "unknown field `note`",
         );
@@ -421,25 +493,25 @@ mod tests {
     fn a_rule_or_exception_gives_an_answer_and_a_reason() {
         let r = with(RULES, "vegan = \"unknown\"\n", "");
         refused(
-            [CATEGORIES, TAXA, &r, EXCEPTIONS, NAMES],
+            [CATEGORIES, TAXA, &r, EXCEPTIONS, NAMES, CHECKS],
             "rules.toml",
             "gives no answer",
         );
         let r = with(RULES, "why = \"Milk.\"", "why = \" \"");
         refused(
-            [CATEGORIES, TAXA, &r, EXCEPTIONS, NAMES],
+            [CATEGORIES, TAXA, &r, EXCEPTIONS, NAMES, CHECKS],
             "rules.toml",
             "why is empty",
         );
         let x = with(EXCEPTIONS, "vegan = \"no\"\n", "");
         refused(
-            [CATEGORIES, TAXA, RULES, &x, NAMES],
+            [CATEGORIES, TAXA, RULES, &x, NAMES, CHECKS],
             "exceptions.toml",
             "gives no answer",
         );
         let x = with(EXCEPTIONS, "why = \"Butter.\"", "why = \"\"");
         refused(
-            [CATEGORIES, TAXA, RULES, &x, NAMES],
+            [CATEGORIES, TAXA, RULES, &x, NAMES, CHECKS],
             "exceptions.toml",
             "why is empty",
         );
@@ -449,25 +521,25 @@ mod tests {
     fn diet_records_list_each_thing_once() {
         let c = format!("{CATEGORIES}{CATEGORIES}");
         refused(
-            [&c, TAXA, RULES, EXCEPTIONS, NAMES],
+            [&c, TAXA, RULES, EXCEPTIONS, NAMES, CHECKS],
             "categories.toml",
             "listed twice",
         );
         let t = format!("{TAXA}{TAXA}");
         refused(
-            [CATEGORIES, &t, RULES, EXCEPTIONS, NAMES],
+            [CATEGORIES, &t, RULES, EXCEPTIONS, NAMES, CHECKS],
             "taxa.toml",
             "listed twice",
         );
         let r = format!("{RULES}{RULES}");
         refused(
-            [CATEGORIES, TAXA, &r, EXCEPTIONS, NAMES],
+            [CATEGORIES, TAXA, &r, EXCEPTIONS, NAMES, CHECKS],
             "rules.toml",
             "listed twice",
         );
         let x = format!("{EXCEPTIONS}{EXCEPTIONS}");
         refused(
-            [CATEGORIES, TAXA, RULES, &x, NAMES],
+            [CATEGORIES, TAXA, RULES, &x, NAMES, CHECKS],
             "exceptions.toml",
             "listed twice",
         );
@@ -498,6 +570,18 @@ mod tests {
                 "answers no alone",
             ),
             ("\"Flesh.\"", "\" \"", "\"chicken\": why is empty"),
+            // What to check, exactly where the name leaves vegetarian unknown.
+            (both, "vegan = \"no\"\n", "vegetarian_if is given where"),
+            (
+                "why = \"Flesh",
+                "vegetarian_if = \"plucked\"\nwhy = \"Flesh",
+                "vegetarian_if is given where",
+            ),
+            (
+                both,
+                "vegan = \"no\"\nvegetarian_if = \"plucked.\"\n",
+                "vegetarian_if is not written as one",
+            ),
             (
                 "[\"thighs\"]",
                 "[\"bone in\"]",
@@ -525,7 +609,52 @@ mod tests {
             ),
         ] {
             let n = with(NAMES, old, new);
-            refused([CATEGORIES, TAXA, RULES, EXCEPTIONS, &n], "names.toml", why);
+            refused(
+                [CATEGORIES, TAXA, RULES, EXCEPTIONS, &n, CHECKS],
+                "names.toml",
+                why,
+            );
+        }
+    }
+
+    #[test]
+    fn a_check_says_what_to_check_and_in_which_foods() {
+        let food = "{ fdc_id = 2, description = \"B\" }";
+        let twice = format!("{food}, {food}");
+        for (old, new, why) in [
+            (
+                "vegan_if = \"made without milk\"\n",
+                "",
+                "2: says nothing to check",
+            ),
+            (
+                "\"made without milk\"",
+                "\"\"",
+                "2: a check is not written as one",
+            ),
+            (
+                "without milk\"",
+                "without milk.\"",
+                "2: a check is not written as one",
+            ),
+            (
+                "without milk\"",
+                "without milk \"",
+                "2: a check is not written as one",
+            ),
+            (
+                "without milk\"",
+                "without\\nmilk\"",
+                "2: a check is not written as one",
+            ),
+            (food, "", "a check is of no food"),
+            (food, twice.as_str(), "2 is listed twice"),
+            ("\"B\"", "\" \"", "2: description is empty"),
+            ("vegan_if", "why = \"x\"\nvegan_if", "unknown field `why`"),
+        ] {
+            let k = with(CHECKS, old, new);
+            let texts = [CATEGORIES, TAXA, RULES, EXCEPTIONS, NAMES, &k];
+            refused(texts, "checks.toml", why);
         }
     }
 
@@ -534,7 +663,7 @@ mod tests {
         for id in ["33208", "NCBITaxon_", "NCBITaxon_33a08", "ncbitaxon_33208"] {
             let t = with(TAXA, "NCBITaxon_33208", id);
             refused(
-                [CATEGORIES, &t, RULES, EXCEPTIONS, NAMES],
+                [CATEGORIES, &t, RULES, EXCEPTIONS, NAMES, CHECKS],
                 "taxa.toml",
                 "is not NCBITaxon_<digits>",
             );
@@ -542,7 +671,7 @@ mod tests {
     }
 
     #[test]
-    fn the_diet_folder_holds_its_five_records_and_no_other_file() {
+    fn the_diet_folder_holds_its_six_records_and_no_other_file() {
         let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
         let diet = Diet::load(&root).unwrap();
         assert!(diet.categories.len() >= 28 && diet.exceptions.len() >= 60);

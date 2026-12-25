@@ -5,6 +5,9 @@
 # several is answered no only where each of them is, and each side of an "or" gives one: "cheddar or
 # feta", and not "milk or water".
 #
+# `vegetarian_if` says what to check where a name leaves that answer unknown (diet/checks.toml says how
+# one is written).
+#
 # A name can say no here, and never yes: what no name rules out stays unknown. A word that some food
 # of no animal goes by alone is not a name here: "mince", "broth" and "stock" are not. A word in
 # `beside` makes no such food of any name: "bits", "sauce" and "cubes" of stock would ("bacon bits",
@@ -68,24 +71,41 @@ why = "The Vegetarian Society's criteria exclude gelatine, isinglass and animal 
 
 [[animal]]
 names = [
-    "american cheese", "blue cheese", "brie", "butter", "buttermilk", "camembert", "cheddar",
-    "cheese", "condensed milk", "cottage cheese", "cotija", "cream", "creme fraiche",
-    "crème fraîche", "curd cheese", "emmental", "evaporated milk", "feta", "ghee", "goat cheese",
-    "gorgonzola", "gouda", "gruyere", "gruyère", "half and half", "half-and-half", "halloumi",
-    "havarti", "ice cream", "jack cheese", "kefir", "manchego", "mascarpone", "milk",
-    "milk chocolate", "monterey jack", "mozzarella", "muenster", "paneer", "parmesan",
-    "parmigiano", "parmigiano-reggiano", "pecorino", "pepper jack", "provolone", "queso fresco",
-    "ricotta", "romano", "stilton", "whey", "yoghurt", "yogurt",
+    "american cheese", "blue cheese", "brie", "camembert", "cheddar", "cheese", "cottage cheese",
+    "cotija", "curd cheese", "emmental", "feta", "goat cheese", "gorgonzola", "gouda", "gruyere",
+    "gruyère", "halloumi", "havarti", "jack cheese", "manchego", "mascarpone", "monterey jack",
+    "mozzarella", "muenster", "paneer", "parmesan", "parmigiano", "parmigiano-reggiano", "pecorino",
+    "pepper jack", "provolone", "queso fresco", "ricotta", "romano", "stilton", "whey",
 ]
 vegan = "no"
-why = "Each is milk, or made of it. No answer for vegetarian: a cheese's rennet may be an animal's, and the name does not say."
+vegetarian_if = "made without animal rennet"
+why = "Each is made of milk. No answer for vegetarian: a cheese's rennet may be an animal's, and the name does not say."
+
+[[animal]]
+names = [
+    "butter", "buttermilk", "cream", "creme fraiche", "crème fraîche", "evaporated milk", "ghee",
+    "half and half", "half-and-half", "kefir", "milk", "yoghurt", "yogurt",
+]
+vegan = "no"
+vegetarian_if = "its label gives nothing from an animal but milk"
+why = "Each is milk, or made of it. No answer for vegetarian: some makes hold gelatine, and the name does not say."
+
+[[animal]]
+names = [
+    "condensed milk", "ice cream", "milk chocolate",
+]
+vegan = "no"
+vegetarian_if = "its label or maker says it is vegetarian or vegan, as its sugar may be filtered through bone char"
+why = "Each is made of milk. No answer for vegetarian: its sugar may be filtered through bone char, and the name does not say."
 
 [[animal]]
 names = ["egg", "egg noodles", "egg white", "egg whites", "egg yolk", "egg yolks", "eggs"]
 vegan = "no"
+vegetarian_if = "its label gives nothing from an animal but egg"
 why = "Each is an egg, or made with one."
 
 [[animal]]
 names = ["honey"]
 vegan = "no"
+vegetarian_if = "its label gives nothing from an animal but honey"
 why = "The Vegan Society's definition excludes honey by name (docs/architecture.md, \"Decided\")."

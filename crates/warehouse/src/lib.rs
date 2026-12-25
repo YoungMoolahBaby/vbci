@@ -381,16 +381,34 @@ fn load_without_usda(conn: &Connection, without: &WithoutUsda) -> Result<(), Str
         for name in &f.names {
             let (vegan, vegetarian) = (f.vegan.as_str(), f.vegetarian.as_str());
             conn.execute(
-                "INSERT INTO silver.food_without_usda VALUES (?, ?, ?, ?, ?, ?, ?)",
-                params![name, f.names[0], is_kind, vegan, vegetarian, f.why, path],
+                "INSERT INTO silver.food_without_usda VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                params![
+                    name,
+                    f.names[0],
+                    is_kind,
+                    vegan,
+                    f.vegan_if,
+                    vegetarian,
+                    f.vegetarian_if,
+                    f.why,
+                    path
+                ],
             )
             .map_err(|e| format!("{path} {name:?}: {e}"))?;
         }
     }
     for l in &without.label {
         conn.execute(
-            "INSERT INTO silver.diet_label VALUES (?, ?, ?, ?, ?)",
-            params![l.word, l.vegan.as_str(), l.vegetarian.as_str(), l.why, path],
+            "INSERT INTO silver.diet_label VALUES (?, ?, ?, ?, ?, ?, ?)",
+            params![
+                l.word,
+                l.vegan.as_str(),
+                l.vegan_if,
+                l.vegetarian.as_str(),
+                l.vegetarian_if,
+                l.why,
+                path
+            ],
         )
         .map_err(|e| format!("{path} {:?}: {e}", l.word))?;
     }
@@ -714,10 +732,10 @@ fn refuse_any(conn: &Connection, query: &str) -> Result<(), String> {
     }
 }
 
-/// Loads each Foundation food's organism group and the four diet records into silver, then refuses
+/// Loads each Foundation food's organism group and the six diet records into silver, then refuses
 /// what the records' comments rule out: a category with no class, a class for a category no
 /// dataset has, an organism the records lack, a rule that matches no food, a food two rules match,
-/// and an exception whose name is not USDA's.
+/// and an exception or a check whose name is not USDA's.
 fn load_diet(conn: &Connection, diet: &Diet) -> Result<(), String> {
     conn.execute_batch(
         "INSERT INTO silver.usda_food_taxon
@@ -728,7 +746,7 @@ fn load_diet(conn: &Connection, diet: &Diet) -> Result<(), String> {
            AND CAST(fdc_id AS INTEGER) IN (SELECT fdc_id FROM silver.usda_food);",
     )
     .map_err(|e| format!("silver.usda_food_taxon: {e}"))?;
-    let [categories, taxa, rules, exceptions, names] =
+    let [categories, taxa, rules, exceptions, names, checks] =
         Diet::FILES.map(|f| format!("{}/{f}", Diet::DIR));
     let answer = |a: Option<balaena_records::Answer>| a.map(|a| a.as_str());
     for c in &diet.categories {
@@ -776,8 +794,15 @@ fn load_diet(conn: &Connection, diet: &Diet) -> Result<(), String> {
     for a in &diet.animals {
         for name in &a.names {
             conn.execute(
-                "INSERT INTO silver.diet_name VALUES (?, ?, ?, ?, ?)",
-                params![name, answer(a.vegan), answer(a.vegetarian), a.why, names],
+                "INSERT INTO silver.diet_name VALUES (?, ?, ?, ?, ?, ?)",
+                params![
+                    name,
+                    answer(a.vegan),
+                    answer(a.vegetarian),
+                    a.vegetarian_if,
+                    a.why,
+                    names
+                ],
             )
             .map_err(|e| format!("{names} {name:?}: {e}"))?;
         }
@@ -788,6 +813,15 @@ fn load_diet(conn: &Connection, diet: &Diet) -> Result<(), String> {
             params![word, names],
         )
         .map_err(|e| format!("{names} beside {word:?}: {e}"))?;
+    }
+    for c in &diet.checks {
+        for f in &c.foods {
+            conn.execute(
+                "INSERT INTO silver.diet_check VALUES (?, ?, ?, ?, ?)",
+                params![f.fdc_id, f.description, c.vegan_if, c.vegetarian_if, checks],
+            )
+            .map_err(|e| format!("{checks} {}: {e}", f.fdc_id))?;
+        }
     }
     refuse_any(
         conn,
@@ -839,16 +873,18 @@ fn load_diet(conn: &Connection, diet: &Diet) -> Result<(), String> {
              FROM ({matches}) GROUP BY fdc_id HAVING count(*) > 1 ORDER BY 1"
         ),
     )?;
-    refuse_any(
-        conn,
-        &format!(
-            "SELECT '{exceptions}: food ' || x.fdc_id || ' is ' || f.description
-                    || ' in USDA''s data, not ' || x.description
-             FROM silver.diet_exception x JOIN silver.usda_food f USING (fdc_id)
-             WHERE x.description <> f.description
-             ORDER BY 1"
-        ),
-    )?;
+    for (record, table) in [(exceptions, "diet_exception"), (checks, "diet_check")] {
+        refuse_any(
+            conn,
+            &format!(
+                "SELECT '{record}: food ' || x.fdc_id || ' is ' || f.description
+                        || ' in USDA''s data, not ' || x.description
+                 FROM silver.{table} x JOIN silver.usda_food f USING (fdc_id)
+                 WHERE x.description <> f.description
+                 ORDER BY 1"
+            ),
+        )?;
+    }
     Ok(())
 }
 
@@ -1179,7 +1215,7 @@ pub fn diet_report(conn: &Connection, sources: &Sources) -> Result<String, Strin
          A recipe line whose name finds no ingredient has no food to answer for it. Where its name is\n\
          one of these, beside nothing but the words after the table and those any name is read past,\n\
          it answers no for each diet the name rules out (`diet/names.toml`), and is unknown for the\n\
-         other. None of these names answers yes.\n\n\
+         other, until what to check (below) is known. None of these names answers yes.\n\n\
          | names | vegan | vegetarian | why |\n|---|---|---|---|\n",
     );
     for line in rows(
@@ -1247,6 +1283,29 @@ pub fn diet_report(conn: &Connection, sources: &Sources) -> Result<String, Strin
     );
     let labels = "SELECT word, vegan, vegetarian, why FROM gold.diet_label ORDER BY word";
     for line in rows(conn, labels, four)? {
+        out.push_str(&line);
+    }
+    out.push_str(
+        "\n## What to check in a food left unknown\n\n\
+         Where this holds of the food, the food is fit for the diet (`diet/checks.toml`, and beside\n\
+         the answers in `diet/names.toml` and `without_usda.toml`). A recipe's report lists it for\n\
+         each line that leaves an answer unknown; the answer itself stays unknown.\n\n\
+         | foods | vegan if | vegetarian if |\n|---|---|---|\n",
+    );
+    let checks = "SELECT string_agg(DISTINCT food, '; ' ORDER BY food),
+                         coalesce(vegan_if, '-'), coalesce(vegetarian_if, '-')
+                  FROM (
+                      SELECT c.description AS food, c.vegan_if, c.vegetarian_if FROM silver.diet_check c
+                      UNION ALL SELECT food, vegan_if, vegetarian_if FROM gold.food_without_usda
+                      UNION ALL SELECT word || ' (a label)', vegan_if, vegetarian_if FROM gold.diet_label
+                      UNION ALL SELECT name, NULL, vegetarian_if FROM gold.diet_name
+                  )
+                  WHERE vegan_if IS NOT NULL OR vegetarian_if IS NOT NULL
+                  GROUP BY vegan_if, vegetarian_if ORDER BY 1";
+    for line in rows(conn, checks, |r| {
+        let cell = |n: usize| r.get::<_, String>(n);
+        Ok(format!("| {} | {} | {} |\n", cell(0)?, cell(1)?, cell(2)?))
+    })? {
         out.push_str(&line);
     }
     Ok(out)
@@ -2064,7 +2123,7 @@ codes = ["269", "269.3"]
 "#;
 
     /// Diet records for the synthetic bronze below, in the order of `Diet::FILES`.
-    const SYNTHETIC_DIET: [&str; 5] = [
+    const SYNTHETIC_DIET: [&str; 6] = [
         "[[category]]\ndescription = \"Vegetables\"\nclass = \"plant\"\n
 [[category]]\ndescription = \"Dairy\"\nclass = \"dairy_and_egg\"\n
 [[category]]\ndescription = \"Poultry\"\nclass = \"flesh\"\n
@@ -2079,6 +2138,7 @@ codes = ["269", "269.3"]
 [[food]]\nfdc_id = 6\ndescription = \"Oil, olive\"\nvegan = \"unknown\"\nwhy = \"Over the rule.\"\n
 [[food]]\nfdc_id = 4\ndescription = \"Cheese, parmesan\"\nvegetarian = \"yes\"\nwhy = \"Vegetarian rennet, over the rule.\"\n",
         "beside = [\"thighs\"]\n\n[[animal]]\nnames = [\"chicken\"]\nvegan = \"no\"\nvegetarian = \"no\"\nwhy = \"Flesh.\"\n",
+        "[[check]]\nvegan_if = \"pressed cold\"\nfoods = [{ fdc_id = 6, description = \"Oil, olive\" }]\n",
     ];
 
     /// A warehouse whose bronze is a few rows written here, with silver loaded from them by
@@ -2221,7 +2281,7 @@ codes = ["269", "269.3"]
     /// Count units for the synthetic bronze.
     const SYNTHETIC_COUNT_UNITS: &str = "[[unit]]\nkey = \"medium\"\nnames = [\"medium\"]\n";
 
-    fn synthetic_with(nutrients: &str, diet: [&str; 5]) -> Result<Connection, String> {
+    fn synthetic_with(nutrients: &str, diet: [&str; 6]) -> Result<Connection, String> {
         synthetic_full(
             nutrients,
             diet,
@@ -2232,7 +2292,7 @@ codes = ["269", "269.3"]
 
     fn synthetic_full(
         nutrients: &str,
-        diet: [&str; 5],
+        diet: [&str; 6],
         ingredients: &[(&str, &str)],
         counts: &str,
     ) -> Result<Connection, String> {
@@ -2250,7 +2310,7 @@ codes = ["269", "269.3"]
     /// as its crops, (file name, text).
     fn synthetic_pinned(
         nutrients: &str,
-        diet: [&str; 5],
+        diet: [&str; 6],
         ingredients: &[(&str, &str)],
         counts: &str,
         wikidata: &[(String, String)],
@@ -2682,7 +2742,7 @@ codes = ["269", "269.3"]
     /// The diet records' comments rule these out, and the load stops on each, naming it.
     #[test]
     fn the_load_refuses_what_the_diet_records_rule_out() {
-        let [categories, taxa, rules, exceptions, names] = SYNTHETIC_DIET;
+        let [categories, taxa, rules, exceptions, names, checks] = SYNTHETIC_DIET;
         let fats = "[[category]]\ndescription = \"Fats\"\nclass = \"mixed\"\n";
         let animal =
             "[[taxon]]\nid = \"NCBITaxon_33208\"\nname = \"Metazoa\"\ngroup = \"animal\"\n";
@@ -2778,10 +2838,24 @@ codes = ["269", "269.3"]
                 diet[2].as_str(),
                 diet[3].as_str(),
                 names,
+                checks,
             ];
             let Err(err) = synthetic_with(SYNTHETIC_NUTRIENTS, texts) else {
                 panic!("loaded, though it should refuse: {why}");
             };
+            assert!(err.contains(why), "{err:?} does not say {why:?}");
+        }
+        for (old, new, why) in [
+            (
+                "\"Oil, olive\"",
+                "\"Oil\"",
+                "diet/checks.toml: food 6 is Oil, olive in USDA's data, not Oil",
+            ),
+            ("fdc_id = 6", "fdc_id = 3", "diet/checks.toml 3:"),
+        ] {
+            let checks = checks.replace(old, new);
+            let texts = [categories, taxa, rules, exceptions, names, checks.as_str()];
+            let err = synthetic_with(SYNTHETIC_NUTRIENTS, texts).unwrap_err();
             assert!(err.contains(why), "{err:?} does not say {why:?}");
         }
     }
@@ -3925,6 +3999,7 @@ codes = ["269", "269.3"]
             "diet_exception",
             "diet_name",
             "diet_name_beside",
+            "diet_check",
             "food_without_usda",
             "diet_label",
             "ingredient",
@@ -5449,6 +5524,28 @@ codes = ["269", "269.3"]
     /// A line with a shared name is told a diet only where all its foods share the answer, so where
     /// they do not no line so named is ever told: each such name is here with why it is worth having.
     /// One whose last word is a count unit counts in it, as an alias does.
+    /// Each food an ingredient links has something to check for each diet it is unknown for, and for
+    /// no other, so a report has it for every line that finds a food.
+    #[test]
+    fn each_linked_food_left_unknown_says_what_to_check() {
+        let w = warehouse();
+        let ids = |query: &str| -> BTreeSet<String> { strings(&w, query).into_iter().collect() };
+        let checked = ids(
+            "SELECT fdc_id || ' vegan' FROM gold.diet_check WHERE vegan_if IS NOT NULL
+             UNION ALL
+             SELECT fdc_id || ' vegetarian' FROM gold.diet_check WHERE vegetarian_if IS NOT NULL",
+        );
+        let unknown = ids(
+            "SELECT DISTINCT fdc_id || ' ' || diet FROM gold.ingredient_form
+             JOIN (SELECT fdc_id, 'vegan' AS diet FROM gold.food_diet WHERE vegan = 'unknown'
+                   UNION ALL
+                   SELECT fdc_id, 'vegetarian' FROM gold.food_diet WHERE vegetarian = 'unknown')
+             USING (fdc_id)",
+        );
+        assert!(unknown.len() >= 100, "{}", unknown.len());
+        assert_eq!(checked, unknown);
+    }
+
     #[test]
     fn a_shared_name_s_foods_share_their_diets_or_have_a_reason() {
         found_only_where_listed(

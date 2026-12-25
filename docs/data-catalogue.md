@@ -382,6 +382,12 @@ A table. The class of each USDA category, from diet/categories.toml: plant, dair
 
 Columns: `description` VARCHAR, `class` VARCHAR, `record` VARCHAR.
 
+### silver.diet_check
+
+A table. What to check in each food left unknown for a diet, from diet/checks.toml: where it holds of the food, the food is fit for the diet.
+
+Columns: `fdc_id` INTEGER, `description` VARCHAR, `vegan_if` VARCHAR, `vegetarian_if` VARCHAR, `record` VARCHAR.
+
 ### silver.diet_exception
 
 A table. Each exception for one food, from diet/exceptions.toml, with the reason.
@@ -392,13 +398,13 @@ Columns: `fdc_id` INTEGER, `description` VARCHAR, `vegan` VARCHAR, `vegetarian` 
 
 A table. Each word that, starting the name of a food VBCI does not have, answers for it, from without_usda.toml: "vegan", in "vegan butter".
 
-Columns: `word` VARCHAR, `vegan` VARCHAR, `vegetarian` VARCHAR, `why` VARCHAR, `record` VARCHAR.
+Columns: `word` VARCHAR, `vegan` VARCHAR, `vegan_if` VARCHAR, `vegetarian` VARCHAR, `vegetarian_if` VARCHAR, `why` VARCHAR, `record` VARCHAR.
 
 ### silver.diet_name
 
-A table. Each name of a food from an animal, from diet/names.toml, with the diets it rules out and the reason.
+A table. Each name of a food from an animal, from diet/names.toml, with the diets it rules out, what to check for vegetarian where it does not rule that out, and the reason.
 
-Columns: `name` VARCHAR, `vegan` VARCHAR, `vegetarian` VARCHAR, `why` VARCHAR, `record` VARCHAR.
+Columns: `name` VARCHAR, `vegan` VARCHAR, `vegetarian` VARCHAR, `vegetarian_if` VARCHAR, `why` VARCHAR, `record` VARCHAR.
 
 ### silver.diet_name_beside
 
@@ -422,7 +428,7 @@ Columns: `taxon` VARCHAR, `name` VARCHAR, `organism` VARCHAR, `record` VARCHAR.
 
 A table. Each name of a food no USDA food VBCI reads is, from without_usda.toml, with the food's own name, whether it is a kind, any of several foods with nothing to say which, a review's diet answers and the reason.
 
-Columns: `name` VARCHAR, `food` VARCHAR, `is_kind` BOOLEAN, `vegan` VARCHAR, `vegetarian` VARCHAR, `why` VARCHAR, `record` VARCHAR.
+Columns: `name` VARCHAR, `food` VARCHAR, `is_kind` BOOLEAN, `vegan` VARCHAR, `vegan_if` VARCHAR, `vegetarian` VARCHAR, `vegetarian_if` VARCHAR, `why` VARCHAR, `record` VARCHAR.
 
 ### silver.ingredient
 
@@ -663,17 +669,23 @@ A view. Each crop VBCI knows, the ingredient it yields and the state it is harve
 
 Other columns: `crop` VARCHAR, `name` VARCHAR, `ingredient` VARCHAR, `taxon` VARCHAR, `scientific_name` VARCHAR.
 
+### gold.diet_check
+
+A view. What to check in a food left unknown for a diet: where it holds of the food, such as sugar not filtered through bone char, the food is fit for the diet. The answer itself stays unknown.
+
+Columns: `fdc_id` INTEGER, `vegan_if` VARCHAR, `vegetarian_if` VARCHAR.
+
 ### gold.diet_label
 
 A view. Each word that, starting the name of a food VBCI does not have, answers for it: "vegan butter" is vegan, as the recipe asks for one that is.
 
-Columns: `word` VARCHAR, `vegan` VARCHAR, `vegetarian` VARCHAR, `why` VARCHAR.
+Columns: `word` VARCHAR, `vegan` VARCHAR, `vegan_if` VARCHAR, `vegetarian` VARCHAR, `vegetarian_if` VARCHAR, `why` VARCHAR.
 
 ### gold.diet_name
 
-A view. Each name of a food from an animal that answers a recipe line whose name finds no ingredient: no for each diet it rules out, and nothing for the other, which stays unknown.
+A view. Each name of a food from an animal that answers a recipe line whose name finds no ingredient: no for each diet it rules out, and nothing for the other, which stays unknown, with what to check where that is vegetarian.
 
-Columns: `name` VARCHAR, `vegan` VARCHAR, `vegetarian` VARCHAR.
+Columns: `name` VARCHAR, `vegan` VARCHAR, `vegetarian` VARCHAR, `vegetarian_if` VARCHAR.
 
 ### gold.diet_name_beside
 
@@ -704,9 +716,9 @@ Other columns: `fdc_id` INTEGER, `dataset` VARCHAR, `nutrient` VARCHAR, `amount`
 
 ### gold.food_without_usda
 
-A view. Each name of a food no USDA food VBCI reads is, such as "nutritional yeast", or of a kind of food, such as "nuts", with its diet answers and why: a recipe line so named has them, and no nutrients.
+A view. Each name of a food no USDA food VBCI reads is, such as "nutritional yeast", or of a kind of food, such as "nuts", with its diet answers, what to check where one is unknown, and why: a recipe line so named has them, and no nutrients.
 
-Columns: `name` VARCHAR, `food` VARCHAR, `is_kind` BOOLEAN, `vegan` VARCHAR, `vegetarian` VARCHAR, `why` VARCHAR.
+Columns: `name` VARCHAR, `food` VARCHAR, `is_kind` BOOLEAN, `vegan` VARCHAR, `vegan_if` VARCHAR, `vegetarian` VARCHAR, `vegetarian_if` VARCHAR, `why` VARCHAR.
 
 ### gold.ingredient
 

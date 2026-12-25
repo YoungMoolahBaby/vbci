@@ -8,7 +8,7 @@
 //! And the labels, words that answer for a food VBCI does not have when its name starts with one:
 //! "vegan butter".
 
-use crate::{Answer, Diet, Ingredients, SharedNames};
+use crate::{Answer, Diet, Ingredients, SharedNames, diet::is_condition};
 use serde::Deserialize;
 use std::{collections::BTreeSet, fs, path::Path};
 
@@ -19,7 +19,11 @@ pub struct Unlisted {
     /// Lowercase, with single spaces; the first is the food's own.
     pub names: Vec<String>,
     pub vegan: Answer,
+    /// What to check where `vegan` is unknown: if it holds, the answer is yes.
+    pub vegan_if: Option<String>,
     pub vegetarian: Answer,
+    /// The same of `vegetarian`.
+    pub vegetarian_if: Option<String>,
     pub why: String,
 }
 
@@ -30,7 +34,11 @@ pub struct Label {
     /// One lowercase word.
     pub word: String,
     pub vegan: Answer,
+    /// What to check where `vegan` is unknown: if it holds, the answer is yes.
+    pub vegan_if: Option<String>,
     pub vegetarian: Answer,
+    /// The same of `vegetarian`.
+    pub vegetarian_if: Option<String>,
     pub why: String,
 }
 
@@ -82,6 +90,19 @@ impl WithoutUsda {
             }
             Ok(())
         };
+        let checks = |of: &str, diets: [(&str, Answer, &Option<String>); 2]| {
+            for (diet, answer, check) in diets {
+                if check.is_some() != (answer == Answer::Unknown) {
+                    return Err(at(format!(
+                        "{of:?}: {diet}_if is given where {diet} is unknown, and only there"
+                    )));
+                }
+                if check.as_deref().is_some_and(|c| !is_condition(c)) {
+                    return Err(at(format!("{of:?}: {diet}_if is not written as one")));
+                }
+            }
+            Ok(())
+        };
         let mut seen = BTreeSet::new();
         for l in &read.label {
             if !crate::is_name(&l.word) || l.word.contains(' ') {
@@ -91,6 +112,11 @@ impl WithoutUsda {
                 return Err(at(format!("label {:?} is listed twice", l.word)));
             }
             answers(&l.word, l.vegan, l.vegetarian, &l.why)?;
+            let vegan = ("vegan", l.vegan, &l.vegan_if);
+            checks(
+                &l.word,
+                [vegan, ("vegetarian", l.vegetarian, &l.vegetarian_if)],
+            )?;
         }
         let labels = seen;
         let mut seen = BTreeSet::new();
@@ -123,6 +149,11 @@ impl WithoutUsda {
                 }
             }
             answers(first, f.vegan, f.vegetarian, &f.why)?;
+            let vegan = ("vegan", f.vegan, &f.vegan_if);
+            checks(
+                first,
+                [vegan, ("vegetarian", f.vegetarian, &f.vegetarian_if)],
+            )?;
         }
         Ok(read)
     }
@@ -134,7 +165,7 @@ mod tests {
 
     const GOOD: &str = "[[label]]\nword = \"vegan\"\nvegan = \"yes\"\nvegetarian = \"yes\"\nwhy = \"Asked.\"\n\n\
                         [[food]]\nnames = [\"nooch\", \"yeast flakes\"]\nvegan = \"unknown\"\n\
-                        vegetarian = \"yes\"\nwhy = \"A fungus.\"\n\n[[kind]]\n\
+                        vegan_if = \"grown on beets\"\nvegetarian = \"yes\"\nwhy = \"A fungus.\"\n\n[[kind]]\n\
                         names = [\"nuts\"]\nvegan = \"yes\"\nvegetarian = \"yes\"\nwhy = \"Plants.\"\n";
 
     #[test]
@@ -184,14 +215,35 @@ mod tests {
             ),
             // The food's two answers, where one rules the other out.
             (
-                "\"unknown\"\nvegetarian = \"yes\"",
+                "\"unknown\"\nvegan_if = \"grown on beets\"\nvegetarian = \"yes\"",
                 "\"yes\"\nvegetarian = \"unknown\"",
                 "at odds",
             ),
             (
-                "\"unknown\"\nvegetarian = \"yes\"",
+                "\"unknown\"\nvegan_if = \"grown on beets\"\nvegetarian = \"yes\"",
                 "\"unknown\"\nvegetarian = \"no\"",
                 "at odds",
+            ),
+            // What to check, exactly where an answer is unknown.
+            (
+                "vegan_if = \"grown on beets\"\n",
+                "",
+                "\"nooch\": vegan_if is given where vegan is unknown",
+            ),
+            (
+                "why = \"A fungus",
+                "vegetarian_if = \"dry\"\nwhy = \"A fungus",
+                "\"nooch\": vegetarian_if is given where vegetarian is unknown",
+            ),
+            (
+                "why = \"Asked",
+                "vegan_if = \"dry\"\nwhy = \"Asked",
+                "\"vegan\": vegan_if is given where vegan is unknown",
+            ),
+            (
+                "on beets",
+                "on beets.",
+                "\"nooch\": vegan_if is not written as one",
             ),
         ] {
             let text = GOOD.replacen(from, to, 1);

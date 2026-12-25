@@ -206,11 +206,12 @@ CREATE TABLE silver.diet_name (
     name       TEXT PRIMARY KEY CHECK (name <> '' AND name = lower(name)),
     vegan      TEXT CHECK (vegan = 'no'),
     vegetarian TEXT CHECK (vegetarian = 'no'),
+    vegetarian_if TEXT CHECK ((vegetarian_if IS NULL) = (vegetarian IS NOT NULL)),
     why        TEXT NOT NULL CHECK (trim(why) <> ''),
     record     TEXT NOT NULL,
     CHECK (vegan IS NOT NULL OR vegetarian IS NOT NULL)
 );
-COMMENT ON TABLE silver.diet_name IS 'Each name of a food from an animal, from diet/names.toml, with the diets it rules out and the reason.';
+COMMENT ON TABLE silver.diet_name IS 'Each name of a food from an animal, from diet/names.toml, with the diets it rules out, what to check for vegetarian where it does not rule that out, and the reason.';
 
 CREATE TABLE silver.diet_name_beside (
     word   TEXT PRIMARY KEY CHECK (word <> '' AND word = lower(word) AND NOT contains(word, ' ')),
@@ -218,12 +219,24 @@ CREATE TABLE silver.diet_name_beside (
 );
 COMMENT ON TABLE silver.diet_name_beside IS 'Each word that may stand beside a name of silver.diet_name in a recipe line''s name and leave it that food, from diet/names.toml.';
 
+CREATE TABLE silver.diet_check (
+    fdc_id        INTEGER PRIMARY KEY REFERENCES silver.usda_food (fdc_id),
+    description   TEXT NOT NULL,
+    vegan_if      TEXT CHECK (vegan_if <> ''),
+    vegetarian_if TEXT CHECK (vegetarian_if <> ''),
+    record        TEXT NOT NULL,
+    CHECK (vegan_if IS NOT NULL OR vegetarian_if IS NOT NULL)
+);
+COMMENT ON TABLE silver.diet_check IS 'What to check in each food left unknown for a diet, from diet/checks.toml: where it holds of the food, the food is fit for the diet.';
+
 CREATE TABLE silver.food_without_usda (
     name       TEXT PRIMARY KEY CHECK (name <> '' AND name = lower(name)),
     food       TEXT NOT NULL,
     is_kind    BOOLEAN NOT NULL,
     vegan      TEXT NOT NULL CHECK (vegan IN ('yes', 'no', 'unknown')),
+    vegan_if   TEXT CHECK ((vegan_if IS NOT NULL) = (vegan = 'unknown')),
     vegetarian TEXT NOT NULL CHECK (vegetarian IN ('yes', 'no', 'unknown')),
+    vegetarian_if TEXT CHECK ((vegetarian_if IS NOT NULL) = (vegetarian = 'unknown')),
     why        TEXT NOT NULL CHECK (trim(why) <> ''),
     record     TEXT NOT NULL
 );
@@ -232,7 +245,9 @@ COMMENT ON TABLE silver.food_without_usda IS 'Each name of a food no USDA food V
 CREATE TABLE silver.diet_label (
     word       TEXT PRIMARY KEY CHECK (word <> '' AND word = lower(word) AND NOT contains(word, ' ')),
     vegan      TEXT NOT NULL CHECK (vegan IN ('yes', 'no', 'unknown')),
+    vegan_if   TEXT CHECK ((vegan_if IS NOT NULL) = (vegan = 'unknown')),
     vegetarian TEXT NOT NULL CHECK (vegetarian IN ('yes', 'no', 'unknown')),
+    vegetarian_if TEXT CHECK ((vegetarian_if IS NOT NULL) = (vegetarian = 'unknown')),
     why        TEXT NOT NULL CHECK (trim(why) <> ''),
     record     TEXT NOT NULL
 );
@@ -511,20 +526,24 @@ COMMENT ON VIEW gold.food_diet IS 'Each food''s vegan and vegetarian answers, ye
 COMMENT ON COLUMN gold.food_diet.vegan IS 'By The Vegan Society''s definition: no product derived wholly or partly from animals.';
 COMMENT ON COLUMN gold.food_diet.vegetarian IS 'By the Vegetarian Society''s criteria: no meat or fish, and no slaughter by-product such as animal rennet, gelatine or carcass fat.';
 
+CREATE VIEW gold.diet_check AS
+SELECT fdc_id, vegan_if, vegetarian_if FROM silver.diet_check;
+COMMENT ON VIEW gold.diet_check IS 'What to check in a food left unknown for a diet: where it holds of the food, such as sugar not filtered through bone char, the food is fit for the diet. The answer itself stays unknown.';
+
 CREATE VIEW gold.diet_name AS
-SELECT name, vegan, vegetarian FROM silver.diet_name;
-COMMENT ON VIEW gold.diet_name IS 'Each name of a food from an animal that answers a recipe line whose name finds no ingredient: no for each diet it rules out, and nothing for the other, which stays unknown.';
+SELECT name, vegan, vegetarian, vegetarian_if FROM silver.diet_name;
+COMMENT ON VIEW gold.diet_name IS 'Each name of a food from an animal that answers a recipe line whose name finds no ingredient: no for each diet it rules out, and nothing for the other, which stays unknown, with what to check where that is vegetarian.';
 
 CREATE VIEW gold.diet_name_beside AS
 SELECT word FROM silver.diet_name_beside;
 COMMENT ON VIEW gold.diet_name_beside IS 'Each word a recipe line''s name may give beside a name of gold.diet_name, such as "thighs" beside "chicken"; beside any word that is not one of these or one every name is read past, the name answers nothing.';
 
 CREATE VIEW gold.food_without_usda AS
-SELECT name, food, is_kind, vegan, vegetarian, why FROM silver.food_without_usda;
-COMMENT ON VIEW gold.food_without_usda IS 'Each name of a food no USDA food VBCI reads is, such as "nutritional yeast", or of a kind of food, such as "nuts", with its diet answers and why: a recipe line so named has them, and no nutrients.';
+SELECT name, food, is_kind, vegan, vegan_if, vegetarian, vegetarian_if, why FROM silver.food_without_usda;
+COMMENT ON VIEW gold.food_without_usda IS 'Each name of a food no USDA food VBCI reads is, such as "nutritional yeast", or of a kind of food, such as "nuts", with its diet answers, what to check where one is unknown, and why: a recipe line so named has them, and no nutrients.';
 
 CREATE VIEW gold.diet_label AS
-SELECT word, vegan, vegetarian, why FROM silver.diet_label;
+SELECT word, vegan, vegan_if, vegetarian, vegetarian_if, why FROM silver.diet_label;
 COMMENT ON VIEW gold.diet_label IS 'Each word that, starting the name of a food VBCI does not have, answers for it: "vegan butter" is vegan, as the recipe asks for one that is.';
 
 CREATE VIEW gold.ingredient_form AS

@@ -8,6 +8,9 @@
 # it is unknown, and `why` says which. The first of `names` is the food's own; each is a name no
 # ingredient, shared name or animal's name has. Read by crates/records (src/without_usda.rs).
 #
+# `vegan_if` and `vegetarian_if` say what to check where that answer is unknown, and are given only
+# there: where it holds of the food, the answer is yes (diet/checks.toml says how one is written).
+#
 # `kind` is a name for any of several foods, USDA's or not, with nothing to say which: "nuts", or
 # "sage", the fresh leaf or the dried. No food of it is picked, and its answers are true of each.
 #
@@ -24,6 +27,7 @@ why = "The recipe asks for one that is vegan, and what holds nothing from an ani
 word = "vegetarian"
 vegan = "unknown"
 vegetarian = "yes"
+vegan_if = "its label or maker says it is vegan"
 why = "The recipe asks for one that is vegetarian, which may hold milk, eggs or honey."
 
 [[food]]
@@ -66,6 +70,8 @@ why = "The dried pod of an orchid."
 names = ["vanilla bean paste", "vanilla paste"]
 vegan = "unknown"
 vegetarian = "unknown"
+vegan_if = "its label or maker says it is vegan, as most hold sugar, which may be filtered through bone char"
+vegetarian_if = "its label or maker says it is vegetarian or vegan, as most hold sugar, which may be filtered through bone char"
 why = "Usually thickened with sugar, which may be filtered through bone char."
 
 [[food]]
@@ -139,12 +145,16 @@ names = [
 ]
 vegan = "unknown"
 vegetarian = "unknown"
+vegan_if = "its label or maker says it is vegan, as most hold sugar, which may be filtered through bone char"
+vegetarian_if = "its label or maker says it is vegetarian or vegan, as most hold sugar, which may be filtered through bone char"
 why = "The sauce usually holds sugar, which may be filtered through bone char."
 
 [[food]]
 names = ["adobo sauce"]
 vegan = "unknown"
 vegetarian = "unknown"
+vegan_if = "its label or maker says it is vegan, as most hold sugar, which may be filtered through bone char"
+vegetarian_if = "its label or maker says it is vegetarian or vegan, as most hold sugar, which may be filtered through bone char"
 why = "It usually holds sugar, which may be filtered through bone char."
 
 [[food]]
@@ -211,24 +221,32 @@ why = "Vinegar fermented from malted barley."
 names = ["white wine vinegar"]
 vegan = "unknown"
 vegetarian = "unknown"
+vegan_if = "made from wine not cleared with isinglass, gelatine, egg white or milk, as some is"
+vegetarian_if = "made from wine not cleared with isinglass or gelatine, as some is"
 why = "Made from wine, which may be cleared with isinglass, gelatine, egg white or milk."
 
 [[food]]
 names = ["champagne vinegar"]
 vegan = "unknown"
 vegetarian = "unknown"
+vegan_if = "made from wine not cleared with isinglass, gelatine, egg white or milk, as some is"
+vegetarian_if = "made from wine not cleared with isinglass or gelatine, as some is"
 why = "Made from wine, which may be cleared with isinglass, gelatine, egg white or milk."
 
 [[food]]
 names = ["sherry vinegar"]
 vegan = "unknown"
 vegetarian = "unknown"
+vegan_if = "made from wine not cleared with isinglass, gelatine, egg white or milk, as some is"
+vegetarian_if = "made from wine not cleared with isinglass or gelatine, as some is"
 why = "Made from wine, which may be cleared with isinglass, gelatine, egg white or milk."
 
 [[food]]
 names = ["dijon mustard", "dijon", "grainy dijon mustard", "smooth dijon mustard"]
 vegan = "unknown"
 vegetarian = "unknown"
+vegan_if = "its label or maker says it is vegan, as some hold wine, which may be cleared with isinglass, gelatine, egg white or milk"
+vegetarian_if = "its label or maker says it is vegetarian or vegan, as some hold wine, which may be cleared with isinglass or gelatine"
 why = "Some makes hold white wine, which may be cleared with isinglass, gelatine, egg white or milk."
 
 [[food]]
@@ -238,6 +256,8 @@ names = [
 ]
 vegan = "unknown"
 vegetarian = "unknown"
+vegan_if = "its label or maker says it is vegan, as some hold honey, or wine, which may be cleared with isinglass, gelatine, egg white or milk"
+vegetarian_if = "its label or maker says it is vegetarian or vegan, as some hold wine, which may be cleared with isinglass or gelatine"
 why = "Some makes hold wine, which may be cleared with isinglass, gelatine, egg white or milk, or honey."
 
 [[food]]
@@ -274,12 +294,16 @@ why = "The leaf of a plant. USDA has it dried alone."
 names = ["kalamata olives", "kalamata olive", "pitted kalamata olives"]
 vegan = "unknown"
 vegetarian = "unknown"
+vegan_if = "its label or maker says it is vegan, as some hold wine vinegar, whose wine may be cleared with isinglass, gelatine, egg white or milk"
+vegetarian_if = "its label or maker says it is vegetarian or vegan, as some hold wine vinegar, whose wine may be cleared with isinglass or gelatine"
 why = "Some makes hold red wine vinegar, whose wine may be cleared with isinglass, gelatine, egg white or milk."
 
 [[food]]
 names = ["panko breadcrumbs", "panko bread crumbs", "panko"]
 vegan = "unknown"
 vegetarian = "unknown"
+vegan_if = "its label or maker says it is vegan, as many hold sugar, which may be filtered through bone char"
+vegetarian_if = "its label or maker says it is vegetarian or vegan, as many hold sugar, which may be filtered through bone char"
 why = "Bread crumbs whose makes often hold sugar, which may be filtered through bone char."
 
 [[food]]
@@ -364,18 +388,24 @@ why = "Ground flaxseed and water, in place of an egg."
 names = ["red curry paste", "thai red curry paste"]
 vegan = "unknown"
 vegetarian = "unknown"
+vegan_if = "its label or maker says it is vegan, as many hold shrimp paste"
+vegetarian_if = "its label or maker says it is vegetarian or vegan, as many hold shrimp paste"
 why = "Many makes hold shrimp paste, and some hold nothing from an animal."
 
 [[food]]
 names = ["green curry paste", "thai green curry paste"]
 vegan = "unknown"
 vegetarian = "unknown"
+vegan_if = "its label or maker says it is vegan, as many hold shrimp paste"
+vegetarian_if = "its label or maker says it is vegetarian or vegan, as many hold shrimp paste"
 why = "Many makes hold shrimp paste, and some hold nothing from an animal."
 
 [[kind]]
 names = ["mustard", "mustard of choice"]
 vegan = "unknown"
 vegetarian = "unknown"
+vegan_if = "its label or maker says it is vegan, as some Dijon holds wine, which may be cleared with isinglass, gelatine, egg white or milk"
+vegetarian_if = "its label or maker says it is vegetarian or vegan, as some Dijon holds wine, which may be cleared with isinglass or gelatine"
 why = "Yellow, dry or Dijon, among others, and some makes of Dijon hold white wine."
 
 [[kind]]
@@ -430,4 +460,6 @@ why = "Each is the leaf of a plant."
 names = ["plant milk", "plant-based milk", "dairy-free milk", "non-dairy milk", "nondairy milk"]
 vegan = "unknown"
 vegetarian = "unknown"
+vegan_if = "its label or maker says it is vegan, as some hold vitamin D from wool, or sugar, which may be filtered through bone char"
+vegetarian_if = "its label or maker says it is vegetarian or vegan, as some hold sugar, which may be filtered through bone char"
 why = "Milk of soy, almonds, oats or another plant. Some makes hold sugar, which may be filtered through bone char, or vitamin D from wool."

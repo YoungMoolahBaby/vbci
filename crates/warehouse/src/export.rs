@@ -56,6 +56,11 @@ pub const EXPORTED: &[Exported] = &[
         references: &[],
     },
     Exported {
+        view: "diet_check",
+        key: &["fdc_id"],
+        references: &[FOOD],
+    },
+    Exported {
         view: "diet_name",
         key: &["name"],
         references: &[],

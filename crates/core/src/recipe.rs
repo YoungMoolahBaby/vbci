@@ -290,6 +290,9 @@ pub struct Food {
     pub vegan_basis: String,
     pub vegetarian: String,
     pub vegetarian_basis: String,
+    /// What to check where an answer is unknown (`diet/checks.toml`): if it holds, the food is fit.
+    pub vegan_if: Option<String>,
+    pub vegetarian_if: Option<String>,
 }
 
 /// One ingredient line of a recipe.
@@ -321,6 +324,9 @@ pub struct Known {
     pub name: String,
     pub vegan: String,
     pub vegetarian: String,
+    /// What to check where an answer is unknown: if it holds, the food is fit.
+    pub vegan_if: Option<String>,
+    pub vegetarian_if: Option<String>,
     pub why: String,
 }
 
@@ -331,6 +337,37 @@ pub struct Told {
     pub names: Vec<String>,
     pub not_vegan: bool,
     pub not_vegetarian: bool,
+    /// What to check of each, where they leave vegetarian unknown; none where one rules it out.
+    pub vegetarian_if: Vec<String>,
+}
+
+/// Something to check, and the lines it is to be checked of, as a report names them.
+#[derive(Debug, Clone, PartialEq)]
+pub struct Check {
+    pub of: Vec<String>,
+    /// What must hold, read after the names: "not filtered through bone char".
+    pub holds: String,
+}
+
+/// The two diets a recipe is answered for.
+#[derive(Debug, Clone, Copy, PartialEq)]
+enum Diet {
+    Vegan,
+    Vegetarian,
+}
+
+impl Diet {
+    fn name(self) -> &'static str {
+        self.of("vegan", "vegetarian")
+    }
+
+    /// Of a thing said for each diet, this one's.
+    fn of<T>(self, vegan: T, vegetarian: T) -> T {
+        match self {
+            Diet::Vegan => vegan,
+            Diet::Vegetarian => vegetarian,
+        }
+    }
 }
 
 /// A recipe's answer for one diet, and the lines, by position, that decided it.
@@ -341,6 +378,11 @@ pub struct Answer {
     pub lines: Vec<usize>,
     /// The optional lines the answer holds without: with one of them, it would be weaker.
     pub without: Vec<usize>,
+    /// Where the answer is unknown, what to check: if all of it holds, and each line of `unanswered`
+    /// is fit for the diet, the answer is yes. An optional line's is asked only if it is used.
+    pub checks: Vec<Check>,
+    /// The lines, as a report names them, that VBCI has nothing to check of.
+    pub unanswered: Vec<String>,
 }
 
 /// A nutrient's total over a recipe's lines.
@@ -561,9 +603,9 @@ struct Kitchen {
     unclear: BTreeSet<(String, String)>,
     forms: Vec<Form>,
     foods: BTreeMap<i64, Food>,
-    /// Each name of a food from an animal, with whether it rules out vegan, and vegetarian; and the
-    /// words that may stand beside one.
-    animals: BTreeMap<String, [bool; 2]>,
+    /// Each name of a food from an animal, with whether it rules out vegan, and vegetarian, and
+    /// what to check where it leaves vegetarian unknown; and the words that may stand beside one.
+    animals: BTreeMap<String, ([bool; 2], Option<String>)>,
     beside: BTreeSet<String>,
     /// Each food no USDA food is, by its own name, which `aliases` gives for each of its names.
     without: BTreeMap<String, Known>,
@@ -607,6 +649,8 @@ impl Known {
             name: food.ingredient.clone(),
             vegan: food.vegan.clone(),
             vegetarian: food.vegetarian.clone(),
+            vegan_if: food.vegan_if.clone(),
+            vegetarian_if: food.vegetarian_if.clone(),
             why: String::new(),
         }
     }
@@ -648,15 +692,19 @@ impl Kitchen {
             let name = text(&r[name]).ok_or_else(|| bad("complete_name", n))?;
             complete.insert(name.to_string());
         }
-        let (t, [name, vegan, vegetarian]) =
-            columns(export, "diet_name", ["name", "vegan", "vegetarian"])?;
+        let (t, [name, vegan, vegetarian, vegetarian_if]) = columns(
+            export,
+            "diet_name",
+            ["name", "vegan", "vegetarian", "vegetarian_if"],
+        )?;
         let mut animals = BTreeMap::new();
         for (n, r) in t.rows.iter().enumerate() {
             let Some(name) = text(&r[name]) else {
                 return Err(bad("diet_name", n));
             };
             let no = [vegan, vegetarian].map(|at| text(&r[at]) == Some("no"));
-            animals.insert(name.to_string(), no);
+            let check = text(&r[vegetarian_if]).map(str::to_string);
+            animals.insert(name.to_string(), (no, check));
         }
         let (t, [word]) = columns(export, "diet_name_beside", ["word"])?;
         let mut beside = BTreeSet::new();
@@ -664,33 +712,34 @@ impl Kitchen {
             let word = text(&r[word]).ok_or_else(|| bad("diet_name_beside", n))?;
             beside.insert(word.to_string());
         }
-        let known = |r: &[Value], name: usize, at: [usize; 3]| {
-            let [vegan, vegetarian, why] = at.map(|at| text(&r[at]).map(str::to_string));
+        let known = |r: &[Value], name: usize, at: [usize; 5]| {
+            let cells = at.map(|at| text(&r[at]).map(str::to_string));
+            let [vegan, vegan_if, vegetarian, vegetarian_if, why] = cells;
             Some(Known {
                 name: text(&r[name])?.to_string(),
                 vegan: vegan?,
                 vegetarian: vegetarian?,
+                vegan_if,
+                vegetarian_if,
                 why: why?,
             })
         };
-        let (t, [name, food, vegan, vegetarian, why]) = columns(
-            export,
-            "food_without_usda",
-            ["name", "food", "vegan", "vegetarian", "why"],
-        )?;
+        const SAID: [&str; 5] = ["vegan", "vegan_if", "vegetarian", "vegetarian_if", "why"];
+        let (_, said) = columns(export, "food_without_usda", SAID)?;
+        let (t, [name, food]) = columns(export, "food_without_usda", ["name", "food"])?;
         let mut without = BTreeMap::new();
         for (n, r) in t.rows.iter().enumerate() {
             let bad = || bad("food_without_usda", n);
             let name = text(&r[name]).ok_or_else(bad)?;
-            let food = known(r, food, [vegan, vegetarian, why]).ok_or_else(bad)?;
+            let food = known(r, food, said).ok_or_else(bad)?;
             aliases.insert(name.to_string(), vec![food.name.clone()]);
             without.insert(food.name.clone(), food);
         }
-        let (t, [word, vegan, vegetarian, why]) =
-            columns(export, "diet_label", ["word", "vegan", "vegetarian", "why"])?;
+        let (_, said) = columns(export, "diet_label", SAID)?;
+        let (t, [word]) = columns(export, "diet_label", ["word"])?;
         let mut labels = BTreeMap::new();
         for (n, r) in t.rows.iter().enumerate() {
-            let label = known(r, word, [vegan, vegetarian, why]);
+            let label = known(r, word, said);
             let label = label.ok_or_else(|| bad("diet_label", n))?;
             labels.insert(label.name.clone(), label);
         }
@@ -807,8 +856,21 @@ impl Kitchen {
                     vegan_basis: vb,
                     vegetarian: g,
                     vegetarian_basis: gb,
+                    vegan_if: None,
+                    vegetarian_if: None,
                 },
             );
+        }
+        let (t, [fdc_id, vegan_if, vegetarian_if]) = columns(
+            export,
+            "diet_check",
+            ["fdc_id", "vegan_if", "vegetarian_if"],
+        )?;
+        for (n, r) in t.rows.iter().enumerate() {
+            let food = integer(&r[fdc_id]).and_then(|f| foods.get_mut(&f));
+            let food = food.ok_or_else(|| bad("diet_check", n))?;
+            food.vegan_if = text(&r[vegan_if]).map(str::to_string);
+            food.vegetarian_if = text(&r[vegetarian_if]).map(str::to_string);
         }
         let (t, [fdc_id, nutrient, amount]) =
             columns(export, "food_nutrient", ["fdc_id", "nutrient", "amount"])?;
@@ -1187,16 +1249,19 @@ impl Kitchen {
             names: Vec::new(),
             not_vegan: true,
             not_vegetarian: true,
+            vegetarian_if: Vec::new(),
         };
+        let mut checks = Vec::new();
         let mut said = false;
         while !text.is_empty() {
             let names = self.animals.iter();
-            let named = names.filter_map(|(name, no)| Some((name, no, after(text, name)?)));
+            let named = names.filter_map(|(name, said)| Some((name, said, after(text, name)?)));
             let (first, rest) = text.split_once(' ').unwrap_or((text, ""));
-            if let Some((name, no, rest)) = named.max_by_key(|(name, _, _)| name.len()) {
+            if let Some((name, (no, check), rest)) = named.max_by_key(|(name, _, _)| name.len()) {
                 told.names.push(name.clone());
                 told.not_vegan &= no[0];
                 told.not_vegetarian &= no[1];
+                checks.push(check.clone());
                 said = true;
                 text = rest;
             } else if first == "or" {
@@ -1211,6 +1276,8 @@ impl Kitchen {
                 text = self.past(&mut Name::default(), text)?;
             }
         }
+        let checks: Option<Vec<String>> = checks.into_iter().collect();
+        told.vegetarian_if = checks.unwrap_or_default();
         (said && (told.not_vegan || told.not_vegetarian)).then_some(told)
     }
 
@@ -1691,34 +1758,68 @@ fn over(foods: &[Food], each: Vec<Weighed>) -> Weighed {
 }
 
 /// The weakest of the answers of the lines a recipe is not made without: no if one is, else unknown
-/// if one is, else yes; with the lines that decided it, and the optional ones that would weaken it.
-/// A line that may be one of several foods is what they all are, else unknown, whether or not USDA has
-/// them; one with no food is no where its name rules the diet out, else unknown. Where every line is optional each decides, and a
-/// recipe with no line is unknown.
-fn weakest(
-    lines: &[Line],
-    answer: impl Fn(&Food) -> &str,
-    known: impl Fn(&Known) -> &str,
-    ruled_out: impl Fn(&Told) -> bool,
-) -> Answer {
+/// if one is, else yes; with the lines that decided it, the optional ones that would weaken it, and
+/// what to check where it is unknown. A line that may be one of several foods is what they all are,
+/// else unknown, whether or not USDA has them; one with no food is no where its name rules the diet
+/// out, else unknown. Where every line is optional each decides, and a recipe with no line is
+/// unknown.
+fn weakest(lines: &[Line], diet: Diet) -> Answer {
     const WEAKEST: [&str; 3] = ["no", "unknown", "yes"];
+    let food = |f: &Food| {
+        WEAKEST
+            .iter()
+            .position(|w| w == diet.of(&f.vegan, &f.vegetarian))
+    };
+    let known = |k: &Known| {
+        WEAKEST
+            .iter()
+            .position(|w| w == diet.of(&k.vegan, &k.vegetarian))
+    };
     let answers: Vec<usize> = lines
         .iter()
         .map(|l| match (&l.foods[..], &l.told) {
-            ([f, others @ ..], _) if others.iter().all(|o| answer(o) == answer(f)) => answer(f),
-            ([], Some(t)) if ruled_out(t) => "no",
+            ([f, others @ ..], _) if others.iter().all(|o| food(o) == food(f)) => food(f),
+            ([], Some(t)) if diet.of(t.not_vegan, t.not_vegetarian) => Some(0),
             _ => match &l.known[..] {
                 [k, others @ ..] if others.iter().all(|o| known(o) == known(k)) => known(k),
-                _ => "unknown",
+                _ => None,
             },
         })
-        .map(|a| WEAKEST.iter().position(|w| *w == a).unwrap_or(1))
+        .map(|a| a.unwrap_or(1))
         .collect();
     let every = lines.iter().all(|l| l.optional);
     let decides = |i: &usize| every || !lines[*i].optional;
     let all = 0..lines.len();
     let weakest = all.clone().filter(decides).map(|i| answers[i]).min();
     let at = weakest.unwrap_or(1);
+    let (mut checks, mut unanswered): (Vec<Check>, Vec<String>) = (Vec::new(), Vec::new());
+    for i in all.clone().filter(|i| at == 1 && answers[*i] == 1) {
+        let name = &lines[i].name;
+        let name = match decides(&i) {
+            true => name.clone(),
+            false => format!("{name}, if used"),
+        };
+        let Some(of) = lines[i].checks(diet) else {
+            if !unanswered.contains(&name) {
+                unanswered.push(name);
+            }
+            continue;
+        };
+        for (food, holds) in of {
+            let of = match food {
+                Some(food) => format!("{name}, if {food}"),
+                None => name.clone(),
+            };
+            match checks.iter_mut().find(|c| c.holds == holds) {
+                Some(c) if c.of.contains(&of) => {}
+                Some(c) => c.of.push(of),
+                None => checks.push(Check {
+                    of: vec![of],
+                    holds,
+                }),
+            }
+        }
+    }
     Answer {
         answer: WEAKEST[at],
         lines: all
@@ -1726,6 +1827,8 @@ fn weakest(
             .filter(|i| decides(i) && answers[*i] == at)
             .collect(),
         without: all.filter(|i| !decides(i) && answers[*i] < at).collect(),
+        checks,
+        unanswered,
     }
 }
 
@@ -1846,13 +1949,8 @@ pub fn analyze(text: &str, export: &Export) -> Result<Report, String> {
             Some(Servings::Number(n)) if n >= 1 => Some(n),
             _ => None,
         },
-        vegan: weakest(&lines, |f| &f.vegan, |k| &k.vegan, |t| t.not_vegan),
-        vegetarian: weakest(
-            &lines,
-            |f| &f.vegetarian,
-            |k| &k.vegetarian,
-            |t| t.not_vegetarian,
-        ),
+        vegan: weakest(&lines, Diet::Vegan),
+        vegetarian: weakest(&lines, Diet::Vegetarian),
         lines,
         totals,
     })
@@ -2024,9 +2122,71 @@ impl Line {
         }
         s
     }
+
+    /// What to check of a line left unknown for `diet`, each with the food it is of where the line
+    /// may be another too: if all of it holds, the line is fit. None where VBCI cannot say.
+    fn checks(&self, diet: Diet) -> Option<Vec<(Option<String>, String)>> {
+        let words = |id: &str| id.replace('-', " ");
+        let of_food = |f: &Food| {
+            let check = diet.of(&f.vegan_if, &f.vegetarian_if).clone();
+            (
+                words(&f.ingredient),
+                diet.of(&f.vegan, &f.vegetarian).clone(),
+                check,
+            )
+        };
+        // An ingredient beside a food USDA lacks has no reason, and is named by its id.
+        let of_known = |k: &Known| {
+            let name = if k.why.is_empty() {
+                words(&k.name)
+            } else {
+                k.name.clone()
+            };
+            let check = diet.of(&k.vegan_if, &k.vegetarian_if).clone();
+            (name, diet.of(&k.vegan, &k.vegetarian).clone(), check)
+        };
+        let each: Vec<(String, String, Option<String>)> = match (&self.foods[..], &self.told) {
+            ([], Some(t)) => {
+                let checks = diet.of(&[][..], &t.vegetarian_if[..]);
+                let of = checks.iter().map(|c| (None, c.clone()));
+                return (!checks.is_empty()).then(|| of.collect());
+            }
+            ([], None) => self.known.iter().map(of_known).collect(),
+            (foods, _) => foods.iter().map(of_food).collect(),
+        };
+        let (_, answer, check) = each.first()?;
+        if each.iter().all(|(_, a, c)| (a, c) == (answer, check)) {
+            return Some(vec![(None, check.clone()?)]);
+        }
+        let mut checks = Vec::new();
+        let ruled_out = each.iter().filter(|(_, a, _)| a == "no");
+        let ruled_out: Vec<&str> = ruled_out.map(|(name, ..)| name.as_str()).collect();
+        if !ruled_out.is_empty() {
+            checks.push((None, format!("not {}", ruled_out.join(" or "))));
+        }
+        let mut unknown: Vec<(Vec<&str>, String)> = Vec::new();
+        for (name, _, check) in each.iter().filter(|(_, a, _)| a == "unknown") {
+            let check = check.clone()?;
+            match unknown.iter_mut().find(|(_, c)| *c == check) {
+                Some((names, _)) => names.push(name),
+                None => unknown.push((vec![name], check)),
+            }
+        }
+        // One check of every food the line may still be needs no word of which.
+        let every = unknown.len() == 1 && each.iter().all(|(_, a, _)| a != "yes");
+        let of = |names: Vec<&str>| (!every).then(|| names.join(" or "));
+        checks.extend(unknown.into_iter().map(|(names, c)| (of(names), c)));
+        Some(checks)
+    }
 }
 
 impl Report {
+    /// The names of the optional lines an answer holds without.
+    fn left_out(&self, a: &Answer) -> String {
+        let names = a.without.iter().map(|&i| self.lines[i].name.as_str());
+        names.collect::<Vec<_>>().join("; ")
+    }
+
     /// The report's Markdown, for the recipe at `path`: its title, `origin`, a paragraph saying
     /// where the report came from, and the rest.
     pub fn markdown(&self, path: &str, origin: &str) -> String {
@@ -2052,14 +2212,19 @@ impl Report {
              where it is of one USDA lacks (`without_usda.toml`), else unknown. A line\n\
              whose name is of several foods (`names.toml`) is what all of them are, else unknown.\n\
              An optional line decides nothing: where it would make the answer weaker, the answer\n\
-             names it as left out.\n\n\
+             names it as left out. Where an answer is unknown, the list after the table says what to\n\
+             check to settle it.\n\n\
              | diet | answer | decided by |\n|---|---|---|\n",
             self.lines.len()
         ));
-        for (diet, a) in [("vegan", &self.vegan), ("vegetarian", &self.vegetarian)] {
+        let diets = [
+            (Diet::Vegan, &self.vegan),
+            (Diet::Vegetarian, &self.vegetarian),
+        ];
+        for (diet, a) in diets {
             let because = |i: &usize| {
                 let l = &self.lines[*i];
-                let vegan = diet == "vegan";
+                let vegan = diet == Diet::Vegan;
                 let of = |f: &Food| match vegan {
                     true => (f.vegan.clone(), f.vegan_basis.clone()),
                     false => (f.vegetarian.clone(), f.vegetarian_basis.clone()),
@@ -2103,14 +2268,30 @@ impl Report {
                 _ => list(&a.lines),
             };
             if !a.without.is_empty() {
-                let names = a.without.iter().map(|&i| self.lines[i].name.as_str());
-                answer = format!(
-                    "{answer}, leaving out {}",
-                    names.collect::<Vec<_>>().join("; ")
-                );
+                answer = format!("{answer}, leaving out {}", self.left_out(a));
                 by.push_str(&format!("; left out: {}", list(&a.without)));
             }
+            let diet = diet.name();
             out.push_str(&format!("| {diet} | {} | {} |\n", cell(&answer), cell(&by)));
+        }
+        for (diet, a) in diets {
+            if a.checks.is_empty() && a.unanswered.is_empty() {
+                continue;
+            }
+            let without = match a.without.is_empty() {
+                true => String::new(),
+                false => format!(", leaving out {},", self.left_out(a)),
+            };
+            let name = diet.of("Vegan", "Vegetarian");
+            out.push_str(&format!("\n{name}{without} if all of this holds:\n\n"));
+            for c in &a.checks {
+                out.push_str(&format!("- {}: {}\n", c.of.join("; "), c.holds));
+            }
+            if !a.unanswered.is_empty() {
+                let of = a.unanswered.join("; ");
+                let holds = "VBCI does not know, so its label or maker must say it is";
+                out.push_str(&format!("- {of}: {holds} {}\n", diet.name()));
+            }
         }
         out.push_str("\n## Lines\n\n| line | food | grams | how the grams were reached |\n");
         out.push_str("|---|---|---|---|\n");
@@ -2637,9 +2818,26 @@ mod tests {
                 vec![s("parmesan"), s("shredded")],
             ],
         );
+        let diet_check = table(
+            "diet_check",
+            &[
+                ("fdc_id", Integer),
+                ("vegan_if", Text),
+                ("vegetarian_if", Text),
+            ],
+            vec![
+                vec![i(5), Value::Null, s("made without animal rennet")],
+                vec![i(7), s("labelled vegan"), s("labelled vegetarian")],
+            ],
+        );
         let diet_name = table(
             "diet_name",
-            &[("name", Text), ("vegan", Text), ("vegetarian", Text)],
+            &[
+                ("name", Text),
+                ("vegan", Text),
+                ("vegetarian", Text),
+                ("vegetarian_if", Text),
+            ],
             [
                 ("chicken", s("no")),
                 ("duck", s("no")),
@@ -2650,7 +2848,13 @@ mod tests {
                 ("cream", Value::Null),
             ]
             .into_iter()
-            .map(|(name, vegetarian)| vec![s(name), s("no"), vegetarian])
+            .map(|(name, vegetarian)| {
+                let check = match vegetarian {
+                    Value::Null => s(&format!("{name} checked")),
+                    _ => Value::Null,
+                };
+                vec![s(name), s("no"), vegetarian, check]
+            })
             .collect(),
         );
         let diet_name_beside = table(
@@ -2658,14 +2862,29 @@ mod tests {
             &[("word", Text)],
             vec![vec![s("boneless")], vec![s("thighs")], vec![s("optional")]],
         );
-        let answered = |of: [&str; 4]| of.iter().map(|x| s(x)).collect::<Vec<_>>();
+        // A name, its two answers and why, with what to check where one is unknown.
+        let answered = |[name, vegan, vegetarian, why]: [&str; 4]| {
+            let check = |answer: &str| match answer {
+                "unknown" => s(&format!("{name} checked")),
+                _ => Value::Null,
+            };
+            let vegan = [s(vegan), check(vegan)];
+            [
+                vec![s(name)],
+                vegan.to_vec(),
+                vec![s(vegetarian), check(vegetarian), s(why)],
+            ]
+            .concat()
+        };
         let food_without_usda = table(
             "food_without_usda",
             &[
                 ("name", Text),
                 ("food", Text),
                 ("vegan", Text),
+                ("vegan_if", Text),
                 ("vegetarian", Text),
+                ("vegetarian_if", Text),
                 ("why", Text),
             ],
             [
@@ -2685,7 +2904,9 @@ mod tests {
             &[
                 ("word", Text),
                 ("vegan", Text),
+                ("vegan_if", Text),
                 ("vegetarian", Text),
+                ("vegetarian_if", Text),
                 ("why", Text),
             ],
             vec![
@@ -2706,6 +2927,7 @@ mod tests {
             },
             tables: vec![
                 food_diet,
+                diet_check,
                 diet_name,
                 diet_name_beside,
                 food_without_usda,
@@ -3769,6 +3991,160 @@ mod tests {
             diet("Boil the water."),
             (("unknown", vec![]), ("unknown", vec![])),
             "no line"
+        );
+    }
+
+    #[test]
+    fn an_unknown_answer_says_what_to_check() {
+        let diets = |src: &str| {
+            let r = report(src);
+            [r.vegan, r.vegetarian].map(|a| {
+                let said = a
+                    .checks
+                    .iter()
+                    .map(|c| format!("{}: {}", c.of.join("; "), c.holds));
+                (
+                    a.answer,
+                    said.collect::<Vec<_>>().join(" / "),
+                    a.unanswered.join("; "),
+                )
+            })
+        };
+        let of = |src: &str, vegetarian: bool| {
+            let [v, g] = diets(src);
+            let (answer, checks, unanswered) = if vegetarian { g } else { v };
+            assert_eq!(answer, "unknown", "{src}");
+            [checks, unanswered]
+        };
+        let is = |checks: &str, unanswered: &str| [checks.to_string(), unanswered.to_string()];
+        // An answer that is known has nothing to check.
+        for src in [
+            "@garlic{1%clove}",
+            "@chicken thighs{2} @vegetable broth{1%cup}",
+        ] {
+            for (answer, checks, unanswered) in diets(src) {
+                assert!(
+                    answer != "unknown" && checks.is_empty() && unanswered.is_empty(),
+                    "{src}"
+                );
+            }
+        }
+        // Only the lines that leave it unknown, each check once with every line it is of.
+        let src = "@garlic{1%clove} @vegetable broth{1%cup} @salt{} @vegetable broth{2%cups}";
+        assert_eq!(
+            of(src, false),
+            is("vegetable broth: labelled vegan", "salt")
+        );
+        assert_eq!(
+            of(src, true),
+            is("vegetable broth: labelled vegetarian", "salt")
+        );
+        // A name of a food from an animal, with each name's check, and one that rules the diet out.
+        assert_eq!(
+            of("@cheddar cheese{} @parmesan{}", true),
+            is(
+                "cheddar cheese: cheddar checked / cheddar cheese: cheese checked / parmesan: made without animal rennet",
+                ""
+            )
+        );
+        assert_eq!(
+            of("@chicken or cheddar{}", true),
+            is("", "chicken or cheddar")
+        );
+        // A food USDA lacks, and a label.
+        assert_eq!(
+            of("@dijon mustard{} @vegetarian sausage{}", false),
+            is(
+                "dijon mustard: dijon mustard checked / vegetarian sausage: vegetarian checked",
+                ""
+            )
+        );
+        // A choice: what rules the diet out is not to be used, and what may not be is checked.
+        assert_eq!(
+            of("@parmesan or garlic{}", false),
+            is("parmesan or garlic: not parmesan", "")
+        );
+        assert_eq!(
+            of("@parmesan or garlic{}", true),
+            is(
+                "parmesan or garlic, if parmesan: made without animal rennet",
+                ""
+            )
+        );
+        assert_eq!(
+            of("@parmesan or dijon mustard{}", false),
+            is(
+                "parmesan or dijon mustard: not parmesan / parmesan or dijon mustard: dijon mustard checked",
+                ""
+            )
+        );
+        assert_eq!(
+            of("@parmesan or dijon mustard{}", true),
+            is(
+                "parmesan or dijon mustard, if parmesan: made without animal rennet / parmesan or dijon mustard, if dijon mustard: dijon mustard checked",
+                ""
+            )
+        );
+        // An optional line is checked only if it is used.
+        assert_eq!(
+            of("@vegetable broth{} @?parmesan{} @salt (optional){}", true),
+            is(
+                "vegetable broth: labelled vegetarian / parmesan, if used: made without animal rennet",
+                "salt (optional), if used"
+            )
+        );
+        let said = report("@vegetable broth{1%cup} @salt{} @?chicken thighs{2}")
+            .markdown("x.cook", "Printed.");
+        let list = "\n\nVegan, leaving out chicken thighs, if all of this holds:\n\n\
+                    - vegetable broth: labelled vegan\n\
+                    - salt: VBCI does not know, so its label or maker must say it is vegan\n\n\
+                    Vegetarian, leaving out chicken thighs, if all of this holds:\n\n\
+                    - vegetable broth: labelled vegetarian\n\
+                    - salt: VBCI does not know, so its label or maker must say it is vegetarian\n\n\
+                    ## Lines\n";
+        assert!(said.contains(list), "{said}");
+        let said = report("@garlic{1%clove}").markdown("x.cook", "Printed.");
+        assert!(!said.contains("if all of this holds"), "{said}");
+    }
+
+    /// Every name VBCI reads, on the export: each left unknown has something to check, and no other.
+    #[test]
+    fn each_name_left_unknown_says_what_to_check() {
+        let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+        let export = Export::load(&root).unwrap();
+        let mut names = BTreeSet::new();
+        for (table, column) in [
+            ("ingredient_alias", "alias"),
+            ("shared_name", "name"),
+            ("food_without_usda", "name"),
+            ("diet_name", "name"),
+        ] {
+            let (t, [at]) = columns(&export, table, [column]).unwrap();
+            names.extend(t.rows.iter().map(|r| text(&r[at]).unwrap().to_string()));
+        }
+        let lines: Vec<String> = names.iter().map(|n| format!("@{n}{{}}")).collect();
+        let r = analyze(&lines.join("\n\n"), &export).unwrap();
+        assert_eq!(r.lines.len(), names.len());
+        let mut checked = 0;
+        for l in &r.lines {
+            for diet in [Diet::Vegan, Diet::Vegetarian] {
+                let a = weakest(std::slice::from_ref(l), diet);
+                assert!(a.unanswered.is_empty(), "{}: {diet:?}", l.name);
+                assert_eq!(a.checks.is_empty(), a.answer != "unknown", "{}", l.name);
+                checked += a.checks.len();
+            }
+        }
+        assert!(checked >= 200, "{checked}");
+        // Foods with one check share it, with no word of which where the line can be no other.
+        let of = |line: &str| {
+            let a = analyze(line, &export).unwrap().vegan;
+            let of = a.checks.into_iter().map(|c| c.of.join("; "));
+            of.collect::<Vec<_>>()
+        };
+        assert_eq!(of("@chocolate chips{}"), ["chocolate chips"; 2]);
+        assert_eq!(
+            of("@brown sugar or sugar or coconut sugar{}"),
+            ["brown sugar or sugar or coconut sugar, if brown sugar or sugar"]
         );
     }
 
