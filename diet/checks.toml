@@ -105,6 +105,8 @@ foods = [
     { fdc_id = 171583, description = "Soup, vegetable broth, ready to serve" },
     { fdc_id = 171824, description = "Sauce, salsa, verde, ready-to-serve" },
     { fdc_id = 174074, description = "Sauce, enchilada, red, mild, ready to serve" },
+    { fdc_id = 174266, description = "Peanut butter, smooth style, with salt (Includes foods for USDA's Food Distribution Program)" },
+    { fdc_id = 174285, description = "Beans, kidney, red, mature seeds, canned, drained solids" },
     { fdc_id = 174524, description = "Sauce, salsa, ready-to-serve" },
 ]
 
@@ -281,4 +283,11 @@ vegan_if = "its label or maker says it is vegan, as most hold milk and egg"
 vegetarian_if = "its label or maker says it is vegetarian or vegan"
 foods = [
     { fdc_id = 173592, description = "Salad dressing, ranch dressing, regular" },
+]
+
+[[check]]
+vegan_if = "its label or maker says it is vegan, as some hold milk, or sugar, which may be filtered through bone char"
+vegetarian_if = "its label or maker says it is vegetarian or vegan, as some hold sugar, which may be filtered through bone char"
+foods = [
+    { fdc_id = 174289, description = "Hummus, commercial" },
 ]

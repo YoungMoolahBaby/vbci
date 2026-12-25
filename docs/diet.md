@@ -16,31 +16,31 @@ food only as far as its USDA name shows what is in it.
 
 | answer | vegan | vegetarian |
 |---|---|---|
-| yes | 1843 | 2083 |
+| yes | 1840 | 2080 |
 | no | 2945 | 2605 |
-| unknown | 3005 | 3105 |
+| unknown | 3008 | 3108 |
 
 | decided by | vegan | vegetarian |
 |---|---|---|
-| an exception | 92 | 54 |
+| an exception | 95 | 57 |
 | a naming rule | 118 | 193 |
 | an animal organism | 0 | 0 |
-| the category | 7583 | 7546 |
+| the category | 7580 | 7543 |
 
 ## Foundation Foods 2026-04-30 (`foundation`): 469 foods
 
 | answer | vegan | vegetarian |
 |---|---|---|
-| yes | 306 | 335 |
+| yes | 305 | 334 |
 | no | 136 | 85 |
-| unknown | 27 | 49 |
+| unknown | 28 | 50 |
 
 | decided by | vegan | vegetarian |
 |---|---|---|
-| an exception | 3 | 5 |
+| an exception | 4 | 6 |
 | a naming rule | 10 | 29 |
 | an animal organism | 107 | 0 |
-| the category | 349 | 435 |
+| the category | 348 | 434 |
 
 ## Naming rules
 
@@ -64,7 +64,7 @@ for a matched food still overrides the rule.
 | Vegetables and Vegetable Products | Potatoes, au gratin | unknown | unknown | 4 |
 | Vegetables and Vegetable Products | Potatoes, scalloped | unknown | - | 4 |
 
-103 foods have an exception, each with its reason, in `diet/exceptions.toml`.
+107 foods have an exception, each with its reason, in `diet/exceptions.toml`.
 
 ## Names in a recipe
 
@@ -252,6 +252,7 @@ each line that leaves an answer unknown; the answer itself stays unknown.
 | Alcoholic beverage, wine, table, red; Alcoholic beverage, wine, table, white; marsala | not cleared with isinglass, gelatine, egg white or milk, as some wine is | not cleared with isinglass or gelatine, as some wine is |
 | Applesauce, canned, sweetened, without salt; Corn, sweet, yellow, canned, cream style, regular pack; Cranberries, dried, sweetened (Includes foods for USDA's Food Distribution Program); Cranberry sauce, canned, sweetened; Nuts, almond paste; Nuts, coconut meat, dried (desiccated), sweetened, flaked, packaged; Nuts, coconut meat, dried (desiccated), sweetened, shredded; Pickle relish, sweet; Pickles, cucumber, sweet (includes bread and butter pickles) | its label or maker says it is vegan, as its sugar may be filtered through bone char | its label or maker says it is vegetarian or vegan, as its sugar may be filtered through bone char |
 | Baking chocolate, unsweetened, squares | made of cacao alone | made of cacao alone |
+| Beans, kidney, red, mature seeds, canned, drained solids; Catsup; Jams and preserves; Jams and preserves, apricot; Peanut butter, smooth style, with salt (Includes foods for USDA's Food Distribution Program); Sauce, enchilada, red, mild, ready to serve; Sauce, hot chile, sriracha; Sauce, pasta, spaghetti/marinara, ready-to-serve; Sauce, salsa, ready-to-serve; Sauce, salsa, verde, ready-to-serve; Soup, vegetable broth, ready to serve; cajun seasoning; chili garlic sauce; chili oil; low-sodium vegetable broth; mirin; pectin | its label or maker says it is vegan, as some hold sugar, which may be filtered through bone char | its label or maker says it is vegetarian or vegan, as some hold sugar, which may be filtered through bone char |
 | Beverages, almond milk, sweetened, vanilla flavor, ready-to-drink; Soy milk, sweetened, plain, refrigerated; plant milk | its label or maker says it is vegan, as some hold vitamin D from wool, or sugar, which may be filtered through bone char | its label or maker says it is vegetarian or vegan, as some hold sugar, which may be filtered through bone char |
 | Beverages, almond milk, unsweetened, shelf stable; Oat milk, unsweetened, plain, refrigerated | its label or maker says it is vegan, as some hold vitamin D from wool | its label or maker says it is vegetarian or vegan |
 | Bread, crumbs, dry, grated, plain; Bread, french or vienna (includes sourdough); Bread, pita, white, enriched; Bread, rye; Bread, white, commercially prepared (includes soft bread crumbs); Bread, whole-wheat, commercially prepared; Rolls, hamburger or hotdog, plain; ciabatta; pizza dough | its label or maker says it is vegan, as some hold milk, egg, honey or sugar | its label or maker says it is vegetarian or vegan, as some hold sugar, which may be filtered through bone char |
@@ -259,9 +260,9 @@ each line that leaves an answer unknown; the answer itself stays unknown.
 | Candies, milk chocolate; Milk, canned, condensed, sweetened; condensed milk; ice cream; milk chocolate | - | its label or maker says it is vegetarian or vegan, as its sugar may be filtered through bone char |
 | Candies, semisweet chocolate; Chocolate, dark, 45- 59% cacao solids; Chocolate, dark, 60-69% cacao solids; Chocolate, dark, 70-85% cacao solids | its label or maker says it is vegan, as some hold milk, and its sugar may be filtered through bone char | its label or maker says it is vegetarian or vegan, as its sugar may be filtered through bone char |
 | Candies, white chocolate | its label or maker says it is vegan, as most hold milk | its label or maker says it is vegetarian or vegan, as its sugar may be filtered through bone char |
-| Catsup; Jams and preserves; Jams and preserves, apricot; Sauce, enchilada, red, mild, ready to serve; Sauce, hot chile, sriracha; Sauce, pasta, spaghetti/marinara, ready-to-serve; Sauce, salsa, ready-to-serve; Sauce, salsa, verde, ready-to-serve; Soup, vegetable broth, ready to serve; cajun seasoning; chili garlic sauce; chili oil; low-sodium vegetable broth; mirin; pectin | its label or maker says it is vegan, as some hold sugar, which may be filtered through bone char | its label or maker says it is vegetarian or vegan, as some hold sugar, which may be filtered through bone char |
 | Cheese, cheddar (Includes foods for USDA's Food Distribution Program); Cheese, cottage, creamed, large or small curd; Cheese, cottage, lowfat, 1% milkfat; Cheese, cottage, lowfat, 2% milkfat; Cheese, cream; Cheese, feta; Cheese, goat, hard type; Cheese, goat, semisoft type; Cheese, goat, soft type; Cheese, gruyere; Cheese, monterey; Cheese, mozzarella, low moisture, part-skim; Cheese, mozzarella, whole milk; Cheese, muenster; Cheese, parmesan, grated; Cheese, provolone; Cheese, ricotta, part skim milk; Cheese, ricotta, whole milk; Cheese, swiss; american cheese; blue cheese; brie; camembert; cheddar; cheese; cotija; cottage cheese; curd cheese; emmental; feta; goat cheese; gorgonzola; gouda; gruyere; gruyère; halloumi; havarti; jack cheese; manchego; mascarpone; monterey jack; mozzarella; muenster; paneer; parmesan; parmigiano; parmigiano-reggiano; pecorino; pepper jack; provolone; queso fresco; ricotta; romano; stilton; whey | - | made without animal rennet |
 | Cookies, graham crackers, plain or honey (includes cinnamon); Sauce, barbecue | its label or maker says it is vegan, as some hold honey, or sugar, which may be filtered through bone char | its label or maker says it is vegetarian or vegan, as some hold sugar, which may be filtered through bone char |
+| Hummus, commercial | its label or maker says it is vegan, as some hold milk, or sugar, which may be filtered through bone char | its label or maker says it is vegetarian or vegan, as some hold sugar, which may be filtered through bone char |
 | Leavening agents, baking powder, double-acting, sodium aluminum sulfate | its label gives a starch as the filler, as most do | its label gives a starch as the filler, as most do |
 | Margarine, regular, 80% fat, composite, stick, with salt | its label or maker says it is vegan, as some hold milk, or vitamin D from wool | its label or maker says it is vegetarian or vegan |
 | Pie crust, standard-type, frozen, ready-to-bake, enriched; Refried beans, canned, traditional style; Tortillas, ready-to-bake or -fry, flour, refrigerated | its label or maker says it is vegan, as some are made with lard | its label or maker says it is vegetarian or vegan, as some are made with lard |

@@ -5340,7 +5340,7 @@ codes = ["269", "269.3"]
     #[test]
     fn the_diet_fixtures_hold() {
         let w = warehouse();
-        let fixtures: [(&str, &str, &str); 26] = [
+        let fixtures: [(&str, &str, &str); 30] = [
             ("Mushrooms, oyster, raw", "yes", "yes"),
             ("Mushroom, oyster", "yes", "yes"),
             ("Mushroom, king oyster", "yes", "yes"),
@@ -5393,6 +5393,19 @@ codes = ["269", "269.3"]
             ("Sugars, granulated", "unknown", "unknown"),
             // Unknown, decided with Jon, 2026-12-25: some makes hold sugar.
             ("Catsup", "unknown", "unknown"),
+            (
+                "Peanut butter, smooth style, with salt (Includes foods for USDA's Food Distribution Program)",
+                "unknown",
+                "unknown",
+            ),
+            (
+                "Beans, kidney, red, mature seeds, canned, drained solids",
+                "unknown",
+                "unknown",
+            ),
+            ("Beans, kidney, red, mature seeds, raw", "yes", "yes"),
+            // Some makes hold milk too.
+            ("Hummus, commercial", "unknown", "unknown"),
         ];
         for (name, vegan, vegetarian) in fixtures {
             let got = strings(

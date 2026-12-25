@@ -1261,7 +1261,8 @@ impl Kitchen {
     /// A line's unit as its text names it: by all of the text; else by its words before a comma or a
     /// parenthesis, a pack's weight before the pack's name or after it ("15-oz can", "can (15 oz)"),
     /// or a size before a count unit's name ("large cloves"). A pack whose text gives a number that
-    /// is no weight, or a size, is not read: USDA's portion may be another pack.
+    /// is no weight, or a size, is not read: USDA's portion may be another pack. "15%oz%can" is 15
+    /// ounces in a can.
     fn unit(&self, text: &str) -> Option<LineUnit> {
         let name = key(text);
         let read = |unit: Unit, size: Option<&str>, rest: &str| {
@@ -1278,6 +1279,13 @@ impl Kitchen {
         let lead = name[..cut].trim();
         let rest = name[cut..].trim_matches([' ', ',', '(', ')']);
         let pack = |unit: &str| self.packs.contains(unit);
+        if let Some((measure, sold)) = lead.split_once('%') {
+            let sold = self.counts.get(sold).filter(|u| pack(u))?;
+            return match self.named(measure)? {
+                Unit::Mass(grams) => read(Unit::Pack(sold.clone(), grams), None, rest),
+                _ => None,
+            };
+        }
         match self.named(lead) {
             Some(Unit::Count(u)) if pack(&u) && rest.contains(|c: char| c.is_ascii_digit()) => {
                 return read(Unit::Pack(u, self.label(rest)?), None, "");
@@ -3922,6 +3930,7 @@ mod tests {
             ("@chickpeas{1%cup}", "dry"),
             ("@chickpeas{1%can}", "canned"),
             ("@chickpeas{2%15-oz cans}", "canned"),
+            ("@chickpeas{15%oz%can}", "canned"),
             ("@chickpeas{1%can}(dry)", "dry"),
             ("@chickpeas{1%can}(drained)", "canned"),
             ("@chickpeas, drained{1%can}", "canned"),
@@ -3960,6 +3969,7 @@ mod tests {
         near("@tomatoes{1%28-oz can}", 28.0 * oz, can());
         near("@tomatoes{2%14.5 ounce cans}", 29.0 * oz, can());
         near("@tomatoes{1%can (400g)}", 400.0, can());
+        near("@tomatoes{28%oz%can}", 28.0 * oz, can());
         near("@vegetable broth{1%14-oz can}", 14.0 * oz, can());
         near(
             "@spinach{1%10-oz package}",
@@ -3968,9 +3978,17 @@ mod tests {
         );
         let drained = || How::PackDrained("can".into(), 250.0, 400.0);
         near("@chickpeas{1%15-oz can}", 15.0 * oz * 0.625, drained());
+        near("@chickpeas{15%oz%can}", 15.0 * oz * 0.625, drained());
         near("@chickpeas{2%can (15-oz.)}", 30.0 * oz * 0.625, drained());
         near("@tomatoes{1%can}", 190.0, How::Portions(texts(&["can"])));
         let why = |src: &str, no: NoGrams| assert_eq!(grams(src), Err(no), "{src}");
+        // No weight, and no pack.
+        for (src, unit) in [
+            ("@tomatoes{1%cup%can}", "cup%can"),
+            ("@tomatoes{1%oz%cup}", "oz%cup"),
+        ] {
+            why(src, NoGrams::Unit(unit.into()));
+        }
         why(
             "@spinach{1%14-oz can}",
             NoGrams::Drained("14-oz can".into()),

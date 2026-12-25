@@ -736,11 +736,11 @@
       },
       {
         "path": "diet/checks.toml",
-        "sha256": "7460825a74127a07bce72f68098d11e266c3262bb3649414a17f53907e049071"
+        "sha256": "75b55b04effe05b6cdeb0c435c7164b5e5f681563da7b490486d0844ebe8d2ef"
       },
       {
         "path": "diet/exceptions.toml",
-        "sha256": "09e731f620b39aa422292329bd841212ca26ea221acebf0a924c766179b05084"
+        "sha256": "b5c458493c3f022cfd6a7827081dbb30162911655987ab11bc1e9a34916adf6c"
       },
       {
         "path": "diet/names.toml",
@@ -9398,7 +9398,7 @@
         [174263,"sr-legacy","Peanuts, spanish, raw","Legumes and Legume Products","yes","category: plant","yes","category: plant"],
         [174264,"sr-legacy","Peanuts, virginia, oil-roasted, with salt","Legumes and Legume Products","yes","category: plant","yes","category: plant"],
         [174265,"sr-legacy","Peanut butter, chunk style, with salt","Legumes and Legume Products","yes","category: plant","yes","category: plant"],
-        [174266,"sr-legacy","Peanut butter, smooth style, with salt (Includes foods for USDA's Food Distribution Program)","Legumes and Legume Products","yes","category: plant","yes","category: plant"],
+        [174266,"sr-legacy","Peanut butter, smooth style, with salt (Includes foods for USDA's Food Distribution Program)","Legumes and Legume Products","unknown","exception","unknown","exception"],
         [174267,"sr-legacy","Peanut flour, defatted","Legumes and Legume Products","yes","category: plant","yes","category: plant"],
         [174268,"sr-legacy","Meat extender","Legumes and Legume Products","yes","category: plant","yes","category: plant"],
         [174269,"sr-legacy","Sausage, meatless","Legumes and Legume Products","unknown","exception","yes","category: plant"],
@@ -9417,11 +9417,11 @@
         [174282,"sr-legacy","Yardlong beans, mature seeds, cooked, boiled, without salt","Legumes and Legume Products","yes","category: plant","yes","category: plant"],
         [174283,"sr-legacy","Winged beans, mature seeds, raw","Legumes and Legume Products","yes","category: plant","yes","category: plant"],
         [174284,"sr-legacy","Lentils, pink or red, raw","Legumes and Legume Products","yes","category: plant","yes","category: plant"],
-        [174285,"sr-legacy","Beans, kidney, red, mature seeds, canned, drained solids","Legumes and Legume Products","yes","category: plant","yes","category: plant"],
+        [174285,"sr-legacy","Beans, kidney, red, mature seeds, canned, drained solids","Legumes and Legume Products","unknown","exception","unknown","exception"],
         [174286,"sr-legacy","Beans, pinto, canned, drained solids","Legumes and Legume Products","yes","category: plant","yes","category: plant"],
         [174287,"sr-legacy","Veggie burgers or soyburgers, unprepared","Legumes and Legume Products","yes","category: plant","yes","category: plant"],
         [174288,"sr-legacy","Chickpea flour (besan)","Legumes and Legume Products","yes","category: plant","yes","category: plant"],
-        [174289,"sr-legacy","Hummus, commercial","Legumes and Legume Products","yes","category: plant","yes","category: plant"],
+        [174289,"sr-legacy","Hummus, commercial","Legumes and Legume Products","unknown","exception","unknown","exception"],
         [174290,"sr-legacy","Tofu, extra firm, prepared with nigari","Legumes and Legume Products","yes","category: plant","yes","category: plant"],
         [174291,"sr-legacy","Tofu, hard, prepared with nigari","Legumes and Legume Products","yes","category: plant","yes","category: plant"],
         [174292,"sr-legacy","MORI-NU, Tofu, silken, soft","Legumes and Legume Products","yes","category: plant","yes","category: plant"],
@@ -10437,7 +10437,7 @@
         [175302,"sr-legacy","Game meat, elk, cooked, roasted","Lamb, Veal, and Game Products","no","category: flesh","no","category: flesh"],
         [175303,"sr-legacy","Game meat, goat, raw","Lamb, Veal, and Game Products","no","category: flesh","no","category: flesh"],
         [175304,"sr-legacy","Game meat, goat, cooked, roasted","Lamb, Veal, and Game Products","no","category: flesh","no","category: flesh"],
-        [321358,"foundation","Hummus, commercial","Legumes and Legume Products","yes","category: plant","yes","category: plant"],
+        [321358,"foundation","Hummus, commercial","Legumes and Legume Products","unknown","exception","unknown","exception"],
         [321359,"foundation","Milk, reduced fat, fluid, 2% milkfat, with added vitamin A and vitamin D","Dairy and Egg Products","no","category: dairy_and_egg","yes","category: dairy_and_egg"],
         [321360,"foundation","Tomatoes, grape, raw","Vegetables and Vegetable Products","yes","category: plant","yes","category: plant"],
         [321505,"foundation","Salt, table, iodized","Spices and Herbs","yes","category: plant","yes","category: plant"],
@@ -11024,6 +11024,9 @@
         [173592,"its label or maker says it is vegan, as most hold milk and egg","its label or maker says it is vegetarian or vegan"],
         [173961,"its label or maker says it is vegan, as its sugar may be filtered through bone char","its label or maker says it is vegetarian or vegan, as its sugar may be filtered through bone char"],
         [174074,"its label or maker says it is vegan, as some hold sugar, which may be filtered through bone char","its label or maker says it is vegetarian or vegan, as some hold sugar, which may be filtered through bone char"],
+        [174266,"its label or maker says it is vegan, as some hold sugar, which may be filtered through bone char","its label or maker says it is vegetarian or vegan, as some hold sugar, which may be filtered through bone char"],
+        [174285,"its label or maker says it is vegan, as some hold sugar, which may be filtered through bone char","its label or maker says it is vegetarian or vegan, as some hold sugar, which may be filtered through bone char"],
+        [174289,"its label or maker says it is vegan, as some hold milk, or sugar, which may be filtered through bone char","its label or maker says it is vegetarian or vegan, as some hold sugar, which may be filtered through bone char"],
         [174523,"its label or maker says it is vegan, as some hold honey, or sugar, which may be filtered through bone char","its label or maker says it is vegetarian or vegan, as some hold sugar, which may be filtered through bone char"],
         [174524,"its label or maker says it is vegan, as some hold sugar, which may be filtered through bone char","its label or maker says it is vegetarian or vegan, as some hold sugar, which may be filtered through bone char"],
         [174527,"its label or maker says it is vegan","its label or maker says it is vegetarian or vegan"],

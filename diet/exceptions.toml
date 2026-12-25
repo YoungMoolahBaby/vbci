@@ -674,3 +674,31 @@ description = "Vinegar, balsamic"
 vegan = "unknown"
 vegetarian = "unknown"
 why = "Mostly grape must with wine vinegar, whose wine may be cleared with isinglass, gelatine, egg white or milk."
+
+[[food]]
+fdc_id = 174266
+description = "Peanut butter, smooth style, with salt (Includes foods for USDA's Food Distribution Program)"
+vegan = "unknown"
+vegetarian = "unknown"
+why = "Ground peanuts, and in most makes sugar, which may be filtered through bone char."
+
+[[food]]
+fdc_id = 174289
+description = "Hummus, commercial"
+vegan = "unknown"
+vegetarian = "unknown"
+why = "Chickpeas, tahini and oil, and in some makes dried milk, yogurt, or sugar, which may be filtered through bone char."
+
+[[food]]
+fdc_id = 174285
+description = "Beans, kidney, red, mature seeds, canned, drained solids"
+vegan = "unknown"
+vegetarian = "unknown"
+why = "Beans, and in some makes sugar, which may be filtered through bone char."
+
+[[food]]
+fdc_id = 321358
+description = "Hummus, commercial"
+vegan = "unknown"
+vegetarian = "unknown"
+why = "Chickpeas, tahini and oil, and in some makes dried milk, yogurt, or sugar, which may be filtered through bone char."
