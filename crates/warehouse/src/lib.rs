@@ -8,7 +8,7 @@ pub mod wikidata;
 
 use balaena_records::{
     CountUnits, Crops, Diet, IngredientOrganism, IngredientOrigin, Ingredients, Nutrients,
-    SharedNames, Sources,
+    SharedNames, Sources, WithoutUsda,
 };
 use duckdb::{Connection, params};
 use std::collections::{BTreeMap, BTreeSet};
@@ -112,6 +112,7 @@ pub fn load(root: &Path, cache: &Path) -> Result<Connection, String> {
     let diet = Diet::load(root)?;
     let ingredients = Ingredients::load(root)?;
     let (names, names_text) = SharedNames::load(root, &ingredients)?;
+    let (without, without_text) = WithoutUsda::load(root, &ingredients, &names, &diet)?;
     let crops = Crops::load(root)?;
     let (counts, counts_text) = CountUnits::load(root)?;
     let conn = Connection::open_in_memory().map_err(sql)?;
@@ -123,6 +124,7 @@ pub fn load(root: &Path, cache: &Path) -> Result<Connection, String> {
     records.extend(diet.files.iter().cloned());
     records.push((CountUnits::PATH.to_string(), counts_text));
     records.push((SharedNames::PATH.to_string(), names_text));
+    records.push((WithoutUsda::PATH.to_string(), without_text));
     records.extend(
         ingredients
             .ingredient
@@ -195,6 +197,7 @@ pub fn load(root: &Path, cache: &Path) -> Result<Connection, String> {
     load_diet(&conn, &diet)?;
     load_ingredients(&conn, &ingredients)?;
     load_shared_names(&conn, &names)?;
+    load_without_usda(&conn, &without)?;
     load_organisms(&conn, &ingredients, &crops)?;
     load_portions(&conn, &counts)?;
     Ok(conn)
@@ -366,6 +369,29 @@ fn load_shared_names(conn: &Connection, names: &SharedNames) -> Result<(), Strin
     for name in &names.complete {
         conn.execute("INSERT INTO silver.complete_name VALUES (?)", params![name])
             .map_err(|e| format!("{} {name:?}: {e}", SharedNames::PATH))?;
+    }
+    Ok(())
+}
+
+/// Loads the foods no USDA food is, by each of their names, and the labels, into silver.
+fn load_without_usda(conn: &Connection, without: &WithoutUsda) -> Result<(), String> {
+    let path = WithoutUsda::PATH;
+    for f in &without.food {
+        for name in &f.names {
+            let (vegan, vegetarian) = (f.vegan.as_str(), f.vegetarian.as_str());
+            conn.execute(
+                "INSERT INTO silver.food_without_usda VALUES (?, ?, ?, ?, ?, ?)",
+                params![name, f.names[0], vegan, vegetarian, f.why, path],
+            )
+            .map_err(|e| format!("{path} {name:?}: {e}"))?;
+        }
+    }
+    for l in &without.label {
+        conn.execute(
+            "INSERT INTO silver.diet_label VALUES (?, ?, ?, ?, ?)",
+            params![l.word, l.vegan.as_str(), l.vegetarian.as_str(), l.why, path],
+        )
+        .map_err(|e| format!("{path} {:?}: {e}", l.word))?;
     }
     Ok(())
 }
@@ -1152,7 +1178,7 @@ pub fn diet_report(conn: &Connection, sources: &Sources) -> Result<String, Strin
          A recipe line whose name finds no ingredient has no food to answer for it. Where its name is\n\
          one of these, beside nothing but the words after the table and those any name is read past,\n\
          it answers no for each diet the name rules out (`diet/names.toml`), and is unknown for the\n\
-         other. No name answers yes.\n\n\
+         other. None of these names answers yes.\n\n\
          | names | vegan | vegetarian | why |\n|---|---|---|---|\n",
     );
     for line in rows(
@@ -1177,6 +1203,38 @@ pub fn diet_report(conn: &Connection, sources: &Sources) -> Result<String, Strin
         |r| r.get::<_, String>(0),
     )?;
     out.push_str(&format!("\nWords beside one: {}.\n", beside.join(", ")));
+    out.push_str(
+        "\n## Foods without a USDA food\n\n\
+         No USDA food VBCI reads is one of these. A recipe line so named has the answers a review\n\
+         gave (`without_usda.toml`), and no nutrients: nothing of it is in the recipe's totals.\n\n\
+         | names | vegan | vegetarian | why |\n|---|---|---|---|\n",
+    );
+    let four = |r: &duckdb::Row| {
+        let cell = |n: usize| r.get::<_, String>(n);
+        Ok(format!(
+            "| {} | {} | {} | {} |\n",
+            cell(0)?,
+            cell(1)?,
+            cell(2)?,
+            cell(3)?
+        ))
+    };
+    let foods = "SELECT food || coalesce(', ' || string_agg(name, ', ' ORDER BY name)
+                                         FILTER (WHERE name <> food), ''),
+                        vegan, vegetarian, why
+                 FROM gold.food_without_usda GROUP BY food, vegan, vegetarian, why ORDER BY food";
+    for line in rows(conn, foods, four)? {
+        out.push_str(&line);
+    }
+    out.push_str(
+        "\nA line whose name finds no food, and starts with one of these words before the name of one\n\
+         food, has the word's answers:\n\n\
+         | word | vegan | vegetarian | why |\n|---|---|---|---|\n",
+    );
+    let labels = "SELECT word, vegan, vegetarian, why FROM gold.diet_label ORDER BY word";
+    for line in rows(conn, labels, four)? {
+        out.push_str(&line);
+    }
     Ok(out)
 }
 
@@ -1273,7 +1331,7 @@ pub fn ingredients_report(conn: &Connection) -> Result<String, String> {
          names: its diet answer is the one they share, else unknown, and its grams the range over\n\
          them, where each has some. The end of the last name finishes one before it where that is a\n\
          name, as `lemon or lime juice` is two juices. Else a name beside a longer one may be cut\n\
-         short, as `rice` is in `rice or white vinegar`, and the line has no food; unless it is a\n\
+         short, as `cashew` is in `cashew or almond butter`, and the line has no food; unless it is a\n\
          plural, ends as the other does, or is or ends in one of these (`names.toml`):\n\n{}.\n",
         complete.join(", ")
     ));
@@ -3844,6 +3902,8 @@ codes = ["269", "269.3"]
             "diet_exception",
             "diet_name",
             "diet_name_beside",
+            "food_without_usda",
+            "diet_label",
             "ingredient",
             "crop",
             "count_unit",
@@ -5156,6 +5216,53 @@ codes = ["269", "269.3"]
         );
     }
 
+    /// No USDA food's name has every word of a name `without_usda.toml` gives, or the food is here
+    /// with why it is another: a food USDA has is an ingredient, with its nutrients.
+    #[test]
+    fn a_food_without_usda_is_no_usda_food_or_has_a_reason() {
+        let foods = strings(
+            &warehouse(),
+            "SELECT DISTINCT description FROM gold.food_diet",
+        );
+        let foods: Vec<_> = foods.iter().map(|f| (f, name_words(f))).collect();
+        let names = strings(&warehouse(), "SELECT name FROM gold.food_without_usda");
+        assert!(names.len() >= 60 && foods.len() >= 8000);
+        let mut found = BTreeSet::new();
+        for name in &names {
+            let words = name_words(name);
+            for (food, _) in foods.iter().filter(|(_, of)| words.is_subset(of)) {
+                found.insert(format!("{name}: {food}"));
+            }
+        }
+        only_where_listed(
+            found,
+            &[
+                (
+                    "the vegetable, cooked with or without salt",
+                    &[
+                        "celery salt: Celery, cooked, boiled, drained, with salt",
+                        "celery salt: Celery, cooked, boiled, drained, without salt",
+                        "onion salt: Onions, cooked, boiled, drained, with salt",
+                        "onion salt: Onions, cooked, boiled, drained, without salt",
+                        "onion salt: Onions, frozen, chopped, cooked, boiled, drained, with salt",
+                        "onion salt: Onions, frozen, chopped, cooked, boiled, drained, without salt",
+                        "onion salt: Onions, frozen, whole, cooked, boiled, drained, with salt",
+                        "onion salt: Onions, frozen, whole, cooked, boiled, drained, without salt",
+                        "onion salt: Peas and onions, frozen, cooked, boiled, drained, with salt",
+                        "onion salt: Peas and onions, frozen, cooked, boiled, drained, without salt",
+                    ],
+                ),
+                (
+                    "made with coconut, and with sugar",
+                    &[
+                        "coconut sugar: Breakfast bars, oats, sugar, raisins, coconut (include granola bar)",
+                        "coconut sugar: Sauce, peanut, made from coconut, water, sugar, peanuts",
+                    ],
+                ),
+            ],
+        );
+    }
+
     /// A name complete beside an "or" starts no other name, as "rice" starts "rice vinegar", or the
     /// name is here: a choice whose last name ends as it does is read as it first, "milk or dark
     /// chocolate" as milk chocolate.
@@ -5165,6 +5272,7 @@ codes = ["269", "269.3"]
             "SELECT DISTINCT n.name FROM gold.complete_name c JOIN (
                  SELECT alias AS name FROM silver.ingredient_alias
                  UNION ALL SELECT name FROM silver.shared_name
+                 UNION ALL SELECT name FROM silver.food_without_usda
              ) n ON contains(' ' || n.name, ' ' || c.name || ' ')",
             &[
                 (

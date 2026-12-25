@@ -12,6 +12,7 @@ The records, in these paths.
 - `sources.toml`
 - `nutrients.toml`
 - `names.toml`
+- `without_usda.toml`
 - `ingredients/`
 - `crops/`
 - `diet/`

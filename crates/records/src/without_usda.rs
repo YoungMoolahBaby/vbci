@@ -1,0 +1,200 @@
+//! `without_usda.toml`: foods recipes name that no USDA food VBCI reads is, each with a review's
+//! vegan and vegetarian answers and why. Such a food has no fdc_id, so no nutrients and no portions:
+//! a line so named has its answers alone.
+//!
+//! And the labels, words that answer for a food VBCI does not have when its name starts with one:
+//! "vegan butter".
+
+use crate::{Answer, Diet, Ingredients, SharedNames};
+use serde::Deserialize;
+use std::{collections::BTreeSet, fs, path::Path};
+
+/// A food no USDA food is.
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Unlisted {
+    /// Lowercase, with single spaces; the first is the food's own.
+    pub names: Vec<String>,
+    pub vegan: Answer,
+    pub vegetarian: Answer,
+    pub why: String,
+}
+
+/// A word that, starting a food's name, says which diets it is fit for.
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Label {
+    /// One lowercase word.
+    pub word: String,
+    pub vegan: Answer,
+    pub vegetarian: Answer,
+    pub why: String,
+}
+
+/// The record, in its order.
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct WithoutUsda {
+    pub label: Vec<Label>,
+    pub food: Vec<Unlisted>,
+}
+
+impl WithoutUsda {
+    /// The record's path, relative to the repo root.
+    pub const PATH: &'static str = "without_usda.toml";
+
+    /// Reads the record under `root`, with its text, and checks it against the names VBCI has.
+    pub fn load(
+        root: &Path,
+        ingredients: &Ingredients,
+        shared: &SharedNames,
+        diet: &Diet,
+    ) -> Result<(WithoutUsda, String), String> {
+        let text = fs::read_to_string(root.join(Self::PATH))
+            .map_err(|e| format!("{}: {e}", Self::PATH))?;
+        Ok((Self::parse(&text, ingredients, shared, diet)?, text))
+    }
+
+    /// Parses the record's text and checks the rules its comments state.
+    pub fn parse(
+        text: &str,
+        ingredients: &Ingredients,
+        shared: &SharedNames,
+        diet: &Diet,
+    ) -> Result<WithoutUsda, String> {
+        let at = |e: String| format!("{}: {e}", Self::PATH);
+        let read: WithoutUsda = toml::from_str(text).map_err(|e| at(e.to_string()))?;
+        let answers = |of: &str, vegan: Answer, vegetarian: Answer, why: &str| {
+            if why.trim().is_empty() {
+                return Err(at(format!("{of:?}: why is empty")));
+            }
+            // What is vegan is vegetarian, and what is not vegetarian is not vegan.
+            if vegan == Answer::Yes && vegetarian != Answer::Yes
+                || vegetarian == Answer::No && vegan != Answer::No
+            {
+                return Err(at(format!(
+                    "{of:?}: its vegan answer is at odds with its vegetarian one"
+                )));
+            }
+            Ok(())
+        };
+        let mut seen = BTreeSet::new();
+        for l in &read.label {
+            if !crate::is_name(&l.word) || l.word.contains(' ') {
+                return Err(at(format!("label {:?} is not one lowercase word", l.word)));
+            }
+            if !seen.insert(&l.word) {
+                return Err(at(format!("label {:?} is listed twice", l.word)));
+            }
+            answers(&l.word, l.vegan, l.vegetarian, &l.why)?;
+        }
+        let labels = seen;
+        let mut seen = BTreeSet::new();
+        for f in &read.food {
+            let first = f
+                .names
+                .first()
+                .ok_or_else(|| at("a food has no name".into()))?;
+            for name in &f.names {
+                if !crate::is_name(name) {
+                    return Err(at(format!(
+                        "name {name:?} is not lowercase with single spaces"
+                    )));
+                }
+                if !seen.insert(name) {
+                    return Err(at(format!("name {name:?} is listed twice")));
+                }
+                if labels.iter().any(|l| name.split(' ').next() == Some(l)) {
+                    return Err(at(format!("name {name:?} starts with a label")));
+                }
+                let mut of = ingredients.ingredient.iter();
+                if let Some(i) = of.find(|i| i.aliases.contains(name)) {
+                    return Err(at(format!("{name:?} is an alias of {}", i.id)));
+                }
+                if shared.shared.iter().any(|s| s.names.contains(name)) {
+                    return Err(at(format!("{name:?} is a shared name")));
+                }
+                if diet.animals.iter().any(|a| a.names.contains(name)) {
+                    return Err(at(format!("{name:?} is a name of a food from an animal")));
+                }
+            }
+            answers(first, f.vegan, f.vegetarian, &f.why)?;
+        }
+        Ok(read)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const GOOD: &str = "[[label]]\nword = \"vegan\"\nvegan = \"yes\"\nvegetarian = \"yes\"\nwhy = \"Asked.\"\n\n\
+                        [[food]]\nnames = [\"nooch\", \"yeast flakes\"]\nvegan = \"unknown\"\n\
+                        vegetarian = \"yes\"\nwhy = \"A fungus.\"\n";
+
+    #[test]
+    fn a_food_without_usda_has_a_name_of_its_own_answers_and_a_reason() {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+        let ingredients = Ingredients::load(&root).unwrap();
+        let (shared, _) = SharedNames::load(&root, &ingredients).unwrap();
+        let diet = Diet::load(&root).unwrap();
+        let parse = |text: &str| WithoutUsda::parse(text, &ingredients, &shared, &diet);
+        let read = parse(GOOD).unwrap();
+        assert_eq!(read.food[0].names, ["nooch", "yeast flakes"]);
+        assert_eq!(read.food[0].vegan, Answer::Unknown);
+        assert_eq!(read.label[0].word, "vegan");
+        for (from, to, why) in [
+            ("yeast flakes", "Yeast flakes", "is not lowercase"),
+            ("yeast flakes", "yeast  flakes", "is not lowercase"),
+            ("yeast flakes", "nooch", "\"nooch\" is listed twice"),
+            ("yeast flakes", "garlic", "\"garlic\" is an alias of garlic"),
+            (
+                "yeast flakes",
+                "coriander",
+                "\"coriander\" is a shared name",
+            ),
+            (
+                "yeast flakes",
+                "gammon",
+                "\"gammon\" is a name of a food from an animal",
+            ),
+            ("yeast flakes", "vegan flakes", "starts with a label"),
+            ("[\"nooch\", \"yeast flakes\"]", "[]", "a food has no name"),
+            ("A fungus.", " ", "\"nooch\": why is empty"),
+            ("Asked.", "", "\"vegan\": why is empty"),
+            ("why = \"A fungus.\"\n", "", "missing field `why`"),
+            ("\"unknown\"", "\"maybe\"", "unknown variant"),
+            (
+                "why = \"A",
+                "note = \"x\"\nwhy = \"A",
+                "unknown field `note`",
+            ),
+            (
+                "word = \"vegan\"",
+                "word = \"so vegan\"",
+                "is not one lowercase word",
+            ),
+            // The food's two answers, where one rules the other out.
+            (
+                "\"unknown\"\nvegetarian = \"yes\"",
+                "\"yes\"\nvegetarian = \"unknown\"",
+                "at odds",
+            ),
+            (
+                "\"unknown\"\nvegetarian = \"yes\"",
+                "\"unknown\"\nvegetarian = \"no\"",
+                "at odds",
+            ),
+        ] {
+            let text = GOOD.replacen(from, to, 1);
+            assert_ne!(text, GOOD, "{from}");
+            let err = parse(&text).unwrap_err();
+            assert!(err.contains(why), "{err:?} does not say {why:?}");
+        }
+        let (label, _) = GOOD.split_once("[[food]]").unwrap();
+        let err = parse(&format!("{label}{GOOD}")).unwrap_err();
+        assert!(err.contains("label \"vegan\" is listed twice"), "{err}");
+        let (read, text) = WithoutUsda::load(&root, &ingredients, &shared, &diet).unwrap();
+        assert!(read.food.len() >= 30 && text.contains("nutritional yeast"));
+    }
+}

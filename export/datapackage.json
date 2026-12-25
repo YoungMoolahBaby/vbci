@@ -2201,7 +2201,7 @@
       },
       {
         "path": "names.toml",
-        "sha256": "5a4a31255d8422f78789a5097b0759c695132632274b183c17c699a5a5482cc7"
+        "sha256": "334831a3a4b7fd21c5ff36022e38925824d73d73b2c59ec73949c363c9d11b64"
       },
       {
         "path": "nutrients.toml",
@@ -2214,6 +2214,10 @@
       {
         "path": "units/count.toml",
         "sha256": "c926022a885a127d89ae5d66e4ec7dd71084572712273322e0fe4afb820249ae"
+      },
+      {
+        "path": "without_usda.toml",
+        "sha256": "697f2695acc81af8b36745bf1d8b800cc6cc49a834bcbbeb85ce47a3513525fe"
       }
     ]
   },
@@ -10855,6 +10859,159 @@
         ["wing"],
         ["wings"],
         ["yellow"]
+      ]
+    },
+    {
+      "name": "food_without_usda",
+      "type": "table",
+      "description": "Each name of a food no USDA food VBCI reads is, such as \"nutritional yeast\", with its diet answers and why: a recipe line so named has them, and no nutrients.",
+      "schema": {
+        "fields": [
+          {
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "name": "food",
+            "type": "string"
+          },
+          {
+            "name": "vegan",
+            "type": "string"
+          },
+          {
+            "name": "vegetarian",
+            "type": "string"
+          },
+          {
+            "name": "why",
+            "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "name"
+        ]
+      },
+      "data": [
+        ["name","food","vegan","vegetarian","why"],
+        ["active sourdough starter","sourdough starter","yes","yes","Flour and water, fermented."],
+        ["adobo sauce","adobo sauce","unknown","unknown","It usually holds sugar, which may be filtered through bone char."],
+        ["almond extract","almond extract","yes","yes","Oil of bitter almonds, or of peach or apricot kernels, in alcohol and water."],
+        ["almond extracts","almond extract","yes","yes","Oil of bitter almonds, or of peach or apricot kernels, in alcohol and water."],
+        ["aquafaba","aquafaba","yes","yes","The water chickpeas or other beans were cooked or canned in."],
+        ["celery salt","celery salt","yes","yes","Salt and ground celery seed."],
+        ["champagne vinegar","champagne vinegar","unknown","unknown","Made from wine, which may be cleared with isinglass, gelatine, egg white or milk."],
+        ["chipotle chile in adobo sauce","chipotle peppers in adobo sauce","unknown","unknown","The sauce usually holds sugar, which may be filtered through bone char."],
+        ["chipotle chile powder","chipotle powder","yes","yes","Smoked, dried jalapeños, ground."],
+        ["chipotle chiles in adobo","chipotle peppers in adobo sauce","unknown","unknown","The sauce usually holds sugar, which may be filtered through bone char."],
+        ["chipotle chiles in adobo sauce","chipotle peppers in adobo sauce","unknown","unknown","The sauce usually holds sugar, which may be filtered through bone char."],
+        ["chipotle chili in adobo sauce","chipotle peppers in adobo sauce","unknown","unknown","The sauce usually holds sugar, which may be filtered through bone char."],
+        ["chipotle chili powder","chipotle powder","yes","yes","Smoked, dried jalapeños, ground."],
+        ["chipotle pepper in adobo sauce","chipotle peppers in adobo sauce","unknown","unknown","The sauce usually holds sugar, which may be filtered through bone char."],
+        ["chipotle peppers in adobo","chipotle peppers in adobo sauce","unknown","unknown","The sauce usually holds sugar, which may be filtered through bone char."],
+        ["chipotle peppers in adobo sauce","chipotle peppers in adobo sauce","unknown","unknown","The sauce usually holds sugar, which may be filtered through bone char."],
+        ["chipotle powder","chipotle powder","yes","yes","Smoked, dried jalapeños, ground."],
+        ["coconut aminos","coconut aminos","yes","yes","The sap of the coconut palm, aged with salt."],
+        ["coconut palm sugar","coconut sugar","yes","yes","The sap of the coconut palm, boiled until dry and not refined, so not filtered through bone char."],
+        ["coconut sugar","coconut sugar","yes","yes","The sap of the coconut palm, boiled until dry and not refined, so not filtered through bone char."],
+        ["dijon","dijon mustard","unknown","unknown","Some makes hold white wine, which may be cleared with isinglass, gelatine, egg white or milk."],
+        ["dijon mustard","dijon mustard","unknown","unknown","Some makes hold white wine, which may be cleared with isinglass, gelatine, egg white or milk."],
+        ["garam masala","garam masala","yes","yes","Ground spices."],
+        ["garam masala powder","garam masala","yes","yes","Ground spices."],
+        ["garlic salt","garlic salt","yes","yes","Salt and dried garlic."],
+        ["grainy dijon mustard","dijon mustard","unknown","unknown","Some makes hold white wine, which may be cleared with isinglass, gelatine, egg white or milk."],
+        ["grainy mustard","whole grain mustard","unknown","unknown","Some makes hold wine, which may be cleared with isinglass, gelatine, egg white or milk, or honey."],
+        ["ground chipotle","chipotle powder","yes","yes","Smoked, dried jalapeños, ground."],
+        ["ground chipotle chile","chipotle powder","yes","yes","Smoked, dried jalapeños, ground."],
+        ["ground sumac","sumac","yes","yes","The dried, ground fruit of a shrub."],
+        ["guajillo chile","guajillo chiles","yes","yes","A dried chile."],
+        ["guajillo chiles","guajillo chiles","yes","yes","A dried chile."],
+        ["guajillo chilies","guajillo chiles","yes","yes","A dried chile."],
+        ["guajillo peppers","guajillo chiles","yes","yes","A dried chile."],
+        ["herbes de provence","herbes de provence","yes","yes","Dried herbs."],
+        ["herbs de provence","herbes de provence","yes","yes","Dried herbs."],
+        ["italian herb seasoning","italian seasoning","yes","yes","Dried herbs."],
+        ["italian herbs","italian seasoning","yes","yes","Dried herbs."],
+        ["italian seasoning","italian seasoning","yes","yes","Dried herbs."],
+        ["kaffir lime leaves","lime leaves","yes","yes","The leaf of a tree."],
+        ["kalonji","nigella seeds","yes","yes","The seed of a plant."],
+        ["lemon extract","lemon extract","yes","yes","Oil of lemon peel in alcohol or a plant oil."],
+        ["lime leaves","lime leaves","yes","yes","The leaf of a tree."],
+        ["makrut lime leaves","lime leaves","yes","yes","The leaf of a tree."],
+        ["malt vinegar","malt vinegar","yes","yes","Vinegar fermented from malted barley."],
+        ["mint extract","peppermint extract","yes","yes","Oil of mint in alcohol and water."],
+        ["nigella seeds","nigella seeds","yes","yes","The seed of a plant."],
+        ["nooch","nutritional yeast","yes","yes","A yeast, which is a fungus, grown on molasses and heated until it is inactive."],
+        ["nutritional yeast","nutritional yeast","yes","yes","A yeast, which is a fungus, grown on molasses and heated until it is inactive."],
+        ["nutritional yeast flakes","nutritional yeast","yes","yes","A yeast, which is a fungus, grown on molasses and heated until it is inactive."],
+        ["onion salt","onion salt","yes","yes","Salt and dried onion."],
+        ["orange extract","orange extract","yes","yes","Oil of orange peel in alcohol or a plant oil."],
+        ["peppermint extract","peppermint extract","yes","yes","Oil of mint in alcohol and water."],
+        ["provence herbs","herbes de provence","yes","yes","Dried herbs."],
+        ["pure almond extract","almond extract","yes","yes","Oil of bitter almonds, or of peach or apricot kernels, in alcohol and water."],
+        ["pure lemon extract","lemon extract","yes","yes","Oil of lemon peel in alcohol or a plant oil."],
+        ["pure orange extract","orange extract","yes","yes","Oil of orange peel in alcohol or a plant oil."],
+        ["pure peppermint extract","peppermint extract","yes","yes","Oil of mint in alcohol and water."],
+        ["rice vinegar","rice vinegar","yes","yes","Vinegar fermented from rice."],
+        ["rice wine vinegar","rice vinegar","yes","yes","Vinegar fermented from rice."],
+        ["ripe sourdough starter","sourdough starter","yes","yes","Flour and water, fermented."],
+        ["rose water","rose water","yes","yes","Water distilled with rose petals."],
+        ["rosewater","rose water","yes","yes","Water distilled with rose petals."],
+        ["sherry vinegar","sherry vinegar","unknown","unknown","Made from wine, which may be cleared with isinglass, gelatine, egg white or milk."],
+        ["smooth dijon mustard","dijon mustard","unknown","unknown","Some makes hold white wine, which may be cleared with isinglass, gelatine, egg white or milk."],
+        ["sourdough starter","sourdough starter","yes","yes","Flour and water, fermented."],
+        ["star anise","star anise","yes","yes","The dried fruit of a tree. USDA's anise seed is another plant's."],
+        ["star anise pods","star anise","yes","yes","The dried fruit of a tree. USDA's anise seed is another plant's."],
+        ["sumac","sumac","yes","yes","The dried, ground fruit of a shrub."],
+        ["vanilla bean","vanilla bean","yes","yes","The dried pod of an orchid."],
+        ["vanilla bean paste","vanilla bean paste","unknown","unknown","Usually thickened with sugar, which may be filtered through bone char."],
+        ["vanilla bean pod","vanilla bean","yes","yes","The dried pod of an orchid."],
+        ["vanilla beans","vanilla bean","yes","yes","The dried pod of an orchid."],
+        ["vanilla paste","vanilla bean paste","unknown","unknown","Usually thickened with sugar, which may be filtered through bone char."],
+        ["vanilla pod","vanilla bean","yes","yes","The dried pod of an orchid."],
+        ["vanilla pods","vanilla bean","yes","yes","The dried pod of an orchid."],
+        ["white wine vinegar","white wine vinegar","unknown","unknown","Made from wine, which may be cleared with isinglass, gelatine, egg white or milk."],
+        ["whole grain mustard","whole grain mustard","unknown","unknown","Some makes hold wine, which may be cleared with isinglass, gelatine, egg white or milk, or honey."],
+        ["whole nigella seeds","nigella seeds","yes","yes","The seed of a plant."],
+        ["whole star anise","star anise","yes","yes","The dried fruit of a tree. USDA's anise seed is another plant's."],
+        ["whole-grain mustard","whole grain mustard","unknown","unknown","Some makes hold wine, which may be cleared with isinglass, gelatine, egg white or milk, or honey."],
+        ["wholegrain mustard","whole grain mustard","unknown","unknown","Some makes hold wine, which may be cleared with isinglass, gelatine, egg white or milk, or honey."],
+        ["za'atar","za'atar","yes","yes","Dried herbs, sumac, sesame seeds and salt."],
+        ["zaatar","za'atar","yes","yes","Dried herbs, sumac, sesame seeds and salt."],
+        ["za’atar","za'atar","yes","yes","Dried herbs, sumac, sesame seeds and salt."]
+      ]
+    },
+    {
+      "name": "diet_label",
+      "type": "table",
+      "description": "Each word that, starting the name of a food VBCI does not have, answers for it: \"vegan butter\" is vegan, as the recipe asks for one that is.",
+      "schema": {
+        "fields": [
+          {
+            "name": "word",
+            "type": "string"
+          },
+          {
+            "name": "vegan",
+            "type": "string"
+          },
+          {
+            "name": "vegetarian",
+            "type": "string"
+          },
+          {
+            "name": "why",
+            "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "word"
+        ]
+      },
+      "data": [
+        ["word","vegan","vegetarian","why"],
+        ["vegan","yes","yes","The recipe asks for one that is vegan, and what holds nothing from an animal is vegetarian."],
+        ["vegetarian","unknown","yes","The recipe asks for one that is vegetarian, which may hold milk, eggs or honey."]
       ]
     },
     {
@@ -140665,7 +140822,7 @@
     {
       "name": "complete_name",
       "type": "table",
-      "description": "Each name that, alone or ending a longer one, is complete where a recipe line gives a choice of foods: \"butter or vegetable oil\" is butter, or vegetable oil. Another name, unless a plural, may be cut short there, as \"rice\" is in \"rice or white vinegar\".",
+      "description": "Each name that, alone or ending a longer one, is complete where a recipe line gives a choice of foods: \"butter or vegetable oil\" is butter, or vegetable oil. Another name, unless a plural, may be cut short there, as \"cashew\" is in \"cashew or almond butter\".",
       "schema": {
         "fields": [
           {

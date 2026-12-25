@@ -218,6 +218,25 @@ CREATE TABLE silver.diet_name_beside (
 );
 COMMENT ON TABLE silver.diet_name_beside IS 'Each word that may stand beside a name of silver.diet_name in a recipe line''s name and leave it that food, from diet/names.toml.';
 
+CREATE TABLE silver.food_without_usda (
+    name       TEXT PRIMARY KEY CHECK (name <> '' AND name = lower(name)),
+    food       TEXT NOT NULL,
+    vegan      TEXT NOT NULL CHECK (vegan IN ('yes', 'no', 'unknown')),
+    vegetarian TEXT NOT NULL CHECK (vegetarian IN ('yes', 'no', 'unknown')),
+    why        TEXT NOT NULL CHECK (trim(why) <> ''),
+    record     TEXT NOT NULL
+);
+COMMENT ON TABLE silver.food_without_usda IS 'Each name of a food no USDA food VBCI reads is, from without_usda.toml, with the food''s own name, a review''s diet answers and the reason.';
+
+CREATE TABLE silver.diet_label (
+    word       TEXT PRIMARY KEY CHECK (word <> '' AND word = lower(word) AND NOT contains(word, ' ')),
+    vegan      TEXT NOT NULL CHECK (vegan IN ('yes', 'no', 'unknown')),
+    vegetarian TEXT NOT NULL CHECK (vegetarian IN ('yes', 'no', 'unknown')),
+    why        TEXT NOT NULL CHECK (trim(why) <> ''),
+    record     TEXT NOT NULL
+);
+COMMENT ON TABLE silver.diet_label IS 'Each word that, starting the name of a food VBCI does not have, answers for it, from without_usda.toml: "vegan", in "vegan butter".';
+
 CREATE TABLE silver.usda_food_foodon (
     fdc_id  INTEGER NOT NULL REFERENCES silver.usda_food (fdc_id),
     dataset TEXT NOT NULL,
@@ -499,6 +518,14 @@ CREATE VIEW gold.diet_name_beside AS
 SELECT word FROM silver.diet_name_beside;
 COMMENT ON VIEW gold.diet_name_beside IS 'Each word a recipe line''s name may give beside a name of gold.diet_name, such as "thighs" beside "chicken"; beside any word that is not one of these or one every name is read past, the name answers nothing.';
 
+CREATE VIEW gold.food_without_usda AS
+SELECT name, food, vegan, vegetarian, why FROM silver.food_without_usda;
+COMMENT ON VIEW gold.food_without_usda IS 'Each name of a food no USDA food VBCI reads is, such as "nutritional yeast", with its diet answers and why: a recipe line so named has them, and no nutrients.';
+
+CREATE VIEW gold.diet_label AS
+SELECT word, vegan, vegetarian, why FROM silver.diet_label;
+COMMENT ON VIEW gold.diet_label IS 'Each word that, starting the name of a food VBCI does not have, answers for it: "vegan butter" is vegan, as the recipe asks for one that is.';
+
 CREATE VIEW gold.ingredient_form AS
 SELECT f.ingredient, f.state, f.position = 1 AS is_default, f.fdc_id, u.dataset, u.description,
        (SELECT string_agg(o.foodon, ', ' ORDER BY o.foodon)
@@ -655,7 +682,7 @@ COMMENT ON VIEW gold.shared_name_ingredient IS 'Each ingredient a shared name ma
 
 CREATE VIEW gold.complete_name AS
 SELECT name FROM silver.complete_name;
-COMMENT ON VIEW gold.complete_name IS 'Each name that, alone or ending a longer one, is complete where a recipe line gives a choice of foods: "butter or vegetable oil" is butter, or vegetable oil. Another name, unless a plural, may be cut short there, as "rice" is in "rice or white vinegar".';
+COMMENT ON VIEW gold.complete_name IS 'Each name that, alone or ending a longer one, is complete where a recipe line gives a choice of foods: "butter or vegetable oil" is butter, or vegetable oil. Another name, unless a plural, may be cut short there, as "cashew" is in "cashew or almond butter".';
 
 CREATE VIEW gold.ingredient_alias_unit AS
 SELECT name AS alias, unit FROM gold.name_unit

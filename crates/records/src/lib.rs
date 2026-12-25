@@ -8,6 +8,7 @@ pub mod names;
 pub mod nutrients;
 pub mod sources;
 pub mod units;
+pub mod without_usda;
 
 pub use crops::{Crop, Crops};
 pub use diet::{Answer, Class, Diet, DietCategory, Exception, Organism, Rule, Taxon};
@@ -16,6 +17,7 @@ pub use names::{SharedName, SharedNames};
 pub use nutrients::{Nutrient, Nutrients};
 pub use sources::{Dataset, Publisher, Sources, WikidataItem};
 pub use units::{CountUnit, CountUnits};
+pub use without_usda::{Label, Unlisted, WithoutUsda};
 
 /// Whether `s` is lowercase letters and digits joined by single hyphens: a record's id, as its
 /// file is named.

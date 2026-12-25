@@ -71,7 +71,7 @@ for a matched food still overrides the rule.
 A recipe line whose name finds no ingredient has no food to answer for it. Where its name is
 one of these, beside nothing but the words after the table and those any name is read past,
 it answers no for each diet the name rules out (`diet/names.toml`), and is unknown for the
-other. No name answers yes.
+other. None of these names answers yes.
 
 | names | vegan | vegetarian | why |
 |---|---|---|---|
@@ -83,3 +83,53 @@ other. No name answers yes.
 | honey | no | - | The Vegan Society's definition excludes honey by name (docs/architecture.md, "Decided"). |
 
 Words beside one: 1%, 10%, 2%, 5%, aged, american, and, belly, bone, bone-in, boneless, bones, breast, breasts, broth, browned, carcass, center-cut, chips, chop, chops, chunks, clarified, clear, clotted, cooled, creamy, crumbled, cured, cutlet, cutlets, deveined, double, drippings, drumstick, drumsticks, extra, extra-lean, extra-sharp, fat, fat-free, filet, filets, fillet, fillets, free-range, full, full-fat, greek, grilled, ground, hard, heavy, hock, hot, italian, jerky, lean, leg, legs, light, liver, livers, loin, low, low-fat, low-sodium, lowfat, meat, mild, mince, natural, neck, non-fat, nonfat, optional, organic, part-skim, peeled, pieces, plain, powder, powdered, rashers, reduced, reduced-fat, reduced-sodium, rib, ribs, roast, roasted, runny, salted, semi-skimmed, shank, shanks, sharp, sheets, shell-on, shoulder, single, skim, skimmed, skin-on, skinless, slice, slices, smoked, sodium, soft, sour, soured, stew, stewing, stock, strips, sweetened, swiss, tails, tenderloin, tenderloins, tenders, thick, thick-cut, thickened, thigh, thighs, thin, uncooked, uncured, unflavored, unsalted, unsweetened, vanilla, wash, whipped, whipping, white, whole, whole-milk, wild, wing, wings, yellow.
+
+## Foods without a USDA food
+
+No USDA food VBCI reads is one of these. A recipe line so named has the answers a review
+gave (`without_usda.toml`), and no nutrients: nothing of it is in the recipe's totals.
+
+| names | vegan | vegetarian | why |
+|---|---|---|---|
+| adobo sauce | unknown | unknown | It usually holds sugar, which may be filtered through bone char. |
+| almond extract, almond extracts, pure almond extract | yes | yes | Oil of bitter almonds, or of peach or apricot kernels, in alcohol and water. |
+| aquafaba | yes | yes | The water chickpeas or other beans were cooked or canned in. |
+| celery salt | yes | yes | Salt and ground celery seed. |
+| champagne vinegar | unknown | unknown | Made from wine, which may be cleared with isinglass, gelatine, egg white or milk. |
+| chipotle peppers in adobo sauce, chipotle chile in adobo sauce, chipotle chiles in adobo, chipotle chiles in adobo sauce, chipotle chili in adobo sauce, chipotle pepper in adobo sauce, chipotle peppers in adobo | unknown | unknown | The sauce usually holds sugar, which may be filtered through bone char. |
+| chipotle powder, chipotle chile powder, chipotle chili powder, ground chipotle, ground chipotle chile | yes | yes | Smoked, dried jalapeños, ground. |
+| coconut aminos | yes | yes | The sap of the coconut palm, aged with salt. |
+| coconut sugar, coconut palm sugar | yes | yes | The sap of the coconut palm, boiled until dry and not refined, so not filtered through bone char. |
+| dijon mustard, dijon, grainy dijon mustard, smooth dijon mustard | unknown | unknown | Some makes hold white wine, which may be cleared with isinglass, gelatine, egg white or milk. |
+| garam masala, garam masala powder | yes | yes | Ground spices. |
+| garlic salt | yes | yes | Salt and dried garlic. |
+| guajillo chiles, guajillo chile, guajillo chilies, guajillo peppers | yes | yes | A dried chile. |
+| herbes de provence, herbs de provence, provence herbs | yes | yes | Dried herbs. |
+| italian seasoning, italian herb seasoning, italian herbs | yes | yes | Dried herbs. |
+| lemon extract, pure lemon extract | yes | yes | Oil of lemon peel in alcohol or a plant oil. |
+| lime leaves, kaffir lime leaves, makrut lime leaves | yes | yes | The leaf of a tree. |
+| malt vinegar | yes | yes | Vinegar fermented from malted barley. |
+| nigella seeds, kalonji, whole nigella seeds | yes | yes | The seed of a plant. |
+| nutritional yeast, nooch, nutritional yeast flakes | yes | yes | A yeast, which is a fungus, grown on molasses and heated until it is inactive. |
+| onion salt | yes | yes | Salt and dried onion. |
+| orange extract, pure orange extract | yes | yes | Oil of orange peel in alcohol or a plant oil. |
+| peppermint extract, mint extract, pure peppermint extract | yes | yes | Oil of mint in alcohol and water. |
+| rice vinegar, rice wine vinegar | yes | yes | Vinegar fermented from rice. |
+| rose water, rosewater | yes | yes | Water distilled with rose petals. |
+| sherry vinegar | unknown | unknown | Made from wine, which may be cleared with isinglass, gelatine, egg white or milk. |
+| sourdough starter, active sourdough starter, ripe sourdough starter | yes | yes | Flour and water, fermented. |
+| star anise, star anise pods, whole star anise | yes | yes | The dried fruit of a tree. USDA's anise seed is another plant's. |
+| sumac, ground sumac | yes | yes | The dried, ground fruit of a shrub. |
+| vanilla bean, vanilla bean pod, vanilla beans, vanilla pod, vanilla pods | yes | yes | The dried pod of an orchid. |
+| vanilla bean paste, vanilla paste | unknown | unknown | Usually thickened with sugar, which may be filtered through bone char. |
+| white wine vinegar | unknown | unknown | Made from wine, which may be cleared with isinglass, gelatine, egg white or milk. |
+| whole grain mustard, grainy mustard, whole-grain mustard, wholegrain mustard | unknown | unknown | Some makes hold wine, which may be cleared with isinglass, gelatine, egg white or milk, or honey. |
+| za'atar, zaatar, za’atar | yes | yes | Dried herbs, sumac, sesame seeds and salt. |
+
+A line whose name finds no food, and starts with one of these words before the name of one
+food, has the word's answers:
+
+| word | vegan | vegetarian | why |
+|---|---|---|---|
+| vegan | yes | yes | The recipe asks for one that is vegan, and what holds nothing from an animal is vegetarian. |
+| vegetarian | unknown | yes | The recipe asks for one that is vegetarian, which may hold milk, eggs or honey. |

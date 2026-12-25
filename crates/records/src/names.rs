@@ -5,7 +5,7 @@
 //! An alias, in `ingredients/`, names one ingredient alone; so no name here is one.
 //!
 //! And the names that are complete as they stand, for a line that gives a choice of foods: in "butter or
-//! vegetable oil" butter is butter, while in "rice or white vinegar" rice is not rice.
+//! vegetable oil" butter is butter, while in "cashew or almond butter" cashew is not cashews.
 
 use crate::Ingredients;
 use serde::Deserialize;

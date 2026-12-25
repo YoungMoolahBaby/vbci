@@ -9,8 +9,8 @@
 #
 # `complete` lists names that are complete as they stand, alone or ending a longer one, for a line
 # that gives a choice: in "butter or vegetable oil" butter is butter. Any other name beside a longer
-# one may be cut short, and then the line has no food: "rice" in "rice or white vinegar", "white
-# wine" in "white wine or balsamic vinegar", "cream" in "coconut milk or cream". So a name is here
+# one may be cut short, and then the line has no food: "cashew" in "cashew or almond butter",
+# "pumpkin" in "pumpkin or butternut squash", "cream" in "coconut milk or cream". So a name is here
 # where neither end of another name goes with it to make a food VBCI has no name for: "rice", "wine",
 # "almond", "garlic", "cream", "yogurt", "flour" and "salt" are not. Where VBCI has the name, it is
 # tried first: "milk or dark chocolate" is milk chocolate. A plural needs no entry.

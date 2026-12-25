@@ -640,6 +640,8 @@ mod tests {
                 "food_diet",
                 "diet_name",
                 "diet_name_beside",
+                "food_without_usda",
+                "diet_label",
                 "nutrient",
                 "food_nutrient",
                 "portion",

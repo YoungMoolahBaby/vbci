@@ -66,6 +66,16 @@ pub const EXPORTED: &[Exported] = &[
         references: &[],
     },
     Exported {
+        view: "food_without_usda",
+        key: &["name"],
+        references: &[],
+    },
+    Exported {
+        view: "diet_label",
+        key: &["word"],
+        references: &[],
+    },
+    Exported {
         view: "nutrient",
         key: &["nutrient"],
         references: &[],

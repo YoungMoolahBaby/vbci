@@ -1,0 +1,235 @@
+# Foods recipes name that no USDA food VBCI reads is, with a review's vegan and vegetarian answers
+# and why. A line so named has an answer and no nutrients: nothing of it is in a recipe's totals,
+# and its report says so. A near USDA food is never used for one. Vegan is The Vegan Society's and
+# vegetarian the Vegetarian Society's (docs/architecture.md, "Decided").
+#
+# An answer is yes only where all the food is made of is a plant, a fungus, a mineral or water, in
+# every make of it; where some makes hold what VBCI does not answer yes for, such as wine or sugar,
+# it is unknown, and `why` says which. The first of `names` is the food's own; each is a name no
+# ingredient, shared name or animal's name has. Read by crates/records (src/without_usda.rs).
+#
+# `label` is a word that, starting the name of a food VBCI does not have, answers for it: "vegan
+# butter" is vegan, whatever it is made of, as the recipe asks for one that is.
+
+[[label]]
+word = "vegan"
+vegan = "yes"
+vegetarian = "yes"
+why = "The recipe asks for one that is vegan, and what holds nothing from an animal is vegetarian."
+
+[[label]]
+word = "vegetarian"
+vegan = "unknown"
+vegetarian = "yes"
+why = "The recipe asks for one that is vegetarian, which may hold milk, eggs or honey."
+
+[[food]]
+names = ["nutritional yeast", "nutritional yeast flakes", "nooch"]
+vegan = "yes"
+vegetarian = "yes"
+why = "A yeast, which is a fungus, grown on molasses and heated until it is inactive."
+
+[[food]]
+names = ["almond extract", "almond extracts", "pure almond extract"]
+vegan = "yes"
+vegetarian = "yes"
+why = "Oil of bitter almonds, or of peach or apricot kernels, in alcohol and water."
+
+[[food]]
+names = ["peppermint extract", "pure peppermint extract", "mint extract"]
+vegan = "yes"
+vegetarian = "yes"
+why = "Oil of mint in alcohol and water."
+
+[[food]]
+names = ["lemon extract", "pure lemon extract"]
+vegan = "yes"
+vegetarian = "yes"
+why = "Oil of lemon peel in alcohol or a plant oil."
+
+[[food]]
+names = ["orange extract", "pure orange extract"]
+vegan = "yes"
+vegetarian = "yes"
+why = "Oil of orange peel in alcohol or a plant oil."
+
+[[food]]
+names = ["vanilla bean", "vanilla beans", "vanilla pod", "vanilla pods", "vanilla bean pod"]
+vegan = "yes"
+vegetarian = "yes"
+why = "The dried pod of an orchid."
+
+[[food]]
+names = ["vanilla bean paste", "vanilla paste"]
+vegan = "unknown"
+vegetarian = "unknown"
+why = "Usually thickened with sugar, which may be filtered through bone char."
+
+[[food]]
+names = ["italian seasoning", "italian herbs", "italian herb seasoning"]
+vegan = "yes"
+vegetarian = "yes"
+why = "Dried herbs."
+
+[[food]]
+names = ["herbes de provence", "herbs de provence", "provence herbs"]
+vegan = "yes"
+vegetarian = "yes"
+why = "Dried herbs."
+
+[[food]]
+names = ["garam masala", "garam masala powder"]
+vegan = "yes"
+vegetarian = "yes"
+why = "Ground spices."
+
+[[food]]
+names = ["star anise", "whole star anise", "star anise pods"]
+vegan = "yes"
+vegetarian = "yes"
+why = "The dried fruit of a tree. USDA's anise seed is another plant's."
+
+[[food]]
+names = ["nigella seeds", "whole nigella seeds", "kalonji"]
+vegan = "yes"
+vegetarian = "yes"
+why = "The seed of a plant."
+
+[[food]]
+names = ["sumac", "ground sumac"]
+vegan = "yes"
+vegetarian = "yes"
+why = "The dried, ground fruit of a shrub."
+
+[[food]]
+names = ["za'atar", "za’atar", "zaatar"]
+vegan = "yes"
+vegetarian = "yes"
+why = "Dried herbs, sumac, sesame seeds and salt."
+
+[[food]]
+names = ["lime leaves", "makrut lime leaves", "kaffir lime leaves"]
+vegan = "yes"
+vegetarian = "yes"
+why = "The leaf of a tree."
+
+[[food]]
+names = ["guajillo chiles", "guajillo chile", "guajillo chilies", "guajillo peppers"]
+vegan = "yes"
+vegetarian = "yes"
+why = "A dried chile."
+
+[[food]]
+names = [
+    "chipotle powder", "chipotle chili powder", "chipotle chile powder", "ground chipotle",
+    "ground chipotle chile",
+]
+vegan = "yes"
+vegetarian = "yes"
+why = "Smoked, dried jalapeños, ground."
+
+[[food]]
+names = [
+    "chipotle peppers in adobo sauce", "chipotle pepper in adobo sauce",
+    "chipotle chiles in adobo sauce", "chipotle chile in adobo sauce",
+    "chipotle chili in adobo sauce", "chipotle peppers in adobo", "chipotle chiles in adobo",
+]
+vegan = "unknown"
+vegetarian = "unknown"
+why = "The sauce usually holds sugar, which may be filtered through bone char."
+
+[[food]]
+names = ["adobo sauce"]
+vegan = "unknown"
+vegetarian = "unknown"
+why = "It usually holds sugar, which may be filtered through bone char."
+
+[[food]]
+names = ["garlic salt"]
+vegan = "yes"
+vegetarian = "yes"
+why = "Salt and dried garlic."
+
+[[food]]
+names = ["onion salt"]
+vegan = "yes"
+vegetarian = "yes"
+why = "Salt and dried onion."
+
+[[food]]
+names = ["celery salt"]
+vegan = "yes"
+vegetarian = "yes"
+why = "Salt and ground celery seed."
+
+[[food]]
+names = ["aquafaba"]
+vegan = "yes"
+vegetarian = "yes"
+why = "The water chickpeas or other beans were cooked or canned in."
+
+[[food]]
+names = ["coconut aminos"]
+vegan = "yes"
+vegetarian = "yes"
+why = "The sap of the coconut palm, aged with salt."
+
+[[food]]
+names = ["coconut sugar", "coconut palm sugar"]
+vegan = "yes"
+vegetarian = "yes"
+why = "The sap of the coconut palm, boiled until dry and not refined, so not filtered through bone char."
+
+[[food]]
+names = ["rose water", "rosewater"]
+vegan = "yes"
+vegetarian = "yes"
+why = "Water distilled with rose petals."
+
+[[food]]
+names = ["sourdough starter", "active sourdough starter", "ripe sourdough starter"]
+vegan = "yes"
+vegetarian = "yes"
+why = "Flour and water, fermented."
+
+[[food]]
+names = ["rice vinegar", "rice wine vinegar"]
+vegan = "yes"
+vegetarian = "yes"
+why = "Vinegar fermented from rice."
+
+[[food]]
+names = ["malt vinegar"]
+vegan = "yes"
+vegetarian = "yes"
+why = "Vinegar fermented from malted barley."
+
+[[food]]
+names = ["white wine vinegar"]
+vegan = "unknown"
+vegetarian = "unknown"
+why = "Made from wine, which may be cleared with isinglass, gelatine, egg white or milk."
+
+[[food]]
+names = ["champagne vinegar"]
+vegan = "unknown"
+vegetarian = "unknown"
+why = "Made from wine, which may be cleared with isinglass, gelatine, egg white or milk."
+
+[[food]]
+names = ["sherry vinegar"]
+vegan = "unknown"
+vegetarian = "unknown"
+why = "Made from wine, which may be cleared with isinglass, gelatine, egg white or milk."
+
+[[food]]
+names = ["dijon mustard", "dijon", "grainy dijon mustard", "smooth dijon mustard"]
+vegan = "unknown"
+vegetarian = "unknown"
+why = "Some makes hold white wine, which may be cleared with isinglass, gelatine, egg white or milk."
+
+[[food]]
+names = ["whole grain mustard", "whole-grain mustard", "wholegrain mustard", "grainy mustard"]
+vegan = "unknown"
+vegetarian = "unknown"
+why = "Some makes hold wine, which may be cleared with isinglass, gelatine, egg white or milk, or honey."

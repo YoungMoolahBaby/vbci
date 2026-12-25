@@ -240,7 +240,7 @@ pub enum How {
 pub enum NoGrams {
     /// Its name is no ingredient's alias.
     NoIngredient,
-    /// Its name gives a choice of foods, and this side of it may be cut short: "rice" in "rice or
+    /// Its name gives a choice of foods, and this side of it may be cut short: "cashew" in "cashew or
     /// white vinegar".
     Short(String),
     /// Its name gives a choice of foods, and this side of it has none, or no grams, for this reason.
@@ -253,6 +253,8 @@ pub enum NoGrams {
     States(Vec<String>),
     /// It has no amount.
     NoAmount,
+    /// No USDA food VBCI reads is the food its name is of (`without_usda.toml`).
+    NoUsda(String),
     /// Its amount is text, such as "to taste".
     TextAmount(String),
     /// Its amount has no unit and its name has none (`ingredient_alias_unit`), so it counts whole
@@ -303,10 +305,23 @@ pub struct Line {
     /// The food it is: none when its name or note finds none, and each it may be when its name is of
     /// several (`names.toml`) or gives a choice ("parsley or cilantro").
     pub foods: Vec<Food>,
+    /// Where a food it is, or may be, is one no USDA food is, or its name starts with a label: each
+    /// food it may be, with its diet answers.
+    pub known: Vec<Known>,
     /// What its name says where it finds no food, if anything.
     pub told: Option<Told>,
     /// Its grams and how they were reached, or why it has none.
     pub grams: Weighed,
+}
+
+/// A food by its diet answers alone, and why they are: one no USDA food is ("nutritional yeast"), one
+/// its label answers for ("vegan butter"), or an ingredient beside one of these in a choice.
+#[derive(Debug, Clone, PartialEq)]
+pub struct Known {
+    pub name: String,
+    pub vegan: String,
+    pub vegetarian: String,
+    pub why: String,
 }
 
 /// What a line's name says where it finds no food: the names of foods from animals it is made of
@@ -550,6 +565,10 @@ struct Kitchen {
     /// words that may stand beside one.
     animals: BTreeMap<String, [bool; 2]>,
     beside: BTreeSet<String>,
+    /// Each food no USDA food is, by its own name, which `aliases` gives for each of its names.
+    without: BTreeMap<String, Known>,
+    /// Each word that, starting the name of a food VBCI does not have, answers for it.
+    labels: BTreeMap<String, Known>,
     /// Each food's amount per 100 g of each nutrient it has a value for.
     amounts: BTreeMap<i64, BTreeMap<String, f64>>,
     /// Each nutrient's key, name and unit, in the export's order.
@@ -566,6 +585,31 @@ struct Kitchen {
     /// unit.
     alias_units: BTreeMap<String, String>,
     converter: Converter,
+}
+
+/// Words that put a second food in a name, or take one out of it.
+const JOINS: [&str; 9] = [
+    "or",
+    "and",
+    "with",
+    "plus",
+    "not",
+    "non",
+    "if",
+    "without",
+    "alternatively",
+];
+
+impl Known {
+    /// A USDA food's answers.
+    fn of(food: &Food) -> Known {
+        Known {
+            name: food.ingredient.clone(),
+            vegan: food.vegan.clone(),
+            vegetarian: food.vegetarian.clone(),
+            why: String::new(),
+        }
+    }
 }
 
 impl Kitchen {
@@ -619,6 +663,36 @@ impl Kitchen {
         for (n, r) in t.rows.iter().enumerate() {
             let word = text(&r[word]).ok_or_else(|| bad("diet_name_beside", n))?;
             beside.insert(word.to_string());
+        }
+        let known = |r: &[Value], name: usize, at: [usize; 3]| {
+            let [vegan, vegetarian, why] = at.map(|at| text(&r[at]).map(str::to_string));
+            Some(Known {
+                name: text(&r[name])?.to_string(),
+                vegan: vegan?,
+                vegetarian: vegetarian?,
+                why: why?,
+            })
+        };
+        let (t, [name, food, vegan, vegetarian, why]) = columns(
+            export,
+            "food_without_usda",
+            ["name", "food", "vegan", "vegetarian", "why"],
+        )?;
+        let mut without = BTreeMap::new();
+        for (n, r) in t.rows.iter().enumerate() {
+            let bad = || bad("food_without_usda", n);
+            let name = text(&r[name]).ok_or_else(bad)?;
+            let food = known(r, food, [vegan, vegetarian, why]).ok_or_else(bad)?;
+            aliases.insert(name.to_string(), vec![food.name.clone()]);
+            without.insert(food.name.clone(), food);
+        }
+        let (t, [word, vegan, vegetarian, why]) =
+            columns(export, "diet_label", ["word", "vegan", "vegetarian", "why"])?;
+        let mut labels = BTreeMap::new();
+        for (n, r) in t.rows.iter().enumerate() {
+            let label = known(r, word, [vegan, vegetarian, why]);
+            let label = label.ok_or_else(|| bad("diet_label", n))?;
+            labels.insert(label.name.clone(), label);
         }
         let (t, [ingredient, word]) =
             columns(export, "ingredient_unclear_if", ["ingredient", "word"])?;
@@ -863,6 +937,8 @@ impl Kitchen {
             foods,
             animals,
             beside,
+            without,
+            labels,
             amounts,
             nutrients,
             portions,
@@ -1028,7 +1104,7 @@ impl Kitchen {
     }
 
     /// Whether `name`, a side of a choice, may be cut short beside `other`, a longer one: its end left
-    /// to the other's, as "rice" in "rice or white vinegar" and "lime" in "lemon juice or lime"; or,
+    /// to the other's, as "cashew" in "cashew or almond butter" and "lime" in "lemon juice or lime"; or,
     /// after it, its start, as "cream" in "coconut milk or cream". It may where the two do make another
     /// food's name, and else unless it ends as the other does, starts it ("egg or egg white"), is a
     /// plural or ends in a name of `complete`.
@@ -1138,6 +1214,47 @@ impl Kitchen {
         (said && (told.not_vegan || told.not_vegetarian)).then_some(told)
     }
 
+    /// Each food a line may be, by its diet answers alone, where one is a food no USDA food is: the
+    /// one it is, or each of a choice where every side finds one. Else none.
+    fn known(&self, sides: &[Name], note: &str, unit: Option<&LineUnit>) -> Vec<Known> {
+        let mut known: Vec<Known> = Vec::new();
+        let mut unlisted = false;
+        for side in sides {
+            let of = match self.foods(side, note, unit) {
+                Err(NoGrams::NoUsda(food)) => {
+                    unlisted = true;
+                    vec![self.without[&food].clone()]
+                }
+                Ok(foods) => foods.iter().map(Known::of).collect(),
+                Err(_) => return Vec::new(),
+            };
+            known.extend(of);
+        }
+        known.retain(|_| unlisted);
+        known
+    }
+
+    /// What the label a name starts with says of it, "vegan butter", where the rest is of one food:
+    /// no word of `JOINS`, nor a sign for one, is in it, but after a comma or in parentheses with
+    /// nothing but the words any name is read past.
+    fn labelled(&self, name: &str) -> Option<Known> {
+        let name = key(name);
+        let (word, food) = name.split_once(' ')?;
+        let label = self.labels.get(word)?;
+        let (lead, end) = food.split_at(food.find([',', '(']).unwrap_or(food.len()));
+        let one = |text: &str| {
+            let mut words = text.split(|c: char| !c.is_alphanumeric());
+            !text.contains([',', '/', '&', '+', ';']) && !words.any(|w| JOINS.contains(&w))
+        };
+        let is_one = !lead.trim().is_empty()
+            && one(lead)
+            && (one(end) || self.said(Name::default(), end).is_some());
+        is_one.then(|| Known {
+            name,
+            ..label.clone()
+        })
+    }
+
     /// The food a line's name and note find, or each it may be where its name is of several
     /// ingredients, or why there is none: each must be found. Of several, a word for a cut leaves out
     /// those dry by default, as only a fresh one is cut: "grated ginger" is the root.
@@ -1148,6 +1265,9 @@ impl Kitchen {
         unit: Option<&LineUnit>,
     ) -> Result<Vec<Food>, NoGrams> {
         let all = &self.aliases[&name.alias];
+        if let Some(food) = all.iter().find(|of| self.without.contains_key(*of)) {
+            return Err(NoGrams::NoUsda(food.clone()));
+        }
         let cut = name.words.iter().any(|w| CUT_WORDS.contains(w));
         let dry = |i: &String| {
             let mut forms = self.forms.iter();
@@ -1572,12 +1692,13 @@ fn over(foods: &[Food], each: Vec<Weighed>) -> Weighed {
 
 /// The weakest of the answers of the lines a recipe is not made without: no if one is, else unknown
 /// if one is, else yes; with the lines that decided it, and the optional ones that would weaken it.
-/// A line that may be one of several foods is what they all are, else unknown; one with no food is no
-/// where its name rules the diet out, else unknown. Where every line is optional each decides, and a
+/// A line that may be one of several foods is what they all are, else unknown, whether or not USDA has
+/// them; one with no food is no where its name rules the diet out, else unknown. Where every line is optional each decides, and a
 /// recipe with no line is unknown.
 fn weakest(
     lines: &[Line],
     answer: impl Fn(&Food) -> &str,
+    known: impl Fn(&Known) -> &str,
     ruled_out: impl Fn(&Told) -> bool,
 ) -> Answer {
     const WEAKEST: [&str; 3] = ["no", "unknown", "yes"];
@@ -1586,7 +1707,10 @@ fn weakest(
         .map(|l| match (&l.foods[..], &l.told) {
             ([f, others @ ..], _) if others.iter().all(|o| answer(o) == answer(f)) => answer(f),
             ([], Some(t)) if ruled_out(t) => "no",
-            _ => "unknown",
+            _ => match &l.known[..] {
+                [k, others @ ..] if others.iter().all(|o| known(o) == known(k)) => known(k),
+                _ => "unknown",
+            },
         })
         .map(|a| WEAKEST.iter().position(|w| *w == a).unwrap_or(1))
         .collect();
@@ -1640,7 +1764,12 @@ pub fn analyze(text: &str, export: &Export) -> Result<Report, String> {
         let note = defined.note.clone().unwrap_or_default();
         let unit_of = |q: Option<&Quantity>| q.and_then(|q| q.unit()).and_then(|u| kitchen.unit(u));
         let defined_unit = unit_of(defined.quantity.as_ref());
-        let found = kitchen.sides(&ing.name).and_then(|names| {
+        let sides = kitchen.sides(&ing.name);
+        let known = match &sides {
+            Ok(names) => kitchen.known(names, &note, defined_unit.as_ref()),
+            Err(_) => kitchen.labelled(&ing.name).into_iter().collect(),
+        };
+        let found = sides.and_then(|names| {
             let several = names.len() > 1;
             let foods_of = |name: Name| match kitchen.foods(&name, &note, defined_unit.as_ref()) {
                 Ok(foods) => Ok((name, foods)),
@@ -1659,7 +1788,7 @@ pub fn analyze(text: &str, export: &Export) -> Result<Report, String> {
             }
             Err(why) => (Vec::new(), Err(why)),
         };
-        let told = match foods.is_empty() {
+        let told = match foods.is_empty() && known.is_empty() {
             true => kitchen.told(&ing.name),
             false => None,
         };
@@ -1674,6 +1803,7 @@ pub fn analyze(text: &str, export: &Export) -> Result<Report, String> {
             note: ing.note.clone(),
             optional,
             foods,
+            known,
             told,
             grams,
         });
@@ -1716,8 +1846,13 @@ pub fn analyze(text: &str, export: &Export) -> Result<Report, String> {
             Some(Servings::Number(n)) if n >= 1 => Some(n),
             _ => None,
         },
-        vegan: weakest(&lines, |f| &f.vegan, |t| t.not_vegan),
-        vegetarian: weakest(&lines, |f| &f.vegetarian, |t| t.not_vegetarian),
+        vegan: weakest(&lines, |f| &f.vegan, |k| &k.vegan, |t| t.not_vegan),
+        vegetarian: weakest(
+            &lines,
+            |f| &f.vegetarian,
+            |k| &k.vegetarian,
+            |t| t.not_vegetarian,
+        ),
         lines,
         totals,
     })
@@ -1847,6 +1982,9 @@ impl NoGrams {
                 "its note names more than one state: {}",
                 s.iter().map(|s| state(s)).collect::<Vec<_>>().join(", ")
             ),
+            NoGrams::NoUsda(food) => {
+                format!("no USDA food VBCI reads is {food}, so nothing of it is in the totals")
+            }
             NoGrams::NoAmount => "it has no amount".into(),
             NoGrams::TextAmount(t) => format!("its amount is text, `{t}`"),
             NoGrams::NoWhole => {
@@ -1910,7 +2048,8 @@ impl Report {
              Vegan is The Vegan Society's definition and vegetarian the Vegetarian Society's\n\
              criteria (`docs/architecture.md`, \"Decided\"). A recipe's answer is the weakest of\n\
              its lines': no if one is, else unknown if one is, else yes. A line with no food is no\n\
-             where its name is of a food from an animal (`diet/names.toml`), else unknown. A line\n\
+             where its name is of a food from an animal (`diet/names.toml`), what a review answered\n\
+             where it is of one USDA lacks (`without_usda.toml`), else unknown. A line\n\
              whose name is of several foods (`names.toml`) is what all of them are, else unknown.\n\
              An optional line decides nothing: where it would make the answer weaker, the answer\n\
              names it as left out.\n\n\
@@ -1936,6 +2075,20 @@ impl Report {
                     }
                     (_, Some(t)) if vegan && t.not_vegan || !vegan && t.not_vegetarian => {
                         format!("name: {}", t.names.join(", "))
+                    }
+                    _ if !l.known.is_empty() => {
+                        let several = l.known.len() > 1;
+                        let of = |k: &Known| {
+                            let answer = if vegan { &k.vegan } else { &k.vegetarian };
+                            let why = k.why.trim_end_matches('.');
+                            match (several, why) {
+                                (false, _) => format!("no USDA food: {why}"),
+                                (true, "") => format!("{}: {answer}", k.name),
+                                (true, _) => format!("{}: {answer}, {why}", k.name),
+                            }
+                        };
+                        let of = l.known.iter().map(of).collect::<Vec<_>>().join("; ");
+                        if several { format!("may be {of}") } else { of }
                     }
                     _ => "no food".into(),
                 };
@@ -2505,6 +2658,41 @@ mod tests {
             &[("word", Text)],
             vec![vec![s("boneless")], vec![s("thighs")], vec![s("optional")]],
         );
+        let answered = |of: [&str; 4]| of.iter().map(|x| s(x)).collect::<Vec<_>>();
+        let food_without_usda = table(
+            "food_without_usda",
+            &[
+                ("name", Text),
+                ("food", Text),
+                ("vegan", Text),
+                ("vegetarian", Text),
+                ("why", Text),
+            ],
+            [
+                ("nooch", ["nooch", "yes", "yes", "A fungus."]),
+                ("yeast flakes", ["nooch", "yes", "yes", "A fungus."]),
+                (
+                    "dijon mustard",
+                    ["dijon mustard", "unknown", "unknown", "Wine."],
+                ),
+            ]
+            .into_iter()
+            .map(|(name, of)| [vec![s(name)], answered(of)].concat())
+            .collect(),
+        );
+        let diet_label = table(
+            "diet_label",
+            &[
+                ("word", Text),
+                ("vegan", Text),
+                ("vegetarian", Text),
+                ("why", Text),
+            ],
+            vec![
+                answered(["vegan", "yes", "yes", "Asked for."]),
+                answered(["vegetarian", "unknown", "yes", "May hold milk."]),
+            ],
+        );
         Export {
             name: "kitchen".into(),
             title: String::new(),
@@ -2520,6 +2708,8 @@ mod tests {
                 food_diet,
                 diet_name,
                 diet_name_beside,
+                food_without_usda,
+                diet_label,
                 nutrient,
                 food_nutrient,
                 portion,
@@ -3279,9 +3469,9 @@ mod tests {
             assert_eq!(of(name), want, "{name}");
         }
         for (name, short) in [
-            ("rice or white vinegar", "rice"),
-            ("rice or white vinegar or water", "rice"),
-            ("white wine or balsamic vinegar", "white wine"),
+            ("cashew or almond butter", "cashew"),
+            ("cashew or almond butter or water", "cashew"),
+            ("pumpkin or butternut squash", "pumpkin"),
             ("lemon juice or lime", "lime"),
             ("dark chocolate or milk", "milk"),
             ("almond meal or flour", "flour"),
@@ -3332,6 +3522,142 @@ mod tests {
             let r = analyze(&format!("@{name}{{100%g}}"), &export).unwrap();
             assert_eq!(r.vegan.answer, vegan, "{name}");
         }
+    }
+
+    /// A food USDA lacks has a review's answers, and says plainly that it has no nutrients.
+    #[test]
+    fn a_food_usda_lacks_has_its_answers_and_no_nutrients() {
+        let known = |name: &str| {
+            let l = line(&format!("@{name}{{30%g}}"));
+            let known = l.known.into_iter();
+            let known = known.map(|k| format!("{} {}/{}", k.name, k.vegan, k.vegetarian));
+            (known.collect::<Vec<_>>().join("; "), l.grams, l.foods)
+        };
+        let nooch = |name: &str| {
+            let (is, grams, foods) = known(name);
+            assert_eq!(is, "nooch yes/yes", "{name}");
+            assert_eq!(grams, Err(NoGrams::NoUsda("nooch".into())), "{name}");
+            assert!(foods.is_empty(), "{name}");
+        };
+        for name in [
+            "nooch",
+            "Yeast Flakes",
+            "nooch (optional)",
+            "dried yeast flakes, chopped",
+        ] {
+            nooch(name);
+        }
+        for name in ["nooch flakes", "cheesy nooch", "nooch (or as needed)"] {
+            assert_eq!(known(name).0, "", "{name}");
+        }
+        // In a choice, each food is answered for, and where a side has none, none is.
+        let (is, grams, foods) = known("garlic or nooch");
+        assert_eq!(is, "garlic yes/yes; nooch yes/yes");
+        let no_usda = Box::new(NoGrams::NoUsda("nooch".into()));
+        assert_eq!(grams, Err(NoGrams::Side("nooch".into(), no_usda)));
+        assert!(foods.is_empty());
+        assert_eq!(known("nooch or ash").0, "");
+        assert_eq!(known("garlic or onion").0, "", "both are USDA's");
+        assert_eq!(known("nooch or canned garlic").0, "", "a side with no form");
+        let answers = |src: &str| {
+            let r = report(src);
+            (r.vegan.answer, r.vegetarian.answer)
+        };
+        assert_eq!(answers("@nooch{1%cup} @garlic{1%clove}"), ("yes", "yes"));
+        assert_eq!(answers("@garlic or nooch{}"), ("yes", "yes"));
+        assert_eq!(answers("@dijon mustard{}"), ("unknown", "unknown"));
+        // Where its foods' answers differ, a choice's is unknown.
+        let (is, ..) = known("parmesan or dijon mustard");
+        assert_eq!(is, "parmesan no/unknown; dijon mustard unknown/unknown");
+        assert_eq!(answers("@parmesan or dijon mustard{}").0, "unknown");
+        assert_eq!(answers("@nooch{} @chicken{}"), ("no", "no"));
+        // None of it is in a total, whatever its amount.
+        let with = report("@nooch{30%g} @garlic{100%g}");
+        let without = report("@garlic{100%g}");
+        assert_eq!(with.totals, without.totals);
+        let said = report("@dijon mustard{1%tsp} @garlic{1%clove}").markdown("a.cook", "");
+        for row in [
+            "| vegan | unknown | dijon mustard (no USDA food: Wine) |",
+            "- dijon mustard, 1 tsp: no USDA food VBCI reads is dijon mustard, so nothing of it is in the totals.",
+        ] {
+            assert!(said.contains(row), "{row:?} is not in {said}");
+        }
+        let said = report("@parmesan or dijon mustard{}").markdown("a.cook", "");
+        let row = "may be parmesan: no; dijon mustard: unknown, Wine)";
+        assert!(said.contains(row), "{said}");
+    }
+
+    /// "Vegan butter" is vegan, as the recipe asks for one that is; a name that gives a second food
+    /// is not answered by the first's label.
+    #[test]
+    fn a_label_answers_for_the_one_food_it_starts() {
+        let of = |name: &str| {
+            let r = report(&format!("@{name}{{1%cup}}"));
+            (r.vegan.answer, r.vegetarian.answer)
+        };
+        for name in [
+            "vegan butter",
+            "Vegan Butter, chilled and chopped",
+            "vegan sausage (13 oz)",
+            "vegan chicken pieces (cut into 1-inch pieces)",
+            "vegan parmesan (optional)",
+        ] {
+            assert_eq!(of(name), ("yes", "yes"), "{name}");
+        }
+        assert_eq!(of("vegetarian sausage"), ("unknown", "yes"));
+        for name in [
+            "vegan butter or butter",
+            "vegan butter (or butter)",
+            "vegan butter/butter",
+            "vegan butter and eggs",
+            "vegan butter, eggs",
+            "vegan butter (not chilled)",
+            "vegan",
+            "vegan (butter)",
+            "non-vegan butter",
+            "veganish butter",
+            "butter if not vegan",
+        ] {
+            assert_eq!(of(name), ("unknown", "unknown"), "{name}");
+        }
+        // It answers for no food's nutrients, and a food VBCI has is that food.
+        assert_eq!(
+            line("@vegan butter{1%cup}").grams,
+            Err(NoGrams::NoIngredient)
+        );
+        assert!(line("@garlic{1%clove}").known.is_empty());
+        assert_eq!(of("chicken"), ("no", "no"), "told by its name still");
+        let said = report("@vegetarian sausage{1}").markdown("a.cook", "");
+        let row = "| vegan | unknown | vegetarian sausage (no USDA food: May hold milk) |";
+        assert!(said.contains(row), "{said}");
+    }
+
+    /// On the export: every name of a food USDA lacks finds it, and none is a food's told no.
+    #[test]
+    fn each_food_usda_lacks_is_found_by_its_names() {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+        let export = Export::load(&root).unwrap();
+        let kitchen = Kitchen::new(&export).unwrap();
+        let (t, [name, food]) = columns(&export, "food_without_usda", ["name", "food"]).unwrap();
+        assert!(t.rows.len() >= 60);
+        for r in &t.rows {
+            let (name, food) = (text(&r[name]).unwrap(), text(&r[food]).unwrap());
+            let sides = kitchen.sides(name).unwrap();
+            let known = kitchen.known(&sides, "", None);
+            assert_eq!(known.len(), 1, "{name}");
+            assert_eq!(known[0].name, food, "{name}");
+            assert_eq!(kitchen.told(name), None, "{name}");
+        }
+        let vegan = |src: &str| analyze(src, &export).unwrap().vegan.answer;
+        assert_eq!(vegan("@nutritional yeast{1%cup} @aquafaba{}"), "yes");
+        assert_eq!(vegan("@tamari or coconut aminos{1%Tbsp}"), "yes");
+        assert_eq!(vegan("@Dijon mustard{1%tsp}"), "unknown");
+        // Its last name's end finishes the first, as an ingredient's does.
+        assert_eq!(vegan("@vanilla or almond extract{1%tsp}"), "yes");
+        assert_eq!(vegan("@yellow or Dijon mustard{1%tsp}"), "unknown");
+        let r = analyze("@rice or white vinegar{1%tsp}", &export).unwrap();
+        let of: Vec<_> = r.lines[0].known.iter().map(|k| k.name.as_str()).collect();
+        assert_eq!(of, ["rice vinegar", "white-vinegar"]);
     }
 
     /// A choice has the range over its sides, and no grams where one side has none, as a cook may use

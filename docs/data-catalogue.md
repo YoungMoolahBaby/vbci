@@ -388,6 +388,12 @@ A table. Each exception for one food, from diet/exceptions.toml, with the reason
 
 Columns: `fdc_id` INTEGER, `description` VARCHAR, `vegan` VARCHAR, `vegetarian` VARCHAR, `why` VARCHAR, `record` VARCHAR.
 
+### silver.diet_label
+
+A table. Each word that, starting the name of a food VBCI does not have, answers for it, from without_usda.toml: "vegan", in "vegan butter".
+
+Columns: `word` VARCHAR, `vegan` VARCHAR, `vegetarian` VARCHAR, `why` VARCHAR, `record` VARCHAR.
+
 ### silver.diet_name
 
 A table. Each name of a food from an animal, from diet/names.toml, with the diets it rules out and the reason.
@@ -411,6 +417,12 @@ Columns: `category` VARCHAR, `starts_with` VARCHAR, `vegan` VARCHAR, `vegetarian
 A table. The group of each organism a Foundation food records, from diet/taxa.toml.
 
 Columns: `taxon` VARCHAR, `name` VARCHAR, `organism` VARCHAR, `record` VARCHAR.
+
+### silver.food_without_usda
+
+A table. Each name of a food no USDA food VBCI reads is, from without_usda.toml, with the food's own name, a review's diet answers and the reason.
+
+Columns: `name` VARCHAR, `food` VARCHAR, `vegan` VARCHAR, `vegetarian` VARCHAR, `why` VARCHAR, `record` VARCHAR.
 
 ### silver.ingredient
 
@@ -617,7 +629,7 @@ Columns: `ingredient` VARCHAR, `candidate` VARCHAR, `source` VARCHAR, `fdc_id` I
 
 ### gold.complete_name
 
-A view. Each name that, alone or ending a longer one, is complete where a recipe line gives a choice of foods: "butter or vegetable oil" is butter, or vegetable oil. Another name, unless a plural, may be cut short there, as "rice" is in "rice or white vinegar".
+A view. Each name that, alone or ending a longer one, is complete where a recipe line gives a choice of foods: "butter or vegetable oil" is butter, or vegetable oil. Another name, unless a plural, may be cut short there, as "cashew" is in "cashew or almond butter".
 
 Columns: `name` VARCHAR.
 
@@ -651,6 +663,12 @@ A view. Each crop VBCI knows, the ingredient it yields and the state it is harve
 
 Other columns: `crop` VARCHAR, `name` VARCHAR, `ingredient` VARCHAR, `taxon` VARCHAR, `scientific_name` VARCHAR.
 
+### gold.diet_label
+
+A view. Each word that, starting the name of a food VBCI does not have, answers for it: "vegan butter" is vegan, as the recipe asks for one that is.
+
+Columns: `word` VARCHAR, `vegan` VARCHAR, `vegetarian` VARCHAR, `why` VARCHAR.
+
 ### gold.diet_name
 
 A view. Each name of a food from an animal that answers a recipe line whose name finds no ingredient: no for each diet it rules out, and nothing for the other, which stays unknown.
@@ -683,6 +701,12 @@ A view. Each food's amount of each nutrient VBCI reports, per 100 g: from the fi
 | code | VARCHAR | The USDA nutrient_nbr the amount came from. |
 
 Other columns: `fdc_id` INTEGER, `dataset` VARCHAR, `nutrient` VARCHAR, `amount` DOUBLE, `unit` VARCHAR.
+
+### gold.food_without_usda
+
+A view. Each name of a food no USDA food VBCI reads is, such as "nutritional yeast", with its diet answers and why: a recipe line so named has them, and no nutrients.
+
+Columns: `name` VARCHAR, `food` VARCHAR, `vegan` VARCHAR, `vegetarian` VARCHAR, `why` VARCHAR.
 
 ### gold.ingredient
 
