@@ -1,0 +1,16 @@
+name = "Buttermilk"
+aliases = ["buttermilk", "low-fat buttermilk", "lowfat buttermilk"]
+
+# The cow whose milk it is made from.
+[organism]
+taxon = "NCBITaxon_9913"
+fdc_id = 2259792
+description = "Buttermilk, low fat"
+
+[origin]
+made_from = ["milk"]
+
+[[form]]
+state = "as_sold"
+fdc_id = 170874
+description = "Milk, buttermilk, fluid, cultured, lowfat"

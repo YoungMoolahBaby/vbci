@@ -1,0 +1,16 @@
+name = "Red onion"
+aliases = ["red onion", "red onions"]
+
+[organism]
+taxon = "NCBITaxon_4679"
+fdc_id = 790577
+description = "Onions, red, raw"
+
+[origin]
+harvested = true
+
+# USDA gives it no portion, so only a line in grams or ounces has grams.
+[[form]]
+state = "raw"
+fdc_id = 790577
+description = "Onions, red, raw"

@@ -1,0 +1,14 @@
+name = "Vegetable oil"
+aliases = ["vegetable oil"]
+
+[organism]
+none = "Sold as soybean oil or as a blend, and a recipe does not say which."
+
+[origin]
+none = "Pressed from soybeans or other seeds, and a recipe does not say which."
+
+# The one refined oil USDA names a vegetable oil and nothing more: soybean oil.
+[[form]]
+state = "as_sold"
+fdc_id = 172370
+description = "Oil, vegetable, soybean, refined"

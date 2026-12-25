@@ -1,0 +1,13 @@
+name = "Cinnamon"
+aliases = ["cinnamon", "ground cinnamon", "cinnamon powder"]
+
+[organism]
+none = "The bark of cassia or of Ceylon cinnamon, two species, and USDA's name does not say which."
+
+[origin]
+none = "Ground from the bark of cinnamon trees, which no ingredient is."
+
+[[form]]
+state = "dry"
+fdc_id = 171320
+description = "Spices, cinnamon, ground"

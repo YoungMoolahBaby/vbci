@@ -1,0 +1,21 @@
+name = "Rolled oats"
+aliases = [
+    "rolled oats",
+    "old-fashioned oats",
+    "old fashioned oats",
+    "old-fashioned rolled oats",
+    "quick oats",
+]
+
+[organism]
+taxon = "NCBITaxon_4498"
+fdc_id = 2346396
+description = "Oats, whole grain, rolled, old fashioned"
+
+[origin]
+none = "Rolled from oats, which no ingredient is."
+
+[[form]]
+state = "dry"
+fdc_id = 173904
+description = "Cereals, oats, regular and quick, not fortified, dry"

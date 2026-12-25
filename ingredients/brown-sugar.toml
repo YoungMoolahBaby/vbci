@@ -1,0 +1,14 @@
+name = "Brown sugar"
+aliases = ["brown sugar", "light brown sugar", "dark brown sugar"]
+
+[organism]
+none = "Refined from sugarcane or sugar beet, and USDA's name does not say which."
+
+[origin]
+none = "Refined from sugarcane or sugar beet, which no ingredient is."
+
+# USDA has one brown sugar, neither light nor dark by its name.
+[[form]]
+state = "as_sold"
+fdc_id = 168833
+description = "Sugars, brown"

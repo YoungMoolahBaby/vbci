@@ -174,3 +174,95 @@ item = "Q7224923"
 revision = 2553160384
 sha256 = "b14b1fb7ab120c6ed16c1032cb56bb4ed1f6d1bf9d4a8d85f2ab6f6e745f30e0"
 bytes = 78518
+
+# Pinned 2026-12-24 for step 18, each at its newest revision that day: the species of the herbs,
+# spices, shallot and cacao, and the honey bee, which no Foundation food records.
+[[wikidata]]
+item = "Q25284"
+revision = 2583275496
+sha256 = "f0d45fcb96f68904dfdd1b41c230111cc4f6cd60faebafd842a4c8d14d37a447"
+bytes = 127979
+
+[[wikidata]]
+item = "Q26006"
+revision = 2586789724
+sha256 = "5ae91afe31e90f67efb1ddce2c3e607192b93c3b27a4d1eb670ce56ac89d0c3f"
+bytes = 113265
+
+[[wikidata]]
+item = "Q26686"
+revision = 2583276292
+sha256 = "2c8052aa1501ff81dd5b1b80da3f535d07537fcc39c82832c8c009413313f984"
+bytes = 138357
+
+[[wikidata]]
+item = "Q26736"
+revision = 2580128318
+sha256 = "7cbb9326fa8f09d3bd5a07c8bf9a4e535a13ba3d95543aa357490d317afb31ad"
+bytes = 104350
+
+[[wikidata]]
+item = "Q30034"
+revision = 2585277712
+sha256 = "435a7f8c5783ddcc579fd05af8578d328db89cb2ff397f1521fe7b5a4a4104e1"
+bytes = 117902
+
+[[wikidata]]
+item = "Q35625"
+revision = 2584354545
+sha256 = "76686e60c7112dec4839ebb0468c08ddac3a09ecb60f263c3a2f8075cc2ded79"
+bytes = 161803
+
+[[wikidata]]
+item = "Q38859"
+revision = 2586308287
+sha256 = "237983fb83220fa14e583760d60ca7a57c39409fbef531c96671a5c2467bd44d"
+bytes = 179356
+
+[[wikidata]]
+item = "Q41611"
+revision = 2583275928
+sha256 = "cb7a7db847c79403ee42c24b320f6f90b08f2e7b5080adf6d1e030cbd4fd3427"
+bytes = 153791
+
+[[wikidata]]
+item = "Q42385"
+revision = 2584492065
+sha256 = "49a35b194dd1c46941077c4d1652353488570a1a5535c7a7331af76c5ea60993"
+bytes = 115785
+
+[[wikidata]]
+item = "Q42562"
+revision = 2584354949
+sha256 = "85373a14c2ca94753b1dbe6f5fdb819d5bba89ff2ad7c4404896775165a28905"
+bytes = 135740
+
+[[wikidata]]
+item = "Q134283"
+revision = 2573716709
+sha256 = "4a8b900091085e7ea0e5453612d416c3fa8cb21f63d9f86e9b9908f0f7effa90"
+bytes = 241229
+
+[[wikidata]]
+item = "Q148668"
+revision = 2583250437
+sha256 = "328c1bdf03e05d1d243c525c50db22116e21d2d38b9e592f413e0130247bac7f"
+bytes = 110895
+
+[[wikidata]]
+item = "Q193498"
+revision = 2580431351
+sha256 = "5519e8c6c2a9b922246490daf0c0baa6b38d024bb821e6270177b31aa3e29612"
+bytes = 77712
+
+[[wikidata]]
+item = "Q2724976"
+revision = 2583931257
+sha256 = "bbc59975217ab18d894267097683f6ccaee071d01cdc0cabfe96bcc40eb58d59"
+bytes = 78611
+
+[[wikidata]]
+item = "Q102240169"
+revision = 2582175956
+sha256 = "729b8f64fcf9f5c9f706c1bfdfe9ba5a5e1d02da50e552f624c1423db6ffdfdb"
+bytes = 102010

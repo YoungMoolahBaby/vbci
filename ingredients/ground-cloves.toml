@@ -1,0 +1,14 @@
+name = "Ground cloves"
+aliases = ["ground cloves", "ground clove"]
+
+[organism]
+taxon = "NCBITaxon_219868"
+wikidata = "Q26736"
+
+[origin]
+harvested = true
+
+[[form]]
+state = "dry"
+fdc_id = 171321
+description = "Spices, cloves, ground"

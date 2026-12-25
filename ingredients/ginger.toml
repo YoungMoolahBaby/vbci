@@ -1,0 +1,16 @@
+name = "Ginger"
+# Not "ginger" alone: in the recipes measured for step 18 it is the root in some and the ground spice
+# in others.
+aliases = ["fresh ginger", "ginger root"]
+
+[organism]
+taxon = "NCBITaxon_94328"
+wikidata = "Q35625"
+
+[origin]
+harvested = true
+
+[[form]]
+state = "raw"
+fdc_id = 169231
+description = "Ginger root, raw"

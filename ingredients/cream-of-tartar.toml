@@ -1,0 +1,13 @@
+name = "Cream of tartar"
+aliases = ["cream of tartar"]
+
+[organism]
+none = "A salt that settles from wine; USDA's name gives no organism."
+
+[origin]
+none = "Taken from the lees of wine, which no ingredient is."
+
+[[form]]
+state = "as_sold"
+fdc_id = 175041
+description = "Leavening agents, cream of tartar"

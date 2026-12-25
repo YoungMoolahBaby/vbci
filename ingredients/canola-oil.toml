@@ -1,0 +1,15 @@
+name = "Canola oil"
+aliases = ["canola oil", "rapeseed oil"]
+
+[organism]
+taxon = "NCBITaxon_3708"
+fdc_id = 748278
+description = "Oil, canola"
+
+[origin]
+none = "Pressed from rapeseed, which no ingredient is."
+
+[[form]]
+state = "as_sold"
+fdc_id = 172336
+description = "Oil, canola"

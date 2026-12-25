@@ -1,0 +1,14 @@
+name = "Cocoa powder"
+aliases = ["cocoa powder", "unsweetened cocoa powder", "unsweetened cocoa"]
+
+[organism]
+taxon = "NCBITaxon_3641"
+wikidata = "Q42385"
+
+[origin]
+none = "Ground from cacao beans, which no ingredient is."
+
+[[form]]
+state = "as_sold"
+fdc_id = 169593
+description = "Cocoa, dry powder, unsweetened"

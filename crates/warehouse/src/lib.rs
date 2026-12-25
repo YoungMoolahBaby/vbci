@@ -3745,7 +3745,7 @@ codes = ["269", "269.3"]
     #[test]
     fn the_diet_fixtures_hold() {
         let w = warehouse();
-        let fixtures: [(&str, &str, &str); 22] = [
+        let fixtures: [(&str, &str, &str); 25] = [
             ("Mushrooms, oyster, raw", "yes", "yes"),
             ("Mushroom, oyster", "yes", "yes"),
             ("Mushroom, king oyster", "yes", "yes"),
@@ -3778,6 +3778,14 @@ codes = ["269", "269.3"]
             ("Beans, baked, canned, with franks", "no", "no"),
             ("Beverages, water, tap, drinking", "yes", "yes"),
             ("Leavening agents, baking soda", "yes", "yes"),
+            // Decided with Jon, 2026-10-11: honey is vegetarian and not vegan.
+            ("Honey", "no", "yes"),
+            ("Cocoa, dry powder, unsweetened", "yes", "yes"),
+            (
+                "Cereals, oats, regular and quick, not fortified, dry",
+                "yes",
+                "yes",
+            ),
             // Unknown, decided with Jon, 2026-10-17: its name does not give its filler.
             (
                 "Leavening agents, baking powder, double-acting, sodium aluminum sulfate",
@@ -3919,17 +3927,30 @@ codes = ["269", "269.3"]
         assert_eq!(
             units(&w),
             [
+                "basil leaves leaf",
+                "bay leaf leaf",
+                "bay leaves leaf",
+                "celery stalk stalk",
+                "celery stalks stalk",
+                "cilantro leaves leaf",
+                "coriander leaves leaf",
                 "garlic clove clove",
                 "garlic cloves clove",
+                "ground clove clove",
+                "ground cloves clove",
                 "large egg large",
-                "large eggs large"
+                "large eggs large",
+                "oregano leaves leaf",
+                "parsley leaves leaf",
+                "rosemary leaves leaf",
+                "thyme leaves leaf"
             ]
         );
         let inserted = w.execute_batch(
             "BEGIN; INSERT INTO silver.ingredient_alias VALUES
-             ('bay leaves', 'garlic'), ('leaves', 'garlic'), ('leaves of garlic', 'garlic'),
+             ('curry leaves', 'garlic'), ('leaves', 'garlic'), ('leaves of garlic', 'garlic'),
              ('a fruit', 'lemon'), ('extra large eggs', 'eggs'), ('large garlic cloves', 'garlic'),
-             ('lemon zest', 'lemon');",
+             ('lemon rind', 'lemon');",
         );
         let got = inserted.as_ref().map(|_| units(&w));
         w.execute_batch("ROLLBACK").unwrap();
@@ -3937,13 +3958,26 @@ codes = ["269", "269.3"]
             got.unwrap(),
             [
                 "a fruit fruit",
+                "basil leaves leaf",
+                "bay leaf leaf",
                 "bay leaves leaf",
+                "celery stalk stalk",
+                "celery stalks stalk",
+                "cilantro leaves leaf",
+                "coriander leaves leaf",
+                "curry leaves leaf",
                 "extra large eggs extralarge",
                 "garlic clove clove",
                 "garlic cloves clove",
+                "ground clove clove",
+                "ground cloves clove",
                 "large egg large",
                 "large eggs large",
-                "large garlic cloves clove"
+                "large garlic cloves clove",
+                "oregano leaves leaf",
+                "parsley leaves leaf",
+                "rosemary leaves leaf",
+                "thyme leaves leaf"
             ]
         );
     }

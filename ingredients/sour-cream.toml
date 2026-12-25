@@ -1,0 +1,16 @@
+name = "Sour cream"
+aliases = ["sour cream"]
+
+# The cow whose milk it is made from.
+[organism]
+taxon = "NCBITaxon_9913"
+fdc_id = 2346387
+description = "Cream, sour, full fat"
+
+[origin]
+made_from = ["milk"]
+
+[[form]]
+state = "as_sold"
+fdc_id = 171257
+description = "Cream, sour, cultured"

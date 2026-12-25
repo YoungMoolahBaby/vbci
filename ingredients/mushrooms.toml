@@ -1,0 +1,15 @@
+name = "Mushrooms"
+aliases = ["mushrooms", "mushroom", "white mushrooms", "button mushrooms"]
+
+[organism]
+taxon = "NCBITaxon_5341"
+fdc_id = 1999629
+description = "Mushrooms, white button"
+
+[origin]
+harvested = true
+
+[[form]]
+state = "raw"
+fdc_id = 169251
+description = "Mushrooms, white, raw"

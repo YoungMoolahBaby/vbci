@@ -1,0 +1,14 @@
+name = "Oregano"
+aliases = ["oregano", "oregano leaves"]
+
+[organism]
+taxon = "NCBITaxon_39352"
+wikidata = "Q134283"
+
+[origin]
+harvested = true
+
+[[form]]
+state = "dry"
+fdc_id = 171328
+description = "Spices, oregano, dried"

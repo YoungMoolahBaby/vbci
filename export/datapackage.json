@@ -122,6 +122,81 @@
       "version": "2553160384"
     },
     {
+      "title": "Q25284, Wikidata",
+      "path": "https://www.wikidata.org/w/index.php?title=Q25284&oldid=2583275496",
+      "version": "2583275496"
+    },
+    {
+      "title": "Q26006, Wikidata",
+      "path": "https://www.wikidata.org/w/index.php?title=Q26006&oldid=2586789724",
+      "version": "2586789724"
+    },
+    {
+      "title": "Q26686, Wikidata",
+      "path": "https://www.wikidata.org/w/index.php?title=Q26686&oldid=2583276292",
+      "version": "2583276292"
+    },
+    {
+      "title": "Q26736, Wikidata",
+      "path": "https://www.wikidata.org/w/index.php?title=Q26736&oldid=2580128318",
+      "version": "2580128318"
+    },
+    {
+      "title": "Q30034, Wikidata",
+      "path": "https://www.wikidata.org/w/index.php?title=Q30034&oldid=2585277712",
+      "version": "2585277712"
+    },
+    {
+      "title": "Q35625, Wikidata",
+      "path": "https://www.wikidata.org/w/index.php?title=Q35625&oldid=2584354545",
+      "version": "2584354545"
+    },
+    {
+      "title": "Q38859, Wikidata",
+      "path": "https://www.wikidata.org/w/index.php?title=Q38859&oldid=2586308287",
+      "version": "2586308287"
+    },
+    {
+      "title": "Q41611, Wikidata",
+      "path": "https://www.wikidata.org/w/index.php?title=Q41611&oldid=2583275928",
+      "version": "2583275928"
+    },
+    {
+      "title": "Q42385, Wikidata",
+      "path": "https://www.wikidata.org/w/index.php?title=Q42385&oldid=2584492065",
+      "version": "2584492065"
+    },
+    {
+      "title": "Q42562, Wikidata",
+      "path": "https://www.wikidata.org/w/index.php?title=Q42562&oldid=2584354949",
+      "version": "2584354949"
+    },
+    {
+      "title": "Q134283, Wikidata",
+      "path": "https://www.wikidata.org/w/index.php?title=Q134283&oldid=2573716709",
+      "version": "2573716709"
+    },
+    {
+      "title": "Q148668, Wikidata",
+      "path": "https://www.wikidata.org/w/index.php?title=Q148668&oldid=2583250437",
+      "version": "2583250437"
+    },
+    {
+      "title": "Q193498, Wikidata",
+      "path": "https://www.wikidata.org/w/index.php?title=Q193498&oldid=2580431351",
+      "version": "2580431351"
+    },
+    {
+      "title": "Q2724976, Wikidata",
+      "path": "https://www.wikidata.org/w/index.php?title=Q2724976&oldid=2583931257",
+      "version": "2583931257"
+    },
+    {
+      "title": "Q102240169, Wikidata",
+      "path": "https://www.wikidata.org/w/index.php?title=Q102240169&oldid=2582175956",
+      "version": "2582175956"
+    },
+    {
       "title": "VBCI's records, at the sha256s _lineage gives",
       "path": "https://github.com/via-balaena/vbci"
     }
@@ -142,6 +217,12 @@
       }
     ],
     "wikidata": [
+      {
+        "item": "Q102240169",
+        "revision": 2582175956,
+        "sha256": "729b8f64fcf9f5c9f706c1bfdfe9ba5a5e1d02da50e552f624c1423db6ffdfdb",
+        "bytes": 102010
+      },
       {
         "item": "Q1093742",
         "revision": 2557408056,
@@ -185,10 +266,28 @@
         "bytes": 97537
       },
       {
+        "item": "Q134283",
+        "revision": 2573716709,
+        "sha256": "4a8b900091085e7ea0e5453612d416c3fa8cb21f63d9f86e9b9908f0f7effa90",
+        "bytes": 241229
+      },
+      {
         "item": "Q1375049",
         "revision": 2549623412,
         "sha256": "4e2040a786b7644866699875f6024758f83631ec7ffd7ff6d27504a82db2390e",
         "bytes": 19857
+      },
+      {
+        "item": "Q148668",
+        "revision": 2583250437,
+        "sha256": "328c1bdf03e05d1d243c525c50db22116e21d2d38b9e592f413e0130247bac7f",
+        "bytes": 110895
+      },
+      {
+        "item": "Q193498",
+        "revision": 2580431351,
+        "sha256": "5519e8c6c2a9b922246490daf0c0baa6b38d024bb821e6270177b31aa3e29612",
+        "bytes": 77712
       },
       {
         "item": "Q22915010",
@@ -215,10 +314,76 @@
         "bytes": 160685
       },
       {
+        "item": "Q25284",
+        "revision": 2583275496,
+        "sha256": "f0d45fcb96f68904dfdd1b41c230111cc4f6cd60faebafd842a4c8d14d37a447",
+        "bytes": 127979
+      },
+      {
+        "item": "Q26006",
+        "revision": 2586789724,
+        "sha256": "5ae91afe31e90f67efb1ddce2c3e607192b93c3b27a4d1eb670ce56ac89d0c3f",
+        "bytes": 113265
+      },
+      {
+        "item": "Q26686",
+        "revision": 2583276292,
+        "sha256": "2c8052aa1501ff81dd5b1b80da3f535d07537fcc39c82832c8c009413313f984",
+        "bytes": 138357
+      },
+      {
+        "item": "Q26736",
+        "revision": 2580128318,
+        "sha256": "7cbb9326fa8f09d3bd5a07c8bf9a4e535a13ba3d95543aa357490d317afb31ad",
+        "bytes": 104350
+      },
+      {
+        "item": "Q2724976",
+        "revision": 2583931257,
+        "sha256": "bbc59975217ab18d894267097683f6ccaee071d01cdc0cabfe96bcc40eb58d59",
+        "bytes": 78611
+      },
+      {
+        "item": "Q30034",
+        "revision": 2585277712,
+        "sha256": "435a7f8c5783ddcc579fd05af8578d328db89cb2ff397f1521fe7b5a4a4104e1",
+        "bytes": 117902
+      },
+      {
         "item": "Q30056",
         "revision": 2547605574,
         "sha256": "dee82c890c608e634e84a6e3108c5ce0c1f8ff45e2beebccfb9b4cc8d6fc2d71",
         "bytes": 132441
+      },
+      {
+        "item": "Q35625",
+        "revision": 2584354545,
+        "sha256": "76686e60c7112dec4839ebb0468c08ddac3a09ecb60f263c3a2f8075cc2ded79",
+        "bytes": 161803
+      },
+      {
+        "item": "Q38859",
+        "revision": 2586308287,
+        "sha256": "237983fb83220fa14e583760d60ca7a57c39409fbef531c96671a5c2467bd44d",
+        "bytes": 179356
+      },
+      {
+        "item": "Q41611",
+        "revision": 2583275928,
+        "sha256": "cb7a7db847c79403ee42c24b320f6f90b08f2e7b5080adf6d1e030cbd4fd3427",
+        "bytes": 153791
+      },
+      {
+        "item": "Q42385",
+        "revision": 2584492065,
+        "sha256": "49a35b194dd1c46941077c4d1652353488570a1a5535c7a7331af76c5ea60993",
+        "bytes": 115785
+      },
+      {
+        "item": "Q42562",
+        "revision": 2584354949,
+        "sha256": "85373a14c2ca94753b1dbe6f5fdb819d5bba89ff2ad7c4404896775165a28905",
+        "bytes": 135740
       },
       {
         "item": "Q43084",
@@ -318,7 +483,7 @@
       },
       {
         "path": "diet/exceptions.toml",
-        "sha256": "b485793483964f473873d093c88fa24f493e83d9daa76ef7abcd026dec050128"
+        "sha256": "01cf79d49cb25e5001f7833d8d3fd0f7a5e7a4447f8f7d2f6753863086097839"
       },
       {
         "path": "diet/rules.toml",
@@ -329,6 +494,10 @@
         "sha256": "4b993b0859a7dff45a4fa818fec80641a3f78f4f7e7148ee5bc783ed56fdebbd"
       },
       {
+        "path": "ingredients/apple-cider-vinegar.toml",
+        "sha256": "56325d4172d6b10e185151374de498be2e19146678593597cbbe1e0414183346"
+      },
+      {
         "path": "ingredients/baking-powder.toml",
         "sha256": "19ecac998afde9d3d3b8f51eb94ee00d6948e4310514acc19e6cc07bcc5bcf92"
       },
@@ -337,44 +506,160 @@
         "sha256": "a72da678fa06f37ddc686111a354e6a8f89ab7a38bc98cd71100fe19c5c46d67"
       },
       {
+        "path": "ingredients/balsamic-vinegar.toml",
+        "sha256": "9e960975b5a865f5ef20654cd36f9b8427fb97522b69ec0e06a9e543bf50ad1b"
+      },
+      {
+        "path": "ingredients/basil.toml",
+        "sha256": "518230c48f9a9c1caf4370a06d860aed4ca15d9689723553735c070cf9c1a129"
+      },
+      {
+        "path": "ingredients/bay-leaf.toml",
+        "sha256": "4e0e76d312124a6d38666953fdd6188e838b08398751fc14475544b921524e22"
+      },
+      {
+        "path": "ingredients/black-beans.toml",
+        "sha256": "97d26e2781fdb644eda8504a3f1ff1dc8e07d0f5eabd3d0b4710ae7513f6867e"
+      },
+      {
         "path": "ingredients/black-pepper.toml",
         "sha256": "82977d31dd4075288a2cc7fd5c109286925f012a4fa2f1b877ace7c2329b531a"
+      },
+      {
+        "path": "ingredients/bread-flour.toml",
+        "sha256": "100577084cdc9d8c8ba3654717da54d4ac10b4884142e20a2b796e7cbbbda462"
       },
       {
         "path": "ingredients/brown-rice.toml",
         "sha256": "9b468078bc70750393d7c9fcb872833a1d5a5661a792343c7f597146480252fe"
       },
       {
+        "path": "ingredients/brown-sugar.toml",
+        "sha256": "b2be5e444122b0fcee592e62d5289557a2f8a7ea8b1bae8498ff4870d800df15"
+      },
+      {
         "path": "ingredients/butter.toml",
-        "sha256": "4c006cf20ddb17db76bb394afd1ff86aed74cd9d9b58f6d8a1fc88e8a302af6f"
+        "sha256": "8ac945a2d416c04b96b04409cec7ad34ef19e7a72b0a58807123e091aa3d13b4"
+      },
+      {
+        "path": "ingredients/buttermilk.toml",
+        "sha256": "5e7165187c2553b58411363e9ecad0bd28877c47af10b4f5251a839bb7ba93ea"
+      },
+      {
+        "path": "ingredients/canola-oil.toml",
+        "sha256": "86bb8daf2e78d07c32ac68b5248f22b763795e5c1f398caae5377811c27c3211"
       },
       {
         "path": "ingredients/carrot.toml",
         "sha256": "7dc3b9e6bfb108508c3fa42116413bf03113b5ebba29fe23c784052cc0698686"
       },
       {
+        "path": "ingredients/cayenne.toml",
+        "sha256": "2ad91e6c49fd916aa26e964451c1c57c4598590d230c88f3238f9f98efaabd4a"
+      },
+      {
+        "path": "ingredients/celery.toml",
+        "sha256": "7146f630e65352a8b7d994541569ad069dadd32050043ff7d2f7d4e087c70d17"
+      },
+      {
         "path": "ingredients/chickpeas.toml",
         "sha256": "0e72de613e6b78ae4348143821155987dd70544c66c6e34e2820ba882ea0a5e3"
+      },
+      {
+        "path": "ingredients/chili-powder.toml",
+        "sha256": "b29b8cef3f8eb9d5a4b8d8a41f2a4eac12f9609f2b1f0e2dfd53f1ffa2b06e81"
+      },
+      {
+        "path": "ingredients/cilantro.toml",
+        "sha256": "e04fe5625c74b3ea2d189563c60475a18780cb134321170f8416da3b9a9853ee"
+      },
+      {
+        "path": "ingredients/cinnamon.toml",
+        "sha256": "a09a217a49cb03bd55fed3fce294c6716a77a3162f098f7e9a266fd889424dd1"
+      },
+      {
+        "path": "ingredients/cocoa-powder.toml",
+        "sha256": "aaf02af575ac2075c426ca8692220c96517a0e4654ebac334570a5b9c1d45ad4"
+      },
+      {
+        "path": "ingredients/cornstarch.toml",
+        "sha256": "93fa4075fc8788b336bfc14138f79d405f439e62e163e9854430bdbd81cf6161"
+      },
+      {
+        "path": "ingredients/cream-cheese.toml",
+        "sha256": "f247948bd53506b322e84a6e1446d018061aa0b740c37bfccdda1e915e151b81"
+      },
+      {
+        "path": "ingredients/cream-of-tartar.toml",
+        "sha256": "1da7d14c9bcfbb4c510f987fa3ae916c87955fbb9c10abac9423d1182752739a"
       },
       {
         "path": "ingredients/cumin.toml",
         "sha256": "9506d1bf6f69ea31ec4bce545442184a238a0e2158f68bd3a9250f7e0150abef"
       },
       {
+        "path": "ingredients/dill.toml",
+        "sha256": "dd45a0186019ca047516f8766a1301c56d836e23ed219bbe7304c5fc97c3a458"
+      },
+      {
+        "path": "ingredients/egg-white.toml",
+        "sha256": "ee63d24cb2820805ff0e3e8ec4f59cf8cd6f5c2476f3d2bfea1605b4f41678dd"
+      },
+      {
+        "path": "ingredients/egg-yolk.toml",
+        "sha256": "141223ba6cccb14cb7c3d82a2b8308eb71143d3bbed50019b46cb7eadfb8c5ef"
+      },
+      {
         "path": "ingredients/eggs.toml",
         "sha256": "c968d8fdfcdf5fe2cf8b06a8c9728e17ed937ef129ca30510ed73b1365df4cbf"
+      },
+      {
+        "path": "ingredients/extra-virgin-olive-oil.toml",
+        "sha256": "b4c4b1c14762384c510af0b60febe5766530bba1817138b89e2af6202cac3cde"
       },
       {
         "path": "ingredients/flour.toml",
         "sha256": "2e594083d5b8bab3a9f2231ef1db8eeb04aa8ee05ff94836ecef39462e0be0b9"
       },
       {
+        "path": "ingredients/garlic-powder.toml",
+        "sha256": "81f7eeecd0114f7cf5f199f8ded44c0522e60c1d80d222452bcf3000b7398184"
+      },
+      {
         "path": "ingredients/garlic.toml",
         "sha256": "a2a9dfcc5c21df1540f11186f3ac3c0ebfcd207fc3e83645a8b72be70c0670d1"
       },
       {
+        "path": "ingredients/ginger.toml",
+        "sha256": "bfe359371f3db738e58d61e174568d72430596bd85536b7657511866bfa284f9"
+      },
+      {
+        "path": "ingredients/green-onion.toml",
+        "sha256": "83f203e7420c1b49d295094594a4867c46b119ff6f9cc59430feaefb25e4e653"
+      },
+      {
+        "path": "ingredients/ground-cloves.toml",
+        "sha256": "ed64a3e0d682da803c0363173a52aa77567f00772bda1260a171c9e9281c2fe2"
+      },
+      {
+        "path": "ingredients/ground-ginger.toml",
+        "sha256": "392fe88d50bbc4a81ec05fcf4df6f9cd21c15ef81b31a390fd033f363781e28f"
+      },
+      {
+        "path": "ingredients/heavy-cream.toml",
+        "sha256": "66c23c4e57359ef349de4c5897136fd86001dee599efc90dadd8a89ce07df883"
+      },
+      {
+        "path": "ingredients/honey.toml",
+        "sha256": "9f4289f78f2d4d881852f50a2475cf39431167e2038cd6490c79f9b7e47e2256"
+      },
+      {
         "path": "ingredients/lemon-juice.toml",
         "sha256": "7e3985a07357f877c2aa9437eba41d0c2c1714bf389b7be3df44da17d6f6890b"
+      },
+      {
+        "path": "ingredients/lemon-zest.toml",
+        "sha256": "2127d587d02f0c2fcfc52dae2cd8397f573dca7cbadaaf3b8c1172eb59dbffc1"
       },
       {
         "path": "ingredients/lemon.toml",
@@ -385,32 +670,116 @@
         "sha256": "a87a89cf8cc6dcd9221a7629f28b6282042fd0d19a0a959c9248408bff393ff8"
       },
       {
+        "path": "ingredients/lime-juice.toml",
+        "sha256": "346ed91fe3a606c42f80339f0e11660625ca622308c3a1fbaa4bcbf5cb841b17"
+      },
+      {
+        "path": "ingredients/maple-syrup.toml",
+        "sha256": "7e07b48acf3c475229f6b0dcacc0ccd5b24d278e120e079d746c03049f855aa0"
+      },
+      {
+        "path": "ingredients/mayonnaise.toml",
+        "sha256": "4048165fd346476c723b56f3d4ef3d5639f6252e8c0b777d3ff9de5fbe22949e"
+      },
+      {
         "path": "ingredients/milk.toml",
         "sha256": "af00a3c65c5fb50860edd013aaa23ae9f537a6fb159a82c6ded5fa55754f0561"
+      },
+      {
+        "path": "ingredients/mushrooms.toml",
+        "sha256": "994f07717345706cc0704d727dc76d1c64eb3995d8386cb95a5682264c0d4694"
+      },
+      {
+        "path": "ingredients/nutmeg.toml",
+        "sha256": "00017c6babce89d739f0577d2091af7e7b285b2813b5375ed6c65931dd6090a6"
       },
       {
         "path": "ingredients/olive-oil.toml",
         "sha256": "7af1b457468e8e5a2722a971e61bda5693fb44ad711e66b8fae6f1c206ac5385"
       },
       {
+        "path": "ingredients/onion-powder.toml",
+        "sha256": "88843fcc98cc0c7fa13eb3784c66a305ba3a6acf659e5bf54ec33464c2e21231"
+      },
+      {
         "path": "ingredients/onion.toml",
         "sha256": "a36fe1b003f4110a6cbd9021c1341a32cfa076cc778a48012afd4d17687f7389"
+      },
+      {
+        "path": "ingredients/orange-juice.toml",
+        "sha256": "5c79f1662653de0d666fd615351d403f2419579c521022e3da1a1a92b6ec0bad"
+      },
+      {
+        "path": "ingredients/oregano.toml",
+        "sha256": "78ea70410ec6ad5885c4b4e7bcb7fdc2eeeef5826f5cf9daa516661cefc06fb9"
+      },
+      {
+        "path": "ingredients/paprika.toml",
+        "sha256": "54b9329335e8ec85a3291c96f4dada765dfdd9d267d5fd0ebaab9e6032a87df5"
       },
       {
         "path": "ingredients/parmesan.toml",
         "sha256": "d776e735f52d9b25f672511455e7c79f20468d20aa0ebc80363be7255678c355"
       },
       {
+        "path": "ingredients/parsley.toml",
+        "sha256": "78ac1282cbf690bc3df9828d1a86fb6e08d274410c9a48de691d6ffd4469b43b"
+      },
+      {
+        "path": "ingredients/peanut-butter.toml",
+        "sha256": "5826470cdad567e4730ab1b8e5e398403dd2122aa03267e67016e87161aa7774"
+      },
+      {
         "path": "ingredients/potato.toml",
         "sha256": "c334e0c33695c697c17750cf6fb6219361b6d243703f64497a68642be8ab9fee"
+      },
+      {
+        "path": "ingredients/powdered-sugar.toml",
+        "sha256": "83e84a6a462bc451123e758acf3c2840e1eee8fe716f3c779d884bfd6679cbe1"
+      },
+      {
+        "path": "ingredients/red-bell-pepper.toml",
+        "sha256": "eea58db0f271c049a04325672a14bb35fe3c0d0e05738a3059fc9a0dc28e9b74"
       },
       {
         "path": "ingredients/red-lentils.toml",
         "sha256": "cc0bcdb256a9d847e923a9a8d2db3fb957d606a044e15df77ffb3f973093fd16"
       },
       {
+        "path": "ingredients/red-onion.toml",
+        "sha256": "3bf854f58209ebacc87c72f471b76e1c6fea46314c3cdb4728c06772e58e2a17"
+      },
+      {
+        "path": "ingredients/red-wine-vinegar.toml",
+        "sha256": "f02648a1a4f6741173bed409b7b5c6ea5dbef90022ea981c55fa75c3ff6f7956"
+      },
+      {
+        "path": "ingredients/rolled-oats.toml",
+        "sha256": "dda1c8cc0674da87069e5ab1066f1c4238dc6759bb06c7cb361ff96676aafdd2"
+      },
+      {
+        "path": "ingredients/rosemary.toml",
+        "sha256": "3f50417cc4bf084bfc31375217503692d22c30b6a96903ea84658f36ce33f178"
+      },
+      {
         "path": "ingredients/salt.toml",
         "sha256": "dd94701f7cbf07374363fc514130e77261541ff88c1e8cda2087f70995e27cec"
+      },
+      {
+        "path": "ingredients/shallot.toml",
+        "sha256": "7ba1717ca32c9ae4735e30fa9e747a687fe661d1fb4c89e4219a616f2388acee"
+      },
+      {
+        "path": "ingredients/shortening.toml",
+        "sha256": "eb3764cd1a58c8083dc5c7afb089b3b7a259fba82dcd185fc7020ee5d2d71cf7"
+      },
+      {
+        "path": "ingredients/sour-cream.toml",
+        "sha256": "558b82593900dac404c4da7df64d6c44fa117ea93fde81bdddee854778ac1ded"
+      },
+      {
+        "path": "ingredients/soy-sauce.toml",
+        "sha256": "63c0a1694e3ec09c64e5e9565bb8c74937bd0ed124ea7f68a28008e7a33c4cb6"
       },
       {
         "path": "ingredients/soybeans.toml",
@@ -425,12 +794,24 @@
         "sha256": "0947436ef4bb6d2be1d0025ad8c058e84313814872307cff25bfca2e0bc47abb"
       },
       {
+        "path": "ingredients/thyme.toml",
+        "sha256": "570cacfdf7265350f494586b24c55cb33c4f20f17611313a53ba61632b042b18"
+      },
+      {
         "path": "ingredients/tofu.toml",
         "sha256": "7e24898f3d39dae776edbe3ec3076085a3f4466bb00462a39bf3e584c6ca799a"
       },
       {
+        "path": "ingredients/tomato-paste.toml",
+        "sha256": "d7640086faa5d781a5a27cddd4b9aa67f5b7142deb7ee574fdf2d12c9b9cd305"
+      },
+      {
         "path": "ingredients/tomato.toml",
         "sha256": "ff23d08c6a9a9439b76dffe7586b97bc906714a2728ace647415f91c019c4d59"
+      },
+      {
+        "path": "ingredients/turmeric.toml",
+        "sha256": "5d683de3ca932e15d3af1b05197bb3f3a47bdda40384253abd649e9d2e7d1cde"
       },
       {
         "path": "ingredients/vanilla.toml",
@@ -441,8 +822,20 @@
         "sha256": "f85045ab9439dec09a6a55862852c49493d45f380323f84feb02405c04ad7d5e"
       },
       {
+        "path": "ingredients/vegetable-oil.toml",
+        "sha256": "3cb0dcb61976ece1a32424e0dc4a782389d0559171a4de814e751f09a573da80"
+      },
+      {
+        "path": "ingredients/walnuts.toml",
+        "sha256": "b0b53608217ae608d6c87afb51633602e74dc09dd509537cee8f0127c04efb67"
+      },
+      {
         "path": "ingredients/water.toml",
         "sha256": "63b7eb86a86e4d31292262087a1e50c010f30e65c7b8684e32647ba1e3ed598f"
+      },
+      {
+        "path": "ingredients/yellow-onion.toml",
+        "sha256": "84ce3d3fd9d4327fefc75e1464564ed690ed198bf981152e784d07470fe0702a"
       },
       {
         "path": "nutrients.toml",
@@ -450,7 +843,7 @@
       },
       {
         "path": "sources.toml",
-        "sha256": "0ff4a7db30f732a5084deb5734f47a4f55ad68b52dfcde48d4c66e7e720073fe"
+        "sha256": "00391c698ae43e7e18c3425c5180ce194a22b8cbb2a80b81b91ba1d42513a63e"
       },
       {
         "path": "units/count.toml",
@@ -2587,7 +2980,7 @@
         [169590,"sr-legacy","Candies, MARS SNACKFOOD US, STARBURST Fruit Chews, Original fruits","Sweets","unknown","category: mixed","unknown","category: mixed"],
         [169591,"sr-legacy","Candies, MARS SNACKFOOD US, M&M's MINIs Milk Chocolate Candies","Sweets","unknown","category: mixed","unknown","category: mixed"],
         [169592,"sr-legacy","Candies, SPECIAL DARK Chocolate Bar","Sweets","unknown","category: mixed","unknown","category: mixed"],
-        [169593,"sr-legacy","Cocoa, dry powder, unsweetened","Sweets","unknown","category: mixed","unknown","category: mixed"],
+        [169593,"sr-legacy","Cocoa, dry powder, unsweetened","Sweets","yes","exception","yes","exception"],
         [169594,"sr-legacy","Cocoa, dry powder, unsweetened, processed with alkali","Sweets","unknown","category: mixed","unknown","category: mixed"],
         [169595,"sr-legacy","Desserts, egg custard, baked, prepared-from-recipe","Sweets","unknown","category: mixed","unknown","category: mixed"],
         [169596,"sr-legacy","Gelatin desserts, dry mix, prepared with water","Sweets","no","rule: Gelatin","no","rule: Gelatin"],
@@ -2634,7 +3027,7 @@
         [169637,"sr-legacy","Candies, milk chocolate coated coffee beans","Sweets","unknown","category: mixed","unknown","category: mixed"],
         [169638,"sr-legacy","Frozen novelties, ice type, lime","Sweets","unknown","category: mixed","unknown","category: mixed"],
         [169639,"sr-legacy","Candies, MARS SNACKFOOD US, SNICKERS MUNCH bar","Sweets","unknown","category: mixed","unknown","category: mixed"],
-        [169640,"sr-legacy","Honey","Sweets","unknown","category: mixed","unknown","category: mixed"],
+        [169640,"sr-legacy","Honey","Sweets","no","exception","yes","exception"],
         [169641,"sr-legacy","Jams and preserves","Sweets","unknown","category: mixed","unknown","category: mixed"],
         [169642,"sr-legacy","Jellies","Sweets","unknown","category: mixed","unknown","category: mixed"],
         [169643,"sr-legacy","Candies, MARS SNACKFOOD US, POP'ABLES SNICKERS Brand Bite Size Candies","Sweets","unknown","category: mixed","unknown","category: mixed"],
@@ -6898,7 +7291,7 @@
         [173901,"sr-legacy","Cereals, CREAM OF WHEAT, regular, 10 minute cooking, dry","Breakfast Cereals","unknown","category: mixed","unknown","category: mixed"],
         [173902,"sr-legacy","Cereals, CREAM OF WHEAT, instant, prepared with water, without salt","Breakfast Cereals","unknown","category: mixed","unknown","category: mixed"],
         [173903,"sr-legacy","Cereals, MALT-O-MEAL, original, plain, dry","Breakfast Cereals","unknown","category: mixed","unknown","category: mixed"],
-        [173904,"sr-legacy","Cereals, oats, regular and quick, not fortified, dry","Breakfast Cereals","unknown","category: mixed","unknown","category: mixed"],
+        [173904,"sr-legacy","Cereals, oats, regular and quick, not fortified, dry","Breakfast Cereals","yes","exception","yes","exception"],
         [173905,"sr-legacy","Cereals, oats, regular and quick, unenriched, cooked with water (includes boiling and microwaving), without salt","Breakfast Cereals","unknown","category: mixed","unknown","category: mixed"],
         [173906,"sr-legacy","Cereals, oats, instant, fortified, with cinnamon and spice, prepared with water","Breakfast Cereals","unknown","category: mixed","unknown","category: mixed"],
         [173907,"sr-legacy","Cereals, QUAKER, Instant Oatmeal, maple and brown sugar, dry","Breakfast Cereals","unknown","category: mixed","unknown","category: mixed"],
@@ -135634,35 +136027,92 @@
       },
       "data": [
         ["ingredient","name","wikidata"],
+        ["apple-cider-vinegar","Apple cider vinegar",null],
         ["baking-powder","Baking powder",null],
         ["baking-soda","Baking soda",null],
+        ["balsamic-vinegar","Balsamic vinegar",null],
+        ["basil","Basil",null],
+        ["bay-leaf","Bay leaf",null],
+        ["black-beans","Black beans",null],
         ["black-pepper","Black pepper",null],
+        ["bread-flour","Bread flour",null],
         ["brown-rice","Brown rice",null],
+        ["brown-sugar","Brown sugar",null],
         ["butter","Butter",null],
+        ["buttermilk","Buttermilk",null],
+        ["canola-oil","Canola oil",null],
         ["carrot","Carrot",null],
+        ["cayenne","Cayenne pepper",null],
+        ["celery","Celery",null],
         ["chickpeas","Chickpeas",null],
+        ["chili-powder","Chili powder",null],
+        ["cilantro","Cilantro",null],
+        ["cinnamon","Cinnamon",null],
+        ["cocoa-powder","Cocoa powder",null],
+        ["cornstarch","Cornstarch",null],
+        ["cream-cheese","Cream cheese",null],
+        ["cream-of-tartar","Cream of tartar",null],
         ["cumin","Cumin",null],
+        ["dill","Dill",null],
+        ["egg-white","Egg white",null],
+        ["egg-yolk","Egg yolk",null],
         ["eggs","Eggs",null],
+        ["extra-virgin-olive-oil","Extra virgin olive oil",null],
         ["flour","Flour",null],
         ["garlic","Garlic",null],
+        ["garlic-powder","Garlic powder",null],
+        ["ginger","Ginger",null],
+        ["green-onion","Green onion",null],
+        ["ground-cloves","Ground cloves",null],
+        ["ground-ginger","Ground ginger",null],
+        ["heavy-cream","Heavy cream",null],
+        ["honey","Honey",null],
         ["lemon","Lemon",null],
         ["lemon-juice","Lemon juice",null],
+        ["lemon-zest","Lemon zest",null],
         ["lentils","Lentils",null],
+        ["lime-juice","Lime juice",null],
+        ["maple-syrup","Maple syrup",null],
+        ["mayonnaise","Mayonnaise",null],
         ["milk","Milk",null],
+        ["mushrooms","Mushrooms",null],
+        ["nutmeg","Nutmeg",null],
         ["olive-oil","Olive oil",null],
         ["onion","Onion",null],
+        ["onion-powder","Onion powder",null],
+        ["orange-juice","Orange juice",null],
+        ["oregano","Oregano",null],
+        ["paprika","Paprika",null],
         ["parmesan","Parmesan",null],
+        ["parsley","Parsley",null],
+        ["peanut-butter","Peanut butter",null],
         ["potato","Potato",null],
+        ["powdered-sugar","Powdered sugar",null],
+        ["red-bell-pepper","Red bell pepper",null],
         ["red-lentils","Red lentils",null],
+        ["red-onion","Red onion",null],
+        ["red-wine-vinegar","Red wine vinegar",null],
+        ["rolled-oats","Rolled oats",null],
+        ["rosemary","Rosemary",null],
         ["salt","Salt",null],
+        ["shallot","Shallot",null],
+        ["shortening","Vegetable shortening",null],
+        ["sour-cream","Sour cream",null],
+        ["soy-sauce","Soy sauce",null],
         ["soybeans","Soybeans",null],
         ["spinach","Spinach",null],
         ["sugar","Sugar",null],
+        ["thyme","Thyme",null],
         ["tofu","Tofu",null],
         ["tomato","Tomato",null],
+        ["tomato-paste","Tomato paste",null],
+        ["turmeric","Turmeric",null],
         ["vanilla","Vanilla extract",null],
         ["vegetable-broth","Vegetable broth",null],
-        ["water","Water",null]
+        ["vegetable-oil","Vegetable oil",null],
+        ["walnuts","Walnuts",null],
+        ["water","Water",null],
+        ["yellow-onion","Yellow onion",null]
       ]
     },
     {
@@ -135701,27 +136151,79 @@
         ["alias","ingredient"],
         ["all purpose flour","flour"],
         ["all-purpose flour","flour"],
+        ["apple cider vinegar","apple-cider-vinegar"],
         ["baking powder","baking-powder"],
         ["baking soda","baking-soda"],
+        ["balsamic vinegar","balsamic-vinegar"],
+        ["basil","basil"],
+        ["basil leaves","basil"],
+        ["bay leaf","bay-leaf"],
+        ["bay leaves","bay-leaf"],
         ["bean curd","tofu"],
+        ["black bean","black-beans"],
+        ["black beans","black-beans"],
         ["black pepper","black-pepper"],
         ["boiling water","water"],
+        ["bread flour","bread-flour"],
         ["brown lentils","lentils"],
         ["brown rice","brown-rice"],
+        ["brown sugar","brown-sugar"],
         ["butter","butter"],
+        ["buttermilk","buttermilk"],
+        ["button mushrooms","mushrooms"],
+        ["canola oil","canola-oil"],
         ["carrot","carrot"],
         ["carrots","carrot"],
+        ["cayenne","cayenne"],
+        ["cayenne pepper","cayenne"],
+        ["celery","celery"],
+        ["celery stalk","celery"],
+        ["celery stalks","celery"],
         ["chickpea","chickpeas"],
         ["chickpeas","chickpeas"],
+        ["chili powder","chili-powder"],
+        ["cider vinegar","apple-cider-vinegar"],
+        ["cilantro","cilantro"],
+        ["cilantro leaves","cilantro"],
+        ["cinnamon","cinnamon"],
+        ["cinnamon powder","cinnamon"],
+        ["cocoa powder","cocoa-powder"],
+        ["cold butter","butter"],
+        ["cold unsalted butter","butter"],
         ["cold water","water"],
+        ["confectioner's sugar","powdered-sugar"],
+        ["confectioners sugar","powdered-sugar"],
+        ["confectioners' sugar","powdered-sugar"],
+        ["confectioners’ sugar","powdered-sugar"],
+        ["coriander leaves","cilantro"],
+        ["corn starch","cornstarch"],
+        ["cornstarch","cornstarch"],
+        ["cream cheese","cream-cheese"],
+        ["cream of tartar","cream-of-tartar"],
+        ["creamy peanut butter","peanut-butter"],
         ["cumin","cumin"],
         ["cumin seed","cumin"],
         ["cumin seeds","cumin"],
+        ["dark brown sugar","brown-sugar"],
+        ["dill","dill"],
+        ["dill weed","dill"],
+        ["dillweed","dill"],
         ["egg","eggs"],
+        ["egg white","egg-white"],
+        ["egg whites","egg-white"],
+        ["egg yolk","egg-yolk"],
+        ["egg yolks","egg-yolk"],
         ["eggs","eggs"],
+        ["extra virgin olive oil","extra-virgin-olive-oil"],
+        ["extra-virgin olive oil","extra-virgin-olive-oil"],
         ["firm tofu","tofu"],
+        ["flat leaf parsley","parsley"],
+        ["flat-leaf parsley","parsley"],
         ["flour","flour"],
+        ["fresh coriander","cilantro"],
+        ["fresh ginger","ginger"],
         ["fresh lemon juice","lemon-juice"],
+        ["freshly grated nutmeg","nutmeg"],
         ["freshly ground black pepper","black-pepper"],
         ["freshly ground pepper","black-pepper"],
         ["garbanzo beans","chickpeas"],
@@ -135729,60 +136231,151 @@
         ["garlic","garlic"],
         ["garlic clove","garlic"],
         ["garlic cloves","garlic"],
+        ["garlic powder","garlic-powder"],
+        ["ginger powder","ground-ginger"],
+        ["ginger root","ginger"],
         ["granulated sugar","sugar"],
+        ["grated lemon peel","lemon-zest"],
+        ["grated lemon zest","lemon-zest"],
+        ["grated nutmeg","nutmeg"],
         ["green lentils","lentils"],
+        ["green onion","green-onion"],
+        ["green onions","green-onion"],
         ["ground black pepper","black-pepper"],
+        ["ground cayenne","cayenne"],
+        ["ground cayenne pepper","cayenne"],
+        ["ground cinnamon","cinnamon"],
+        ["ground clove","ground-cloves"],
+        ["ground cloves","ground-cloves"],
         ["ground cumin","cumin"],
+        ["ground ginger","ground-ginger"],
+        ["ground nutmeg","nutmeg"],
         ["ground pepper","black-pepper"],
+        ["ground turmeric","turmeric"],
+        ["heavy cream","heavy-cream"],
+        ["heavy whipping cream","heavy-cream"],
+        ["honey","honey"],
         ["hot water","water"],
         ["ice water","water"],
+        ["icing sugar","powdered-sugar"],
+        ["italian parsley","parsley"],
         ["large egg","eggs"],
         ["large eggs","eggs"],
         ["lemon","lemon"],
         ["lemon juice","lemon-juice"],
+        ["lemon peel","lemon-zest"],
+        ["lemon zest","lemon-zest"],
         ["lemons","lemon"],
         ["lentil","lentils"],
         ["lentils","lentils"],
+        ["light brown sugar","brown-sugar"],
+        ["lime juice","lime-juice"],
+        ["low-fat buttermilk","buttermilk"],
+        ["lowfat buttermilk","buttermilk"],
         ["lukewarm water","water"],
+        ["maple syrup","maple-syrup"],
         ["masoor dal","red-lentils"],
+        ["mayo","mayonnaise"],
+        ["mayonnaise","mayonnaise"],
+        ["melted butter","butter"],
+        ["melted unsalted butter","butter"],
         ["milk","milk"],
+        ["mushroom","mushrooms"],
+        ["mushrooms","mushrooms"],
+        ["nutmeg","nutmeg"],
+        ["old fashioned oats","rolled-oats"],
+        ["old-fashioned oats","rolled-oats"],
+        ["old-fashioned rolled oats","rolled-oats"],
         ["olive oil","olive-oil"],
         ["onion","onion"],
+        ["onion powder","onion-powder"],
         ["onions","onion"],
+        ["orange juice","orange-juice"],
+        ["oregano","oregano"],
+        ["oregano leaves","oregano"],
+        ["paprika","paprika"],
         ["parmesan","parmesan"],
         ["parmesan cheese","parmesan"],
         ["parmigiano reggiano","parmesan"],
         ["parmigiano-reggiano","parmesan"],
+        ["parsley","parsley"],
+        ["parsley leaves","parsley"],
+        ["peanut butter","peanut-butter"],
         ["pepper","black-pepper"],
         ["pink lentils","red-lentils"],
         ["plain flour","flour"],
         ["potato","potato"],
         ["potatoes","potato"],
+        ["powdered ginger","ground-ginger"],
+        ["powdered sugar","powdered-sugar"],
+        ["pure maple syrup","maple-syrup"],
         ["pure vanilla extract","vanilla"],
+        ["quick oats","rolled-oats"],
+        ["rapeseed oil","canola-oil"],
+        ["red bell pepper","red-bell-pepper"],
+        ["red bell peppers","red-bell-pepper"],
         ["red lentil","red-lentils"],
         ["red lentils","red-lentils"],
+        ["red onion","red-onion"],
+        ["red onions","red-onion"],
+        ["red wine vinegar","red-wine-vinegar"],
+        ["rolled oats","rolled-oats"],
+        ["rosemary","rosemary"],
+        ["rosemary leaves","rosemary"],
         ["salt","salt"],
+        ["scallion","green-onion"],
+        ["scallions","green-onion"],
+        ["shallot","shallot"],
+        ["shallots","shallot"],
+        ["shortening","shortening"],
+        ["shoyu","soy-sauce"],
+        ["smooth peanut butter","peanut-butter"],
+        ["softened butter","butter"],
+        ["sour cream","sour-cream"],
         ["soy beans","soybeans"],
+        ["soy sauce","soy-sauce"],
         ["soybean","soybeans"],
         ["soybeans","soybeans"],
         ["spinach","spinach"],
         ["split red lentils","red-lentils"],
+        ["spring onion","green-onion"],
+        ["spring onions","green-onion"],
+        ["strong flour","bread-flour"],
+        ["strong white flour","bread-flour"],
         ["sugar","sugar"],
+        ["sweet paprika","paprika"],
         ["table salt","salt"],
+        ["thyme","thyme"],
+        ["thyme leaves","thyme"],
         ["tofu","tofu"],
         ["tomato","tomato"],
+        ["tomato paste","tomato-paste"],
         ["tomatoes","tomato"],
+        ["turmeric","turmeric"],
+        ["turmeric powder","turmeric"],
         ["unsalted butter","butter"],
+        ["unsweetened cocoa","cocoa-powder"],
+        ["unsweetened cocoa powder","cocoa-powder"],
         ["vanilla","vanilla"],
         ["vanilla extract","vanilla"],
         ["veg stock","vegetable-broth"],
         ["vegetable broth","vegetable-broth"],
+        ["vegetable oil","vegetable-oil"],
+        ["vegetable shortening","shortening"],
         ["vegetable stock","vegetable-broth"],
         ["veggie broth","vegetable-broth"],
+        ["walnut","walnuts"],
+        ["walnut halves","walnuts"],
+        ["walnuts","walnuts"],
         ["warm water","water"],
         ["water","water"],
+        ["white mushrooms","mushrooms"],
         ["white sugar","sugar"],
-        ["whole milk","milk"]
+        ["whole milk","milk"],
+        ["yellow onion","yellow-onion"],
+        ["yellow onions","yellow-onion"],
+        ["yolk","egg-yolk"],
+        ["yolks","egg-yolk"]
       ]
     },
     {
@@ -135830,10 +136423,23 @@
       },
       "data": [
         ["alias","unit"],
+        ["basil leaves","leaf"],
+        ["bay leaf","leaf"],
+        ["bay leaves","leaf"],
+        ["celery stalk","stalk"],
+        ["celery stalks","stalk"],
+        ["cilantro leaves","leaf"],
+        ["coriander leaves","leaf"],
         ["garlic clove","clove"],
         ["garlic cloves","clove"],
+        ["ground clove","clove"],
+        ["ground cloves","clove"],
         ["large egg","large"],
-        ["large eggs","large"]
+        ["large eggs","large"],
+        ["oregano leaves","leaf"],
+        ["parsley leaves","leaf"],
+        ["rosemary leaves","leaf"],
+        ["thyme leaves","leaf"]
       ]
     },
     {
@@ -135912,37 +136518,95 @@
       },
       "data": [
         ["ingredient","state","is_default","fdc_id","dataset","description","foodon","nutrients","undrained_fdc_id"],
+        ["apple-cider-vinegar","as_sold",true,173469,"sr-legacy","Vinegar, cider",null,15,null],
         ["baking-powder","as_sold",true,172803,"sr-legacy","Leavening agents, baking powder, double-acting, sodium aluminum sulfate",null,15,null],
         ["baking-soda","as_sold",true,175040,"sr-legacy","Leavening agents, baking soda",null,15,null],
+        ["balsamic-vinegar","as_sold",true,172241,"sr-legacy","Vinegar, balsamic",null,11,null],
+        ["basil","dry",false,171317,"sr-legacy","Spices, basil, dried",null,16,null],
+        ["basil","raw",true,172232,"sr-legacy","Basil, fresh",null,15,null],
+        ["bay-leaf","dry",true,170917,"sr-legacy","Spices, bay leaf",null,14,null],
+        ["black-beans","canned",false,175238,"sr-legacy","Beans, black, mature seeds, canned, low sodium",null,15,null],
+        ["black-beans","cooked",false,173735,"sr-legacy","Beans, black, mature seeds, cooked, boiled, without salt",null,15,null],
+        ["black-beans","dry",true,173734,"sr-legacy","Beans, black, mature seeds, raw",null,15,null],
         ["black-pepper","dry",true,170931,"sr-legacy","Spices, pepper, black",null,16,null],
+        ["bread-flour","as_sold",true,168896,"sr-legacy","Wheat flour, white, bread, enriched",null,15,null],
         ["brown-rice","cooked",false,169704,"sr-legacy","Rice, brown, long-grain, cooked (Includes foods for USDA's Food Distribution Program)",null,16,null],
         ["brown-rice","dry",true,169703,"sr-legacy","Rice, brown, long-grain, raw (Includes foods for USDA's Food Distribution Program)",null,16,null],
+        ["brown-sugar","as_sold",true,168833,"sr-legacy","Sugars, brown",null,15,null],
         ["butter","as_sold",true,173430,"sr-legacy","Butter, without salt",null,16,null],
+        ["buttermilk","as_sold",true,170874,"sr-legacy","Milk, buttermilk, fluid, cultured, lowfat",null,15,null],
+        ["canola-oil","as_sold",true,172336,"sr-legacy","Oil, canola",null,16,null],
         ["carrot","canned",false,170396,"sr-legacy","Carrots, canned, regular pack, drained solids",null,15,170395],
         ["carrot","cooked",false,170394,"sr-legacy","Carrots, cooked, boiled, drained, without salt",null,15,null],
         ["carrot","frozen",false,169983,"sr-legacy","Carrots, frozen, unprepared (Includes foods for USDA's Food Distribution Program)",null,15,null],
         ["carrot","raw",true,170393,"sr-legacy","Carrots, raw",null,15,null],
+        ["cayenne","dry",true,170932,"sr-legacy","Spices, pepper, red or cayenne",null,15,null],
+        ["celery","raw",true,169988,"sr-legacy","Celery, raw",null,15,null],
         ["chickpeas","canned",false,173800,"sr-legacy","Chickpeas (garbanzo beans, bengal gram), mature seeds, canned, drained solids",null,15,175206],
         ["chickpeas","cooked",false,173757,"sr-legacy","Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt",null,15,null],
         ["chickpeas","dry",true,173756,"sr-legacy","Chickpeas (garbanzo beans, bengal gram), mature seeds, raw",null,15,null],
+        ["chili-powder","dry",true,171319,"sr-legacy","Spices, chili powder",null,16,null],
+        ["cilantro","dry",false,170921,"sr-legacy","Spices, coriander leaf, dried",null,15,null],
+        ["cilantro","raw",true,169997,"sr-legacy","Coriander (cilantro) leaves, raw",null,15,null],
+        ["cinnamon","dry",true,171320,"sr-legacy","Spices, cinnamon, ground",null,16,null],
+        ["cocoa-powder","as_sold",true,169593,"sr-legacy","Cocoa, dry powder, unsweetened",null,15,null],
+        ["cornstarch","as_sold",true,169698,"sr-legacy","Cornstarch",null,15,null],
+        ["cream-cheese","as_sold",true,173418,"sr-legacy","Cheese, cream",null,16,null],
+        ["cream-of-tartar","as_sold",true,175041,"sr-legacy","Leavening agents, cream of tartar",null,15,null],
         ["cumin","dry",true,170923,"sr-legacy","Spices, cumin seed",null,15,null],
+        ["dill","dry",false,171322,"sr-legacy","Spices, dill weed, dried",null,13,null],
+        ["dill","raw",true,172233,"sr-legacy","Dill weed, fresh",null,14,null],
+        ["egg-white","raw",true,172183,"sr-legacy","Egg, white, raw, fresh",null,15,null],
+        ["egg-yolk","raw",true,172184,"sr-legacy","Egg, yolk, raw, fresh",null,15,null],
         ["eggs","raw",true,171287,"sr-legacy","Egg, whole, raw, fresh",null,16,null],
+        ["extra-virgin-olive-oil","as_sold",true,748608,"foundation","Oil, olive, extra virgin","FOODON_00002808",1,null],
         ["flour","as_sold",true,168894,"sr-legacy","Wheat flour, white, all-purpose, enriched, bleached",null,15,null],
         ["garlic","raw",true,169230,"sr-legacy","Garlic, raw",null,15,null],
+        ["garlic-powder","dry",true,171325,"sr-legacy","Spices, garlic powder",null,16,null],
+        ["ginger","raw",true,169231,"sr-legacy","Ginger root, raw",null,15,null],
+        ["green-onion","raw",true,170005,"sr-legacy","Onions, spring or scallions (includes tops and bulb), raw",null,15,null],
+        ["ground-cloves","dry",true,171321,"sr-legacy","Spices, cloves, ground",null,16,null],
+        ["ground-ginger","dry",true,170926,"sr-legacy","Spices, ginger, ground",null,16,null],
+        ["heavy-cream","as_sold",true,170859,"sr-legacy","Cream, fluid, heavy whipping",null,16,null],
+        ["honey","as_sold",true,169640,"sr-legacy","Honey",null,15,null],
         ["lemon","raw",true,167746,"sr-legacy","Lemons, raw, without peel",null,15,null],
         ["lemon-juice","canned",false,167748,"sr-legacy","Lemon juice from concentrate, canned or bottled",null,15,null],
         ["lemon-juice","raw",true,167747,"sr-legacy","Lemon juice, raw",null,16,null],
+        ["lemon-zest","raw",true,167749,"sr-legacy","Lemon peel, raw",null,15,null],
         ["lentils","cooked",false,172421,"sr-legacy","Lentils, mature seeds, cooked, boiled, without salt",null,15,null],
         ["lentils","dry",true,172420,"sr-legacy","Lentils, raw",null,15,null],
+        ["lime-juice","raw",true,168156,"sr-legacy","Lime juice, raw",null,15,null],
+        ["maple-syrup","as_sold",true,169661,"sr-legacy","Syrups, maple",null,15,null],
+        ["mayonnaise","as_sold",true,171009,"sr-legacy","Salad dressing, mayonnaise, regular",null,16,null],
         ["milk","as_sold",true,171265,"sr-legacy","Milk, whole, 3.25% milkfat, with added vitamin D",null,15,null],
+        ["mushrooms","raw",true,169251,"sr-legacy","Mushrooms, white, raw",null,15,null],
+        ["nutmeg","dry",true,171326,"sr-legacy","Spices, nutmeg, ground",null,15,null],
         ["olive-oil","as_sold",true,171413,"sr-legacy","Oil, olive, salad or cooking",null,15,null],
         ["onion","cooked",false,170001,"sr-legacy","Onions, cooked, boiled, drained, without salt",null,15,null],
         ["onion","raw",true,170000,"sr-legacy","Onions, raw",null,15,null],
+        ["onion-powder","dry",true,171327,"sr-legacy","Spices, onion powder",null,16,null],
+        ["orange-juice","raw",true,169098,"sr-legacy","Orange juice, raw (Includes foods for USDA's Food Distribution Program)",null,15,null],
+        ["oregano","dry",true,171328,"sr-legacy","Spices, oregano, dried",null,16,null],
+        ["paprika","dry",true,171329,"sr-legacy","Spices, paprika",null,16,null],
         ["parmesan","as_sold",true,171247,"sr-legacy","Cheese, parmesan, grated",null,16,null],
+        ["parsley","dry",false,170930,"sr-legacy","Spices, parsley, dried",null,16,null],
+        ["parsley","raw",true,170416,"sr-legacy","Parsley, fresh",null,15,null],
+        ["peanut-butter","as_sold",true,174266,"sr-legacy","Peanut butter, smooth style, with salt (Includes foods for USDA's Food Distribution Program)",null,16,null],
         ["potato","cooked",false,170440,"sr-legacy","Potatoes, boiled, cooked without skin, flesh, without salt",null,15,null],
         ["potato","raw",true,170028,"sr-legacy","Potatoes, white, flesh and skin, raw",null,15,null],
+        ["powdered-sugar","as_sold",true,169656,"sr-legacy","Sugars, powdered",null,15,null],
+        ["red-bell-pepper","raw",true,170108,"sr-legacy","Peppers, sweet, red, raw",null,15,null],
         ["red-lentils","dry",true,174284,"sr-legacy","Lentils, pink or red, raw",null,14,null],
+        ["red-onion","raw",true,790577,"foundation","Onions, red, raw","FOODON_00003515",12,null],
+        ["red-wine-vinegar","as_sold",true,172240,"sr-legacy","Vinegar, red wine",null,12,null],
+        ["rolled-oats","dry",true,173904,"sr-legacy","Cereals, oats, regular and quick, not fortified, dry",null,15,null],
+        ["rosemary","dry",false,171333,"sr-legacy","Spices, rosemary, dried",null,14,null],
+        ["rosemary","raw",true,173473,"sr-legacy","Rosemary, fresh",null,14,null],
         ["salt","as_sold",true,173468,"sr-legacy","Salt, table",null,15,null],
+        ["shallot","raw",true,170499,"sr-legacy","Shallots, raw",null,15,null],
+        ["shortening","as_sold",true,173584,"sr-legacy","Shortening, vegetable, household, composite",null,16,null],
+        ["sour-cream","as_sold",true,171257,"sr-legacy","Cream, sour, cultured",null,16,null],
+        ["soy-sauce","as_sold",true,174277,"sr-legacy","Soy sauce made from soy and wheat (shoyu)",null,15,null],
         ["soybeans","cooked",false,174271,"sr-legacy","Soybeans, mature cooked, boiled, without salt",null,15,null],
         ["soybeans","dry",true,174270,"sr-legacy","Soybeans, mature seeds, raw",null,15,null],
         ["spinach","canned",false,169286,"sr-legacy","Spinach, canned, regular pack, drained solids",null,15,null],
@@ -135950,13 +136614,20 @@
         ["spinach","frozen",false,169287,"sr-legacy","Spinach, frozen, chopped or leaf, unprepared (Includes foods for USDA's Food Distribution Program)",null,15,null],
         ["spinach","raw",true,168462,"sr-legacy","Spinach, raw",null,15,null],
         ["sugar","as_sold",true,169655,"sr-legacy","Sugars, granulated",null,15,null],
+        ["thyme","dry",true,170938,"sr-legacy","Spices, thyme, dried",null,15,null],
+        ["thyme","raw",false,173470,"sr-legacy","Thyme, fresh",null,14,null],
         ["tofu","raw",true,172475,"sr-legacy","Tofu, raw, firm, prepared with calcium sulfate",null,14,null],
         ["tomato","canned",false,170051,"sr-legacy","Tomatoes, red, ripe, canned, packed in tomato juice",null,15,null],
         ["tomato","cooked",false,170050,"sr-legacy","Tomatoes, red, ripe, cooked",null,15,null],
         ["tomato","raw",true,170457,"sr-legacy","Tomatoes, red, ripe, raw, year round average",null,15,null],
+        ["tomato-paste","canned",true,170459,"sr-legacy","Tomato products, canned, paste, without salt added (Includes foods for USDA's Food Distribution Program)",null,15,null],
+        ["turmeric","dry",true,172231,"sr-legacy","Spices, turmeric, ground",null,16,null],
         ["vanilla","as_sold",true,173471,"sr-legacy","Vanilla extract",null,15,null],
         ["vegetable-broth","as_sold",true,171583,"sr-legacy","Soup, vegetable broth, ready to serve",null,16,null],
-        ["water","as_sold",true,173647,"sr-legacy","Beverages, water, tap, drinking",null,15,null]
+        ["vegetable-oil","as_sold",true,172370,"sr-legacy","Oil, vegetable, soybean, refined",null,15,null],
+        ["walnuts","raw",true,170187,"sr-legacy","Nuts, walnuts, english",null,15,null],
+        ["water","as_sold",true,173647,"sr-legacy","Beverages, water, tap, drinking",null,15,null],
+        ["yellow-onion","raw",true,790646,"foundation","Onions, yellow, raw","FOODON_03311276",12,null]
       ]
     },
     {
@@ -136014,35 +136685,92 @@
       },
       "data": [
         ["ingredient","taxon","fdc_id","wikidata","taxon_item","none"],
+        ["apple-cider-vinegar","NCBITaxon_3749",1750340,null,null,null],
         ["baking-powder",null,null,null,null,"Leavening salts and a filler, 27.7 g of carbohydrate in 100 g by USDA, whose source its name does not give."],
         ["baking-soda",null,null,null,null,"Sodium bicarbonate, a mineral salt, not from an organism."],
+        ["balsamic-vinegar","NCBITaxon_29760",2346412,null,null,null],
+        ["basil","NCBITaxon_39350",null,"Q38859","Q38859",null],
+        ["bay-leaf","NCBITaxon_85223",null,"Q26006","Q26006",null],
+        ["black-beans","NCBITaxon_3885",747444,null,null,null],
         ["black-pepper","NCBITaxon_13216",null,"Q22915010","Q43084",null],
+        ["bread-flour","NCBITaxon_4564",790146,null,null,null],
         ["brown-rice","NCBITaxon_4530",2512380,null,null,null],
+        ["brown-sugar",null,null,null,null,"Refined from sugarcane or sugar beet, and USDA's name does not say which."],
         ["butter","NCBITaxon_9913",789828,null,null,null],
+        ["buttermilk","NCBITaxon_9913",2259792,null,null,null],
+        ["canola-oil","NCBITaxon_3708",748278,null,null,null],
         ["carrot","NCBITaxon_4039",2258586,null,null,null],
+        ["cayenne",null,null,null,null,"Ground from hot red peppers, and USDA's name does not say of which species."],
+        ["celery","NCBITaxon_4045",2346405,null,null,null],
         ["chickpeas","NCBITaxon_3827",2644282,null,null,null],
+        ["chili-powder",null,null,null,null,"A mix of ground chilies and other spices, so no one organism."],
+        ["cilantro","NCBITaxon_4047",null,"Q41611","Q41611",null],
+        ["cinnamon",null,null,null,null,"The bark of cassia or of Ceylon cinnamon, two species, and USDA's name does not say which."],
+        ["cocoa-powder","NCBITaxon_3641",null,"Q42385","Q42385",null],
+        ["cornstarch","NCBITaxon_4577",790276,null,null,null],
+        ["cream-cheese","NCBITaxon_9913",2346385,null,null,null],
+        ["cream-of-tartar",null,null,null,null,"A salt that settles from wine; USDA's name gives no organism."],
         ["cumin","NCBITaxon_52462",null,"Q57328174","Q132624",null],
+        ["dill","NCBITaxon_40922",null,"Q26686","Q26686",null],
+        ["egg-white","NCBITaxon_9031",747997,null,null,null],
+        ["egg-yolk","NCBITaxon_9031",748236,null,null,null],
         ["eggs","NCBITaxon_9031",748967,null,null,null],
+        ["extra-virgin-olive-oil","NCBITaxon_4146",748608,null,null,null],
         ["flour","NCBITaxon_4564",789890,null,null,null],
         ["garlic","NCBITaxon_4682",1104647,null,null,null],
+        ["garlic-powder","NCBITaxon_4682",1104647,null,null,null],
+        ["ginger","NCBITaxon_94328",null,"Q35625","Q35625",null],
+        ["green-onion","NCBITaxon_4678",2727585,null,null,null],
+        ["ground-cloves","NCBITaxon_219868",null,"Q26736","Q26736",null],
+        ["ground-ginger","NCBITaxon_94328",null,"Q35625","Q35625",null],
+        ["heavy-cream","NCBITaxon_9913",2346386,null,null,null],
+        ["honey","NCBITaxon_7460",null,"Q30034","Q30034",null],
         ["lemon","NCBITaxon_2708",null,"Q1093742","Q500",null],
         ["lemon-juice","NCBITaxon_2708",null,"Q1375049","Q500",null],
+        ["lemon-zest","NCBITaxon_2708",null,"Q1093742","Q500",null],
         ["lentils","NCBITaxon_3864",2644283,null,null,null],
+        ["lime-juice",null,null,null,null,"Squeezed from limes of several species, and USDA's name does not say which."],
+        ["maple-syrup",null,null,null,null,"Boiled from the sap of sugar, black or red maples, and USDA's name does not say which."],
+        ["mayonnaise",null,null,null,null,"Mixed from several foods, which USDA's name does not list."],
         ["milk","NCBITaxon_9913",746782,null,null,null],
+        ["mushrooms","NCBITaxon_5341",1999629,null,null,null],
+        ["nutmeg","NCBITaxon_51089",null,"Q2724976","Q2724976",null],
         ["olive-oil","NCBITaxon_4146",748608,null,null,null],
         ["onion","NCBITaxon_4679",790646,null,null,null],
+        ["onion-powder","NCBITaxon_4679",790646,null,null,null],
+        ["orange-juice","NCBITaxon_2711",2003597,null,null,null],
+        ["oregano","NCBITaxon_39352",null,"Q134283","Q134283",null],
+        ["paprika","NCBITaxon_4072",2258590,null,null,null],
         ["parmesan","NCBITaxon_9913",325036,null,null,null],
+        ["parsley","NCBITaxon_4043",null,"Q25284","Q25284",null],
+        ["peanut-butter","NCBITaxon_3818",2262072,null,null,null],
         ["potato","NCBITaxon_4113",2346401,null,null,null],
+        ["powdered-sugar",null,null,null,null,"Refined from sugarcane or sugar beet, and USDA's name does not say which."],
+        ["red-bell-pepper","NCBITaxon_4072",2258590,null,null,null],
         ["red-lentils","NCBITaxon_3864",2644283,null,null,null],
+        ["red-onion","NCBITaxon_4679",790577,null,null,null],
+        ["red-wine-vinegar","NCBITaxon_29760",2346412,null,null,null],
+        ["rolled-oats","NCBITaxon_4498",2346396,null,null,null],
+        ["rosemary","NCBITaxon_39367",null,"Q102240169","Q102240169",null],
         ["salt",null,null,null,null,"A mineral, not from an organism."],
+        ["shallot","NCBITaxon_1476995",null,"Q193498","Q193498",null],
+        ["shortening",null,null,null,null,"Made from vegetable oils, which USDA's name does not give."],
+        ["sour-cream","NCBITaxon_9913",2346387,null,null,null],
+        ["soy-sauce",null,null,null,null,"Brewed from soybeans and wheat, so no one organism."],
         ["soybeans","NCBITaxon_3847",1999630,null,null,null],
         ["spinach","NCBITaxon_3562",1999633,null,null,null],
         ["sugar",null,null,null,null,"Refined from sugarcane or sugar beet, and USDA's name does not say which."],
+        ["thyme","NCBITaxon_49992",null,"Q148668","Q148668",null],
         ["tofu","NCBITaxon_3847",1999630,null,null,null],
         ["tomato","NCBITaxon_4081",1999634,null,null,null],
+        ["tomato-paste","NCBITaxon_4081",2685580,null,null,null],
+        ["turmeric","NCBITaxon_136217",null,"Q42562","Q42562",null],
         ["vanilla","NCBITaxon_51239",null,"Q12008959","Q7224923",null],
         ["vegetable-broth",null,null,null,null,"A broth of several vegetables, so no one organism."],
-        ["water",null,null,null,null,"Not from an organism."]
+        ["vegetable-oil",null,null,null,null,"Sold as soybean oil or as a blend, and a recipe does not say which."],
+        ["walnuts","NCBITaxon_16718",2346394,null,null,null],
+        ["water",null,null,null,null,"Not from an organism."],
+        ["yellow-onion","NCBITaxon_4679",790646,null,null,null]
       ]
     },
     {
@@ -136085,35 +136813,92 @@
       },
       "data": [
         ["ingredient","origin","none"],
+        ["apple-cider-vinegar","none","Fermented from apples, which no ingredient is."],
         ["baking-powder","none","Mixed from leavening salts and a filler; USDA's name gives sodium aluminum sulfate alone."],
         ["baking-soda","none","Manufactured, not grown or made from a food."],
+        ["balsamic-vinegar","none","Fermented from grapes, which no ingredient is."],
+        ["basil","harvested",null],
+        ["bay-leaf","harvested",null],
+        ["black-beans","harvested",null],
         ["black-pepper","harvested",null],
+        ["bread-flour","none","Milled from wheat, which no ingredient is."],
         ["brown-rice","none","Hulled from paddy rice, the grain as harvested, which no USDA food is."],
+        ["brown-sugar","none","Refined from sugarcane or sugar beet, which no ingredient is."],
         ["butter","made_from",null],
+        ["buttermilk","made_from",null],
+        ["canola-oil","none","Pressed from rapeseed, which no ingredient is."],
         ["carrot","harvested",null],
+        ["cayenne","none","Ground from dried hot peppers, which no ingredient is."],
+        ["celery","harvested",null],
         ["chickpeas","harvested",null],
+        ["chili-powder","none","Mixed from ground chilies and other spices, which USDA's name does not list."],
+        ["cilantro","harvested",null],
+        ["cinnamon","none","Ground from the bark of cinnamon trees, which no ingredient is."],
+        ["cocoa-powder","none","Ground from cacao beans, which no ingredient is."],
+        ["cornstarch","none","Milled from corn, which no ingredient is."],
+        ["cream-cheese","made_from",null],
+        ["cream-of-tartar","none","Taken from the lees of wine, which no ingredient is."],
         ["cumin","harvested",null],
+        ["dill","harvested",null],
+        ["egg-white","made_from",null],
+        ["egg-yolk","made_from",null],
         ["eggs","harvested",null],
+        ["extra-virgin-olive-oil","none","Pressed from olives as picked, which no USDA food is: USDA's olives are canned, pickled or stuffed."],
         ["flour","none","Milled from wheat, which no ingredient is."],
         ["garlic","harvested",null],
+        ["garlic-powder","made_from",null],
+        ["ginger","harvested",null],
+        ["green-onion","harvested",null],
+        ["ground-cloves","harvested",null],
+        ["ground-ginger","made_from",null],
+        ["heavy-cream","made_from",null],
+        ["honey","harvested",null],
         ["lemon","harvested",null],
         ["lemon-juice","made_from",null],
+        ["lemon-zest","made_from",null],
         ["lentils","harvested",null],
+        ["lime-juice","none","Squeezed from limes, which no ingredient is."],
+        ["maple-syrup","none","Boiled from maple sap, which no ingredient is."],
+        ["mayonnaise","none","Mixed from several foods, which USDA's name does not list."],
         ["milk","harvested",null],
+        ["mushrooms","harvested",null],
+        ["nutmeg","harvested",null],
         ["olive-oil","none","Pressed from olives as picked, which no USDA food is: USDA's olives are canned, pickled or stuffed."],
         ["onion","harvested",null],
+        ["onion-powder","made_from",null],
+        ["orange-juice","none","Squeezed from oranges, which no ingredient is."],
+        ["oregano","harvested",null],
+        ["paprika","none","Ground from dried red peppers, which no ingredient is."],
         ["parmesan","made_from",null],
+        ["parsley","harvested",null],
+        ["peanut-butter","none","Ground from peanuts, which no ingredient is."],
         ["potato","harvested",null],
+        ["powdered-sugar","none","Ground from refined sugar, with a starch that USDA's name does not give."],
+        ["red-bell-pepper","harvested",null],
         ["red-lentils","made_from",null],
+        ["red-onion","harvested",null],
+        ["red-wine-vinegar","none","Fermented from grapes, which no ingredient is."],
+        ["rolled-oats","none","Rolled from oats, which no ingredient is."],
+        ["rosemary","harvested",null],
         ["salt","none","Evaporated from brine or mined, which no ingredient is."],
+        ["shallot","harvested",null],
+        ["shortening","none","Made from vegetable oils, which USDA's name does not give."],
+        ["sour-cream","made_from",null],
+        ["soy-sauce","none","Brewed from soybeans and wheat, and no ingredient is wheat as harvested."],
         ["soybeans","harvested",null],
         ["spinach","harvested",null],
         ["sugar","none","Refined from sugarcane or sugar beet, which no ingredient is."],
+        ["thyme","harvested",null],
         ["tofu","made_from",null],
         ["tomato","harvested",null],
+        ["tomato-paste","made_from",null],
+        ["turmeric","harvested",null],
         ["vanilla","none","Extracted from vanilla beans in ethanol and water; vanilla beans and ethanol are no ingredient."],
         ["vegetable-broth","none","Made from several vegetables, which USDA's name for the broth does not say."],
-        ["water","none","Drawn from a tap or a spring, not grown or made from a food."]
+        ["vegetable-oil","none","Pressed from soybeans or other seeds, and a recipe does not say which."],
+        ["walnuts","harvested",null],
+        ["water","none","Drawn from a tap or a spring, not grown or made from a food."],
+        ["yellow-onion","harvested",null]
       ]
     },
     {
@@ -136167,10 +136952,21 @@
       "data": [
         ["ingredient","position","made_from"],
         ["butter",1,"milk"],
+        ["buttermilk",1,"milk"],
+        ["cream-cheese",1,"milk"],
+        ["egg-white",1,"eggs"],
+        ["egg-yolk",1,"eggs"],
+        ["garlic-powder",1,"garlic"],
+        ["ground-ginger",1,"ginger"],
+        ["heavy-cream",1,"milk"],
         ["lemon-juice",1,"lemon"],
+        ["lemon-zest",1,"lemon"],
+        ["onion-powder",1,"onion"],
         ["parmesan",1,"milk"],
         ["red-lentils",1,"lentils"],
-        ["tofu",1,"soybeans"]
+        ["sour-cream",1,"milk"],
+        ["tofu",1,"soybeans"],
+        ["tomato-paste",1,"tomato"]
       ]
     },
     {

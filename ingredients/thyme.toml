@@ -1,0 +1,19 @@
+name = "Thyme"
+aliases = ["thyme", "thyme leaves"]
+
+[organism]
+taxon = "NCBITaxon_49992"
+wikidata = "Q148668"
+
+[origin]
+harvested = true
+
+[[form]]
+state = "dry"
+fdc_id = 170938
+description = "Spices, thyme, dried"
+
+[[form]]
+state = "raw"
+fdc_id = 173470
+description = "Thyme, fresh"

@@ -1,0 +1,15 @@
+name = "Honey"
+aliases = ["honey"]
+
+# The western honey bee, which makes it from nectar.
+[organism]
+taxon = "NCBITaxon_7460"
+wikidata = "Q30034"
+
+[origin]
+harvested = true
+
+[[form]]
+state = "as_sold"
+fdc_id = 169640
+description = "Honey"

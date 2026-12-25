@@ -1,5 +1,13 @@
 name = "Butter"
-aliases = ["butter", "unsalted butter"]
+aliases = [
+    "butter",
+    "unsalted butter",
+    "melted butter",
+    "melted unsalted butter",
+    "cold butter",
+    "cold unsalted butter",
+    "softened butter",
+]
 
 # The cow whose cream it is churned from.
 [organism]

@@ -1,0 +1,16 @@
+name = "Heavy cream"
+aliases = ["heavy cream", "heavy whipping cream"]
+
+# The cow whose milk it is skimmed from.
+[organism]
+taxon = "NCBITaxon_9913"
+fdc_id = 2346386
+description = "Cream, heavy"
+
+[origin]
+made_from = ["milk"]
+
+[[form]]
+state = "as_sold"
+fdc_id = 170859
+description = "Cream, fluid, heavy whipping"

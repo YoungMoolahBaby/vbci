@@ -1,0 +1,19 @@
+name = "Dill"
+aliases = ["dill", "dill weed", "dillweed"]
+
+[organism]
+taxon = "NCBITaxon_40922"
+wikidata = "Q26686"
+
+[origin]
+harvested = true
+
+[[form]]
+state = "raw"
+fdc_id = 172233
+description = "Dill weed, fresh"
+
+[[form]]
+state = "dry"
+fdc_id = 171322
+description = "Spices, dill weed, dried"

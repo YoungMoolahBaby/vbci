@@ -1,0 +1,13 @@
+name = "Soy sauce"
+aliases = ["soy sauce", "shoyu"]
+
+[organism]
+none = "Brewed from soybeans and wheat, so no one organism."
+
+[origin]
+none = "Brewed from soybeans and wheat, and no ingredient is wheat as harvested."
+
+[[form]]
+state = "as_sold"
+fdc_id = 174277
+description = "Soy sauce made from soy and wheat (shoyu)"

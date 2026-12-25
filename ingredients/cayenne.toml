@@ -1,0 +1,13 @@
+name = "Cayenne pepper"
+aliases = ["cayenne", "cayenne pepper", "ground cayenne", "ground cayenne pepper"]
+
+[organism]
+none = "Ground from hot red peppers, and USDA's name does not say of which species."
+
+[origin]
+none = "Ground from dried hot peppers, which no ingredient is."
+
+[[form]]
+state = "dry"
+fdc_id = 170932
+description = "Spices, pepper, red or cayenne"

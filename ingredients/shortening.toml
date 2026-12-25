@@ -1,0 +1,13 @@
+name = "Vegetable shortening"
+aliases = ["shortening", "vegetable shortening"]
+
+[organism]
+none = "Made from vegetable oils, which USDA's name does not give."
+
+[origin]
+none = "Made from vegetable oils, which USDA's name does not give."
+
+[[form]]
+state = "as_sold"
+fdc_id = 173584
+description = "Shortening, vegetable, household, composite"

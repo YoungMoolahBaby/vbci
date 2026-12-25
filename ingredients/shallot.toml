@@ -1,0 +1,14 @@
+name = "Shallot"
+aliases = ["shallot", "shallots"]
+
+[organism]
+taxon = "NCBITaxon_1476995"
+wikidata = "Q193498"
+
+[origin]
+harvested = true
+
+[[form]]
+state = "raw"
+fdc_id = 170499
+description = "Shallots, raw"

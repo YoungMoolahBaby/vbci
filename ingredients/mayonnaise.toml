@@ -1,0 +1,13 @@
+name = "Mayonnaise"
+aliases = ["mayonnaise", "mayo"]
+
+[organism]
+none = "Mixed from several foods, which USDA's name does not list."
+
+[origin]
+none = "Mixed from several foods, which USDA's name does not list."
+
+[[form]]
+state = "as_sold"
+fdc_id = 171009
+description = "Salad dressing, mayonnaise, regular"

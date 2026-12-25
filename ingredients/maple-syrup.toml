@@ -1,0 +1,13 @@
+name = "Maple syrup"
+aliases = ["maple syrup", "pure maple syrup"]
+
+[organism]
+none = "Boiled from the sap of sugar, black or red maples, and USDA's name does not say which."
+
+[origin]
+none = "Boiled from maple sap, which no ingredient is."
+
+[[form]]
+state = "as_sold"
+fdc_id = 169661
+description = "Syrups, maple"

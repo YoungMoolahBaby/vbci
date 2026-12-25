@@ -1,0 +1,19 @@
+name = "Rosemary"
+aliases = ["rosemary", "rosemary leaves"]
+
+[organism]
+taxon = "NCBITaxon_39367"
+wikidata = "Q102240169"
+
+[origin]
+harvested = true
+
+[[form]]
+state = "raw"
+fdc_id = 173473
+description = "Rosemary, fresh"
+
+[[form]]
+state = "dry"
+fdc_id = 171333
+description = "Spices, rosemary, dried"

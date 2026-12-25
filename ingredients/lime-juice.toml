@@ -1,0 +1,13 @@
+name = "Lime juice"
+aliases = ["lime juice"]
+
+[organism]
+none = "Squeezed from limes of several species, and USDA's name does not say which."
+
+[origin]
+none = "Squeezed from limes, which no ingredient is."
+
+[[form]]
+state = "raw"
+fdc_id = 168156
+description = "Lime juice, raw"

@@ -24,8 +24,11 @@ pub const RECIPES_DIR: &str = "recipes";
 pub const REPORTS_DIR: &str = "docs/recipes";
 
 /// The states a form may be in, as the records write them (crates/records, `State`). A note names
-/// one by its words, "as sold" for `as_sold`.
+/// one by its words, "as sold" for `as_sold`, or by one of `STATE_WORDS`.
 pub const STATES: [&str; 6] = ["raw", "dry", "cooked", "canned", "frozen", "as_sold"];
+
+/// Other words recipes write for a state, each with the state it names.
+const STATE_WORDS: [(&str, &str); 3] = [("fresh", "raw"), ("dried", "dry"), ("tinned", "canned")];
 
 /// An amount that may not be one number: its least and its greatest, equal when it is one. Every
 /// amount here is 0 or more.
@@ -281,6 +284,18 @@ fn phrase(s: &str) -> String {
         .map(str::to_lowercase)
         .collect();
     format!(" {} ", words.join(" "))
+}
+
+/// The states `text` names, each once: by its own words, or by one of `STATE_WORDS`.
+fn states_in(text: &str) -> Vec<&'static str> {
+    let text = phrase(text);
+    let says = |words: &str| text.contains(&phrase(words));
+    STATES
+        .into_iter()
+        .filter(|s| {
+            says(&s.replace('_', " ")) || STATE_WORDS.iter().any(|(w, of)| of == s && says(w))
+        })
+        .collect()
 }
 
 struct Form {
@@ -635,15 +650,29 @@ impl Kitchen {
         read(Unit::Count(unit.clone()), Some(before), rest)
     }
 
-    /// The form a line's name and note find, or why there is none. A line in cans whose note names
-    /// no state is of the canned form, where the ingredient has one.
+    /// The alias a line's name is, and the state its first word names where only the words after it
+    /// are an alias: "dried oregano" is "oregano", dry. A name that is an alias as written is read
+    /// whole: "fresh lemon juice".
+    fn alias(&self, name: &str) -> Option<(String, Option<&'static str>)> {
+        let name = key(name);
+        if self.aliases.contains_key(&name) {
+            return Some((name, None));
+        }
+        let (first, rest) = name.split_once(' ')?;
+        let word = |(_, state): &(&str, &'static str)| *state;
+        let said = STATE_WORDS.iter().find(|(w, _)| *w == first).map(word);
+        let state = said.or_else(|| STATES.into_iter().find(|s| *s == first))?;
+        let known = self.aliases.contains_key(rest);
+        known.then(|| (rest.to_string(), Some(state)))
+    }
+
+    /// The form a line's name and note find, or why there is none. A state its name gives comes
+    /// before its note's. A line in cans that names no state is of the canned form, where the
+    /// ingredient has one.
     fn food(&self, name: &str, note: &str, unit: Option<&LineUnit>) -> Result<Food, NoGrams> {
-        let ingredient = self.aliases.get(&key(name)).ok_or(NoGrams::NoIngredient)?;
-        let note = phrase(note);
-        let named: Vec<&str> = STATES
-            .into_iter()
-            .filter(|s| note.contains(&phrase(&s.replace('_', " "))))
-            .collect();
+        let (alias, state) = self.alias(name).ok_or(NoGrams::NoIngredient)?;
+        let ingredient = &self.aliases[&alias];
+        let named = state.map_or_else(|| states_in(note), |s| vec![s]);
         let in_state = |state: &str| {
             self.forms
                 .iter()
@@ -677,7 +706,7 @@ impl Kitchen {
     }
 
     /// The grams of `food` a line's quantity gives, and how, or why it gives none. `name` is the
-    /// line's name, an alias of the food's ingredient, and `unit` its unit, where one is read.
+    /// line's name, which found the food, and `unit` its unit, where one is read.
     fn grams(
         &self,
         food: &Food,
@@ -697,7 +726,8 @@ impl Kitchen {
             Amount::Text(t) => return Err(NoGrams::TextAmount(t.clone())),
         };
         let Some(text) = q.unit() else {
-            if let Some(named) = self.alias_units.get(&key(name)) {
+            let alias = self.alias(name).map(|(alias, _)| alias);
+            if let Some(named) = alias.and_then(|a| self.alias_units.get(&a)) {
                 let (per, texts, by) = self
                     .portions(fdc_id, "count", |u| u == named, &[note])
                     .ok_or_else(|| NoGrams::NoNamedPortion(named.clone()))?;
@@ -1852,6 +1882,52 @@ mod tests {
         );
     }
 
+    /// Each word before an alias, or in a note, that names a state, and a name read whole first. A
+    /// state with no form is not another's: fresh lentils are not dry ones.
+    #[test]
+    fn a_name_s_first_word_may_name_its_state() {
+        let state = |src: &str| {
+            line(src)
+                .food
+                .map(|f| format!("{} {}", f.ingredient, f.state))
+        };
+        for (src, want) in [
+            ("@fresh onion{1%medium}", Some("onion raw")),
+            ("@Cooked  Onion{1%medium}", Some("onion cooked")),
+            ("@dried chickpeas{1%cup}", Some("chickpeas dry")),
+            ("@dry chickpeas{1%can}", Some("chickpeas dry")),
+            ("@tinned chickpeas{1%cup}", Some("chickpeas canned")),
+            ("@frozen spinach{1%cup}", Some("spinach frozen")),
+            // The name's state comes before the note's.
+            ("@fresh onion{1%medium}(or 1 tbsp dried)", Some("onion raw")),
+            ("@chickpeas{1%cup}(dried)", Some("chickpeas dry")),
+            ("@onion{1%medium}(fresh)", Some("onion raw")),
+            // "freshly" is another word, and a state's word alone, or after the name, is no name.
+            ("@onion{1%medium}(freshly chopped)", Some("onion raw")),
+            ("@fresh onion rings{1%medium}", None),
+            ("@fresh{1%medium}", None),
+            ("@onion fresh{1%medium}", None),
+            ("@big onion{1%medium}", None),
+            // Sun-dried is another food, not a word for dry.
+            ("@sun-dried chickpeas{1%cup}", None),
+            ("@fresh red lentils{1%cup}", None),
+        ] {
+            assert_eq!(state(src).as_deref(), want, "{src}");
+        }
+        assert_eq!(
+            grams("@fresh red lentils{1%cup}"),
+            Err(NoGrams::NoForm("raw".into()))
+        );
+        assert_eq!(
+            line("@onion{1%medium}(fresh or cooked)").grams,
+            Err(NoGrams::States(texts(&["raw", "cooked"])))
+        );
+        // A bare count counts in the unit the alias ends in, whatever word is before it.
+        let whole = grams("@garlic cloves{2}");
+        assert!(whole.is_ok());
+        assert_eq!(grams("@fresh garlic cloves{2}"), whole);
+    }
+
     /// A line in cans is of its ingredient's canned form, where it has one and the note names no
     /// state; a reference to it is too.
     #[test]
@@ -2203,35 +2279,92 @@ mod tests {
         assert_eq!(
             got,
             [
+                "apple-cider-vinegar none",
                 "baking-powder none",
                 "baking-soda none",
+                "balsamic-vinegar none",
+                "basil none",
+                "bay-leaf NoNamedPortion(\"leaf\")",
+                "black-beans none",
                 "black-pepper none",
+                "bread-flour none",
                 "brown-rice none",
+                "brown-sugar none",
                 "butter none",
+                "buttermilk none",
+                "canola-oil none",
                 "carrot 50.0–72.0",
+                "cayenne none",
+                "celery none",
                 "chickpeas none",
+                "chili-powder none",
+                "cilantro none",
+                "cinnamon none",
+                "cocoa-powder none",
+                "cornstarch none",
+                "cream-cheese none",
+                "cream-of-tartar none",
                 "cumin none",
+                "dill none",
+                "egg-white 33.0",
+                "egg-yolk 17.0",
                 "eggs 38.0–63.0",
+                "extra-virgin-olive-oil none",
                 "flour none",
                 "garlic none",
+                "garlic-powder none",
+                "ginger none",
+                "green-onion 5.0–25.0",
+                "ground-cloves NoNamedPortion(\"clove\")",
+                "ground-ginger none",
+                "heavy-cream none",
+                "honey none",
                 "lemon 58.0–84.0",
                 "lemon-juice 48.0",
+                "lemon-zest none",
                 "lentils none",
+                "lime-juice none",
+                "maple-syrup none",
+                "mayonnaise none",
                 "milk none",
+                "mushrooms 10.0–23.0",
+                "nutmeg none",
                 "olive-oil none",
                 "onion 70.0–150.0",
+                "onion-powder none",
+                "orange-juice 86.0",
+                "oregano none",
+                "paprika none",
                 "parmesan none",
+                "parsley none",
+                "peanut-butter none",
                 "potato 92.0–369.0",
+                "powdered-sugar none",
+                "red-bell-pepper 74.0–164.0",
                 "red-lentils none",
+                "red-onion none",
+                "red-wine-vinegar none",
+                "rolled-oats none",
+                "rosemary none",
                 "salt none",
+                "shallot none",
+                "shortening none",
+                "sour-cream none",
+                "soy-sauce none",
                 "soybeans none",
                 "spinach none",
                 "sugar none",
+                "thyme none",
                 "tofu none",
                 "tomato 91.0–182.0",
+                "tomato-paste none",
+                "turmeric none",
                 "vanilla none",
                 "vegetable-broth none",
+                "vegetable-oil none",
+                "walnuts none",
                 "water none",
+                "yellow-onion none",
             ]
         );
     }

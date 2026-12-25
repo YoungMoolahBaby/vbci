@@ -1,0 +1,14 @@
+name = "Lemon zest"
+aliases = ["lemon zest", "lemon peel", "grated lemon zest", "grated lemon peel"]
+
+[organism]
+taxon = "NCBITaxon_2708"
+wikidata = "Q1093742"
+
+[origin]
+made_from = ["lemon"]
+
+[[form]]
+state = "raw"
+fdc_id = 167749
+description = "Lemon peel, raw"

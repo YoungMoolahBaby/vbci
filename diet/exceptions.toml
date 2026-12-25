@@ -465,3 +465,24 @@ description = "Leavening agents, baking soda"
 vegan = "yes"
 vegetarian = "yes"
 why = "Its name gives baking soda, sodium bicarbonate, a mineral salt, which is no animal product."
+
+[[food]]
+fdc_id = 169640
+description = "Honey"
+vegan = "no"
+vegetarian = "yes"
+why = "Its name gives honey alone, which The Vegan Society's definition excludes and the Vegetarian Society's does not."
+
+[[food]]
+fdc_id = 169593
+description = "Cocoa, dry powder, unsweetened"
+vegan = "yes"
+vegetarian = "yes"
+why = "Its name gives cocoa alone, unsweetened, which is ground cacao beans, a plant."
+
+[[food]]
+fdc_id = 173904
+description = "Cereals, oats, regular and quick, not fortified, dry"
+vegan = "yes"
+vegetarian = "yes"
+why = "Its name gives oats alone, not fortified, a plant."

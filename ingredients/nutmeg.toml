@@ -1,0 +1,14 @@
+name = "Nutmeg"
+aliases = ["nutmeg", "ground nutmeg", "grated nutmeg", "freshly grated nutmeg"]
+
+[organism]
+taxon = "NCBITaxon_51089"
+wikidata = "Q2724976"
+
+[origin]
+harvested = true
+
+[[form]]
+state = "dry"
+fdc_id = 171326
+description = "Spices, nutmeg, ground"

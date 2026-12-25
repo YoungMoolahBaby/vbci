@@ -1,0 +1,20 @@
+name = "Powdered sugar"
+aliases = [
+    "powdered sugar",
+    "confectioners' sugar",
+    "confectioners’ sugar",
+    "confectioner's sugar",
+    "confectioners sugar",
+    "icing sugar",
+]
+
+[organism]
+none = "Refined from sugarcane or sugar beet, and USDA's name does not say which."
+
+[origin]
+none = "Ground from refined sugar, with a starch that USDA's name does not give."
+
+[[form]]
+state = "as_sold"
+fdc_id = 169656
+description = "Sugars, powdered"

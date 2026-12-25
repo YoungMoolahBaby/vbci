@@ -1,0 +1,14 @@
+name = "Ground ginger"
+aliases = ["ground ginger", "ginger powder", "powdered ginger"]
+
+[organism]
+taxon = "NCBITaxon_94328"
+wikidata = "Q35625"
+
+[origin]
+made_from = ["ginger"]
+
+[[form]]
+state = "dry"
+fdc_id = 170926
+description = "Spices, ginger, ground"
