@@ -1,4 +1,4 @@
-//! The command line, run as built: `balaena` with the export built into it.
+//! The command line, run as built: `vbci` with the export built into it.
 
 use balaena_core::Export;
 use std::fs;
@@ -9,9 +9,9 @@ fn root() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR")).join("../..")
 }
 
-/// Runs `balaena` in the repo root: its exit code, stdout and stderr.
-fn balaena(args: &[&str]) -> (i32, String, String) {
-    let out = Command::new(env!("CARGO_BIN_EXE_balaena"))
+/// Runs `vbci` in the repo root: its exit code, stdout and stderr.
+fn vbci(args: &[&str]) -> (i32, String, String) {
+    let out = Command::new(env!("CARGO_BIN_EXE_vbci"))
         .args(args)
         .current_dir(root())
         .output()
@@ -41,14 +41,14 @@ fn rows<'a>(out: &'a str, heading: &str) -> Vec<&'a str> {
 #[test]
 fn analyze_prints_the_report_crates_core_writes() {
     let path = "recipes/red-lentil-soup.cook";
-    let (code, out, err) = balaena(&["analyze", path]);
+    let (code, out, err) = vbci(&["analyze", path]);
     assert_eq!((code, err.as_str()), (0, ""));
     let written = fs::read_to_string(root().join("docs/recipes/red-lentil-soup.md")).unwrap();
     let printed: Vec<&str> = out.split("\n\n").collect();
     let held: Vec<&str> = written.split("\n\n").collect();
     assert_eq!(printed.len(), held.len(), "{out}");
     let origin = format!(
-        "Printed by `balaena analyze` from `{path}`\n\
+        "Printed by `vbci analyze` from `{path}`\n\
          and the export built into it when it was compiled."
     );
     assert_eq!(printed[1], origin);
@@ -63,7 +63,7 @@ fn analyze_prints_the_report_crates_core_writes() {
 
 #[test]
 fn search_finds_aliases_and_foods_simplest_first() {
-    let (code, out, _) = balaena(&["search", "lentil"]);
+    let (code, out, _) = vbci(&["search", "lentil"]);
     assert_eq!(code, 0);
     let ingredients = rows(&out, "Ingredients");
     assert!(
@@ -76,27 +76,27 @@ fn search_finds_aliases_and_foods_simplest_first() {
         foods[0], "| 172420 | sr-legacy | Lentils, raw | yes | yes | lentils, dry |",
         "the simplest name first, with the form that links it"
     );
-    let (_, out, _) = balaena(&["search", "red", "lentil"]);
+    let (_, out, _) = vbci(&["search", "red", "lentil"]);
     assert_eq!(
         rows(&out, "USDA foods"),
         ["| 174284 | sr-legacy | Lentils, pink or red, raw | yes | yes | red-lentils, dry |"],
         "every word starts a word of the name"
     );
-    let (_, out, _) = balaena(&["search", "-n", "2", "onion"]);
+    let (_, out, _) = vbci(&["search", "-n", "2", "onion"]);
     assert_eq!(rows(&out, "USDA foods").len(), 2, "{out}");
     assert!(out.contains(", the 2 simplest shown\n"), "{out}");
-    let (_, out, _) = balaena(&["search", "ginger"]);
+    let (_, out, _) = vbci(&["search", "ginger"]);
     assert!(
         rows(&out, "Ingredients")[1].ends_with(", powdered ginger, ginger (or another) |"),
         "a name of several ingredients is each one's: {out}"
     );
-    let (_, out, _) = balaena(&["search", "seitan"]);
+    let (_, out, _) = vbci(&["search", "seitan"]);
     assert!(out.contains("## Ingredients: 0\n\nNone.\n"), "{out}");
 }
 
 #[test]
 fn info_names_the_zips_and_revisions_the_export_came_from() {
-    let (code, out, _) = balaena(&["info"]);
+    let (code, out, _) = vbci(&["info"]);
     assert_eq!(code, 0);
     let export = Export::load(&root()).unwrap();
     let zips = rows(&out, "USDA's zips");
@@ -127,14 +127,14 @@ fn info_names_the_zips_and_revisions_the_export_came_from() {
 #[test]
 fn the_cli_refuses_what_it_does_not_know() {
     let refused = |args: &[&str], code: i32, why: &str| {
-        let (got, _, err) = balaena(args);
-        assert_eq!(got, code, "balaena {args:?}: {err}");
+        let (got, _, err) = vbci(args);
+        assert_eq!(got, code, "vbci {args:?}: {err}");
         assert!(
             err.contains(why),
-            "balaena {args:?}: {err:?} does not say {why:?}"
+            "vbci {args:?}: {err:?} does not say {why:?}"
         );
     };
-    refused(&[], 2, "Usage: balaena <COMMAND>");
+    refused(&[], 2, "Usage: vbci <COMMAND>");
     refused(&["frobnicate"], 2, "unrecognized subcommand 'frobnicate'");
     refused(&["search"], 2, "required arguments were not provided");
     refused(
@@ -153,7 +153,7 @@ fn the_cli_refuses_what_it_does_not_know() {
     fs::create_dir_all(&dir).unwrap();
     let bad = dir.join("bad.cook");
     fs::write(&bad, "@onion{1}(a) and @&onion{1}(b).\n").unwrap();
-    let (code, _, err) = balaena(&["analyze", bad.to_str().unwrap()]);
+    let (code, _, err) = vbci(&["analyze", bad.to_str().unwrap()]);
     fs::remove_dir_all(&dir).unwrap();
     assert_eq!(code, 1, "{err}");
     assert!(err.contains("Note not allowed in reference"), "{err}");

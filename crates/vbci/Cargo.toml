@@ -1,5 +1,5 @@
 [package]
-name = "balaena"
+name = "vbci"
 version = "0.0.0"
 description = "VBCI's command line: recipes analysed and foods found, read from the export built into it"
 publish = false

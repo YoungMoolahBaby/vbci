@@ -281,7 +281,7 @@ mod tests {
     #[test]
     fn the_cli_needs_no_database() {
         assert_eq!(
-            runtime_dependencies("crates/balaena"),
+            runtime_dependencies("crates/vbci"),
             ["balaena-core", "clap"]
         );
     }

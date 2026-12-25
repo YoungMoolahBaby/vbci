@@ -14,13 +14,16 @@ once with `cargo run -p balaena-warehouse -- fetch` (into `$VBCI_CACHE`, else
 
 ## Use
 
-`balaena`, the command line, takes its data only from the export, which is built into it:
+`vbci`, the command line, takes its data only from the export, which is built into it:
 
 ```
-cargo run -p balaena -- analyze recipes/red-lentil-soup.cook
-cargo run -p balaena -- search red lentil
-cargo run -p balaena -- info
+cargo run -p vbci -- analyze recipes/red-lentil-soup.cook
+cargo run -p vbci -- search red lentil
+cargo run -p vbci -- info
 ```
+
+`cargo install --path crates/vbci --locked` puts it on the path, as `vbci analyze` and so on, with the
+export as it is then: install it again for a newer one.
 
 `analyze` prints a recipe's report, as `docs/recipes/` holds VBCI's own; `search` finds
 ingredients and USDA foods by name, for writing an ingredient's aliases and forms; `info` says what

@@ -234,14 +234,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53"
 
 [[package]]
-name = "balaena"
-version = "0.0.0"
-dependencies = [
- "balaena-core",
- "clap",
-]
-
-[[package]]
 name = "balaena-core"
 version = "0.0.0"
 dependencies = [
@@ -1645,6 +1637,14 @@ name = "utf8-zero"
 version = "0.8.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "b8c0a043c9540bae7c578c88f91dda8bd82e59ae27c21baca69c8b191aaf5a6e"
+
+[[package]]
+name = "vbci"
+version = "0.0.0"
+dependencies = [
+ "balaena-core",
+ "clap",
+]
 
 [[package]]
 name = "vcpkg"

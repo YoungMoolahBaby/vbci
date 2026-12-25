@@ -1,4 +1,4 @@
-//! `balaena`, VBCI's command line. Its data comes only from the export, `export/datapackage.json`,
+//! `vbci`, VBCI's command line. Its data comes only from the export, `export/datapackage.json`,
 //! built into the binary when it is compiled, so it carries the data it was built with; `analyze`
 //! also reads the recipe it is given.
 //!
@@ -16,9 +16,9 @@ use std::process::ExitCode;
 const EXPORT: &str = include_str!("../../../export/datapackage.json");
 
 fn cli() -> Command {
-    Command::new("balaena")
-        // Else clap's usage lines name the file that was run, `balaena.exe` on Windows.
-        .bin_name("balaena")
+    Command::new("vbci")
+        // Else clap's usage lines name the file that was run, `vbci.exe` on Windows.
+        .bin_name("vbci")
         .about("VBCI's recipes and foods, read from the export built into this binary")
         .subcommand_required(true)
         .arg_required_else_help(true)
@@ -150,7 +150,7 @@ fn run(m: &ArgMatches) -> Result<String, String> {
             let text = std::fs::read_to_string(path).map_err(|e| format!("{path}: {e}"))?;
             let report = analyze(&text, &export).map_err(|e| format!("{path}: {e}"))?;
             let origin = format!(
-                "Printed by `balaena analyze` from `{path}`\n\
+                "Printed by `vbci analyze` from `{path}`\n\
                  and the export built into it when it was compiled."
             );
             Ok(report.markdown(path, &origin))
