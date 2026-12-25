@@ -199,9 +199,10 @@ pub fn load(root: &Path, cache: &Path) -> Result<Connection, String> {
 /// Loads USDA's portions of silver foods and the count units into silver, refusing a count unit's
 /// name cooklang knows; a portion whose amount or gram weight is not above 0 is rejected with its
 /// reason. Then reads each kept portion's unit from its text: one row per portion, with no unit
-/// where none is read.
+/// where none is read. Last, a canned form with an undrained food is refused unless each of its two
+/// foods has one portion in a can.
 fn load_portions(conn: &Connection, counts: &CountUnits) -> Result<(), String> {
-    let converter = cooklang::convert::Converter::bundled();
+    let converter = balaena_core::units::converter();
     portions::check_count_units(counts, &converter)?;
     conn.execute_batch(
         "INSERT INTO silver.usda_measure_unit
@@ -226,8 +227,14 @@ fn load_portions(conn: &Connection, counts: &CountUnits) -> Result<(), String> {
     .map_err(|e| format!("silver.usda_portion: {e}"))?;
     for u in &counts.unit {
         conn.execute(
-            "INSERT INTO silver.count_unit VALUES (?, ?, ?)",
-            params![u.key, u.is_whole(), CountUnits::PATH],
+            "INSERT INTO silver.count_unit VALUES (?, ?, ?, ?, ?)",
+            params![
+                u.key,
+                u.is_whole(),
+                u.is_size(),
+                u.is_pack(),
+                CountUnits::PATH
+            ],
         )
         .map_err(|e| format!("{} {}: {e}", CountUnits::PATH, u.key))?;
         for name in &u.names {
@@ -271,7 +278,22 @@ fn load_portions(conn: &Connection, counts: &CountUnits) -> Result<(), String> {
             .map_err(|e| format!("silver.usda_portion_unit {dataset} {id}: {e}"))?;
     }
     conn.execute_batch("COMMIT").map_err(sql)?;
-    Ok(())
+    refuse_any(
+        conn,
+        "WITH can AS (
+             SELECT p.fdc_id, count(*) AS portions
+             FROM silver.usda_portion p JOIN silver.usda_portion_unit u USING (dataset, id)
+             WHERE u.kind = 'count' AND u.unit = 'can' GROUP BY p.fdc_id
+         )
+         SELECT i.record || ': undrained: food ' || x.fdc_id || ' has ' || coalesce(can.portions, 0)
+                || ' portions in a can, not 1'
+         FROM silver.ingredient_form f
+         JOIN silver.ingredient i USING (ingredient),
+              unnest([f.fdc_id, f.undrained_fdc_id]) AS x(fdc_id)
+         LEFT JOIN can ON can.fdc_id = x.fdc_id
+         WHERE f.undrained_fdc_id IS NOT NULL AND coalesce(can.portions, 0) <> 1
+         ORDER BY 1",
+    )
 }
 
 /// Loads the FoodOn ids and common names USDA's data gives foods, and the ingredients with their
@@ -308,13 +330,15 @@ fn load_ingredients(conn: &Connection, ingredients: &Ingredients) -> Result<(), 
         }
         for (position, form) in i.forms.iter().enumerate() {
             conn.execute(
-                "INSERT INTO silver.ingredient_form VALUES (?, ?, ?, ?, ?)",
+                "INSERT INTO silver.ingredient_form VALUES (?, ?, ?, ?, ?, ?, ?)",
                 params![
                     i.id,
                     form.state.as_str(),
                     position as i64 + 1,
                     form.fdc_id,
-                    form.description
+                    form.description,
+                    form.undrained.as_ref().map(|u| u.fdc_id),
+                    form.undrained.as_ref().map(|u| &u.description)
                 ],
             )
             .map_err(|e| format!("{} {} {}: {e}", i.path, form.state.as_str(), form.fdc_id))?;
@@ -347,6 +371,13 @@ fn load_ingredients(conn: &Connection, ingredients: &Ingredients) -> Result<(), 
          JOIN silver.ingredient i USING (ingredient)
          JOIN silver.usda_food u USING (fdc_id)
          WHERE f.description <> u.description
+         UNION ALL
+         SELECT i.record || ': undrained food ' || f.undrained_fdc_id || ' is ' || u.description
+                || ' in USDA''s data, not ' || f.undrained_description
+         FROM silver.ingredient_form f
+         JOIN silver.ingredient i USING (ingredient)
+         JOIN silver.usda_food u ON u.fdc_id = f.undrained_fdc_id
+         WHERE f.undrained_description <> u.description
          ORDER BY 1",
     )
 }
@@ -1038,9 +1069,9 @@ pub fn ingredients_report(conn: &Connection) -> Result<String, String> {
          come from USDA's data, which gives them for Foundation foods only. {candidates} alias\n\
          candidates (`gold.alias_candidate`) are names USDA's data gives a linked food that no\n\
          ingredient lists yet: unknown until a person reviews one into an ingredient's aliases. An\n\
-         alias of two or more words whose last word is a count unit's name\n\
-         (`gold.ingredient_alias_unit`) is shown with that unit: a recipe line that uses it with no\n\
-         unit, such as `@garlic cloves{{2}}`, counts in it.\n\n\
+         alias of two or more words whose last word is a count unit's name, or whose first is a\n\
+         size's (`gold.ingredient_alias_unit`), is shown with that unit: a recipe line that uses it\n\
+         with no unit, such as `@garlic cloves{{2}}` or `@large eggs{{2}}`, counts in it.\n\n\
          Each ingredient's organism (`gold.ingredient_organism`) is an NCBI Taxonomy id read from one\n\
          place: the \"NCBI Taxon\" USDA's data gives a Foundation food, for {from_usda} ingredients; a\n\
          Wikidata item `sources.toml` pins, for {from_wikidata}; or none, saying why, for {no_organism}.\n\n\
@@ -2276,11 +2307,19 @@ codes = ["269", "269.3"]
                 false,
             ),
             (
-                "INSERT INTO silver.count_unit VALUES ('x', true, 'x')",
+                "INSERT INTO silver.count_unit VALUES ('x', true, true, false, 'x')",
                 true,
             ),
             (
-                "INSERT INTO silver.count_unit VALUES ('x', NULL, 'x')",
+                "INSERT INTO silver.count_unit VALUES ('x', NULL, false, false, 'x')",
+                false,
+            ),
+            (
+                "INSERT INTO silver.count_unit VALUES ('x', false, true, false, 'x')",
+                false,
+            ),
+            (
+                "INSERT INTO silver.count_unit VALUES ('x', true, false, true, 'x')",
                 false,
             ),
         ];
@@ -2948,6 +2987,44 @@ codes = ["269", "269.3"]
             (
                 renamed,
                 "ingredients/a-food.toml: food 1 is A in USDA's data, not Ay",
+            ),
+        ];
+        for (text, why) in cases {
+            let files = [("a-food.toml", text.as_str()), SYNTHETIC_INGREDIENTS[1]];
+            let Err(err) = synthetic_full(
+                SYNTHETIC_NUTRIENTS,
+                SYNTHETIC_DIET,
+                &files,
+                SYNTHETIC_COUNT_UNITS,
+            ) else {
+                panic!("loaded, though it should refuse: {why}");
+            };
+            assert!(err.contains(why), "{err:?} does not say {why:?}");
+        }
+    }
+
+    /// A canned form's undrained food is refused where its name is not USDA's, and where it or the
+    /// form's food has other than one portion in a can, as the synthetic foods have none.
+    #[test]
+    fn the_load_refuses_an_undrained_food_that_does_not_fit() {
+        let canned = |undrained: &str| {
+            format!(
+                "{}\n[[form]]\nstate = \"canned\"\nfdc_id = 1\ndescription = \"A\"\nundrained = {{ {undrained} }}\n",
+                SYNTHETIC_INGREDIENTS[0].1
+            )
+        };
+        let cases = [
+            (
+                canned("fdc_id = 3, description = \"A\""),
+                "ingredients/a-food.toml canned 1: Constraint Error: Violates foreign key",
+            ),
+            (
+                canned("fdc_id = 2, description = \"Bee\""),
+                "ingredients/a-food.toml: undrained food 2 is B in USDA's data, not Bee",
+            ),
+            (
+                canned("fdc_id = 2, description = \"B\""),
+                "ingredients/a-food.toml: undrained: food 1 has 0 portions in a can, not 1",
             ),
         ];
         for (text, why) in cases {
@@ -3825,9 +3902,11 @@ codes = ["269", "269.3"]
         );
     }
 
-    /// An alias of two or more words whose last word is a count unit's name counts in that unit
-    /// (`gold.ingredient_alias_unit`): the records' two, and, on rows inserted for the purpose and
-    /// rolled back, a plural, a name of one word, a unit's name that is not last, and a whole unit.
+    /// An alias of two or more words whose last word is a count unit's name counts in that unit,
+    /// and one whose first words are a size's name in that size (`gold.ingredient_alias_unit`): the
+    /// records' four, and, on rows inserted for the purpose and rolled back, a plural, a name of one
+    /// word, a unit's name that is not last, a whole unit, a size of two words, a size before a last
+    /// word that is a unit's name, which wins, and a whole unit that is no size before a word.
     #[test]
     fn an_alias_ending_in_a_count_unit_s_name_counts_in_it() {
         let w = warehouse();
@@ -3837,11 +3916,20 @@ codes = ["269", "269.3"]
                 "SELECT alias || ' ' || unit FROM gold.ingredient_alias_unit ORDER BY alias",
             )
         };
-        assert_eq!(units(&w), ["garlic clove clove", "garlic cloves clove"]);
+        assert_eq!(
+            units(&w),
+            [
+                "garlic clove clove",
+                "garlic cloves clove",
+                "large egg large",
+                "large eggs large"
+            ]
+        );
         let inserted = w.execute_batch(
             "BEGIN; INSERT INTO silver.ingredient_alias VALUES
              ('bay leaves', 'garlic'), ('leaves', 'garlic'), ('leaves of garlic', 'garlic'),
-             ('a fruit', 'lemon');",
+             ('a fruit', 'lemon'), ('extra large eggs', 'eggs'), ('large garlic cloves', 'garlic'),
+             ('lemon zest', 'lemon');",
         );
         let got = inserted.as_ref().map(|_| units(&w));
         w.execute_batch("ROLLBACK").unwrap();
@@ -3850,8 +3938,12 @@ codes = ["269", "269.3"]
             [
                 "a fruit fruit",
                 "bay leaves leaf",
+                "extra large eggs extralarge",
                 "garlic clove clove",
-                "garlic cloves clove"
+                "garlic cloves clove",
+                "large egg large",
+                "large eggs large",
+                "large garlic cloves clove"
             ]
         );
     }

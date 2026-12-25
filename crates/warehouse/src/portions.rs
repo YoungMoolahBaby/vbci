@@ -1,5 +1,5 @@
-//! Reading the unit of a USDA portion from its text, with cooklang's bundled mass and volume units
-//! and the count units `units/count.toml` lists.
+//! Reading the unit of a USDA portion from its text, with the mass and volume units a recipe is
+//! read with (`balaena_core::units`) and the count units `units/count.toml` lists.
 
 use balaena_records::CountUnits;
 use cooklang::convert::{Converter, PhysicalQuantity};
@@ -90,6 +90,7 @@ pub fn check_count_units(counts: &CountUnits, converter: &Converter) -> Result<(
 #[cfg(test)]
 mod tests {
     use super::*;
+    use balaena_core::units::converter;
 
     fn counts() -> CountUnits {
         CountUnits::parse(
@@ -99,7 +100,7 @@ mod tests {
     }
 
     fn read(text: &str) -> Option<(String, &'static str, String, Option<f64>)> {
-        portion_unit(text, &Converter::bundled(), &counts()).map(|u| {
+        portion_unit(text, &converter(), &counts()).map(|u| {
             (
                 u.phrase,
                 u.kind,
@@ -163,15 +164,14 @@ mod tests {
     #[test]
     fn the_longest_run_that_names_a_unit_wins() {
         let fl = CountUnits::parse("[[unit]]\nkey = \"fl\"\nnames = [\"fl\"]\n").unwrap();
-        let read =
-            |text: &str| portion_unit(text, &Converter::bundled(), &fl).map(|u| (u.kind, u.unit));
+        let read = |text: &str| portion_unit(text, &converter(), &fl).map(|u| (u.kind, u.unit));
         assert_eq!(read("fl oz"), Some(("volume", "fl oz".to_string())));
         assert_eq!(read("fl"), Some(("count", "fl".to_string())));
     }
 
     #[test]
     fn a_count_unit_may_not_be_a_unit_cooklang_knows() {
-        let converter = Converter::bundled();
+        let converter = converter();
         assert!(check_count_units(&counts(), &converter).is_ok());
         let clash = CountUnits::parse("[[unit]]\nkey = \"cup\"\nnames = [\"cups\"]\n").unwrap();
         let err = check_count_units(&clash, &converter).unwrap_err();

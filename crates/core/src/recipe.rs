@@ -6,6 +6,7 @@
 //! were reached, or why it has none; an amount the data does not pin to one number is the range of
 //! what it gives (decided with Jon, 2026-10-12); and each total says how many lines it covers.
 
+use crate::units::converter;
 use crate::{Export, Table, Value};
 use cooklang::convert::PhysicalQuantity;
 use cooklang::metadata::Servings;
@@ -72,6 +73,19 @@ pub enum How {
     /// Of the food's USDA portions in its unit, which disagree, those whose text holds its note's
     /// words as one run, in their order.
     PortionsByNote(Vec<String>),
+    /// Of the food's USDA portions in its unit, which disagree, those whose text holds the words
+    /// its unit has beside the unit's name ("large slices") as one run, in their order.
+    PortionsByUnit(Vec<String>),
+    /// Its unit gives a size before a count unit's name ("large cloves"), and no text of the food's
+    /// USDA portions in that unit tells them apart by it: all of them, as the other says.
+    Unsized(String, Box<How>),
+    /// Its unit is a pack that gives its weight ("28-oz can"): that weight, by the pack's count
+    /// unit.
+    Pack(String),
+    /// Its unit is a pack that gives its weight, and USDA weighs the food drained: that weight, by
+    /// the pack's count unit, times the grams of USDA's can of the food over those of the same can
+    /// with its liquid.
+    PackDrained(String, f64, f64),
     /// The food has no portion in its volume unit: grams per millilitre from the food's portions in
     /// other volume units, by their texts.
     Density(Vec<String>),
@@ -82,8 +96,8 @@ pub enum How {
     /// Of the food's USDA portions of one whole item, which disagree, those whose text holds its
     /// note's words as one run, in their order.
     WholeByNote(Vec<String>),
-    /// Its amount has no unit, and its name is an alias ending in a count unit's name: the food's
-    /// USDA portions in that unit, as `Portions` or `PortionsByNote` say.
+    /// Its amount has no unit, and its name is an alias ending in a count unit's name, or starting
+    /// with a size's: the food's USDA portions in that unit, as `Portions` or `PortionsByNote` say.
     Named(String, Box<How>),
 }
 
@@ -103,13 +117,17 @@ pub enum NoGrams {
     /// Its amount has no unit and its name has none (`ingredient_alias_unit`), so it counts whole
     /// items, and the food has no USDA portion in a count unit one of which is one whole item.
     NoWhole,
-    /// Its amount has no unit, its name is an alias ending in a count unit's name, and the food
-    /// has no USDA portion in that unit.
+    /// Its amount has no unit, its name is an alias ending in a count unit's name, or starting with
+    /// a size's, and the food has no USDA portion in that unit.
     NoNamedPortion(String),
     /// Its unit is no mass, volume or count unit.
     Unit(String),
-    /// The food has no USDA portion in its unit, nor, for a volume unit, in any volume unit.
+    /// The food has no USDA portion in its unit, nor, for a volume unit, in any volume unit; or its
+    /// unit is a pack that gives its weight, and the food is not one sold in it.
     NoPortion(String),
+    /// Its unit is a pack that gives its weight, which counts the liquid USDA weighs the food
+    /// without, and no record says what share of it that is.
+    Drained(String),
 }
 
 /// The food a line is, with its diet answers.
@@ -175,7 +193,7 @@ pub struct Report {
 }
 
 fn parser() -> CooklangParser {
-    CooklangParser::new(Extensions::all(), Converter::bundled())
+    CooklangParser::new(Extensions::all(), converter())
 }
 
 /// The text of each of cooklang's diagnostics.
@@ -270,6 +288,32 @@ struct Form {
     state: String,
     is_default: bool,
     fdc_id: i64,
+    /// For a canned food USDA weighs drained, the same food with its liquid, where a record says.
+    undrained: Option<i64>,
+}
+
+/// The count unit whose lines are of an ingredient's canned form, where it has one.
+const CAN: &str = "can";
+
+/// A line's unit, as it is read.
+enum Unit {
+    /// A mass unit, by the grams in one.
+    Mass(f64),
+    /// A volume unit, by cooklang's symbol for it and the millilitres in one.
+    Volume(String, f64),
+    /// A count unit, by its key.
+    Count(String),
+    /// A pack that gives its weight, by its count unit and the grams it gives.
+    Pack(String, f64),
+}
+
+/// A line's unit, and what its text says beside the unit's name.
+struct LineUnit {
+    unit: Unit,
+    /// A size before a count unit's name: "large" in "large cloves".
+    size: Option<String>,
+    /// What follows the unit's name, after a comma or in parentheses: "chopped" in "cup, chopped".
+    rest: String,
 }
 
 struct Portion {
@@ -296,7 +340,10 @@ struct Kitchen {
     counts: BTreeMap<String, String>,
     /// The count units one of which is one whole item of a food.
     whole: BTreeSet<String>,
-    /// Each alias ending in a count unit's name, with that unit.
+    /// The count units that are sizes, and those that are packs whose label gives a weight.
+    sizes: BTreeSet<String>,
+    packs: BTreeSet<String>,
+    /// Each alias ending in a count unit's name, or starting with a size's, with that unit.
     alias_units: BTreeMap<String, String>,
     converter: Converter,
 }
@@ -314,10 +361,16 @@ impl Kitchen {
             };
             aliases.insert(a.to_string(), i.to_string());
         }
-        let (t, [ingredient, state, is_default, fdc_id]) = columns(
+        let (t, [ingredient, state, is_default, fdc_id, undrained]) = columns(
             export,
             "ingredient_form",
-            ["ingredient", "state", "is_default", "fdc_id"],
+            [
+                "ingredient",
+                "state",
+                "is_default",
+                "fdc_id",
+                "undrained_fdc_id",
+            ],
         )?;
         let mut forms = Vec::new();
         for (n, r) in t.rows.iter().enumerate() {
@@ -334,6 +387,7 @@ impl Kitchen {
                 state: s.to_string(),
                 is_default: *d,
                 fdc_id: f,
+                undrained: integer(&r[undrained]),
             });
         }
         let (
@@ -471,14 +525,22 @@ impl Kitchen {
             };
             counts.insert(nm.to_string(), u.to_string());
         }
-        let (t, [unit, whole]) = columns(export, "count_unit", ["unit", "whole"])?;
-        let mut wholes = BTreeSet::new();
+        let (t, [unit, whole, size, pack]) =
+            columns(export, "count_unit", ["unit", "whole", "size", "pack"])?;
+        let (mut wholes, mut sizes, mut packs) =
+            (BTreeSet::new(), BTreeSet::new(), BTreeSet::new());
         for (n, r) in t.rows.iter().enumerate() {
-            let (Some(u), Value::Boolean(w)) = (text(&r[unit]), &r[whole]) else {
+            let Some(u) = text(&r[unit]) else {
                 return Err(bad("count_unit", n));
             };
-            if *w {
-                wholes.insert(u.to_string());
+            for (at, marked) in [(whole, &mut wholes), (size, &mut sizes), (pack, &mut packs)] {
+                match &r[at] {
+                    Value::Boolean(true) => {
+                        marked.insert(u.to_string());
+                    }
+                    Value::Boolean(false) => {}
+                    _ => return Err(bad("count_unit", n)),
+                }
             }
         }
         let (t, [alias, unit]) = columns(export, "ingredient_alias_unit", ["alias", "unit"])?;
@@ -498,28 +560,104 @@ impl Kitchen {
             portions,
             counts,
             whole: wholes,
+            sizes,
+            packs,
             alias_units,
-            converter: Converter::bundled(),
+            converter: converter(),
         })
     }
 
-    /// The food a line's name and note find, or why there is none.
-    fn food(&self, name: &str, note: &str) -> Result<Food, NoGrams> {
+    /// The unit `name` names, lowercase with single spaces, as the warehouse reads a portion's
+    /// (crates/warehouse, src/portions.rs): a mass or volume unit cooklang knows, else a count unit.
+    fn named(&self, name: &str) -> Option<Unit> {
+        if let Some(u) = self.converter.find_unit(name) {
+            return match u.physical_quantity {
+                PhysicalQuantity::Mass => Some(Unit::Mass(u.ratio)),
+                PhysicalQuantity::Volume => {
+                    let symbol = u.symbols.first().or(u.names.first()).map(|s| s.to_string());
+                    Some(Unit::Volume(symbol.unwrap_or_default(), u.ratio * 1000.0))
+                }
+                _ => None,
+            };
+        }
+        self.counts.get(name).cloned().map(Unit::Count)
+    }
+
+    /// The grams a pack's label gives: a number and a mass unit, "15-oz", "14.5 ounce" or "400g".
+    fn label(&self, text: &str) -> Option<f64> {
+        let end = text
+            .find(|c: char| !c.is_ascii_digit() && c != '.')
+            .unwrap_or(text.len());
+        let amount: f64 = text[..end].parse().ok()?;
+        let unit = text[end..].trim_matches([' ', '-']);
+        match self.named(unit)? {
+            Unit::Mass(grams) if amount > 0.0 => Some(amount * grams),
+            _ => None,
+        }
+    }
+
+    /// A line's unit as its text names it: by all of the text; else by its words before a comma or a
+    /// parenthesis, a pack's weight before the pack's name or after it ("15-oz can", "can (15 oz)"),
+    /// or a size before a count unit's name ("large cloves"). A pack whose text gives a number that
+    /// is no weight, or a size, is not read: USDA's portion may be another pack.
+    fn unit(&self, text: &str) -> Option<LineUnit> {
+        let name = key(text);
+        let read = |unit: Unit, size: Option<&str>, rest: &str| {
+            Some(LineUnit {
+                unit,
+                size: size.map(str::to_string),
+                rest: rest.to_string(),
+            })
+        };
+        if let Some(unit) = self.named(&name) {
+            return read(unit, None, "");
+        }
+        let cut = name.find([',', '(']).unwrap_or(name.len());
+        let lead = name[..cut].trim();
+        let rest = name[cut..].trim_matches([' ', ',', '(', ')']);
+        let pack = |unit: &str| self.packs.contains(unit);
+        match self.named(lead) {
+            Some(Unit::Count(u)) if pack(&u) && rest.contains(|c: char| c.is_ascii_digit()) => {
+                return read(Unit::Pack(u, self.label(rest)?), None, "");
+            }
+            Some(unit) => return read(unit, None, rest),
+            None => {}
+        }
+        let (before, last) = lead.rsplit_once(' ')?;
+        let unit = self.counts.get(last)?;
+        if pack(unit) {
+            return read(Unit::Pack(unit.clone(), self.label(before)?), None, rest);
+        }
+        let size = self.counts.get(before)?;
+        if !self.sizes.contains(size) {
+            return None;
+        }
+        read(Unit::Count(unit.clone()), Some(before), rest)
+    }
+
+    /// The form a line's name and note find, or why there is none. A line in cans whose note names
+    /// no state is of the canned form, where the ingredient has one.
+    fn food(&self, name: &str, note: &str, unit: Option<&LineUnit>) -> Result<Food, NoGrams> {
         let ingredient = self.aliases.get(&key(name)).ok_or(NoGrams::NoIngredient)?;
         let note = phrase(note);
         let named: Vec<&str> = STATES
             .into_iter()
             .filter(|s| note.contains(&phrase(&s.replace('_', " "))))
             .collect();
+        let in_state = |state: &str| {
+            self.forms
+                .iter()
+                .find(|f| &f.ingredient == ingredient && f.state == state)
+        };
+        let in_cans =
+            unit.is_some_and(|u| matches!(&u.unit, Unit::Count(c) | Unit::Pack(c, _) if c == CAN));
         let form = match named[..] {
-            [] => self
-                .forms
-                .iter()
-                .find(|f| &f.ingredient == ingredient && f.is_default),
-            [state] => self
-                .forms
-                .iter()
-                .find(|f| &f.ingredient == ingredient && f.state == state),
+            [] => in_cans.then(|| in_state("canned")).flatten().or_else(|| {
+                self.forms
+                    .iter()
+                    .find(|f| &f.ingredient == ingredient && f.is_default)
+            }),
+            [state] => in_state(state),
             _ => {
                 return Err(NoGrams::States(
                     named.iter().map(|s| s.to_string()).collect(),
@@ -538,15 +676,17 @@ impl Kitchen {
         })
     }
 
-    /// The grams of `fdc_id` a line's quantity gives, and how, or why it gives none. `name` is the
-    /// line's name, an alias of the food's ingredient.
+    /// The grams of `food` a line's quantity gives, and how, or why it gives none. `name` is the
+    /// line's name, an alias of the food's ingredient, and `unit` its unit, where one is read.
     fn grams(
         &self,
-        fdc_id: i64,
+        food: &Food,
         quantity: Option<&Quantity>,
+        unit: Option<&LineUnit>,
         note: &str,
         name: &str,
     ) -> Result<(Range, How), NoGrams> {
+        let fdc_id = food.fdc_id;
         let q = quantity.ok_or(NoGrams::NoAmount)?;
         let amount = match q.value() {
             Amount::Number(n) => Range::one(n.value()),
@@ -556,82 +696,125 @@ impl Kitchen {
             },
             Amount::Text(t) => return Err(NoGrams::TextAmount(t.clone())),
         };
-        let Some(unit) = q.unit() else {
+        let Some(text) = q.unit() else {
             if let Some(named) = self.alias_units.get(&key(name)) {
-                let (per, texts, noted) = self
-                    .portions(fdc_id, "count", |u| u == named, note)
+                let (per, texts, by) = self
+                    .portions(fdc_id, "count", |u| u == named, &[note])
                     .ok_or_else(|| NoGrams::NoNamedPortion(named.clone()))?;
-                let how = How::Named(named.clone(), Box::new(in_unit(texts, noted)));
-                return Ok((amount.times(per), how));
+                let how = match by {
+                    Some(_) => How::PortionsByNote(texts),
+                    None => How::Portions(texts),
+                };
+                return Ok((amount.times(per), How::Named(named.clone(), Box::new(how))));
             }
-            let (per, texts, noted) = self
-                .portions(fdc_id, "count", |u| self.whole.contains(u), note)
+            let (per, texts, by) = self
+                .portions(fdc_id, "count", |u| self.whole.contains(u), &[note])
                 .ok_or(NoGrams::NoWhole)?;
-            let how = if noted {
-                How::WholeByNote(texts)
-            } else {
-                How::Whole(texts)
+            let how = match by {
+                Some(_) => How::WholeByNote(texts),
+                None => How::Whole(texts),
             };
             return Ok((amount.times(per), how));
         };
-        // A unit is read as the warehouse reads a portion's (crates/warehouse, src/portions.rs):
-        // lowercased with single spaces, a mass or volume unit cooklang knows, by its first symbol,
-        // else a count unit's name.
-        let name = unit
-            .to_lowercase()
-            .split_whitespace()
-            .collect::<Vec<_>>()
-            .join(" ");
-        if let Some(u) = self.converter.find_unit(&name) {
-            let symbol = u.symbols.first().or(u.names.first()).map(|s| s.to_string());
-            let symbol = symbol.unwrap_or_default();
-            return match u.physical_quantity {
-                PhysicalQuantity::Mass => Ok((amount.times(Range::one(u.ratio)), How::Mass)),
-                PhysicalQuantity::Volume => {
-                    if let Some((per, texts, noted)) =
-                        self.portions(fdc_id, "volume", |u| u == symbol, note)
-                    {
-                        return Ok((amount.times(per), in_unit(texts, noted)));
-                    }
-                    let volume: Vec<&Portion> = self
-                        .portions
-                        .iter()
-                        .filter(|p| p.fdc_id == fdc_id && p.kind == "volume")
-                        .collect();
-                    let per_ml: Vec<f64> = volume.iter().filter_map(|p| p.grams_per_ml).collect();
-                    if per_ml.is_empty() {
-                        return Err(NoGrams::NoPortion(unit.to_string()));
-                    }
-                    let ml = u.ratio * 1000.0;
-                    Ok((
-                        amount.times(Range::one(ml)).times(Range::of(&per_ml)),
-                        How::Density(volume.iter().map(|p| p.text.clone()).collect()),
-                    ))
-                }
-                _ => Err(NoGrams::Unit(unit.to_string())),
+        let unit = unit.ok_or_else(|| NoGrams::Unit(text.to_string()))?;
+        // What the unit's own text says beside the unit's name comes before the note.
+        let size = unit.size.as_deref().unwrap_or_default();
+        let words = [size, unit.rest.as_str(), note];
+        let in_unit = |texts: Vec<String>, by: Option<usize>| {
+            let how = match by {
+                Some(2) => How::PortionsByNote(texts),
+                Some(_) => How::PortionsByUnit(texts),
+                None => How::Portions(texts),
             };
+            match &unit.size {
+                Some(size) if by != Some(0) => How::Unsized(size.clone(), Box::new(how)),
+                _ => how,
+            }
+        };
+        match &unit.unit {
+            Unit::Mass(grams) => Ok((amount.times(Range::one(*grams)), How::Mass)),
+            Unit::Volume(symbol, ml) => {
+                if let Some((per, texts, by)) =
+                    self.portions(fdc_id, "volume", |u| u == symbol, &words)
+                {
+                    return Ok((amount.times(per), in_unit(texts, by)));
+                }
+                let volume: Vec<&Portion> = self
+                    .portions
+                    .iter()
+                    .filter(|p| p.fdc_id == fdc_id && p.kind == "volume")
+                    .collect();
+                let per_ml: Vec<f64> = volume.iter().filter_map(|p| p.grams_per_ml).collect();
+                if per_ml.is_empty() {
+                    return Err(NoGrams::NoPortion(text.to_string()));
+                }
+                Ok((
+                    amount.times(Range::one(*ml)).times(Range::of(&per_ml)),
+                    How::Density(volume.iter().map(|p| p.text.clone()).collect()),
+                ))
+            }
+            Unit::Count(count) => {
+                let (per, texts, by) = self
+                    .portions(fdc_id, "count", |u| u == count, &words)
+                    .ok_or_else(|| NoGrams::NoPortion(text.to_string()))?;
+                Ok((amount.times(per), in_unit(texts, by)))
+            }
+            Unit::Pack(pack, grams) => {
+                let (share, how) = self.packed(food, pack, text)?;
+                Ok((amount.times(Range::one(grams * share)), how))
+            }
         }
-        let count = self
-            .counts
-            .get(&name)
-            .ok_or_else(|| NoGrams::Unit(unit.to_string()))?;
-        let (per, texts, noted) = self
-            .portions(fdc_id, "count", |u| u == count, note)
-            .ok_or_else(|| NoGrams::NoPortion(unit.to_string()))?;
-        Ok((amount.times(per), in_unit(texts, noted)))
     }
 
+    /// The share of a pack's stated weight that is `food`, and how it is reached, or why there is
+    /// none: all of it, for a food sold in the pack; for one USDA weighs drained, its can's grams
+    /// over those of the same can with its liquid, where the form's record names that food.
+    fn packed(&self, food: &Food, pack: &str, text: &str) -> Result<(f64, How), NoGrams> {
+        let sold = match pack {
+            CAN => food.state == "canned" || food.state == "as_sold",
+            _ => food.state != "cooked",
+        };
+        if !sold {
+            return Err(NoGrams::NoPortion(text.to_string()));
+        }
+        if !phrase(&food.description).contains(" drained ") {
+            return Ok((1.0, How::Pack(pack.to_string())));
+        }
+        let can = |fdc_id: i64| {
+            let mut cans = self
+                .portions
+                .iter()
+                .filter(|p| p.fdc_id == fdc_id && p.kind == "count" && p.unit == CAN);
+            match (cans.next(), cans.next()) {
+                (Some(p), None) => Some(p.grams_per_unit),
+                _ => None,
+            }
+        };
+        let undrained = self
+            .forms
+            .iter()
+            .find(|f| f.ingredient == food.ingredient && f.state == food.state)
+            .and_then(|f| f.undrained);
+        match (can(food.fdc_id), undrained.and_then(can)) {
+            (Some(drained), Some(whole)) => Ok((
+                drained / whole,
+                How::PackDrained(pack.to_string(), drained, whole),
+            )),
+            _ => Err(NoGrams::Drained(text.to_string())),
+        }
+    }
     /// Grams in one unit of `fdc_id` by its USDA portions of `kind` in the units `unit` accepts:
-    /// the range of what they give, or, when they disagree, of those whose text holds the note's
-    /// words as one run, in their order, if some do and some do not; with those portions' texts,
-    /// and whether the note's words chose them. None when it has no such portion.
+    /// the range of what they give, or, when they disagree, of those whose text holds the words of
+    /// the first of `words` to choose among them, as one run in their order: some texts hold them
+    /// and some do not. With those portions' texts, and which of `words` chose them. None when it
+    /// has no such portion.
     fn portions(
         &self,
         fdc_id: i64,
         kind: &str,
         unit: impl Fn(&str) -> bool,
-        note: &str,
-    ) -> Option<(Range, Vec<String>, bool)> {
+        words: &[&str],
+    ) -> Option<(Range, Vec<String>, Option<usize>)> {
         let all: Vec<&Portion> = self
             .portions
             .iter()
@@ -644,28 +827,21 @@ impl Kitchen {
             |ps: &[&Portion]| Range::of(&ps.iter().map(|p| p.grams_per_unit).collect::<Vec<_>>());
         let texts = |ps: &[&Portion]| ps.iter().map(|p| p.text.clone()).collect::<Vec<_>>();
         let range = per(&all);
-        let note = phrase(note);
-        if range.low != range.high && note.trim() != "" {
+        for (n, words) in words.iter().enumerate() {
+            let words = phrase(words);
+            if range.low == range.high || words.trim().is_empty() {
+                continue;
+            }
             let named: Vec<&Portion> = all
                 .iter()
                 .copied()
-                .filter(|p| phrase(&p.text).contains(&note))
+                .filter(|p| phrase(&p.text).contains(&words))
                 .collect();
             if !named.is_empty() && named.len() < all.len() {
-                return Some((per(&named), texts(&named), true));
+                return Some((per(&named), texts(&named), Some(n)));
             }
         }
-        Some((range, texts(&all), false))
-    }
-}
-
-/// How a line's grams were reached by the food's portions in its unit, whether its note's words
-/// chose them or not.
-fn in_unit(texts: Vec<String>, noted: bool) -> How {
-    if noted {
-        How::PortionsByNote(texts)
-    } else {
-        How::Portions(texts)
+        Some((range, texts(&all), None))
     }
 }
 
@@ -710,15 +886,19 @@ pub fn analyze(text: &str, export: &Export) -> Result<Report, String> {
         if !ing.relation.is_definition() && ing.quantity.is_none() {
             continue;
         }
-        // A reference is its definition's food, so it reads the definition's note.
-        let note = match ing.relation.references_to() {
-            Some((at, IngredientReferenceTarget::Ingredient)) => &recipe.ingredients[at].note,
-            _ => &ing.note,
+        // A reference is its definition's food, so it reads the definition's note, and whether the
+        // definition is in cans.
+        let defined = match ing.relation.references_to() {
+            Some((at, IngredientReferenceTarget::Ingredient)) => &recipe.ingredients[at],
+            _ => ing,
         };
-        let note = note.clone().unwrap_or_default();
-        let (food, grams) = match kitchen.food(&ing.name, &note) {
+        let note = defined.note.clone().unwrap_or_default();
+        let unit_of = |q: Option<&Quantity>| q.and_then(|q| q.unit()).and_then(|u| kitchen.unit(u));
+        let defined_unit = unit_of(defined.quantity.as_ref());
+        let (food, grams) = match kitchen.food(&ing.name, &note, defined_unit.as_ref()) {
             Ok(f) => {
-                let g = kitchen.grams(f.fdc_id, ing.quantity.as_ref(), &note, &ing.name);
+                let q = ing.quantity.as_ref();
+                let g = kitchen.grams(&f, q, unit_of(q).as_ref(), &note, &ing.name);
                 (Some(f), g)
             }
             Err(why) => (None, Err(why)),
@@ -813,6 +993,21 @@ impl How {
                 format!("USDA's portion the note names, {}", code(t))
             }
             How::PortionsByNote(t) => format!("USDA's portions the note names, {}", code(t)),
+            How::PortionsByUnit(t) if t.len() == 1 => {
+                format!("USDA's portion the unit's words name, {}", code(t))
+            }
+            How::PortionsByUnit(t) => {
+                format!("USDA's portions the unit's words name, {}", code(t))
+            }
+            How::Unsized(size, how) => {
+                format!("{}, which `{size}` does not choose among", how.said())
+            }
+            How::Pack(u) => format!("by the weight the line gives one `{u}`"),
+            How::PackDrained(u, drained, whole) => format!(
+                "by the weight the line gives one `{u}`, less its liquid: USDA's can is {} g drained of {} g",
+                shown(*drained),
+                shown(*whole)
+            ),
             How::Density(t) => format!("grams per millilitre from USDA's {}", code(t)),
             How::Whole(t) if t.len() == 1 => {
                 format!("whole items, by USDA's portion {}", code(t))
@@ -851,6 +1046,9 @@ impl NoGrams {
             }
             NoGrams::Unit(u) => format!("`{u}` is no mass, volume or count unit"),
             NoGrams::NoPortion(u) => format!("the food has no USDA portion in `{u}`"),
+            NoGrams::Drained(u) => {
+                format!("`{u}` weighs the food with its liquid, and USDA weighs it drained")
+            }
         }
     }
 }
@@ -1116,6 +1314,25 @@ mod tests {
                     "unknown",
                     "category: mixed",
                 ),
+                food(8, "Chickpeas, raw", "yes", plant, "yes", plant),
+                food(
+                    9,
+                    "Chickpeas, canned, drained solids",
+                    "yes",
+                    plant,
+                    "yes",
+                    plant,
+                ),
+                food(11, "Tomatoes, canned", "yes", plant, "yes", plant),
+                food(
+                    12,
+                    "Spinach, canned, drained solids",
+                    "yes",
+                    plant,
+                    "yes",
+                    plant,
+                ),
+                food(13, "Spinach, frozen", "yes", plant, "yes", plant),
             ],
         );
         // Listed out of order: totals follow position.
@@ -1189,6 +1406,12 @@ mod tests {
             portion(5, "mass", "oz", 28.35, None, "oz"),
             portion(6, "volume", "c", 192.0, Some(cup), "cup"),
             portion(7, "volume", "c", 221.0, Some(cup), "cup"),
+            portion(9, "count", "can", 250.0, None, "can drained"),
+            // The same can with its liquid: 10 is no form's food, only the canned form's undrained.
+            portion(10, "count", "can", 400.0, None, "can (total can contents)"),
+            portion(11, "count", "can", 190.0, None, "can"),
+            portion(12, "count", "can", 200.0, None, "can"),
+            portion(13, "count", "package", 284.0, None, "package (10 oz)"),
         ];
         // Foundation's kind: a measure unit's name, and no modifier.
         for (unit, t, g, ml) in [
@@ -1220,26 +1443,47 @@ mod tests {
         );
         let count_unit = table(
             "count_unit",
-            &[("unit", Text), ("whole", Boolean)],
+            &[
+                ("unit", Text),
+                ("whole", Boolean),
+                ("size", Boolean),
+                ("pack", Boolean),
+            ],
             [
-                ("clove", false),
-                ("large", true),
-                ("medium", true),
-                ("slice", false),
-                ("small", true),
+                ("can", false, false, true),
+                ("clove", false, false, false),
+                ("head", true, false, false),
+                ("large", true, true, false),
+                ("medium", true, true, false),
+                ("package", false, false, true),
+                ("slice", false, false, false),
+                ("small", true, true, false),
             ]
             .iter()
-            .map(|(u, w)| vec![s(u), Value::Boolean(*w)])
+            .map(|(u, w, z, p)| {
+                vec![
+                    s(u),
+                    Value::Boolean(*w),
+                    Value::Boolean(*z),
+                    Value::Boolean(*p),
+                ]
+            })
             .collect(),
         );
         let count_unit_name = table(
             "count_unit_name",
             &[("name", Text), ("unit", Text)],
             vec![
+                vec![s("can"), s("can")],
+                vec![s("cans"), s("can")],
                 vec![s("clove"), s("clove")],
                 vec![s("cloves"), s("clove")],
+                vec![s("head"), s("head")],
+                vec![s("large"), s("large")],
                 vec![s("medium"), s("medium")],
+                vec![s("package"), s("package")],
                 vec![s("slice"), s("slice")],
+                vec![s("slices"), s("slice")],
             ],
         );
         let ingredient_alias = table(
@@ -1255,6 +1499,10 @@ mod tests {
                 ("parmesan", "parmesan"),
                 ("red lentils", "red-lentils"),
                 ("vegetable broth", "vegetable-broth"),
+                ("chickpeas", "chickpeas"),
+                ("tomatoes", "tomato"),
+                ("spinach", "spinach"),
+                ("large onion", "onion"),
             ]
             .iter()
             .map(|(a, b)| vec![s(a), s(b)])
@@ -1267,6 +1515,7 @@ mod tests {
                 ("garlic cloves", "clove"),
                 ("garlic slices", "slice"),
                 ("onion slices", "slice"),
+                ("large onion", "large"),
             ]
             .iter()
             .map(|(a, u)| vec![s(a), s(u)])
@@ -1279,19 +1528,33 @@ mod tests {
                 ("state", Text),
                 ("is_default", Boolean),
                 ("fdc_id", Integer),
+                ("undrained_fdc_id", Integer),
             ],
             // Onion's default listed second: the default is the form marked so, not the first.
             [
-                ("garlic", "raw", true, 1),
-                ("onion", "cooked", false, 3),
-                ("onion", "raw", true, 2),
-                ("lemon-juice", "raw", true, 4),
-                ("parmesan", "as_sold", true, 5),
-                ("red-lentils", "dry", true, 6),
-                ("vegetable-broth", "as_sold", true, 7),
+                ("garlic", "raw", true, 1, None),
+                ("onion", "cooked", false, 3, None),
+                ("onion", "raw", true, 2, None),
+                ("lemon-juice", "raw", true, 4, None),
+                ("parmesan", "as_sold", true, 5, None),
+                ("red-lentils", "dry", true, 6, None),
+                ("vegetable-broth", "as_sold", true, 7, None),
+                ("chickpeas", "dry", true, 8, None),
+                ("chickpeas", "canned", false, 9, Some(10)),
+                ("tomato", "canned", true, 11, None),
+                ("spinach", "frozen", true, 13, None),
+                ("spinach", "canned", false, 12, None),
             ]
             .iter()
-            .map(|(a, st, d, f)| vec![s(a), s(st), Value::Boolean(*d), i(*f)])
+            .map(|(a, st, d, f, u)| {
+                vec![
+                    s(a),
+                    s(st),
+                    Value::Boolean(*d),
+                    i(*f),
+                    u.map_or(Value::Null, i),
+                ]
+            })
             .collect(),
         );
         Export {
@@ -1528,6 +1791,163 @@ mod tests {
         assert_eq!(shown_range(g), "30.5");
     }
 
+    /// What a unit's text says beside the unit's name: after a comma or in parentheses, it chooses
+    /// among portions before the note does; a size before a count unit's name does too, and where no
+    /// portion's text has it, every portion counts and the line says so. A unit cooklang does not
+    /// know the spelling of is read as the one it spells.
+    #[test]
+    fn a_unit_is_read_with_the_words_beside_its_name() {
+        let one = |x: f64| Range::one(x);
+        let cloves = How::Portions(texts(&["clove", "cloves"]));
+        assert_eq!(
+            grams("@garlic{3%cloves, minced}"),
+            Ok((one(9.0), cloves.clone()))
+        );
+        assert_eq!(
+            grams("@garlic{3%cloves (9 g)}"),
+            Ok((one(9.0), cloves.clone()))
+        );
+        let chopped = How::PortionsByUnit(texts(&["cup, chopped"]));
+        assert_eq!(
+            grams("@onion{1%cup, chopped}"),
+            Ok((one(160.0), chopped.clone()))
+        );
+        assert_eq!(
+            grams("@onion{1%cup (chopped)}(sliced)"),
+            Ok((one(160.0), chopped)),
+            "the unit's words before the note's"
+        );
+        assert_eq!(
+            grams("@onion{2%large slices}"),
+            Ok((
+                one(76.0),
+                How::PortionsByUnit(texts(&["slice, large (1/4\" thick)"]))
+            ))
+        );
+        assert_eq!(
+            grams("@garlic{2%large cloves}"),
+            Ok((one(6.0), How::Unsized("large".into(), Box::new(cloves)))),
+            "no clove's text has a size"
+        );
+        assert_eq!(
+            grams("@onion{2%lbs}"),
+            Ok((one(2.0 * 453.59237), How::Mass)),
+            "cooklang knows lb, not lbs"
+        );
+        for unit in ["head cloves", "big cloves", "large", "large garlic"] {
+            assert!(grams(&format!("@garlic{{2%{unit}}}")).is_err(), "{unit}");
+        }
+        assert_eq!(
+            grams("@garlic{2%head cloves}"),
+            Err(NoGrams::Unit("head cloves".into())),
+            "a whole unit that is no size"
+        );
+        assert_eq!(
+            grams("@large onion{2}"),
+            Ok((
+                one(300.0),
+                How::Named("large".into(), Box::new(How::Portions(texts(&["large"]))))
+            )),
+            "an alias starting with a size"
+        );
+    }
+
+    /// A line in cans is of its ingredient's canned form, where it has one and the note names no
+    /// state; a reference to it is too.
+    #[test]
+    fn a_line_in_cans_is_of_the_canned_form() {
+        let state = |src: &str| {
+            let states = report(src).lines.into_iter().map(|l| l.food.unwrap().state);
+            states.collect::<Vec<_>>()
+        };
+        for (src, expected) in [
+            ("@chickpeas{1%cup}", "dry"),
+            ("@chickpeas{1%can}", "canned"),
+            ("@chickpeas{2%15-oz cans}", "canned"),
+            ("@chickpeas{1%can}(dry)", "dry"),
+            ("@red lentils{1%can}", "dry"),
+            ("@vegetable broth{1%can}", "as_sold"),
+        ] {
+            assert_eq!(state(src), [expected], "{src}");
+        }
+        assert_eq!(
+            state("@chickpeas{2%cans}, then @&chickpeas{1%cup}."),
+            ["canned", "canned"]
+        );
+    }
+
+    /// A pack that gives its weight weighs a food sold in it by that weight; a food USDA weighs
+    /// drained, by the share of it that USDA's two cans give, or not at all where no record names
+    /// the undrained one. A pack whose number is no weight, or that only a size describes, is not
+    /// read, so USDA's portion is not taken for a pack that may be another.
+    #[test]
+    fn a_pack_that_gives_its_weight_is_weighed_by_it() {
+        let oz = 28.349523125;
+        let near = |src: &str, expected: f64, how: How| {
+            let (g, got) = grams(src).unwrap_or_else(|e| panic!("{src}: {e:?}"));
+            assert_eq!(got, how, "{src}");
+            assert_eq!(g.low, g.high, "{src}");
+            assert!((g.low - expected).abs() < 1e-9, "{src}: {g:?}");
+        };
+        let can = || How::Pack("can".into());
+        near("@tomatoes{1%28-oz can}", 28.0 * oz, can());
+        near("@tomatoes{2%14.5 ounce cans}", 29.0 * oz, can());
+        near("@tomatoes{1%can (400g)}", 400.0, can());
+        near("@vegetable broth{1%14-oz can}", 14.0 * oz, can());
+        near(
+            "@spinach{1%10-oz package}",
+            10.0 * oz,
+            How::Pack("package".into()),
+        );
+        let drained = || How::PackDrained("can".into(), 250.0, 400.0);
+        near("@chickpeas{1%15-oz can}", 15.0 * oz * 0.625, drained());
+        near("@chickpeas{2%can (15-oz.)}", 30.0 * oz * 0.625, drained());
+        near("@tomatoes{1%can}", 190.0, How::Portions(texts(&["can"])));
+        let why = |src: &str, no: NoGrams| assert_eq!(grams(src), Err(no), "{src}");
+        why(
+            "@spinach{1%14-oz can}",
+            NoGrams::Drained("14-oz can".into()),
+        );
+        why(
+            "@red lentils{1%15-oz can}",
+            NoGrams::NoPortion("15-oz can".into()),
+        );
+        for unit in [
+            "small can",
+            "303 can",
+            "can (303 x 406)",
+            "12-cup can",
+            "0-oz can",
+        ] {
+            why(
+                &format!("@tomatoes{{1%{unit}}}"),
+                NoGrams::Unit(unit.into()),
+            );
+        }
+    }
+
+    #[test]
+    fn a_report_says_how_a_unit_s_words_and_a_pack_were_read() {
+        let md = report(
+            "@garlic{2%large cloves} @onion{1%cup, chopped} @tomatoes{1%28-oz can} \
+             @chickpeas{1%15-oz can} @spinach{1%14-oz can}",
+        )
+        .markdown("x", "From x.");
+        for said in [
+            "| 6.0 | USDA's portions `clove`; `cloves`, which `large` does not choose among |",
+            "| 160.0 | USDA's portion the unit's words name, `cup, chopped` |",
+            "| 793.8 | by the weight the line gives one `can` |",
+            "| 265.8 | by the weight the line gives one `can`, less its liquid: USDA's can is 250.0 g drained of 400.0 g |",
+            "- spinach, 1 14-oz can: `14-oz can` weighs the food with its liquid, and USDA weighs it drained.\n",
+        ] {
+            assert!(md.contains(said), "{said}\n{md}");
+        }
+        assert_eq!(
+            How::PortionsByUnit(texts(&["a", "b"])).said(),
+            "USDA's portions the unit's words name, `a`; `b`"
+        );
+    }
+
     #[test]
     fn a_line_without_grams_says_why() {
         let why = |src: &str, no: NoGrams| {
@@ -1697,13 +2117,15 @@ mod tests {
         );
     }
 
-    /// Against the export, a bare count by each alias that ends in a count unit's name counts in
-    /// that unit: garlic's two, in cloves of 3 g.
+    /// Against the export, a bare count by each alias that ends in a count unit's name, or starts
+    /// with a size's, counts in that unit: garlic's two, in cloves of 3 g, and eggs' two, in large
+    /// ones of 50 g.
     #[test]
     fn an_alias_s_unit_weighs_a_bare_count_in_the_export() {
         let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
         let export = Export::load(&root).unwrap();
-        let got: Vec<String> = analyze("@garlic cloves{2} and @garlic clove{1}.", &export)
+        let src = "@garlic cloves{2}, @garlic clove{1}, @large eggs{2} and @large egg{1}.";
+        let got: Vec<String> = analyze(src, &export)
             .unwrap()
             .lines
             .iter()
@@ -1712,7 +2134,41 @@ mod tests {
                 other => format!("{} {other:?}", l.name),
             })
             .collect();
-        assert_eq!(got, ["garlic cloves 6.0 clove", "garlic clove 3.0 clove"]);
+        assert_eq!(
+            got,
+            [
+                "garlic cloves 6.0 clove",
+                "garlic clove 3.0 clove",
+                "large eggs 100.0 large",
+                "large egg 50.0 large"
+            ]
+        );
+    }
+
+    /// Against the export, the units step 17 reads: USDA's stick of butter, its extra large and
+    /// jumbo eggs and the juice one lemon yields; and a can by its weight, all of it for tomatoes
+    /// packed in juice, and for chickpeas and carrots the share USDA's drained can is of the same
+    /// can with its liquid.
+    #[test]
+    fn sticks_sizes_lemons_and_cans_weigh_lines_in_the_export() {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+        let export = Export::load(&root).unwrap();
+        for (src, food, grams) in [
+            ("@butter{2%sticks}", 173430, "226.0"),
+            ("@eggs{1%extra-large}", 171287, "56.0"),
+            ("@eggs{1%jumbo}", 171287, "63.0"),
+            ("@lemon juice{1/2%lemon}", 167747, "24.0"),
+            ("@potatoes{2%lbs}", 170028, "907.2"),
+            ("@tomatoes{1%28-oz can}", 170051, "793.8"),
+            ("@chickpeas{1%can}", 173800, "253.0"),
+            ("@chickpeas{1%15-oz can}", 173800, "240.1"),
+            ("@carrots{1%15-oz can}", 170396, "266.0"),
+        ] {
+            let l = &analyze(src, &export).unwrap().lines[0];
+            assert_eq!(l.food.as_ref().map(|f| f.fdc_id), Some(food), "{src}");
+            let (g, _) = l.grams.as_ref().unwrap_or_else(|e| panic!("{src}: {e:?}"));
+            assert_eq!(shown_range(*g), grams, "{src}");
+        }
     }
 
     /// A bare count of each ingredient, by its first alias and in its default form, against the
@@ -1755,11 +2211,11 @@ mod tests {
                 "carrot 50.0–72.0",
                 "chickpeas none",
                 "cumin none",
-                "eggs 38.0–50.0",
+                "eggs 38.0–63.0",
                 "flour none",
                 "garlic none",
                 "lemon 58.0–84.0",
-                "lemon-juice none",
+                "lemon-juice 48.0",
                 "lentils none",
                 "milk none",
                 "olive-oil none",

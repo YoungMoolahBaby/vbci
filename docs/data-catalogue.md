@@ -349,6 +349,8 @@ A table. Each count unit, from units/count.toml: a unit a recipe counts in, whic
 | column | type | what it is |
 |---|---|---|
 | whole | BOOLEAN | Whether one of the unit is one whole item of a food: true where units/count.toml says whole = true. |
+| size | BOOLEAN | Whether the unit is a size a whole item comes in, as large is: true where units/count.toml says size = true. |
+| pack | BOOLEAN | Whether the unit is a pack whose label gives a weight, as a can is: true where units/count.toml says pack = true. |
 
 Other columns: `unit` VARCHAR, `record` VARCHAR.
 
@@ -408,7 +410,11 @@ Columns: `alias` VARCHAR, `ingredient` VARCHAR.
 
 A table. Each form of an ingredient: a state linked to one USDA food in the pinned release, with USDA's name for it. Position 1 is the default.
 
-Columns: `ingredient` VARCHAR, `state` VARCHAR, `position` INTEGER, `fdc_id` INTEGER, `description` VARCHAR.
+| column | type | what it is |
+|---|---|---|
+| undrained_fdc_id | INTEGER | For a canned food USDA weighs drained, the same food with its liquid: the two foods' portions in a can give the share of a can's contents that is the food. |
+
+Other columns: `ingredient` VARCHAR, `state` VARCHAR, `position` INTEGER, `fdc_id` INTEGER, `description` VARCHAR, `undrained_description` VARCHAR.
 
 ### silver.ingredient_made_from
 
@@ -564,7 +570,12 @@ Columns: `ingredient` VARCHAR, `candidate` VARCHAR, `source` VARCHAR, `fdc_id` I
 
 A view. Each count unit, and whether one of it is one whole item of a food: a bare count, such as @onion{1}, whose name gold.ingredient_alias_unit gives no unit, is weighed by the food's portions in the units that are.
 
-Columns: `unit` VARCHAR, `whole` BOOLEAN.
+| column | type | what it is |
+|---|---|---|
+| size | BOOLEAN | Whether the unit is a size a whole item comes in, whose name a recipe's unit may put before another count unit's, as @garlic{2%large cloves} does. |
+| pack | BOOLEAN | Whether the unit is a pack whose label gives a weight, which a recipe's unit may name, as @tomatoes{1%28-oz can} does. |
+
+Other columns: `unit` VARCHAR, `whole` BOOLEAN.
 
 ### gold.count_unit_name
 
@@ -620,7 +631,7 @@ Columns: `alias` VARCHAR, `ingredient` VARCHAR.
 
 ### gold.ingredient_alias_unit
 
-A view. Each alias of two or more words whose last word is a count unit's name, and that unit: a recipe line with no unit that calls its ingredient by the alias counts in it, as @garlic cloves{2} counts cloves.
+A view. Each alias of two or more words whose last word is a count unit's name, and that unit, or else whose first words are a size's name, and that size: a recipe line with no unit that calls its ingredient by the alias counts in it, as @garlic cloves{2} counts cloves and @large eggs{2} counts large ones.
 
 Columns: `alias` VARCHAR, `unit` VARCHAR.
 
@@ -631,6 +642,7 @@ A view. Each form of each ingredient, with its USDA food, whether it is the defa
 | column | type | what it is |
 |---|---|---|
 | foodon | VARCHAR | Derived, never typed: the FoodOn ids USDA's data gives the linked food. |
+| undrained_fdc_id | INTEGER | For a canned food USDA weighs drained, the same food with its liquid: each has one portion in a can, and the first's grams over the second's is the share of a can's contents that is the food. |
 
 Other columns: `ingredient` VARCHAR, `state` VARCHAR, `is_default` BOOLEAN, `fdc_id` INTEGER, `dataset` VARCHAR, `description` VARCHAR, `nutrients` BIGINT.
 

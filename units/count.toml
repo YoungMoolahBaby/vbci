@@ -9,6 +9,13 @@
 # @onion{1}, is weighed by the food's USDA portions in the units marked so, unless the warehouse's
 # gold.ingredient_alias_unit gives its name a unit (@garlic cloves{2} counts cloves). A unit that
 # names a part (clove, leaf, slice), several items (bunch) or a pack (can, package) is not marked.
+#
+# size = true marks a whole unit that is a size: an alias starting with its name counts in it
+# (@large eggs{2} counts large ones), and a recipe's unit may put its name before another count
+# unit's (@garlic{2%large cloves}).
+#
+# pack = true marks a pack whose label gives a weight, which a recipe's unit may name
+# (@tomatoes{1%28-oz can}).
 
 [[unit]]
 key = "clove"
@@ -39,6 +46,11 @@ names = ["stalk", "stalks"]
 key = "slice"
 names = ["slice", "slices"]
 
+# A stick of butter or margarine, 113 g in USDA's portions.
+[[unit]]
+key = "stick"
+names = ["stick", "sticks"]
+
 [[unit]]
 key = "piece"
 names = ["piece", "pieces"]
@@ -52,33 +64,57 @@ whole = true
 key = "small"
 names = ["small"]
 whole = true
+size = true
 
 [[unit]]
 key = "medium"
 names = ["medium"]
 whole = true
+size = true
 
 [[unit]]
 key = "large"
 names = ["large"]
 whole = true
+size = true
+
+[[unit]]
+key = "extralarge"
+names = ["extra large", "extra-large"]
+whole = true
+size = true
+
+[[unit]]
+key = "jumbo"
+names = ["jumbo"]
+whole = true
+size = true
 
 [[unit]]
 key = "fruit"
 names = ["fruit", "fruits"]
 whole = true
 
+# Lemon juice's portion "lemon yields", the juice of one lemon, as "fruit yields" is of one fruit.
+[[unit]]
+key = "lemon"
+names = ["lemon", "lemons"]
+whole = true
+
 [[unit]]
 key = "can"
 names = ["can", "cans"]
+pack = true
 
 [[unit]]
 key = "package"
-names = ["package", "packages"]
+names = ["package", "packages", "pkg", "pkgs"]
+pack = true
 
 [[unit]]
 key = "jar"
 names = ["jar", "jars"]
+pack = true
 
 [[unit]]
 key = "pinch"

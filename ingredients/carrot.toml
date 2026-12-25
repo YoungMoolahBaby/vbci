@@ -28,3 +28,5 @@ description = "Carrots, frozen, unprepared (Includes foods for USDA's Food Distr
 state = "canned"
 fdc_id = 170396
 description = "Carrots, canned, regular pack, drained solids"
+# A can's stated weight counts its liquid: this is the same can with it.
+undrained = { fdc_id = 170395, description = "Carrots, canned, regular pack, solids and liquids" }

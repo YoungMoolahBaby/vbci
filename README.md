@@ -4,12 +4,13 @@ The Via Balaena Culinary Institute. At its peak, a farm/greenhouse/hydroponic/ae
 farm-to-table vegan/vegetarian app, and "a very data engineering oriented app" (Jon, 2026-10-11).
 How it is built, the rules that keep it honest, and the plan: `docs/architecture.md`.
 
-`main` changes only through a pull request, with signed commits and linear history.
-A pull request must pass the Quality Gate (`.github/workflows/quality-gate.yml`): formatting,
-clippy, and the tests, including the repo's own checks in `crates/repo`. The warehouse's tests read
-USDA's data and Wikidata's from a cache: fill it once with `cargo run -p balaena-warehouse -- fetch`
-(into `$VBCI_CACHE`, else `$XDG_CACHE_HOME/vbci`, else `~/.cache/vbci`), which downloads the zips
-and Wikidata revisions `sources.toml` pins and refuses any whose sha256 differs.
+This is a fork of via-balaena/vbci, and where the work is done since 2026-12-24. Commits are signed
+and history is linear. Every change must pass the Quality Gate
+(`.github/workflows/quality-gate.yml`): formatting, clippy, and the tests, including the repo's own
+checks in `crates/repo`. The warehouse's tests read USDA's data and Wikidata's from a cache: fill it
+once with `cargo run -p balaena-warehouse -- fetch` (into `$VBCI_CACHE`, else
+`$XDG_CACHE_HOME/vbci`, else `~/.cache/vbci`), which downloads the zips and Wikidata revisions
+`sources.toml` pins and refuses any whose sha256 differs.
 
 ## Use
 

@@ -2,10 +2,12 @@
 //! warehouse writes it (crates/warehouse, src/export.rs) as a Frictionless Data Package, version 2;
 //! this crate reads it into tables and checks what the descriptor says of them: each row has its
 //! fields' types, each primary key is unique, and each foreign key finds its row. `recipe` analyses
-//! a recipe against it, and `search` finds ingredients and USDA foods in it by name.
+//! a recipe against it, `search` finds ingredients and USDA foods in it by name, and `units` gives
+//! the mass and volume units both a recipe and USDA's portions are read with.
 
 pub mod recipe;
 pub mod search;
+pub mod units;
 
 use serde::Deserialize;
 use serde_json::Value as Json;

@@ -77,6 +77,19 @@ pub struct Form {
     pub fdc_id: u32,
     /// USDA's name for the food, word for word.
     pub description: String,
+    /// For a canned food USDA weighs drained, the same food with its liquid, where USDA has it: a
+    /// can's stated weight counts the liquid, and the two foods' portions in a can give the share
+    /// of it that is the food.
+    pub undrained: Option<Undrained>,
+}
+
+/// A canned food with its liquid, beside the drained one a form links.
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Undrained {
+    pub fdc_id: u32,
+    /// USDA's name for the food, word for word.
+    pub description: String,
 }
 
 #[derive(Debug, Deserialize)]
@@ -337,6 +350,20 @@ impl Ingredients {
                 if form.description.trim().is_empty() {
                     return Err(at(format!("{}: description is empty", form.fdc_id)));
                 }
+                if let Some(u) = &form.undrained {
+                    if form.state != State::Canned {
+                        return Err(at(format!(
+                            "form {}: only a canned form has undrained",
+                            form.state.as_str()
+                        )));
+                    }
+                    if u.fdc_id == form.fdc_id {
+                        return Err(at(format!("{}: undrained is the form's food", u.fdc_id)));
+                    }
+                    if u.description.trim().is_empty() {
+                        return Err(at(format!("{}: description is empty", u.fdc_id)));
+                    }
+                }
             }
             let organism = f.organism.read().map_err(at)?;
             let origin = f.origin.read().map_err(at)?;
@@ -542,6 +569,46 @@ description = "Onions, cooked, boiled, drained, without salt"
             &[("onion.toml", ONION), ("shallot.toml", &shallot)],
             "alias \"onions\" is claimed by ingredient onion too",
         );
+    }
+
+    #[test]
+    fn only_a_canned_form_names_another_food_undrained() {
+        let undrained = |state: &str, food: &str| {
+            let form = format!("state = \"{state}\"\nfdc_id = 170001\nundrained = {{ {food} }}");
+            with("state = \"cooked\"\nfdc_id = 170001", &form)
+        };
+        let good = undrained(
+            "canned",
+            "fdc_id = 2, description = \"Onions, with liquid\"",
+        );
+        let i = Ingredients::parse(&files(&[("onion.toml", &good)])).unwrap();
+        let named = i.ingredient[0].forms[1].undrained.as_ref();
+        assert_eq!(named.map(|u| u.fdc_id), Some(2));
+        for (state, food, why) in [
+            (
+                "cooked",
+                "fdc_id = 2, description = \"x\"",
+                "form cooked: only a canned form has undrained",
+            ),
+            (
+                "canned",
+                "fdc_id = 170001, description = \"x\"",
+                "170001: undrained is the form's food",
+            ),
+            (
+                "canned",
+                "fdc_id = 2, description = \" \"",
+                "2: description is empty",
+            ),
+            ("canned", "fdc_id = 2", "missing field `description`"),
+            (
+                "canned",
+                "fdc_id = 2, description = \"x\", share = 0.5",
+                "unknown field `share`",
+            ),
+        ] {
+            refused(&[("onion.toml", &undrained(state, food))], why);
+        }
     }
 
     #[test]

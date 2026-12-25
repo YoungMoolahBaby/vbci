@@ -238,10 +238,15 @@ CREATE TABLE silver.ingredient_form (
     position    INTEGER NOT NULL CHECK (position >= 1),
     fdc_id      INTEGER NOT NULL REFERENCES silver.usda_food (fdc_id),
     description TEXT NOT NULL,
+    undrained_fdc_id      INTEGER REFERENCES silver.usda_food (fdc_id),
+    undrained_description TEXT,
     PRIMARY KEY (ingredient, state),
-    UNIQUE (ingredient, position)
+    UNIQUE (ingredient, position),
+    CHECK ((undrained_fdc_id IS NULL) = (undrained_description IS NULL)),
+    CHECK (undrained_fdc_id IS NULL OR (state = 'canned' AND undrained_fdc_id <> fdc_id))
 );
 COMMENT ON TABLE silver.ingredient_form IS 'Each form of an ingredient: a state linked to one USDA food in the pinned release, with USDA''s name for it. Position 1 is the default.';
+COMMENT ON COLUMN silver.ingredient_form.undrained_fdc_id IS 'For a canned food USDA weighs drained, the same food with its liquid: the two foods'' portions in a can give the share of a can''s contents that is the food.';
 
 CREATE TABLE silver.ingredient_organism (
     ingredient  TEXT PRIMARY KEY REFERENCES silver.ingredient (ingredient),
@@ -318,10 +323,14 @@ COMMENT ON COLUMN silver.usda_portion.unit_text IS 'The text its unit is read fr
 CREATE TABLE silver.count_unit (
     unit   TEXT PRIMARY KEY,
     whole  BOOLEAN NOT NULL,
+    size   BOOLEAN NOT NULL CHECK (whole OR NOT size),
+    pack   BOOLEAN NOT NULL CHECK (NOT (pack AND whole)),
     record TEXT NOT NULL
 );
 COMMENT ON TABLE silver.count_unit IS 'Each count unit, from units/count.toml: a unit a recipe counts in, which no mass or volume unit converts.';
 COMMENT ON COLUMN silver.count_unit.whole IS 'Whether one of the unit is one whole item of a food: true where units/count.toml says whole = true.';
+COMMENT ON COLUMN silver.count_unit.size IS 'Whether the unit is a size a whole item comes in, as large is: true where units/count.toml says size = true.';
+COMMENT ON COLUMN silver.count_unit.pack IS 'Whether the unit is a pack whose label gives a weight, as a can is: true where units/count.toml says pack = true.';
 
 CREATE TABLE silver.count_unit_name (
     name TEXT PRIMARY KEY,
@@ -425,11 +434,13 @@ CREATE VIEW gold.ingredient_form AS
 SELECT f.ingredient, f.state, f.position = 1 AS is_default, f.fdc_id, u.dataset, u.description,
        (SELECT string_agg(o.foodon, ', ' ORDER BY o.foodon)
         FROM silver.usda_food_foodon o WHERE o.fdc_id = f.fdc_id) AS foodon,
-       (SELECT count(*) FROM gold.food_nutrient n WHERE n.fdc_id = f.fdc_id) AS nutrients
+       (SELECT count(*) FROM gold.food_nutrient n WHERE n.fdc_id = f.fdc_id) AS nutrients,
+       f.undrained_fdc_id
 FROM silver.ingredient_form f
 JOIN silver.usda_food u ON u.fdc_id = f.fdc_id;
 COMMENT ON VIEW gold.ingredient_form IS 'Each form of each ingredient, with its USDA food, whether it is the default, the FoodOn ids that food carries, and how many of the nutrients VBCI reports it has a value for.';
 COMMENT ON COLUMN gold.ingredient_form.foodon IS 'Derived, never typed: the FoodOn ids USDA''s data gives the linked food.';
+COMMENT ON COLUMN gold.ingredient_form.undrained_fdc_id IS 'For a canned food USDA weighs drained, the same food with its liquid: each has one portion in a can, and the first''s grams over the second''s is the share of a can''s contents that is the food.';
 
 CREATE VIEW gold.alias_candidate AS
 WITH named AS (
@@ -521,14 +532,25 @@ SELECT alias, ingredient FROM silver.ingredient_alias;
 COMMENT ON VIEW gold.ingredient_alias IS 'Each name a recipe may call an ingredient by, and the ingredient it names.';
 
 CREATE VIEW gold.ingredient_alias_unit AS
+WITH last_word AS (
+    SELECT a.alias, n.unit
+    FROM silver.ingredient_alias a
+    JOIN silver.count_unit_name n ON n.name = regexp_extract(a.alias, ' ([^ ]+)$', 1)
+)
+SELECT alias, unit FROM last_word
+UNION ALL
 SELECT a.alias, n.unit
 FROM silver.ingredient_alias a
-JOIN silver.count_unit_name n ON n.name = regexp_extract(a.alias, ' ([^ ]+)$', 1);
-COMMENT ON VIEW gold.ingredient_alias_unit IS 'Each alias of two or more words whose last word is a count unit''s name, and that unit: a recipe line with no unit that calls its ingredient by the alias counts in it, as @garlic cloves{2} counts cloves.';
+JOIN silver.count_unit_name n ON starts_with(a.alias, n.name || ' ')
+JOIN silver.count_unit u ON u.unit = n.unit AND u.size
+WHERE a.alias NOT IN (SELECT alias FROM last_word);
+COMMENT ON VIEW gold.ingredient_alias_unit IS 'Each alias of two or more words whose last word is a count unit''s name, and that unit, or else whose first words are a size''s name, and that size: a recipe line with no unit that calls its ingredient by the alias counts in it, as @garlic cloves{2} counts cloves and @large eggs{2} counts large ones.';
 
 CREATE VIEW gold.count_unit AS
-SELECT unit, whole FROM silver.count_unit;
+SELECT unit, whole, size, pack FROM silver.count_unit;
 COMMENT ON VIEW gold.count_unit IS 'Each count unit, and whether one of it is one whole item of a food: a bare count, such as @onion{1}, whose name gold.ingredient_alias_unit gives no unit, is weighed by the food''s portions in the units that are.';
+COMMENT ON COLUMN gold.count_unit.size IS 'Whether the unit is a size a whole item comes in, whose name a recipe''s unit may put before another count unit''s, as @garlic{2%large cloves} does.';
+COMMENT ON COLUMN gold.count_unit.pack IS 'Whether the unit is a pack whose label gives a weight, which a recipe''s unit may name, as @tomatoes{1%28-oz can} does.';
 
 CREATE VIEW gold.count_unit_name AS
 SELECT name, unit FROM silver.count_unit_name;

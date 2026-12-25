@@ -17,12 +17,29 @@ pub struct CountUnit {
     /// `@onion{1}`, whose name has no unit (`gold.ingredient_alias_unit`), is weighed by a food's
     /// portions in it; left out where it is not.
     pub whole: Option<bool>,
+    /// `true` where the unit is a size a whole item comes in, as large is: an alias starting with
+    /// its name, such as "large eggs", counts in it, and in a recipe's unit its name may stand
+    /// before another count unit's ("large cloves"); left out where it is not.
+    pub size: Option<bool>,
+    /// `true` where the unit is a pack whose label gives a weight, as a can is, so a recipe's unit
+    /// may give it ("15-oz can"); left out where it is not.
+    pub pack: Option<bool>,
 }
 
 impl CountUnit {
     /// Whether one of the unit is one whole item of a food.
     pub fn is_whole(&self) -> bool {
         self.whole == Some(true)
+    }
+
+    /// Whether the unit is a size a whole item comes in.
+    pub fn is_size(&self) -> bool {
+        self.size == Some(true)
+    }
+
+    /// Whether the unit is a pack whose label gives a weight.
+    pub fn is_pack(&self) -> bool {
+        self.pack == Some(true)
     }
 }
 
@@ -79,9 +96,23 @@ impl CountUnits {
             if u.names.is_empty() {
                 return Err(format!("unit {}: no name", u.key));
             }
-            if u.whole == Some(false) {
+            for (key, value) in [("whole", u.whole), ("size", u.size), ("pack", u.pack)] {
+                if value == Some(false) {
+                    return Err(format!(
+                        "unit {}: {key} = false says nothing: leave {key} out",
+                        u.key
+                    ));
+                }
+            }
+            if u.is_size() && !u.is_whole() {
                 return Err(format!(
-                    "unit {}: whole = false says nothing: leave whole out",
+                    "unit {}: a size is of a whole item, so it is whole too",
+                    u.key
+                ));
+            }
+            if u.is_pack() && u.is_whole() {
+                return Err(format!(
+                    "unit {}: a pack is not one whole item of a food",
                     u.key
                 ));
             }
@@ -161,6 +192,37 @@ mod tests {
             &GOOD.replace("names = [\"head\"]", "names = [\"head\"]\nwhole = \"yes\""),
             "invalid type",
         );
+        let head =
+            |keys: &str| GOOD.replace("names = [\"head\"]", &format!("names = [\"head\"]\n{keys}"));
+        refused(
+            &head("size = false"),
+            "unit head: size = false says nothing",
+        );
+        refused(
+            &head("pack = false"),
+            "unit head: pack = false says nothing",
+        );
+        refused(&head("size = true"), "unit head: a size is of a whole item");
+        refused(
+            &head("whole = true\npack = true"),
+            "unit head: a pack is not one whole item",
+        );
+    }
+
+    /// Which units are sizes and which are packs, as the record on disk marks them.
+    #[test]
+    fn a_count_unit_is_a_size_or_a_pack_where_its_record_says_so() {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+        let (units, _) = CountUnits::load(&root).unwrap();
+        let marked = |is: fn(&CountUnit) -> bool| {
+            let units = units.unit.iter().filter(|u| is(u));
+            units.map(|u| u.key.as_str()).collect::<Vec<_>>()
+        };
+        assert_eq!(
+            marked(CountUnit::is_size),
+            ["small", "medium", "large", "extralarge", "jumbo"]
+        );
+        assert_eq!(marked(CountUnit::is_pack), ["can", "package", "jar"]);
     }
 
     #[test]
@@ -179,7 +241,20 @@ mod tests {
             .filter(|u| u.is_whole())
             .map(|u| u.key.as_str())
             .collect();
-        assert_eq!(whole, ["head", "each", "small", "medium", "large", "fruit"]);
+        assert_eq!(
+            whole,
+            [
+                "head",
+                "each",
+                "small",
+                "medium",
+                "large",
+                "extralarge",
+                "jumbo",
+                "fruit",
+                "lemon"
+            ]
+        );
     }
 
     #[test]

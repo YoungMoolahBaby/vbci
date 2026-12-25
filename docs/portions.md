@@ -16,8 +16,8 @@ not guessed.
 |---|---|
 | mass | 3606 |
 | volume | 4331 |
-| count | 2381 |
-| not read | 4113 |
+| count | 2412 |
+| not read | 4082 |
 
 ## Foundation Foods 2026-04-30 (`foundation`): 187 portions
 
@@ -41,11 +41,14 @@ it.
 | clove | 2 | 0 |
 | dash | 2 | 0 |
 | each | 13 | 19 |
+| extralarge | 8 | 0 |
 | fruit | 66 | 4 |
 | head | 27 | 0 |
 | jar | 348 | 0 |
+| jumbo | 3 | 0 |
 | large | 111 | 0 |
 | leaf | 39 | 0 |
+| lemon | 1 | 0 |
 | medium | 106 | 0 |
 | package | 331 | 2 |
 | piece | 550 | 9 |
@@ -54,6 +57,7 @@ it.
 | small | 94 | 0 |
 | sprig | 7 | 0 |
 | stalk | 17 | 0 |
+| stick | 19 | 0 |
 
 ## Not read
 
@@ -99,7 +103,6 @@ A count unit added to `units/count.toml` reads the phrases that name it.
 | sr-legacy | muffin | 20 | muffin |
 | sr-legacy | serving 1 cup | 19 | serving 1 cup |
 | sr-legacy | serving 8 oz | 19 | serving 8 oz |
-| sr-legacy | stick | 19 | stick |
 | sr-legacy | strip | 19 | strip |
 | sr-legacy | pancake | 18 | pancake |
 | sr-legacy | back | 17 | back |
@@ -135,7 +138,6 @@ A count unit added to `units/count.toml` reads the phrases that name it.
 | sr-legacy | chips | 8 | chips |
 | sr-legacy | croissant | 8 | croissant, large |
 | sr-legacy | crust | 8 | crust |
-| sr-legacy | extra large | 8 | extra large |
 | sr-legacy | frankfurter | 8 | frankfurter |
 | sr-legacy | potato large | 8 | Potato large (3" to 4-1/4" dia) |
 | sr-legacy | potato medium | 8 | Potato medium (2-1/4" to 3-1/4" dia) |
@@ -230,7 +232,6 @@ A count unit added to `units/count.toml` reads the phrases that name it.
 | sr-legacy | gumdrop | 3 | gumdrop, large (1" dia) |
 | sr-legacy | honeybun | 3 | honeybun (4" x 3") |
 | sr-legacy | individual packet | 3 | individual packet |
-| sr-legacy | jumbo | 3 | jumbo |
 | sr-legacy | leek | 3 | leek |
 | sr-legacy | lobster | 3 | lobster |
 | sr-legacy | mini | 3 | mini |
@@ -506,7 +507,6 @@ A count unit added to `units/count.toml` reads the phrases that name it.
 | sr-legacy | kid's meal serving | 1 | kid's meal Serving |
 | sr-legacy | kidney | 1 | kidney |
 | sr-legacy | kids serving | 1 | kids serving |
-| sr-legacy | lemon yields | 1 | lemon yields |
 | sr-legacy | lime yields | 1 | lime yields |
 | sr-legacy | link 3 oz | 1 | link 3 oz |
 | sr-legacy | link cooked | 1 | link cooked |

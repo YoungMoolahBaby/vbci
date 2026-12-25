@@ -23,3 +23,5 @@ description = "Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, bo
 state = "canned"
 fdc_id = 173800
 description = "Chickpeas (garbanzo beans, bengal gram), mature seeds, canned, drained solids"
+# A can's stated weight counts its liquid: this is the same can with it.
+undrained = { fdc_id = 175206, description = "Chickpeas (garbanzo beans, bengal gram), mature seeds, canned, solids and liquids" }
