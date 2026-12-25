@@ -9,9 +9,11 @@
 use crate::units::converter;
 use crate::{Export, Table, Value};
 use cooklang::convert::PhysicalQuantity;
+use cooklang::error::SourceDiag;
 use cooklang::metadata::Servings;
 use cooklang::{
-    Converter, CooklangParser, Extensions, IngredientReferenceTarget, Quantity, Value as Amount,
+    Converter, CooklangParser, Extensions, IngredientReferenceTarget, Modifiers, Quantity, Timer,
+    Value as Amount,
 };
 use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
@@ -272,6 +274,8 @@ pub struct Line {
     /// Its amount and unit, as cooklang writes them back ("1/2 cup").
     pub amount: Option<String>,
     pub note: Option<String>,
+    /// Whether the recipe can be made without it, as it says.
+    pub optional: bool,
     /// The food it is; none when its name or note finds none.
     pub food: Option<Food>,
     /// What its name says where it finds no food, if anything.
@@ -295,6 +299,8 @@ pub struct Answer {
     /// yes, no or unknown.
     pub answer: &'static str,
     pub lines: Vec<usize>,
+    /// The optional lines the answer holds without: with one of them, it would be weaker.
+    pub without: Vec<usize>,
 }
 
 /// A nutrient's total over a recipe's lines.
@@ -330,6 +336,13 @@ fn parser() -> CooklangParser {
 fn diagnostics<'a>(of: impl Iterator<Item = &'a cooklang::error::SourceDiag>) -> Vec<String> {
     of.map(|d| d.to_string()).collect()
 }
+
+/// How cooklang's messages for a timer whose time it does not read start.
+const TIMER_UNREAD: [&str; 3] = [
+    "Timer unit is not time: ",
+    "Timer value is text: ",
+    "Unknown timer unit: ",
+];
 
 /// Checks a recipe record: it parses with no error and no warning, and has a title and a whole
 /// number of servings, 1 or more.
@@ -1271,51 +1284,61 @@ impl Kitchen {
     }
 }
 
-/// The weakest of the lines' answers: no if one is, else unknown if one is, else yes; with the lines
-/// that decided it. A line with no food is no where its name rules the diet out, else unknown. A
-/// recipe with no line is unknown.
+/// The weakest of the answers of the lines a recipe is not made without: no if one is, else unknown
+/// if one is, else yes; with the lines that decided it, and the optional ones that would weaken it.
+/// A line with no food is no where its name rules the diet out, else unknown. Where every line is
+/// optional each decides, and a recipe with no line is unknown.
 fn weakest(
     lines: &[Line],
     answer: impl Fn(&Food) -> &str,
     ruled_out: impl Fn(&Told) -> bool,
 ) -> Answer {
-    let answers: Vec<&str> = lines
+    const WEAKEST: [&str; 3] = ["no", "unknown", "yes"];
+    let answers: Vec<usize> = lines
         .iter()
         .map(|l| match (&l.food, &l.told) {
             (Some(f), _) => answer(f),
             (None, Some(t)) if ruled_out(t) => "no",
             _ => "unknown",
         })
+        .map(|a| WEAKEST.iter().position(|w| *w == a).unwrap_or(1))
         .collect();
-    if answers.is_empty() {
-        return Answer {
-            answer: "unknown",
-            lines: Vec::new(),
-        };
-    }
-    for weak in ["no", "unknown"] {
-        let at: Vec<usize> = (0..answers.len()).filter(|&i| answers[i] == weak).collect();
-        if !at.is_empty() {
-            return Answer {
-                answer: weak,
-                lines: at,
-            };
-        }
-    }
+    let every = lines.iter().all(|l| l.optional);
+    let decides = |i: &usize| every || !lines[*i].optional;
+    let all = 0..lines.len();
+    let weakest = all.clone().filter(decides).map(|i| answers[i]).min();
+    let at = weakest.unwrap_or(1);
     Answer {
-        answer: "yes",
-        lines: (0..answers.len()).collect(),
+        answer: WEAKEST[at],
+        lines: all
+            .clone()
+            .filter(|i| decides(i) && answers[*i] == at)
+            .collect(),
+        without: all.filter(|i| !decides(i) && answers[*i] < at).collect(),
     }
 }
 
+/// Whether a line's text says it is optional: "Parmesan (optional)", and not "not optional".
+fn says_optional(text: &str) -> bool {
+    let text = phrase(text);
+    text.contains(" optional ") && !text.contains(" not optional ")
+}
+
 /// Analyses a recipe's text against the export: every ingredient line, and each reference to an
-/// earlier one that gives an amount of its own. Err when cooklang refuses the text.
+/// earlier one that gives an amount of its own. Err when cooklang refuses the text, but for a timer
+/// it does not read, such as one of 2 weeks: that says nothing of the food. A timer in a unit a
+/// food's amount is given in is refused still, as it may be a food's ("~{1/4%cup} more honey").
 pub fn analyze(text: &str, export: &Export) -> Result<Report, String> {
-    let (recipe, _) = parser()
-        .parse(text)
-        .into_result()
-        .map_err(|r| diagnostics(r.errors()).join("; "))?;
     let kitchen = Kitchen::new(export)?;
+    let (recipe, said) = parser().parse(text).into_tuple();
+    let unread = |e: &SourceDiag| TIMER_UNREAD.iter().any(|t| e.message.starts_with(t));
+    let of_food = |t: &Timer| {
+        let unit = t.quantity.as_ref().and_then(|q| q.unit());
+        unit.is_some_and(|u| kitchen.unit(u).is_some())
+    };
+    let recipe = recipe
+        .filter(|r| said.errors().all(unread) && !r.timers.iter().any(of_food))
+        .ok_or_else(|| diagnostics(said.errors()).join("; "))?;
     let mut lines = Vec::new();
     for ing in &recipe.ingredients {
         if !ing.relation.is_definition() && ing.quantity.is_none() {
@@ -1347,10 +1370,16 @@ pub fn analyze(text: &str, export: &Export) -> Result<Report, String> {
             Some(_) => None,
             None => kitchen.told(&ing.name),
         };
+        let optional = [ing, defined].iter().any(|i| {
+            i.modifiers().contains(Modifiers::OPT)
+                || says_optional(&i.name)
+                || i.note.as_deref().is_some_and(says_optional)
+        });
         lines.push(Line {
             name: ing.name.clone(),
             amount: ing.quantity.as_ref().map(|q| q.to_string()),
             note: ing.note.clone(),
+            optional,
             food,
             told,
             grams,
@@ -1527,6 +1556,9 @@ impl Line {
         if let Some(n) = &self.note {
             s.push_str(&format!(" ({n})"));
         }
+        if self.optional && !says_optional(&s) {
+            s.push_str(" (optional)");
+        }
         s
     }
 }
@@ -1553,36 +1585,43 @@ impl Report {
              Vegan is The Vegan Society's definition and vegetarian the Vegetarian Society's\n\
              criteria (`docs/architecture.md`, \"Decided\"). A recipe's answer is the weakest of\n\
              its lines': no if one is, else unknown if one is, else yes. A line with no food is no\n\
-             where its name is of a food from an animal (`diet/names.toml`), else unknown.\n\n\
+             where its name is of a food from an animal (`diet/names.toml`), else unknown. An\n\
+             optional line decides nothing: where it would make the answer weaker, the answer names\n\
+             it as left out.\n\n\
              | diet | answer | decided by |\n|---|---|---|\n",
             self.lines.len()
         ));
         for (diet, a) in [("vegan", &self.vegan), ("vegetarian", &self.vegetarian)] {
-            let basis = |f: &Food| match diet {
-                "vegan" => f.vegan_basis.clone(),
-                _ => f.vegetarian_basis.clone(),
+            let because = |i: &usize| {
+                let l = &self.lines[*i];
+                let vegan = diet == "vegan";
+                let why = match (&l.food, &l.told) {
+                    (Some(f), _) if vegan => f.vegan_basis.clone(),
+                    (Some(f), _) => f.vegetarian_basis.clone(),
+                    (None, Some(t)) if vegan && t.not_vegan || !vegan && t.not_vegetarian => {
+                        format!("name: {}", t.names.join(", "))
+                    }
+                    _ => "no food".into(),
+                };
+                format!("{} ({why})", l.name)
             };
-            let by = if a.answer == "yes" {
-                "every line".to_string()
-            } else if a.lines.is_empty() {
-                "no line".to_string()
-            } else {
-                a.lines
-                    .iter()
-                    .map(|&i| {
-                        let l = &self.lines[i];
-                        match (&l.food, &l.told) {
-                            (Some(f), _) => format!("{} ({})", l.name, basis(f)),
-                            (None, Some(t)) if a.answer == "no" => {
-                                format!("{} (name: {})", l.name, t.names.join(", "))
-                            }
-                            _ => format!("{} (no food)", l.name),
-                        }
-                    })
-                    .collect::<Vec<_>>()
-                    .join("; ")
+            let list = |at: &[usize]| at.iter().map(because).collect::<Vec<_>>().join("; ");
+            let mut answer = a.answer.to_string();
+            let mut by = match (a.answer, a.lines.len()) {
+                (_, 0) => "no line".to_string(),
+                ("yes", n) if n == self.lines.len() => "every line".to_string(),
+                ("yes", _) => "every line that is not optional".to_string(),
+                _ => list(&a.lines),
             };
-            out.push_str(&format!("| {diet} | {} | {} |\n", a.answer, cell(&by)));
+            if !a.without.is_empty() {
+                let names = a.without.iter().map(|&i| self.lines[i].name.as_str());
+                answer = format!(
+                    "{answer}, leaving out {}",
+                    names.collect::<Vec<_>>().join("; ")
+                );
+                by.push_str(&format!("; left out: {}", list(&a.without)));
+            }
+            out.push_str(&format!("| {diet} | {} | {} |\n", cell(&answer), cell(&by)));
         }
         out.push_str("\n## Lines\n\n| line | food | grams | how the grams were reached |\n");
         out.push_str("|---|---|---|---|\n");
@@ -1610,6 +1649,9 @@ impl Report {
             ));
         }
         out.push_str("\n## Nutrients\n\n");
+        if self.lines.iter().any(|l| l.optional) {
+            out.push_str("The totals count the optional lines too.\n\n");
+        }
         match self.servings {
             Some(_) => {
                 out.push_str("| nutrient | unit | total | per serving | lines it covers |\n");
@@ -2707,6 +2749,94 @@ mod tests {
             (("unknown", vec![]), ("unknown", vec![])),
             "no line"
         );
+    }
+
+    #[test]
+    fn a_timer_cooklang_does_not_read_refuses_no_recipe_but_one_of_food() {
+        let lines = |src: &str| analyze(src, &kitchen()).map(|r| r.lines.len());
+        for timer in [
+            "2%weeks",
+            "3%additional minutes",
+            "125%°F",
+            "12%inches",
+            "overnight",
+            "a while%minutes",
+        ] {
+            let src = format!("Rest @garlic{{1%clove}} for ~{{{timer}}} with @onion{{1}}.");
+            // Each is one cooklang refuses, by a message this reads.
+            assert!(parser().parse(&src).into_result().is_err(), "{timer}");
+            assert_eq!(lines(&src), Ok(2), "{timer}");
+        }
+        assert_eq!(lines("Rest @garlic{1%clove} for ~{2%hours}."), Ok(1));
+        for (timer, why) in [
+            ("~{1/4%cup}", "Timer unit is not time: "),
+            ("~butter{85%g}", "Timer unit is not time: "),
+            ("~garlic{2%cloves}", "Unknown timer unit: cloves"),
+        ] {
+            let err = lines(&format!("Add @onion{{1}} and {timer} more.")).unwrap_err();
+            assert!(err.contains(why), "{timer}: {err}");
+        }
+        // Another error refuses the recipe with a timer's beside it.
+        assert!(lines("@garlic{1%clove} ~{2%weeks} @&&garlic{}(x) @{}").is_err());
+    }
+
+    #[test]
+    fn an_optional_line_decides_nothing_and_is_named_as_left_out() {
+        let diet = |src: &str| {
+            let r = report(src);
+            [r.vegan, r.vegetarian].map(|a| (a.answer, a.lines, a.without))
+        };
+        let without = |at: usize| ("yes", vec![0], vec![at]);
+        // Each way a recipe says so, with a food and with none.
+        for src in [
+            "@garlic{1%clove} @parmesan (optional){30%g}",
+            "@garlic{1%clove} @parmesan{30%g}(Optional, grated)",
+            "@garlic{1%clove} @?parmesan{30%g}",
+            "@garlic{1%clove} @?chicken thighs{2}",
+        ] {
+            assert_eq!(diet(src), [without(1), without(1)], "{src}");
+        }
+        assert_eq!(
+            diet("@garlic{1%clove} @parmesan{30%g}(not optional)"),
+            [("no", vec![1], vec![]), ("unknown", vec![1], vec![])]
+        );
+        assert_eq!(
+            diet("@garlic{1%clove} @parmesan{30%g}(optional) @&parmesan{10%g}"),
+            [("yes", vec![0], vec![1, 2]), ("yes", vec![0], vec![1, 2])],
+            "a reference is as optional as its definition"
+        );
+        assert_eq!(
+            diet("@garlic{1%clove} @salt{1%tsp} @parmesan{30%g}(optional)"),
+            [("unknown", vec![1], vec![2]), ("unknown", vec![1], vec![])],
+            "only a line that would weaken the answer is named"
+        );
+        assert_eq!(
+            diet("@garlic{1%clove} @onion{1}(optional)"),
+            [("yes", vec![0], vec![]), ("yes", vec![0], vec![])]
+        );
+        assert_eq!(
+            diet("@parmesan{30%g} @chicken{1}(optional)"),
+            [("no", vec![0], vec![]), ("unknown", vec![0], vec![1])]
+        );
+        assert_eq!(
+            diet("@?garlic{1%clove} @?parmesan{30%g}"),
+            [("no", vec![1], vec![]), ("unknown", vec![1], vec![])],
+            "every line optional: each decides"
+        );
+        let said = report("@garlic{1%clove} @?chicken thighs{2} @cheddar{30%g}(optional)")
+            .markdown("x.cook", "Printed.");
+        for row in [
+            "| vegan | yes, leaving out chicken thighs; cheddar | every line that is not optional; left out: chicken thighs (name: chicken); cheddar (name: cheddar) |",
+            "| vegetarian | yes, leaving out chicken thighs; cheddar | every line that is not optional; left out: chicken thighs (name: chicken); cheddar (no food) |",
+            "| chicken thighs, 2 (optional) | none |",
+            "| cheddar, 30 g (optional) | none |",
+            "The totals count the optional lines too.",
+        ] {
+            assert!(said.contains(row), "{row}\n{said}");
+        }
+        let said = report("@garlic{1%clove}").markdown("x.cook", "Printed.");
+        assert!(said.contains("| vegan | yes | every line |"), "{said}");
+        assert!(!said.contains("The totals count"), "{said}");
     }
 
     #[test]
