@@ -484,12 +484,19 @@ Made in step 20, and Jon's to confirm.
     black, by the counts in 37. Passed over: unknown, as 34 read strictly has it, which takes a yes
     from every recipe with a can of them for at most 4 labels in 128; and yes with nothing said. The
     cost: a cook who passes over the note may buy such a make. It is decided of these four, and sets
-    no share of makes below which a food stays yes. Labels of canned navy and white beans were not
-    searched.
+    no share of makes below which a food stays yes. Navy beans have it too (40).
 39. **The command is `vbci`** (Jon: "can we update the cli so its vbci {} instead of balaena {}",
     2026-12-25; step 39), as are its package and folder, so `cargo run -p vbci` runs it. The old name
     is not kept beside it. The crates it is built from keep `balaena-`, which only who builds them
     types.
+40. **Canned navy beans have the note of 38, and white beans none** (Jon: "yes please, check navy and
+    white beans", 2026-12-25; step 40), by every label in USDA's Branded foods of 2026-10-29, where 37
+    counted the first 200 a search gave. Of plain cans, those with no onion, garlic, spice, oil or the
+    like, sugar is in 1 of 31 of navy beans and none of 16 sold as white beans. The same count bears
+    out 37 and 38: 98 of 267 of kidney beans, 5 of 95 of great northern, 1 of 195 of black, 2 of 202 of
+    chickpeas, 1 of 175 of pinto and none of 67 of cannellini. Passed over: a note on white beans
+    because great northern and navy are kinds of them; a line that names no kind is taken as a can so
+    labelled.
 
 ### Layers
 
@@ -886,6 +893,9 @@ The second arc, farm reference data, began on 2026-10-16.
     with the tests in the rules above.
 39. **The command renamed.** `balaena` is `vbci`: the binary, its package and `crates/vbci`. What it
     prints is the same but for its name. Done, with the command line's tests, which run it as built.
+40. **Navy and white beans by their labels.** A note on canned navy beans. Measured on 2026-12-25 as
+    step 17 was: nothing changed, as none of the recipes names navy beans. Done, with
+    `canned_beans_a_few_makes_of_which_hold_sugar_say_so`.
 
 **Later:** the rest of farm reference data. A grower's weight per bunch or head comes from harvests
 that record both a count and a weight, so it is measured, not typed; the 2026-10-11 search found

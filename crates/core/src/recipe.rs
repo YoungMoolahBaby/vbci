@@ -4750,6 +4750,7 @@ mod tests {
             "chickpeas",
             "pinto beans",
             "great northern beans",
+            "navy beans",
         ] {
             assert_eq!(
                 of(&format!("@{bean}{{1%can}}")),
@@ -4762,7 +4763,13 @@ mod tests {
                 "{bean}"
             );
         }
-        assert_eq!(of("@cannellini beans{1%can}"), ("yes", "yes", false));
+        for bean in ["cannellini beans", "white beans"] {
+            assert_eq!(
+                of(&format!("@{bean}{{1%can}}")),
+                ("yes", "yes", false),
+                "{bean}"
+            );
+        }
     }
 
     /// Every name VBCI reads, on the export: each left unknown has something to check, and no other.

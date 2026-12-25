@@ -736,7 +736,7 @@
       },
       {
         "path": "diet/checks.toml",
-        "sha256": "3bbff24416430d03a4abe056a401660be801b3a9f1e1a5b4dac4bba6ce5b84ad"
+        "sha256": "f4974c168350f8f079ff558f4cdcb01e01ab2321c708afb452d9019ae0c3d408"
       },
       {
         "path": "diet/exceptions.toml",
@@ -11081,6 +11081,7 @@
       },
       "data": [
         ["fdc_id","says"],
+        [173747,"a few makes hold sugar, which may be filtered through bone char, so check the label"],
         [173800,"a few makes hold sugar, which may be filtered through bone char, so check the label"],
         [174286,"a few makes hold sugar, which may be filtered through bone char, so check the label"],
         [175192,"a few makes hold sugar, which may be filtered through bone char, so check the label"],

@@ -295,11 +295,13 @@ foods = [
     { fdc_id = 174289, description = "Hummus, commercial" },
 ]
 
-# By the labels USDA publishes, searched on 2026-12-25: of black beans 1 lists sugar, of chickpeas 2, of
-# pinto beans 3 and of great northern beans 4, each of 128 labels or more. None of cannellini beans does.
+# By every label in USDA's Branded foods of 2026-10-29. Of plain cans, those with no onion, garlic, spice,
+# oil or the like, sugar is in 5 of 95 of great northern beans, 1 of 31 of navy, 1 of 195 of black, 2 of 202
+# of chickpeas and 1 of 175 of pinto, and in none of 67 of cannellini or 16 of white beans.
 [[note]]
 says = "a few makes hold sugar, which may be filtered through bone char, so check the label"
 foods = [
+    { fdc_id = 173747, description = "Beans, navy, mature seeds, canned" },
     { fdc_id = 173800, description = "Chickpeas (garbanzo beans, bengal gram), mature seeds, canned, drained solids" },
     { fdc_id = 174286, description = "Beans, pinto, canned, drained solids" },
     { fdc_id = 175192, description = "Beans, great northern, mature seeds, canned" },

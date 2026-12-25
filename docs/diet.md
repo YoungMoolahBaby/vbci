@@ -311,4 +311,4 @@ on it.
 
 | foods | on the label |
 |---|---|
-| Beans, black, mature seeds, canned, low sodium; Beans, great northern, mature seeds, canned; Beans, pinto, canned, drained solids; Chickpeas (garbanzo beans, bengal gram), mature seeds, canned, drained solids | a few makes hold sugar, which may be filtered through bone char, so check the label |
+| Beans, black, mature seeds, canned, low sodium; Beans, great northern, mature seeds, canned; Beans, navy, mature seeds, canned; Beans, pinto, canned, drained solids; Chickpeas (garbanzo beans, bengal gram), mature seeds, canned, drained solids | a few makes hold sugar, which may be filtered through bone char, so check the label |

@@ -5766,7 +5766,7 @@ codes = ["269", "269.3"]
     fn each_note_is_of_a_linked_food_answered_yes() {
         let w = warehouse();
         let noted = count(&w, "SELECT count(*) FROM gold.diet_note");
-        assert!(noted >= 4, "{noted}");
+        assert!(noted >= 5, "{noted}");
         let fit = count(
             &w,
             "SELECT count(*) FROM gold.diet_note JOIN gold.food_diet USING (fdc_id)
