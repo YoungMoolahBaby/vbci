@@ -649,7 +649,8 @@ fn load_diet(conn: &Connection, diet: &Diet) -> Result<(), String> {
            AND CAST(fdc_id AS INTEGER) IN (SELECT fdc_id FROM silver.usda_food);",
     )
     .map_err(|e| format!("silver.usda_food_taxon: {e}"))?;
-    let [categories, taxa, rules, exceptions] = Diet::FILES.map(|f| format!("{}/{f}", Diet::DIR));
+    let [categories, taxa, rules, exceptions, names] =
+        Diet::FILES.map(|f| format!("{}/{f}", Diet::DIR));
     let answer = |a: Option<balaena_records::Answer>| a.map(|a| a.as_str());
     for c in &diet.categories {
         conn.execute(
@@ -692,6 +693,22 @@ fn load_diet(conn: &Connection, diet: &Diet) -> Result<(), String> {
             ],
         )
         .map_err(|e| format!("{exceptions} {}: {e}", x.fdc_id))?;
+    }
+    for a in &diet.animals {
+        for name in &a.names {
+            conn.execute(
+                "INSERT INTO silver.diet_name VALUES (?, ?, ?, ?, ?)",
+                params![name, answer(a.vegan), answer(a.vegetarian), a.why, names],
+            )
+            .map_err(|e| format!("{names} {name:?}: {e}"))?;
+        }
+    }
+    for word in &diet.beside {
+        conn.execute(
+            "INSERT INTO silver.diet_name_beside VALUES (?, ?)",
+            params![word, names],
+        )
+        .map_err(|e| format!("{names} beside {word:?}: {e}"))?;
     }
     refuse_any(
         conn,
@@ -1078,6 +1095,36 @@ pub fn diet_report(conn: &Connection, sources: &Sources) -> Result<String, Strin
     out.push_str(&format!(
         "\n{exceptions} foods have an exception, each with its reason, in `diet/exceptions.toml`.\n"
     ));
+    out.push_str(
+        "\n## Names in a recipe\n\n\
+         A recipe line whose name finds no ingredient has no food to answer for it. Where its name is\n\
+         one of these, beside nothing but the words after the table and those any name is read past,\n\
+         it answers no for each diet the name rules out (`diet/names.toml`), and is unknown for the\n\
+         other. No name answers yes.\n\n\
+         | names | vegan | vegetarian | why |\n|---|---|---|---|\n",
+    );
+    for line in rows(
+        conn,
+        "SELECT string_agg(name, ', ' ORDER BY name), coalesce(vegan, '-'), coalesce(vegetarian, '-'), why
+         FROM silver.diet_name GROUP BY ALL ORDER BY 1",
+        |r| {
+            Ok(format!(
+                "| {} | {} | {} | {} |\n",
+                r.get::<_, String>(0)?,
+                r.get::<_, String>(1)?,
+                r.get::<_, String>(2)?,
+                r.get::<_, String>(3)?
+            ))
+        },
+    )? {
+        out.push_str(&line);
+    }
+    let beside = rows(
+        conn,
+        "SELECT word FROM gold.diet_name_beside ORDER BY word",
+        |r| r.get::<_, String>(0),
+    )?;
+    out.push_str(&format!("\nWords beside one: {}.\n", beside.join(", ")));
     Ok(out)
 }
 
@@ -1855,7 +1902,7 @@ codes = ["269", "269.3"]
 "#;
 
     /// Diet records for the synthetic bronze below, in the order of `Diet::FILES`.
-    const SYNTHETIC_DIET: [&str; 4] = [
+    const SYNTHETIC_DIET: [&str; 5] = [
         "[[category]]\ndescription = \"Vegetables\"\nclass = \"plant\"\n
 [[category]]\ndescription = \"Dairy\"\nclass = \"dairy_and_egg\"\n
 [[category]]\ndescription = \"Poultry\"\nclass = \"flesh\"\n
@@ -1869,6 +1916,7 @@ codes = ["269", "269.3"]
 [[food]]\nfdc_id = 8\ndescription = \"Potatoes, mashed, with milk\"\nvegan = \"no\"\nwhy = \"Milk.\"\n
 [[food]]\nfdc_id = 6\ndescription = \"Oil, olive\"\nvegan = \"unknown\"\nwhy = \"Over the rule.\"\n
 [[food]]\nfdc_id = 4\ndescription = \"Cheese, parmesan\"\nvegetarian = \"yes\"\nwhy = \"Vegetarian rennet, over the rule.\"\n",
+        "beside = [\"thighs\"]\n\n[[animal]]\nnames = [\"chicken\"]\nvegan = \"no\"\nvegetarian = \"no\"\nwhy = \"Flesh.\"\n",
     ];
 
     /// A warehouse whose bronze is a few rows written here, with silver loaded from them by
@@ -2011,7 +2059,7 @@ codes = ["269", "269.3"]
     /// Count units for the synthetic bronze.
     const SYNTHETIC_COUNT_UNITS: &str = "[[unit]]\nkey = \"medium\"\nnames = [\"medium\"]\n";
 
-    fn synthetic_with(nutrients: &str, diet: [&str; 4]) -> Result<Connection, String> {
+    fn synthetic_with(nutrients: &str, diet: [&str; 5]) -> Result<Connection, String> {
         synthetic_full(
             nutrients,
             diet,
@@ -2022,7 +2070,7 @@ codes = ["269", "269.3"]
 
     fn synthetic_full(
         nutrients: &str,
-        diet: [&str; 4],
+        diet: [&str; 5],
         ingredients: &[(&str, &str)],
         counts: &str,
     ) -> Result<Connection, String> {
@@ -2040,7 +2088,7 @@ codes = ["269", "269.3"]
     /// as its crops, (file name, text).
     fn synthetic_pinned(
         nutrients: &str,
-        diet: [&str; 4],
+        diet: [&str; 5],
         ingredients: &[(&str, &str)],
         counts: &str,
         wikidata: &[(String, String)],
@@ -2112,7 +2160,7 @@ codes = ["269", "269.3"]
             .map_err(sql)?;
         }
         load_silver(&conn, &Nutrients::parse(nutrients)?)?;
-        load_diet(&conn, &Diet::parse(diet[0], diet[1], diet[2], diet[3])?)?;
+        load_diet(&conn, &Diet::parse(diet)?)?;
         let files: Vec<(String, String)> = ingredients
             .iter()
             .map(|(f, t)| (f.to_string(), t.to_string()))
@@ -2472,7 +2520,7 @@ codes = ["269", "269.3"]
     /// The diet records' comments rule these out, and the load stops on each, naming it.
     #[test]
     fn the_load_refuses_what_the_diet_records_rule_out() {
-        let [categories, taxa, rules, exceptions] = SYNTHETIC_DIET;
+        let [categories, taxa, rules, exceptions, names] = SYNTHETIC_DIET;
         let fats = "[[category]]\ndescription = \"Fats\"\nclass = \"mixed\"\n";
         let animal =
             "[[taxon]]\nid = \"NCBITaxon_33208\"\nname = \"Metazoa\"\ngroup = \"animal\"\n";
@@ -2567,6 +2615,7 @@ codes = ["269", "269.3"]
                 diet[1].as_str(),
                 diet[2].as_str(),
                 diet[3].as_str(),
+                names,
             ];
             let Err(err) = synthetic_with(SYNTHETIC_NUTRIENTS, texts) else {
                 panic!("loaded, though it should refuse: {why}");
@@ -3605,6 +3654,8 @@ codes = ["269", "269.3"]
             "diet_taxon",
             "diet_rule",
             "diet_exception",
+            "diet_name",
+            "diet_name_beside",
             "ingredient",
             "crop",
             "count_unit",

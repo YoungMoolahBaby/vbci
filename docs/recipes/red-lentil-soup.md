@@ -17,7 +17,8 @@ Serves 4. Ingredient lines: 8, with grams: 8.
 
 Vegan is The Vegan Society's definition and vegetarian the Vegetarian Society's
 criteria (`docs/architecture.md`, "Decided"). A recipe's answer is the weakest of
-its lines': no if one is, else unknown if one is or a line has no food, else yes.
+its lines': no if one is, else unknown if one is, else yes. A line with no food is no
+where its name is of a food from an animal (`diet/names.toml`), else unknown.
 
 | diet | answer | decided by |
 |---|---|---|

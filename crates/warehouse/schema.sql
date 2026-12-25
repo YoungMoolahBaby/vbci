@@ -202,6 +202,22 @@ CREATE TABLE silver.diet_exception (
 );
 COMMENT ON TABLE silver.diet_exception IS 'Each exception for one food, from diet/exceptions.toml, with the reason.';
 
+CREATE TABLE silver.diet_name (
+    name       TEXT PRIMARY KEY CHECK (name <> '' AND name = lower(name)),
+    vegan      TEXT CHECK (vegan = 'no'),
+    vegetarian TEXT CHECK (vegetarian = 'no'),
+    why        TEXT NOT NULL CHECK (trim(why) <> ''),
+    record     TEXT NOT NULL,
+    CHECK (vegan IS NOT NULL OR vegetarian IS NOT NULL)
+);
+COMMENT ON TABLE silver.diet_name IS 'Each name of a food from an animal, from diet/names.toml, with the diets it rules out and the reason.';
+
+CREATE TABLE silver.diet_name_beside (
+    word   TEXT PRIMARY KEY CHECK (word <> '' AND word = lower(word) AND NOT contains(word, ' ')),
+    record TEXT NOT NULL
+);
+COMMENT ON TABLE silver.diet_name_beside IS 'Each word that may stand beside a name of silver.diet_name in a recipe line''s name and leave it that food, from diet/names.toml.';
+
 CREATE TABLE silver.usda_food_foodon (
     fdc_id  INTEGER NOT NULL REFERENCES silver.usda_food (fdc_id),
     dataset TEXT NOT NULL,
@@ -445,6 +461,14 @@ FROM layers;
 COMMENT ON VIEW gold.food_diet IS 'Each food''s vegan and vegetarian answers, yes, no or unknown, and what decided each: an exception, a naming rule, an animal organism, or the category''s class, the first that applies.';
 COMMENT ON COLUMN gold.food_diet.vegan IS 'By The Vegan Society''s definition: no product derived wholly or partly from animals.';
 COMMENT ON COLUMN gold.food_diet.vegetarian IS 'By the Vegetarian Society''s criteria: no meat or fish, and no slaughter by-product such as animal rennet, gelatine or carcass fat.';
+
+CREATE VIEW gold.diet_name AS
+SELECT name, vegan, vegetarian FROM silver.diet_name;
+COMMENT ON VIEW gold.diet_name IS 'Each name of a food from an animal that answers a recipe line whose name finds no ingredient: no for each diet it rules out, and nothing for the other, which stays unknown.';
+
+CREATE VIEW gold.diet_name_beside AS
+SELECT word FROM silver.diet_name_beside;
+COMMENT ON VIEW gold.diet_name_beside IS 'Each word a recipe line''s name may give beside a name of gold.diet_name, such as "thighs" beside "chicken"; beside any word that is not one of these or one every name is read past, the name answers nothing.';
 
 CREATE VIEW gold.ingredient_form AS
 SELECT f.ingredient, f.state, f.position = 1 AS is_default, f.fdc_id, u.dataset, u.description,

@@ -638,6 +638,8 @@ mod tests {
             names,
             [
                 "food_diet",
+                "diet_name",
+                "diet_name_beside",
                 "nutrient",
                 "food_nutrient",
                 "portion",

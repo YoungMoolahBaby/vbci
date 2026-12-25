@@ -274,8 +274,19 @@ pub struct Line {
     pub note: Option<String>,
     /// The food it is; none when its name or note finds none.
     pub food: Option<Food>,
+    /// What its name says where it finds no food, if anything.
+    pub told: Option<Told>,
     /// Its grams and how they were reached, or why it has none.
     pub grams: Result<(Range, How), NoGrams>,
+}
+
+/// What a line's name says where it finds no food: the names of foods from animals it is made of
+/// (`diet/names.toml`), and the diets each of them rules out.
+#[derive(Debug, Clone, PartialEq)]
+pub struct Told {
+    pub names: Vec<String>,
+    pub not_vegan: bool,
+    pub not_vegetarian: bool,
 }
 
 /// A recipe's answer for one diet, and the lines, by position, that decided it.
@@ -491,6 +502,10 @@ struct Kitchen {
     unclear: BTreeSet<(String, String)>,
     forms: Vec<Form>,
     foods: BTreeMap<i64, Food>,
+    /// Each name of a food from an animal, with whether it rules out vegan, and vegetarian; and the
+    /// words that may stand beside one.
+    animals: BTreeMap<String, [bool; 2]>,
+    beside: BTreeSet<String>,
     /// Each food's amount per 100 g of each nutrient it has a value for.
     amounts: BTreeMap<i64, BTreeMap<String, f64>>,
     /// Each nutrient's key, name and unit, in the export's order.
@@ -520,6 +535,22 @@ impl Kitchen {
                 return Err(bad("ingredient_alias", n));
             };
             aliases.insert(a.to_string(), i.to_string());
+        }
+        let (t, [name, vegan, vegetarian]) =
+            columns(export, "diet_name", ["name", "vegan", "vegetarian"])?;
+        let mut animals = BTreeMap::new();
+        for (n, r) in t.rows.iter().enumerate() {
+            let Some(name) = text(&r[name]) else {
+                return Err(bad("diet_name", n));
+            };
+            let no = [vegan, vegetarian].map(|at| text(&r[at]) == Some("no"));
+            animals.insert(name.to_string(), no);
+        }
+        let (t, [word]) = columns(export, "diet_name_beside", ["word"])?;
+        let mut beside = BTreeSet::new();
+        for (n, r) in t.rows.iter().enumerate() {
+            let word = text(&r[word]).ok_or_else(|| bad("diet_name_beside", n))?;
+            beside.insert(word.to_string());
         }
         let (t, [ingredient, word]) =
             columns(export, "ingredient_unclear_if", ["ingredient", "word"])?;
@@ -739,6 +770,8 @@ impl Kitchen {
             unclear,
             forms,
             foods,
+            animals,
+            beside,
             amounts,
             nutrients,
             portions,
@@ -890,6 +923,44 @@ impl Kitchen {
         }
         read.words.push(preparation(first)?);
         Some(rest)
+    }
+
+    /// What a name that finds no food says, where it is names of foods from animals beside nothing but
+    /// words that leave them those foods: "boneless chicken thighs". None where another word stands
+    /// beside them ("chicken of the woods"), or one side of an "or" has no such name ("milk or
+    /// water"). A diet is ruled out where each of the names rules it out: "duck eggs" are eggs.
+    fn told(&self, name: &str) -> Option<Told> {
+        let text = key(&name.replace(['(', ')', ',', ';', ':'], " "));
+        let mut text = text.as_str();
+        let mut told = Told {
+            names: Vec::new(),
+            not_vegan: true,
+            not_vegetarian: true,
+        };
+        let mut said = false;
+        while !text.is_empty() {
+            let names = self.animals.iter();
+            let named = names.filter_map(|(name, no)| Some((name, no, after(text, name)?)));
+            let (first, rest) = text.split_once(' ').unwrap_or((text, ""));
+            if let Some((name, no, rest)) = named.max_by_key(|(name, _, _)| name.len()) {
+                told.names.push(name.clone());
+                told.not_vegan &= no[0];
+                told.not_vegetarian &= no[1];
+                said = true;
+                text = rest;
+            } else if first == "or" {
+                if !said {
+                    return None;
+                }
+                said = false;
+                text = rest;
+            } else if self.beside.contains(first) {
+                text = rest;
+            } else {
+                text = self.past(&mut Name::default(), text)?;
+            }
+        }
+        (said && (told.not_vegan || told.not_vegetarian)).then_some(told)
     }
 
     /// The form a line's name and note find, or why there is none. A state its name gives comes
@@ -1200,12 +1271,21 @@ impl Kitchen {
     }
 }
 
-/// The weakest of the lines' answers: no if one is, else unknown if one is or a line has no food,
-/// else yes; with the lines that decided it. A recipe with no line is unknown.
-fn weakest(lines: &[Line], answer: impl Fn(&Food) -> &str) -> Answer {
+/// The weakest of the lines' answers: no if one is, else unknown if one is, else yes; with the lines
+/// that decided it. A line with no food is no where its name rules the diet out, else unknown. A
+/// recipe with no line is unknown.
+fn weakest(
+    lines: &[Line],
+    answer: impl Fn(&Food) -> &str,
+    ruled_out: impl Fn(&Told) -> bool,
+) -> Answer {
     let answers: Vec<&str> = lines
         .iter()
-        .map(|l| l.food.as_ref().map_or("unknown", &answer))
+        .map(|l| match (&l.food, &l.told) {
+            (Some(f), _) => answer(f),
+            (None, Some(t)) if ruled_out(t) => "no",
+            _ => "unknown",
+        })
         .collect();
     if answers.is_empty() {
         return Answer {
@@ -1263,11 +1343,16 @@ pub fn analyze(text: &str, export: &Export) -> Result<Report, String> {
             }
             Err(why) => (None, Err(why)),
         };
+        let told = match &food {
+            Some(_) => None,
+            None => kitchen.told(&ing.name),
+        };
         lines.push(Line {
             name: ing.name.clone(),
             amount: ing.quantity.as_ref().map(|q| q.to_string()),
             note: ing.note.clone(),
             food,
+            told,
             grams,
         });
     }
@@ -1298,8 +1383,8 @@ pub fn analyze(text: &str, export: &Export) -> Result<Report, String> {
             Some(Servings::Number(n)) if n >= 1 => Some(n),
             _ => None,
         },
-        vegan: weakest(&lines, |f| &f.vegan),
-        vegetarian: weakest(&lines, |f| &f.vegetarian),
+        vegan: weakest(&lines, |f| &f.vegan, |t| t.not_vegan),
+        vegetarian: weakest(&lines, |f| &f.vegetarian, |t| t.not_vegetarian),
         lines,
         totals,
     })
@@ -1467,7 +1552,8 @@ impl Report {
             "Ingredient lines: {}, with grams: {with_grams}.\n\n## Diet\n\n\
              Vegan is The Vegan Society's definition and vegetarian the Vegetarian Society's\n\
              criteria (`docs/architecture.md`, \"Decided\"). A recipe's answer is the weakest of\n\
-             its lines': no if one is, else unknown if one is or a line has no food, else yes.\n\n\
+             its lines': no if one is, else unknown if one is, else yes. A line with no food is no\n\
+             where its name is of a food from an animal (`diet/names.toml`), else unknown.\n\n\
              | diet | answer | decided by |\n|---|---|---|\n",
             self.lines.len()
         ));
@@ -1485,9 +1571,12 @@ impl Report {
                     .iter()
                     .map(|&i| {
                         let l = &self.lines[i];
-                        match &l.food {
-                            Some(f) => format!("{} ({})", l.name, basis(f)),
-                            None => format!("{} (no food)", l.name),
+                        match (&l.food, &l.told) {
+                            (Some(f), _) => format!("{} ({})", l.name, basis(f)),
+                            (None, Some(t)) if a.answer == "no" => {
+                                format!("{} (name: {})", l.name, t.names.join(", "))
+                            }
+                            _ => format!("{} (no food)", l.name),
                         }
                     })
                     .collect::<Vec<_>>()
@@ -1968,6 +2057,27 @@ mod tests {
                 vec![s("parmesan"), s("shredded")],
             ],
         );
+        let diet_name = table(
+            "diet_name",
+            &[("name", Text), ("vegan", Text), ("vegetarian", Text)],
+            [
+                ("chicken", s("no")),
+                ("duck", s("no")),
+                ("cheese", Value::Null),
+                ("cheddar", Value::Null),
+                ("eggs", Value::Null),
+                ("ice cream", Value::Null),
+                ("cream", Value::Null),
+            ]
+            .into_iter()
+            .map(|(name, vegetarian)| vec![s(name), s("no"), vegetarian])
+            .collect(),
+        );
+        let diet_name_beside = table(
+            "diet_name_beside",
+            &[("word", Text)],
+            vec![vec![s("boneless")], vec![s("thighs")], vec![s("optional")]],
+        );
         Export {
             name: "kitchen".into(),
             title: String::new(),
@@ -1981,6 +2091,8 @@ mod tests {
             },
             tables: vec![
                 food_diet,
+                diet_name,
+                diet_name_beside,
                 nutrient,
                 food_nutrient,
                 portion,
@@ -2595,6 +2707,164 @@ mod tests {
             (("unknown", vec![]), ("unknown", vec![])),
             "no line"
         );
+    }
+
+    #[test]
+    fn a_line_with_no_food_is_told_by_the_animal_in_its_name() {
+        let told = |name: &str| {
+            let l = line(&format!("@{name}{{}}"));
+            assert_eq!(l.food, None, "{name}");
+            l.told
+                .map(|t| (t.names.join("+"), t.not_vegan, t.not_vegetarian))
+        };
+        let of = |names: &str, vegetarian| Some((names.to_string(), true, vegetarian));
+        for (name, want) in [
+            ("chicken", of("chicken", true)),
+            ("Boneless  Chicken thighs", of("chicken", true)),
+            ("chicken (optional)", of("chicken", true)),
+            // Words any name is read past.
+            ("frozen chicken, finely chopped", of("chicken", true)),
+            ("cheddar cheese", of("cheddar+cheese", false)),
+            // The longest name.
+            ("ice cream", of("ice cream", false)),
+            // Each name rules a diet out, or it is not.
+            ("duck eggs", of("duck+eggs", false)),
+            ("chicken or duck", of("chicken+duck", true)),
+            ("chicken or cheddar", of("chicken+cheddar", false)),
+            // Any other word, and the name says nothing.
+            ("chicken of the woods", None),
+            ("vegan cheese", None),
+            ("chickens", None),
+            ("chicken-less thighs", None),
+            // A side of an "or" with no such name.
+            ("cheese or tofu", None),
+            ("cheese or thighs", None),
+            ("thighs or cheese", None),
+            // No name at all.
+            ("boneless thighs", None),
+        ] {
+            assert_eq!(told(name), want, "{name}");
+        }
+        assert_eq!(line("@garlic{1%clove}").told, None, "a line with a food");
+        let answers = |src: &str| {
+            let r = report(src);
+            (r.vegan.answer, r.vegetarian.answer, r.vegetarian.lines)
+        };
+        assert_eq!(
+            answers("@garlic{1%clove} @chicken thighs{2} @salt{1%tsp}"),
+            ("no", "no", vec![1])
+        );
+        assert_eq!(
+            answers("@garlic{1%clove} @cheddar{30%g}"),
+            ("no", "unknown", vec![1])
+        );
+        let said = report("@garlic{1%clove} @chicken thighs{2} @cheddar{30%g}")
+            .markdown("x.cook", "Printed.");
+        for row in [
+            "| vegan | no | chicken thighs (name: chicken); cheddar (name: cheddar) |",
+            "| vegetarian | no | chicken thighs (name: chicken) |",
+        ] {
+            assert!(said.contains(row), "{said}");
+        }
+    }
+
+    /// The names of `diet/names.toml` on every name USDA gives a food: none is told no for a diet
+    /// USDA's food is answered yes for. And on names that hold an animal's and are no food of one.
+    #[test]
+    fn a_name_told_no_is_no_food_answered_yes() {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+        let export = Export::load(&root).unwrap();
+        let kitchen = Kitchen::new(&export).unwrap();
+        let (t, [name, vegan, vegetarian]) =
+            columns(&export, "food_diet", ["description", "vegan", "vegetarian"]).unwrap();
+        let mut n = 0;
+        for r in &t.rows {
+            let name = text(&r[name]).unwrap();
+            let Some(told) = kitchen.told(name) else {
+                continue;
+            };
+            n += 1;
+            let yes = |at: usize| text(&r[at]) == Some("yes");
+            assert!(!(told.not_vegan && yes(vegan)), "{name}: {told:?}");
+            assert!(
+                !(told.not_vegetarian && yes(vegetarian)),
+                "{name}: {told:?}"
+            );
+        }
+        assert!(n >= 100, "{n} of USDA's names are told no");
+        let (t, [alias]) = columns(&export, "ingredient_alias", ["alias"]).unwrap();
+        for r in &t.rows {
+            let alias = text(&r[alias]).unwrap();
+            let food = kitchen.food(&kitchen.name(alias).unwrap(), "", None);
+            let told = kitchen.told(alias).is_some_and(|t| t.not_vegan);
+            assert!(!(told && food.unwrap().vegan == "yes"), "{alias}");
+        }
+        for name in kitchen.animals.keys() {
+            assert!(kitchen.told(name).is_some(), "{name}");
+        }
+        for name in [
+            "almond butter",
+            "almond milk",
+            "apple butter",
+            "bacon bits",
+            "beef tomatoes",
+            "butter beans",
+            "butter lettuce",
+            "buttermilk biscuits",
+            "chicken of the woods",
+            "chicken seasoning",
+            "chicken-less tenders",
+            "chicken-style seitan",
+            "cocoa butter",
+            "coconut cream",
+            "coconut meat",
+            "coconut milk",
+            "coconut yogurt",
+            "crab apples",
+            "cream of tartar",
+            "cream soda",
+            "dairy-free milk",
+            "duck sauce",
+            "egg replacer",
+            "egg substitute",
+            "eggplant",
+            "fish mint",
+            "flax egg",
+            "goose berries",
+            "hen of the woods",
+            "honey mustard",
+            "honeydew",
+            "king oyster",
+            "lamb's lettuce",
+            "lobster mushrooms",
+            "meatless ground beef",
+            "milk or water",
+            "nut milk",
+            "oat milk",
+            "oyster mushrooms",
+            "peanut butter",
+            "plant-based milk",
+            "shea butter",
+            "soy chorizo",
+            "soy milk",
+            "steak fries",
+            "steak sauce",
+            "tempeh bacon",
+            "tofu steaks",
+            "turkey tail",
+            "vegan butter",
+            "vegan egg",
+            "vegetable or chicken broth",
+            "vegetarian sausages",
+            "veggie sausage",
+            "water chestnuts",
+            "ground meat",
+            "vegetable stock",
+            "vanilla",
+            "stock",
+        ] {
+            assert_eq!(kitchen.told(name), None, "{name}");
+        }
     }
 
     #[test]

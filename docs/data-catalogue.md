@@ -382,6 +382,18 @@ A table. Each exception for one food, from diet/exceptions.toml, with the reason
 
 Columns: `fdc_id` INTEGER, `description` VARCHAR, `vegan` VARCHAR, `vegetarian` VARCHAR, `why` VARCHAR, `record` VARCHAR.
 
+### silver.diet_name
+
+A table. Each name of a food from an animal, from diet/names.toml, with the diets it rules out and the reason.
+
+Columns: `name` VARCHAR, `vegan` VARCHAR, `vegetarian` VARCHAR, `why` VARCHAR, `record` VARCHAR.
+
+### silver.diet_name_beside
+
+A table. Each word that may stand beside a name of silver.diet_name in a recipe line's name and leave it that food, from diet/names.toml.
+
+Columns: `word` VARCHAR, `record` VARCHAR.
+
 ### silver.diet_rule
 
 A table. Each naming rule, from diet/rules.toml: within its category, a food whose USDA name starts with starts_with takes the answers the rule gives.
@@ -607,6 +619,18 @@ A view. Each crop VBCI knows, the ingredient it yields and the state it is harve
 | steps_below | INTEGER | How many steps the crop's organism is below its ingredient's, by Wikidata's parent taxon: 0 or 1. |
 
 Other columns: `crop` VARCHAR, `name` VARCHAR, `ingredient` VARCHAR, `taxon` VARCHAR, `scientific_name` VARCHAR.
+
+### gold.diet_name
+
+A view. Each name of a food from an animal that answers a recipe line whose name finds no ingredient: no for each diet it rules out, and nothing for the other, which stays unknown.
+
+Columns: `name` VARCHAR, `vegan` VARCHAR, `vegetarian` VARCHAR.
+
+### gold.diet_name_beside
+
+A view. Each word a recipe line's name may give beside a name of gold.diet_name, such as "thighs" beside "chicken"; beside any word that is not one of these or one every name is read past, the name answers nothing.
+
+Columns: `word` VARCHAR.
 
 ### gold.food_diet
 

@@ -65,3 +65,21 @@ for a matched food still overrides the rule.
 | Vegetables and Vegetable Products | Potatoes, scalloped | unknown | - | 4 |
 
 76 foods have an exception, each with its reason, in `diet/exceptions.toml`.
+
+## Names in a recipe
+
+A recipe line whose name finds no ingredient has no food to answer for it. Where its name is
+one of these, beside nothing but the words after the table and those any name is read past,
+it answers no for each diet the name rules out (`diet/names.toml`), and is unknown for the
+other. No name answers yes.
+
+| names | vegan | vegetarian | why |
+|---|---|---|---|
+| american cheese, blue cheese, brie, butter, buttermilk, camembert, cheddar, cheese, condensed milk, cotija, cottage cheese, cream, creme fraiche, crème fraîche, curd cheese, emmental, evaporated milk, feta, ghee, goat cheese, gorgonzola, gouda, gruyere, gruyère, half and half, half-and-half, halloumi, havarti, ice cream, jack cheese, kefir, manchego, mascarpone, milk, milk chocolate, monterey jack, mozzarella, muenster, paneer, parmesan, parmigiano, parmigiano-reggiano, pecorino, pepper jack, provolone, queso fresco, ricotta, romano, stilton, whey, yoghurt, yogurt | no | - | Each is milk, or made of it. No answer for vegetarian: a cheese's rennet may be an animal's, and the name does not say. |
+| anchovies, anchovy, anchovy paste, bream, calamari, clam, clam juice, clams, cod, crab, fish, fish sauce, haddock, halibut, herring, king crab, king prawns, lobster, mackerel, mussel, mussels, octopus, oyster, oyster sauce, oysters, prawn, prawns, salmon, sardine, sardines, scallop, scallops, sea bass, shrimp, shrimp paste, shrimps, squid, tiger prawns, tilapia, trout, tuna | no | no | Each is a fish or a shellfish, or made of one. |
+| bacon, beef, bison, bone broth, chicken, chickens, chorizo, corn beef, corned beef, duck, gammon, goose, ham, hen, lamb, lardons, mutton, pancetta, parma ham, pepperoni, pork, prosciutto, rabbit, salami, sausage, sausages, steak, steaks, turkey, veal, venison | no | no | Each is an animal's flesh, or made of it. |
+| egg, egg noodles, egg white, egg whites, egg yolk, egg yolks, eggs | no | - | Each is an egg, or made with one. |
+| gelatin, gelatine, isinglass, lard, suet, tallow | no | no | The Vegetarian Society's criteria exclude gelatine, isinglass and animal carcass fats by name (docs/architecture.md, "Decided"). |
+| honey | no | - | The Vegan Society's definition excludes honey by name (docs/architecture.md, "Decided"). |
+
+Words beside one: 1%, 10%, 2%, 5%, aged, american, and, belly, bone, bone-in, boneless, bones, breast, breasts, broth, browned, carcass, center-cut, chips, chop, chops, chunks, clarified, clear, clotted, cooled, creamy, crumbled, cured, cutlet, cutlets, deveined, double, drippings, drumstick, drumsticks, extra, extra-lean, extra-sharp, fat, fat-free, filet, filets, fillet, fillets, free-range, full, full-fat, greek, grilled, ground, hard, heavy, hock, hot, italian, jerky, lean, leg, legs, light, liver, livers, loin, low, low-fat, low-sodium, lowfat, meat, mild, mince, natural, neck, non-fat, nonfat, optional, organic, part-skim, peeled, pieces, plain, powder, powdered, rashers, reduced, reduced-fat, reduced-sodium, rib, ribs, roast, roasted, runny, salted, semi-skimmed, shank, shanks, sharp, sheets, shell-on, shoulder, single, skim, skimmed, skin-on, skinless, slice, slices, smoked, sodium, soft, sour, soured, stew, stewing, stock, strips, sweetened, swiss, tails, tenderloin, tenderloins, tenders, thick, thick-cut, thickened, thigh, thighs, thin, uncooked, uncured, unflavored, unsalted, unsweetened, vanilla, wash, whipped, whipping, white, whole, whole-milk, wild, wing, wings, yellow.

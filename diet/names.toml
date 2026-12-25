@@ -1,0 +1,91 @@
+# Names of foods from animals, as recipes write them, for a line whose name finds no ingredient. Such
+# a line is not vegan, or not vegetarian, where its name is one of these beside nothing but the words
+# of `beside` and those any name is read past (a size, a state, how it is prepared): "boneless
+# chicken thighs", and not "chicken of the woods", "soy chorizo" or "butter beans". A name that gives
+# several is answered no only where each of them is, and each side of an "or" gives one: "cheddar or
+# feta", and not "milk or water".
+#
+# A name can say no here, and never yes: what no name rules out stays unknown. A word that some food
+# of no animal goes by alone is not a name here: "mince", "broth" and "stock" are not. A word in
+# `beside` makes no such food of any name: "bits", "sauce" and "cubes" of stock would ("bacon bits",
+# "duck sauce"), so they are not there. Read by crates/records (src/diet.rs).
+
+beside = [
+    # The cut or the part.
+    "belly", "bone", "bones", "breast", "breasts", "carcass", "chop", "chops", "chunks", "cutlet",
+    "cutlets", "drippings", "drumstick", "drumsticks", "fat", "filet", "filets", "fillet", "fillets",
+    "hock", "leg", "legs", "liver", "livers", "loin", "meat", "mince", "neck", "pieces", "rashers",
+    "rib", "ribs", "shank", "shanks", "sheets", "shoulder", "slice", "slices", "strips", "tails",
+    "tenderloin", "tenderloins", "tenders", "thigh", "thighs", "wing", "wings",
+    # What is made of it, and is still of the animal.
+    "broth", "jerky", "powder", "powdered", "stew", "stewing", "stock", "wash", "chips",
+    # How it is raised, cut, cured or cooked.
+    "aged", "bone-in", "boneless", "browned", "center-cut", "clarified", "clotted", "cooled",
+    "creamy", "crumbled", "cured", "deveined", "free-range", "grilled", "ground", "hot", "organic",
+    "peeled", "roast", "roasted", "shell-on", "skin-on", "skinless", "smoked", "sweetened", "thick",
+    "thick-cut", "thickened", "thin", "uncooked", "uncured", "unflavored", "unsweetened", "whipped",
+    "whipping", "wild",
+    # How much fat or salt is in it.
+    "1%", "2%", "5%", "10%", "double", "extra", "extra-lean", "fat-free", "full", "full-fat",
+    "heavy", "lean", "light", "low", "low-fat", "low-sodium", "lowfat", "non-fat", "nonfat",
+    "part-skim", "reduced", "reduced-fat", "reduced-sodium", "salted", "semi-skimmed", "single",
+    "skim", "skimmed", "sodium", "unsalted", "whole", "whole-milk",
+    # Its kind.
+    "american", "clear", "extra-sharp", "greek", "hard", "italian", "mild", "natural", "plain",
+    "runny", "sharp", "soft", "sour", "soured", "swiss", "vanilla", "white", "yellow",
+    # Said of any line.
+    "and", "optional",
+]
+
+[[animal]]
+names = [
+    "bacon", "beef", "bison", "bone broth", "chicken", "chickens", "chorizo", "corn beef",
+    "corned beef", "duck", "gammon", "goose", "ham", "hen", "lamb", "lardons", "mutton", "pancetta",
+    "parma ham", "pepperoni", "pork", "prosciutto", "rabbit", "salami", "sausage", "sausages",
+    "steak", "steaks", "turkey", "veal", "venison",
+]
+vegan = "no"
+vegetarian = "no"
+why = "Each is an animal's flesh, or made of it."
+
+[[animal]]
+names = [
+    "anchovies", "anchovy", "anchovy paste", "bream", "calamari", "clam", "clam juice", "clams",
+    "cod", "crab", "fish", "fish sauce", "haddock", "halibut", "herring", "king crab", "king prawns",
+    "lobster", "mackerel", "mussel", "mussels", "octopus", "oyster", "oyster sauce", "oysters",
+    "prawn", "prawns", "salmon", "sardine", "sardines", "scallop", "scallops", "sea bass", "shrimp",
+    "shrimp paste", "shrimps", "squid", "tiger prawns", "tilapia", "trout", "tuna",
+]
+vegan = "no"
+vegetarian = "no"
+why = "Each is a fish or a shellfish, or made of one."
+
+[[animal]]
+names = ["gelatin", "gelatine", "isinglass", "lard", "suet", "tallow"]
+vegan = "no"
+vegetarian = "no"
+why = "The Vegetarian Society's criteria exclude gelatine, isinglass and animal carcass fats by name (docs/architecture.md, \"Decided\")."
+
+[[animal]]
+names = [
+    "american cheese", "blue cheese", "brie", "butter", "buttermilk", "camembert", "cheddar",
+    "cheese", "condensed milk", "cottage cheese", "cotija", "cream", "creme fraiche",
+    "crème fraîche", "curd cheese", "emmental", "evaporated milk", "feta", "ghee", "goat cheese",
+    "gorgonzola", "gouda", "gruyere", "gruyère", "half and half", "half-and-half", "halloumi",
+    "havarti", "ice cream", "jack cheese", "kefir", "manchego", "mascarpone", "milk",
+    "milk chocolate", "monterey jack", "mozzarella", "muenster", "paneer", "parmesan",
+    "parmigiano", "parmigiano-reggiano", "pecorino", "pepper jack", "provolone", "queso fresco",
+    "ricotta", "romano", "stilton", "whey", "yoghurt", "yogurt",
+]
+vegan = "no"
+why = "Each is milk, or made of it. No answer for vegetarian: a cheese's rennet may be an animal's, and the name does not say."
+
+[[animal]]
+names = ["egg", "egg noodles", "egg white", "egg whites", "egg yolk", "egg yolks", "eggs"]
+vegan = "no"
+why = "Each is an egg, or made with one."
+
+[[animal]]
+names = ["honey"]
+vegan = "no"
+why = "The Vegan Society's definition excludes honey by name (docs/architecture.md, \"Decided\")."
