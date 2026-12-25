@@ -17,6 +17,8 @@ const EXPORT: &str = include_str!("../../../export/datapackage.json");
 
 fn cli() -> Command {
     Command::new("balaena")
+        // Else clap's usage lines name the file that was run, `balaena.exe` on Windows.
+        .bin_name("balaena")
         .about("VBCI's recipes and foods, read from the export built into this binary")
         .subcommand_required(true)
         .arg_required_else_help(true)
