@@ -50,9 +50,187 @@ pub const CUT_WORDS: [&str; 10] = [
 
 /// Other words a name is read past, for how the food is prepared. None makes another food of one:
 /// "soft" and "hot" would ("soft tofu", "hot pepper"), so they are not here.
-pub const OTHER_WORDS: [&str; 11] = [
-    "beaten", "chilled", "cold", "cool", "ice-cold", "melted", "packed", "ripe", "sifted",
-    "softened", "warm",
+pub const OTHER_WORDS: [&str; 12] = [
+    "beaten", "chilled", "cold", "cool", "ice-cold", "melted", "organic", "packed", "ripe",
+    "sifted", "softened", "warm",
+];
+
+/// Words before a name that leave what its food is made of as it is, and not what it holds or
+/// weighs: toasted almonds are almonds, and not the ones USDA weighed. A line so named has its
+/// ingredient's diet answer, no USDA food and no grams. "Roasted", "salted", "pickled" and "mashed"
+/// are not here: what is sold so may hold gelatine, sugar, wine vinegar or milk.
+pub const SAME_DIET_WORDS: [&str; 23] = [
+    "boiled",
+    "coarse",
+    "cracked",
+    "crumbled",
+    "crushed",
+    "firm",
+    "ground",
+    "halved",
+    "mini",
+    "peeled",
+    "pitted",
+    "quartered",
+    "rinsed",
+    "seeded",
+    "shelled",
+    "squeezed",
+    "thick",
+    "thin",
+    "toasted",
+    "trimmed",
+    "unsalted",
+    "unsweetened",
+    "whole",
+];
+
+/// The states a harvested food is in with nothing added. What is dried or canned may be sweetened.
+const PLAIN_STATES: [&str; 3] = ["raw", "frozen", "cooked"];
+
+/// Words and phrases a name is read past after a comma or in parentheses, as a note of the same
+/// words is: what is done to the food, how it is cut, how much of it there is and what it is for.
+/// None names a food, or a kind of one.
+pub const END_WORDS: &[&str] = &[
+    // What is done to it.
+    "broken",
+    "cleaned",
+    "cored",
+    "cracked",
+    "crosswise",
+    "crumbled",
+    "crushed",
+    "cut",
+    "defrosted",
+    "deseeded",
+    "diagonally",
+    "divided",
+    "halved",
+    "hulled",
+    "husk removed",
+    "husked",
+    "juiced",
+    "layers separated",
+    "lengthwise",
+    "peeled",
+    "pitted",
+    "pressed",
+    "quartered",
+    "refrigerated",
+    "reserved",
+    "rinsed",
+    "scrambled",
+    "scrubbed",
+    "seeded",
+    "seeds removed",
+    "separated",
+    "shaken",
+    "shelled",
+    "split",
+    "squeezed",
+    "stemmed",
+    "stems removed",
+    "thawed",
+    "toasted",
+    "trimmed",
+    "unpeeled",
+    "up",
+    "washed",
+    "whole",
+    "zested",
+    // How it is cut.
+    "a",
+    "bite size",
+    "bite sized",
+    "chunks",
+    "cubes",
+    "diagonal",
+    "fine",
+    "half",
+    "in",
+    "into",
+    "long",
+    "loosely",
+    "matchsticks",
+    "pieces",
+    "rings",
+    "rounds",
+    "slice",
+    "slices",
+    "strips",
+    "thick",
+    "thin",
+    "tightly",
+    "wedges",
+    "wide",
+    // How much of it there is.
+    "about",
+    "approximately",
+    "at least",
+    "each",
+    "from",
+    "of",
+    "or less",
+    "or more",
+    "to",
+    // What it is for.
+    "alternative",
+    "as needed",
+    "but recommended",
+    "extra for",
+    "for",
+    "for the pan",
+    "frying",
+    "garnish",
+    "garnishing",
+    "greasing",
+    "drizzling",
+    "dusting",
+    "brushing",
+    "if desired",
+    "if needed",
+    "more for",
+    "more to serve",
+    "plus extra",
+    "plus more",
+    "recommended",
+    "rolling",
+    "serve",
+    "serving",
+    "sprinkling",
+    "to serve",
+    "to taste",
+    "topping",
+];
+
+/// The units a number in such an end may be in.
+const END_UNITS: [&str; 26] = [
+    "c",
+    "cm",
+    "cup",
+    "cups",
+    "degrees",
+    "f",
+    "g",
+    "gram",
+    "grams",
+    "inch",
+    "inches",
+    "kg",
+    "lb",
+    "lbs",
+    "ml",
+    "mm",
+    "ounce",
+    "ounces",
+    "oz",
+    "pound",
+    "pounds",
+    "tablespoon",
+    "tablespoons",
+    "tbsp",
+    "teaspoons",
+    "tsp",
 ];
 
 /// Words read before one of those: "finely chopped".
@@ -85,6 +263,35 @@ struct Name {
     size: Option<String>,
     /// Its words of `CUT_WORDS` and `OTHER_WORDS`, in order.
     words: Vec<&'static str>,
+    /// Its first word of `SAME_DIET_WORDS`.
+    beside: Option<&'static str>,
+    /// Whether its end says the food is drained.
+    drained: bool,
+}
+
+/// `word` without a plural's last letter.
+fn singular(word: &str) -> &str {
+    word.strip_suffix('s').unwrap_or(word)
+}
+
+/// Whether `word` is a number, alone or with a unit of `END_UNITS`: "2", "½", "80g".
+fn is_amount(word: &str) -> bool {
+    let unit = word.trim_start_matches(char::is_numeric);
+    unit.len() < word.len() && (unit.is_empty() || END_UNITS.contains(&unit))
+}
+
+/// Whether a note says the food is drained, and not first soaked, as dry beans are.
+fn says_drained(note: &str) -> bool {
+    let note = phrase(note);
+    note.contains(" drained ") && !note.contains(" soaked ")
+}
+
+/// The rest of `text` after the word of `SAME_DIET_WORDS` it starts with, which `read` keeps.
+fn beside<'a>(read: &mut Name, text: &'a str) -> Option<&'a str> {
+    let mut words = SAME_DIET_WORDS.iter();
+    let (word, rest) = words.find_map(|w| Some((*w, after(text, w)?)))?;
+    read.beside = read.beside.or(Some(word));
+    Some(rest)
 }
 
 /// The rest of `text` after `start`, where it starts with it as whole words.
@@ -245,7 +452,7 @@ pub enum NoGrams {
     Short(String),
     /// Its name gives a choice of foods, and this side of it has none, or no grams, for this reason.
     Side(String, Box<NoGrams>),
-    /// This word in its name leaves unclear which food it is, and nothing else in the line says.
+    /// This word leaves unclear which USDA food it is, and nothing else in the line says.
     Unclear(String),
     /// Its note names a state its ingredient has no form in.
     NoForm(String),
@@ -308,8 +515,8 @@ pub struct Line {
     /// The food it is: none when its name or note finds none, and each it may be when its name is of
     /// several (`names.toml`) or gives a choice ("parsley or cilantro").
     pub foods: Vec<Food>,
-    /// Where a food it is, or may be, is one no USDA food is, or its name starts with a label: each
-    /// food it may be, with its diet answers.
+    /// Where a food it is, or may be, is one no USDA food is, or its name starts with a label, or the
+    /// line leaves open which of its ingredient's foods it is: each it may be, with its diet answers.
     pub known: Vec<Known>,
     /// What its name says where it finds no food, if anything.
     pub told: Option<Told>,
@@ -602,6 +809,8 @@ struct Kitchen {
     /// Each ingredient with each word that, in its name, leaves unclear which food it is.
     unclear: BTreeSet<(String, String)>,
     forms: Vec<Form>,
+    /// The ingredients that are a food as harvested.
+    harvested: BTreeSet<String>,
     foods: BTreeMap<i64, Food>,
     /// Each name of a food from an animal, with whether it rules out vegan, and vegetarian, and
     /// what to check where it leaves vegetarian unknown; and the words that may stand beside one.
@@ -752,6 +961,12 @@ impl Kitchen {
             };
             unclear.insert((i.to_string(), w.to_string()));
         }
+        let (t, [ingredient, origin]) =
+            columns(export, "ingredient_origin", ["ingredient", "origin"])?;
+        let harvested = (t.rows.iter())
+            .filter(|r| text(&r[origin]) == Some("harvested"))
+            .filter_map(|r| text(&r[ingredient]).map(str::to_string))
+            .collect();
         let (t, [ingredient, state, is_default, fdc_id, undrained]) = columns(
             export,
             "ingredient_form",
@@ -996,6 +1211,7 @@ impl Kitchen {
             complete,
             unclear,
             forms,
+            harvested,
             foods,
             animals,
             beside,
@@ -1094,10 +1310,16 @@ impl Kitchen {
 
     /// A line's name, read. One that is an alias as written is read whole: "fresh lemon juice".
     /// Else it is an alias after words for its size, its state or how it is prepared, "small onion"
-    /// and "frozen chopped spinach", and before a comma or a parenthesis with nothing after it but such words, "and"
-    /// and "optional". Any other word, and the name is not read.
+    /// and "frozen chopped spinach", or that leave what it is made of as it is, "toasted almonds"; and
+    /// before a comma or a parenthesis with nothing after it but what `end` reads. A comma after such
+    /// words alone is no end: "raw, unsalted almonds". Any other word, and the name is not read.
     fn name(&self, name: &str) -> Option<Name> {
-        let name = key(name);
+        let mut name = key(name);
+        while let Some((first, rest)) = name.split_once(',')
+            && self.is_beside(first.trim())
+        {
+            name = key(&format!("{first} {rest}"));
+        }
         let mut read = Name::default();
         let cut = match self.aliases.contains_key(&name) {
             true => name.len(),
@@ -1105,10 +1327,80 @@ impl Kitchen {
         };
         let mut lead = name[..cut].trim();
         while !self.aliases.contains_key(lead) {
-            lead = self.past(&mut read, lead)?;
+            let past = self.past(&mut read, lead);
+            lead = past.or_else(|| beside(&mut read, lead))?;
         }
         read.alias = lead.to_string();
-        self.said(read, &name[cut..])
+        self.end(read, &name[cut..])
+    }
+
+    /// Whether `text` is one or more words a name is read past before its alias, and nothing else.
+    fn is_beside(&self, mut text: &str) -> bool {
+        let mut read = Name::default();
+        let any = !text.is_empty();
+        while !text.is_empty() {
+            let past = self.past(&mut read, text);
+            match past.or_else(|| beside(&mut read, text)) {
+                Some(rest) => text = rest,
+                None => return false,
+            }
+        }
+        any
+    }
+
+    /// `read` with what the end of its name, after a comma or in parentheses, says of the food: as
+    /// `said`, past the words of `END_WORDS` and amounts too. After an amount or an "into", a size or
+    /// a cut is not the food's own ("cut into large pieces"), and a word of the alias is the food
+    /// again ("lemon juice (2 lemons)"). None where it says anything else, gives a percentage, which
+    /// may be a kind's ("milk (2%)"), or says drained of what no record has a canned form of.
+    fn end(&self, mut read: Name, text: &str) -> Option<Name> {
+        if text.contains('%') {
+            return None;
+        }
+        let alias = read.alias.clone();
+        let is_own = |word: &str| alias.split(' ').any(|w| singular(w) == singular(word));
+        let text = phrase(text);
+        let mut text = text.trim();
+        let mut of_pieces = false;
+        while !text.is_empty() {
+            let (first, rest) = text.split_once(' ').unwrap_or((text, ""));
+            let ends = END_WORDS.iter().filter_map(|w| Some((*w, after(text, w)?)));
+            if let Some((word, rest)) = ends.max_by_key(|(w, _)| w.len()) {
+                of_pieces |= word == "into";
+                text = rest;
+            } else if first == "drained" {
+                let in_cans = |i: &String| {
+                    let mut forms = self.forms.iter();
+                    forms.any(|f| &f.ingredient == i && f.state == "canned")
+                };
+                read.drained = self.aliases[&read.alias].iter().all(in_cans);
+                if !read.drained {
+                    return None;
+                }
+                text = rest;
+            } else if is_amount(first) {
+                of_pieces = true;
+                text = rest;
+            } else if matches!(first, "and" | "optional")
+                || ADVERBS.contains(&first)
+                || of_pieces && (END_UNITS.contains(&first) || is_own(first))
+            {
+                text = rest;
+            } else if first == "boiled" {
+                read.beside = read.beside.or(Some("boiled"));
+                text = rest;
+            } else if of_pieces {
+                let mut pieces = Name {
+                    state: read.state,
+                    ..Name::default()
+                };
+                text = self.past(&mut pieces, text)?;
+                read.state = pieces.state;
+            } else {
+                text = self.past(&mut read, text)?;
+            }
+        }
+        Some(read)
     }
 
     /// The names a line's name gives, read: one, or each side of a choice, "parsley or cilantro".
@@ -1160,8 +1452,9 @@ impl Kitchen {
             if side.words.is_empty() {
                 side.words = before.words.clone();
             }
+            side.beside = side.beside.or(before.beside);
         }
-        let said = sides.into_iter().map(|side| self.said(side, end));
+        let said = sides.into_iter().map(|side| self.end(side, end));
         said.collect::<Option<_>>().ok_or_else(none)
     }
 
@@ -1232,7 +1525,9 @@ impl Kitchen {
             return same.then_some(rest);
         }
         if ADVERBS.contains(&first) {
-            return preparation(rest.split(' ').next()?).map(|_| rest);
+            let next = rest.split(' ').next()?;
+            let read = preparation(next).is_some() || SAME_DIET_WORDS.contains(&next);
+            return read.then_some(rest);
         }
         read.words.push(preparation(first)?);
         Some(rest)
@@ -1273,7 +1568,8 @@ impl Kitchen {
             } else if self.beside.contains(first) {
                 text = rest;
             } else {
-                text = self.past(&mut Name::default(), text)?;
+                let past = self.past(&mut Name::default(), text);
+                text = past.or_else(|| beside(&mut Name::default(), text))?;
             }
         }
         let checks: Option<Vec<String>> = checks.into_iter().collect();
@@ -1281,8 +1577,9 @@ impl Kitchen {
         (said && (told.not_vegan || told.not_vegetarian)).then_some(told)
     }
 
-    /// Each food a line may be, by its diet answers alone, where one is a food no USDA food is: the
-    /// one it is, or each of a choice where every side finds one. Else none.
+    /// Each food a line may be, by its diet answers alone, where one is a food no USDA food is, or the
+    /// line leaves open which of its ingredient's foods it is: the one it is, or each of a choice
+    /// where every side finds one. Else none.
     fn known(&self, sides: &[Name], note: &str, unit: Option<&LineUnit>) -> Vec<Known> {
         let mut known: Vec<Known> = Vec::new();
         let mut unlisted = false;
@@ -1293,12 +1590,62 @@ impl Kitchen {
                     vec![self.without[&food].clone()]
                 }
                 Ok(foods) => foods.iter().map(Known::of).collect(),
-                Err(_) => return Vec::new(),
+                Err(why) => match self.any_form(side, &why) {
+                    Some(any) => {
+                        unlisted = true;
+                        any
+                    }
+                    None => return Vec::new(),
+                },
             };
-            known.extend(of);
+            for one in of {
+                if !known.contains(&one) {
+                    known.push(one);
+                }
+            }
         }
         known.retain(|_| unlisted);
         known
+    }
+
+    /// The diet answers of the forms a name may be of, each once, where its words leave open which it
+    /// is, or give one its ingredient's record lacks, and add nothing to the food: a word of
+    /// `SAME_DIET_WORDS`, or, where each ingredient is a food as harvested, any that `foods` finds
+    /// unclear and a state of `PLAIN_STATES`. A made food may be another in another state: fresh
+    /// pasta is often of egg. They are the forms in the state the name gives, else, of a plain state,
+    /// those in one, else all.
+    fn any_form(&self, name: &Name, why: &NoGrams) -> Option<Vec<Known>> {
+        let of = self.aliases.get(&name.alias)?;
+        let harvested = of.iter().all(|i| self.harvested.contains(i));
+        let is_plain = |state: &str| PLAIN_STATES.contains(&state);
+        let forms = |i: &String, fits: &dyn Fn(&str) -> bool| -> Vec<&Form> {
+            let all = self.forms.iter().filter(|f| &f.ingredient == i);
+            all.filter(|f| fits(&f.state)).collect()
+        };
+        let plain = match why {
+            NoGrams::Unclear(word) if harvested || SAME_DIET_WORDS.contains(&word.as_str()) => {
+                false
+            }
+            NoGrams::NoForm(state) if harvested && is_plain(state) => true,
+            NoGrams::States(states) if harvested && states.iter().all(|s| is_plain(s)) => true,
+            _ => return None,
+        };
+        let mut any: Vec<Known> = Vec::new();
+        for i in of {
+            let named = forms(i, &|state| Some(state) == name.state);
+            let plain = forms(i, &|state| plain && is_plain(state));
+            let mut either = [named, plain, forms(i, &|_| true)].into_iter();
+            for form in either.find(|forms| !forms.is_empty())? {
+                let known = Known {
+                    name: i.clone(),
+                    ..Known::of(self.foods.get(&form.fdc_id)?)
+                };
+                if !any.contains(&known) {
+                    any.push(known);
+                }
+            }
+        }
+        Some(any)
     }
 
     /// What the label a name starts with says of it, "vegan butter", where the rest is of one food:
@@ -1335,6 +1682,9 @@ impl Kitchen {
         if let Some(food) = all.iter().find(|of| self.without.contains_key(*of)) {
             return Err(NoGrams::NoUsda(food.clone()));
         }
+        if let Some(word) = name.beside {
+            return Err(NoGrams::Unclear(word.to_string()));
+        }
         let cut = name.words.iter().any(|w| CUT_WORDS.contains(w));
         let dry = |i: &String| {
             let mut forms = self.forms.iter();
@@ -1352,7 +1702,8 @@ impl Kitchen {
 
     /// The form of an ingredient a line's name and note find, or why there is none. A state its name
     /// gives comes before its note's. A line in cans that names no state is of the canned form,
-    /// where the ingredient has one.
+    /// where the ingredient has one; one drained is of no other form than its name gives, where it has
+    /// a canned one.
     fn food(
         &self,
         ingredient: &String,
@@ -1381,6 +1732,14 @@ impl Kitchen {
         });
         if let Some(word) = unclear {
             return Err(NoGrams::Unclear(word.to_string()));
+        }
+        let drained = name.drained || says_drained(note);
+        if drained
+            && named.is_empty()
+            && !in_cans
+            && in_state("canned").is_some_and(|f| !f.is_default)
+        {
+            return Err(NoGrams::Unclear("drained".into()));
         }
         let form = match named[..] {
             [] => in_cans.then(|| in_state("canned")).flatten().or_else(|| {
@@ -2074,7 +2433,7 @@ impl NoGrams {
                 format!("its name gives a choice, and `{side}` may be short for a longer name")
             }
             NoGrams::Side(side, why) => format!("of its choice, {side}: {}", why.said()),
-            NoGrams::Unclear(w) => format!("`{w}` in its name leaves unclear which food it is"),
+            NoGrams::Unclear(w) => format!("`{w}` leaves unclear which USDA food it is"),
             NoGrams::NoForm(s) => format!("its ingredient has no form {}", state(s)),
             NoGrams::States(s) => format!(
                 "its note names more than one state: {}",
@@ -2209,7 +2568,8 @@ impl Report {
              criteria (`docs/architecture.md`, \"Decided\"). A recipe's answer is the weakest of\n\
              its lines': no if one is, else unknown if one is, else yes. A line with no food is no\n\
              where its name is of a food from an animal (`diet/names.toml`), what a review answered\n\
-             where it is of one USDA lacks (`without_usda.toml`), else unknown. A line\n\
+             where it is of one USDA lacks (`without_usda.toml`), and what every form of its\n\
+             ingredient is where its words leave open which it is, else unknown. A line\n\
              whose name is of several foods (`names.toml`) is what all of them are, else unknown.\n\
              An optional line decides nothing: where it would make the answer weaker, the answer\n\
              names it as left out. Where an answer is unknown, the list after the table says what to\n\
@@ -2247,6 +2607,7 @@ impl Report {
                             let answer = if vegan { &k.vegan } else { &k.vegetarian };
                             let why = k.why.trim_end_matches('.');
                             match (several, why) {
+                                (false, "") => format!("{} in any form: {answer}", k.name),
                                 (false, _) => format!("no USDA food: {why}"),
                                 (true, "") => format!("{}: {answer}", k.name),
                                 (true, _) => format!("{}: {answer}, {why}", k.name),
@@ -2751,6 +3112,27 @@ mod tests {
             .map(|(n, at, of)| vec![s(n), i(*at), s(of)])
             .collect(),
         );
+        let ingredient_origin = table(
+            "ingredient_origin",
+            &[("ingredient", Text), ("origin", Text)],
+            [
+                ("garlic", "harvested"),
+                ("onion", "harvested"),
+                ("lemon-juice", "none"),
+                ("parmesan", "none"),
+                ("red-lentils", "harvested"),
+                ("vegetable-broth", "none"),
+                ("chickpeas", "harvested"),
+                ("tomato", "harvested"),
+                ("spinach", "harvested"),
+                ("cream", "none"),
+                ("granulated-garlic", "made_from"),
+                ("storage-onion", "harvested"),
+            ]
+            .iter()
+            .map(|(of, origin)| vec![s(of), s(origin)])
+            .collect(),
+        );
         let ingredient_form = table(
             "ingredient_form",
             &[
@@ -2942,6 +3324,7 @@ mod tests {
                 shared_name_unit,
                 shared_name_ingredient,
                 complete_name,
+                ingredient_origin,
                 ingredient_form,
                 ingredient_form_if_named,
                 ingredient_form_not_by,
@@ -3359,6 +3742,18 @@ mod tests {
             "@room temperature onion{1%cup}",
             "@onion, at room temperature{1%cup}",
             "@very cold onion{1%cup}",
+            "@organic onion{1%cup}",
+            // An end says what is done to it, how it is cut, how much there is and what it is for.
+            "@onion (alternative){1%cup}",
+            "@onion (2 cups){1%cup}",
+            "@onion ((80g)){1%cup}",
+            "@onion (from about 2 large onions){1%cup}",
+            "@onion, peeled and cut into 1/2-inch pieces{1%cup}",
+            "@onion, cut into large sliced pieces{1%cup}",
+            "@onion, lightly crushed{1%cup}",
+            "@onion (optional, for serving){1%cup}",
+            "@onion, plus more to serve{1%cup}",
+            "@onion (or less){1%cup}",
         ] {
             assert_eq!(grams(src), any, "{src}");
         }
@@ -3372,9 +3767,11 @@ mod tests {
             grams("@garlic cloves{2}")
         );
         for src in [
-            "@onion (alternative){1%cup}",
             "@onion, chopped with its skin{1%cup}",
-            "@onion (2 cups){1%cup}",
+            "@onion, ash{1%cup}",
+            "@onion (2%){1%cup}",
+            "@onion (2 ashes){1%cup}",
+            "@onion (red){1%cup}",
             "@onion or ash{1%cup}",
             "@onion (or ash){1%cup}",
             "@onion (chopped or sliced){1%cup}",
@@ -3388,6 +3785,84 @@ mod tests {
             let l = line(src);
             assert_eq!(l.grams, Err(NoGrams::NoIngredient), "{src}");
             assert!(l.foods.is_empty(), "{src}");
+        }
+    }
+
+    /// A word that leaves what a food is made of as it is gives the line its ingredient's diet answer,
+    /// and no food and no grams. So does one that leaves unclear which of a harvested food's forms it
+    /// is, and a state with nothing added that its record lacks. What is made, dried, canned or
+    /// roasted may hold something else, so it has no answer.
+    #[test]
+    fn a_word_that_adds_nothing_leaves_the_diet_answer() {
+        let of = |src: &str| {
+            let l = line(src);
+            assert!(l.foods.is_empty() && l.grams.is_err(), "{src}");
+            let known = l.known.iter();
+            let known = known.map(|k| format!("{} {} {}", k.name, k.vegan, k.vegetarian));
+            known.collect::<Vec<_>>().join("; ")
+        };
+        for (src, expected) in [
+            ("@toasted garlic{1%clove}", "garlic yes yes"),
+            ("@raw, peeled garlic{1%clove}", "garlic yes yes"),
+            ("@freshly ground garlic{1%clove}", "garlic yes yes"),
+            ("@coarse chopped garlic{1%clove}", "garlic yes yes"),
+            ("@onion, peeled and boiled{1}", "onion yes yes"),
+            ("@crushed parmesan{1%cup}", "parmesan no unknown"),
+            (
+                "@crushed garlic or onion{1%cup}",
+                "garlic yes yes; onion yes yes",
+            ),
+            // Its forms agree, whichever it is.
+            ("@chopped spinach{1%cup}", "spinach yes yes"),
+            ("@chickpeas{1%cup}(drained)", "chickpeas yes yes"),
+            // A harvested food in a state its record lacks, and not one that is made.
+            ("@frozen garlic{1%clove}", "garlic yes yes"),
+            ("@garlic{1%clove}(fresh or frozen)", "garlic yes yes"),
+            ("@fresh or frozen onion{1%cup}", "onion yes yes"),
+            ("@fresh cream{1%cup}", ""),
+            ("@shredded parmesan{1%cup}", ""),
+            ("@dried garlic{1%clove}", ""),
+            ("@canned garlic{1%clove}", ""),
+            ("@roasted garlic{1%clove}", ""),
+            ("@garlic, drained{1%cup}", ""),
+            ("@toasted ash{1%cup}", ""),
+            ("@toasted garlic or ash{1%cup}", ""),
+        ] {
+            assert_eq!(of(src), expected, "{src}");
+        }
+        let r = report("@toasted garlic{1%clove} @chopped spinach{1%cup}");
+        assert_eq!((r.vegan.answer, r.vegetarian.answer), ("yes", "yes"));
+        let said = report("@crushed parmesan{1%cup}").markdown("x.cook", "Printed.");
+        assert!(
+            said.contains("| vegan | no | crushed parmesan (parmesan in any form: no) |"),
+            "{said}"
+        );
+        assert!(
+            said.contains("- crushed parmesan: made without animal rennet"),
+            "{said}"
+        );
+    }
+
+    /// No word a name is read past is a food's name, or read as another kind of word too.
+    #[test]
+    fn no_word_a_name_is_read_past_is_a_food() {
+        let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+        let kitchen = Kitchen::new(&Export::load(&root).unwrap()).unwrap();
+        let is_read =
+            |w: &str| preparation(w).is_some() || state_of(w).is_some() || ADVERBS.contains(&w);
+        let ends = END_WORDS.iter().chain(&END_UNITS);
+        for word in ends.clone().chain(&SAME_DIET_WORDS) {
+            assert!(!kitchen.aliases.contains_key(*word), "{word}");
+            assert!(!kitchen.animals.contains_key(*word), "{word}");
+            assert!(!kitchen.labels.contains_key(*word), "{word}");
+        }
+        for word in SAME_DIET_WORDS {
+            assert!(!is_read(word), "{word}");
+        }
+        let mut seen = BTreeSet::new();
+        for word in ends {
+            assert!(!is_read(word), "{word}");
+            assert!(seen.insert(word), "{word} is listed twice");
         }
     }
 
@@ -3428,7 +3903,7 @@ mod tests {
         }
         assert_eq!(
             NoGrams::Unclear("chopped".into()).said(),
-            "`chopped` in its name leaves unclear which food it is"
+            "`chopped` leaves unclear which USDA food it is"
         );
     }
 
@@ -3448,6 +3923,11 @@ mod tests {
             ("@chickpeas{1%can}", "canned"),
             ("@chickpeas{2%15-oz cans}", "canned"),
             ("@chickpeas{1%can}(dry)", "dry"),
+            ("@chickpeas{1%can}(drained)", "canned"),
+            ("@chickpeas, drained{1%can}", "canned"),
+            ("@dried chickpeas{1%cup}(drained)", "dry"),
+            ("@chickpeas{1%cup}(soaked and drained)", "dry"),
+            ("@onion{1}(drained)", "raw"),
             ("@red lentils{1%can}", "dry"),
             ("@vegetable broth{1%can}", "as_sold"),
         ] {
@@ -3457,6 +3937,10 @@ mod tests {
             state("@chickpeas{2%cans}, then @&chickpeas{1%cup}."),
             ["canned", "canned"]
         );
+        // What is drained is not dry.
+        for src in ["@chickpeas{1%cup}(drained)", "@chickpeas, drained{1%cup}"] {
+            assert_eq!(grams(src), Err(NoGrams::Unclear("drained".into())), "{src}");
+        }
     }
 
     /// A pack that gives its weight weighs a food sold in it by that weight; a food USDA weighs

@@ -19,7 +19,8 @@ Vegan is The Vegan Society's definition and vegetarian the Vegetarian Society's
 criteria (`docs/architecture.md`, "Decided"). A recipe's answer is the weakest of
 its lines': no if one is, else unknown if one is, else yes. A line with no food is no
 where its name is of a food from an animal (`diet/names.toml`), what a review answered
-where it is of one USDA lacks (`without_usda.toml`), else unknown. A line
+where it is of one USDA lacks (`without_usda.toml`), and what every form of its
+ingredient is where its words leave open which it is, else unknown. A line
 whose name is of several foods (`names.toml`) is what all of them are, else unknown.
 An optional line decides nothing: where it would make the answer weaker, the answer
 names it as left out. Where an answer is unknown, the list after the table says what to

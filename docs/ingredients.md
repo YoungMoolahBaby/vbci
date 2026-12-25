@@ -18,7 +18,14 @@ with that unit: a recipe line that uses it with no unit, such as `@garlic cloves
 A line's name is read past words for how its food is prepared, before it or after a comma or
 in parentheses. For a cut, which an ingredient whose default form is dry reads only with a
 state: chopped, cubed, diced, grated, julienned, minced, shredded, sliced, slivered, torn.
-Others: beaten, chilled, cold, cool, ice-cold, melted, packed, ripe, sifted, softened, warm.
+Others: beaten, chilled, cold, cool, ice-cold, melted, organic, packed, ripe, sifted, softened, warm.
+
+Before it, it is read past these too, which leave what the food is made of as it is, and not
+what it weighs or holds: the line has its ingredient's diet answer, and no food and no grams.
+boiled, coarse, cracked, crumbled, crushed, firm, ground, halved, mini, peeled, pitted, quartered, rinsed, seeded, shelled, squeezed, thick, thin, toasted, trimmed, unsalted, unsweetened, whole.
+
+After a comma or in parentheses, it is read past amounts and these:
+broken, cleaned, cored, cracked, crosswise, crumbled, crushed, cut, defrosted, deseeded, diagonally, divided, halved, hulled, husk removed, husked, juiced, layers separated, lengthwise, peeled, pitted, pressed, quartered, refrigerated, reserved, rinsed, scrambled, scrubbed, seeded, seeds removed, separated, shaken, shelled, split, squeezed, stemmed, stems removed, thawed, toasted, trimmed, unpeeled, up, washed, whole, zested, a, bite size, bite sized, chunks, cubes, diagonal, fine, half, in, into, long, loosely, matchsticks, pieces, rings, rounds, slice, slices, strips, thick, thin, tightly, wedges, wide, about, approximately, at least, each, from, of, or less, or more, to, alternative, as needed, but recommended, extra for, for, for the pan, frying, garnish, garnishing, greasing, drizzling, dusting, brushing, if desired, if needed, more for, more to serve, plus extra, plus more, recommended, rolling, serve, serving, sprinkling, to serve, to taste, topping.
 
 Each ingredient's organism (`gold.ingredient_organism`) is an NCBI Taxonomy id read from one
 place: the "NCBI Taxon" USDA's data gives a Foundation food, for 277 ingredients; a

@@ -583,3 +583,52 @@ description = "Seasoning mix, dry, taco, original"
 vegan = "unknown"
 vegetarian = "unknown"
 why = "Its name does not say what is in the mix, and some makes hold whey, which is dairy, and sugar."
+
+[[food]]
+fdc_id = 171723
+description = "Cranberries, dried, sweetened (Includes foods for USDA's Food Distribution Program)"
+vegan = "unknown"
+vegetarian = "unknown"
+why = "Its name says it is sweetened, and sugar may be filtered through bone char."
+
+[[food]]
+fdc_id = 171696
+description = "Applesauce, canned, sweetened, without salt"
+vegan = "unknown"
+vegetarian = "unknown"
+why = "Its name says it is sweetened, and sugar may be filtered through bone char."
+
+[[food]]
+fdc_id = 170577
+description = "Nuts, coconut meat, dried (desiccated), sweetened, flaked, packaged"
+vegan = "unknown"
+vegetarian = "unknown"
+why = "Its name says it is sweetened, and sugar may be filtered through bone char."
+
+[[food]]
+fdc_id = 168586
+description = "Nuts, coconut meat, dried (desiccated), sweetened, shredded"
+vegan = "unknown"
+vegetarian = "unknown"
+why = "Its name says it is sweetened, and sugar may be filtered through bone char."
+
+[[food]]
+fdc_id = 169378
+description = "Pickles, cucumber, sweet (includes bread and butter pickles)"
+vegan = "unknown"
+vegetarian = "unknown"
+why = "Its name says it is sweetened, and sugar may be filtered through bone char."
+
+[[food]]
+fdc_id = 2257044
+description = "Soy milk, sweetened, plain, refrigerated"
+vegan = "unknown"
+vegetarian = "unknown"
+why = "Its name says it is sweetened, and sugar may be filtered through bone char."
+
+[[food]]
+fdc_id = 171275
+description = "Milk, canned, condensed, sweetened"
+vegan = "no"
+vegetarian = "unknown"
+why = "Milk, and its name says it is sweetened: sugar may be filtered through bone char."

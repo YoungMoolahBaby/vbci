@@ -1343,9 +1343,16 @@ pub fn ingredients_report(conn: &Connection) -> Result<String, String> {
         "A line's name is read past words for how its food is prepared, before it or after a comma or\n\
          in parentheses. For a cut, which an ingredient whose default form is dry reads only with a\n\
          state: {}.\n\
-         Others: {}.\n",
+         Others: {}.\n\n\
+         Before it, it is read past these too, which leave what the food is made of as it is, and not\n\
+         what it weighs or holds: the line has its ingredient's diet answer, and no food and no grams.\n\
+         {}.\n\n\
+         After a comma or in parentheses, it is read past amounts and these:\n\
+         {}.\n",
         listed(&balaena_core::recipe::CUT_WORDS),
-        listed(&balaena_core::recipe::OTHER_WORDS)
+        listed(&balaena_core::recipe::OTHER_WORDS),
+        listed(&balaena_core::recipe::SAME_DIET_WORDS),
+        listed(balaena_core::recipe::END_WORDS)
     );
     let mut out = format!(
         "# Ingredients\n\n\
@@ -4639,6 +4646,10 @@ codes = ["269", "269.3"]
                 ),
                 ("USDA's is its oil, which a name says", &["flaxseed: cold"]),
                 (
+                    "the same tofu, of one maker",
+                    &["extra-firm-tofu: organic", "tofu: organic"],
+                ),
+                (
                     "the same egg, of USDA's grade A",
                     &["egg-white: large", "egg-yolk: large", "eggs: large"],
                 ),
@@ -5524,6 +5535,26 @@ codes = ["269", "269.3"]
     /// A line with a shared name is told a diet only where all its foods share the answer, so where
     /// they do not no line so named is ever told: each such name is here with why it is worth having.
     /// One whose last word is a count unit counts in it, as an alias does.
+    /// Sugar is unknown for both diets, so no food an ingredient links whose name says it is sweetened
+    /// is answered yes.
+    #[test]
+    fn a_food_named_as_sweetened_is_not_answered_yes() {
+        let named = strings(
+            &warehouse(),
+            "SELECT DISTINCT d.vegan || ' ' || d.vegetarian || ': ' || d.description
+             FROM gold.ingredient_form JOIN gold.food_diet d USING (fdc_id)
+             WHERE regexp_matches(d.description, '\\b(sweetened|syrup|sugars?|candied)\\b', 'i')
+               AND NOT regexp_matches(d.description, 'not sweetened|without added sugar', 'i')
+             ORDER BY 1",
+        );
+        assert!(named.len() >= 8, "{named:?}");
+        let mut yes = named.iter();
+        assert_eq!(
+            yes.find(|f| f.starts_with("yes") || f.contains("yes:")),
+            None
+        );
+    }
+
     /// Each food an ingredient links has something to check for each diet it is unknown for, and for
     /// no other, so a report has it for every line that finds a food.
     #[test]
@@ -5568,6 +5599,27 @@ codes = ["269", "269.3"]
                 (
                     "of wine, which may be cleared with what is an animal's, or of none",
                     &["vinegar: vegan", "vinegar: vegetarian"],
+                ),
+                (
+                    "of a food sold sweetened, whose sugar is unknown, or plain",
+                    &[
+                        "applesauce: vegan",
+                        "applesauce: vegetarian",
+                        "coconut flakes: vegan",
+                        "coconut flakes: vegetarian",
+                        "coconut: vegan",
+                        "coconut: vegetarian",
+                        "flaked coconut: vegan",
+                        "flaked coconut: vegetarian",
+                        "pickle: vegan",
+                        "pickle: vegetarian",
+                        "pickles: vegan",
+                        "pickles: vegetarian",
+                        "shredded coconut: vegan",
+                        "shredded coconut: vegetarian",
+                        "soy milk: vegan",
+                        "soy milk: vegetarian",
+                    ],
                 ),
             ],
         );

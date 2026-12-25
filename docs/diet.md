@@ -16,31 +16,31 @@ food only as far as its USDA name shows what is in it.
 
 | answer | vegan | vegetarian |
 |---|---|---|
-| yes | 1854 | 2095 |
+| yes | 1849 | 2089 |
 | no | 2945 | 2605 |
-| unknown | 2994 | 3093 |
+| unknown | 2999 | 3099 |
 
 | decided by | vegan | vegetarian |
 |---|---|---|
-| an exception | 80 | 42 |
+| an exception | 86 | 48 |
 | a naming rule | 118 | 193 |
 | an animal organism | 0 | 0 |
-| the category | 7595 | 7558 |
+| the category | 7589 | 7552 |
 
 ## Foundation Foods 2026-04-30 (`foundation`): 469 foods
 
 | answer | vegan | vegetarian |
 |---|---|---|
-| yes | 307 | 336 |
+| yes | 306 | 335 |
 | no | 136 | 85 |
-| unknown | 26 | 48 |
+| unknown | 27 | 49 |
 
 | decided by | vegan | vegetarian |
 |---|---|---|
-| an exception | 2 | 4 |
+| an exception | 3 | 5 |
 | a naming rule | 10 | 29 |
 | an animal organism | 107 | 0 |
-| the category | 350 | 436 |
+| the category | 349 | 435 |
 
 ## Naming rules
 
@@ -64,7 +64,7 @@ for a matched food still overrides the rule.
 | Vegetables and Vegetable Products | Potatoes, au gratin | unknown | unknown | 4 |
 | Vegetables and Vegetable Products | Potatoes, scalloped | unknown | - | 4 |
 
-90 foods have an exception, each with its reason, in `diet/exceptions.toml`.
+97 foods have an exception, each with its reason, in `diet/exceptions.toml`.
 
 ## Names in a recipe
 
@@ -185,12 +185,13 @@ each line that leaves an answer unknown; the answer itself stays unknown.
 | Alcoholic beverage, beer, regular, all | not cleared with isinglass or gelatine, as some beer is | not cleared with isinglass or gelatine, as some beer is |
 | Alcoholic beverage, distilled, rum, 80 proof; Alcoholic beverage, distilled, vodka, 80 proof; Alcoholic beverage, distilled, whiskey, 86 proof; Leavening agents, cream of tartar; Molasses; Sauce, ready-to-serve, pepper or hot; Shortening, vegetable, household, composite; Sweetener, syrup, agave; Syrups, corn, dark; Syrups, corn, light; Tortilla chips, yellow, plain, salted; Tortillas, ready-to-bake or -fry, corn | its label or maker says it is vegan | its label or maker says it is vegetarian or vegan |
 | Alcoholic beverage, wine, table, red; Alcoholic beverage, wine, table, white | not cleared with isinglass, gelatine, egg white or milk, as some wine is | not cleared with isinglass or gelatine, as some wine is |
+| Applesauce, canned, sweetened, without salt; Cranberries, dried, sweetened (Includes foods for USDA's Food Distribution Program); Nuts, coconut meat, dried (desiccated), sweetened, flaked, packaged; Nuts, coconut meat, dried (desiccated), sweetened, shredded; Pickles, cucumber, sweet (includes bread and butter pickles) | its label or maker says it is vegan, as its sugar may be filtered through bone char | its label or maker says it is vegetarian or vegan, as its sugar may be filtered through bone char |
 | Baking chocolate, unsweetened, squares | made of cacao alone | made of cacao alone |
-| Beverages, almond milk, sweetened, vanilla flavor, ready-to-drink; plant milk | its label or maker says it is vegan, as some hold vitamin D from wool, or sugar, which may be filtered through bone char | its label or maker says it is vegetarian or vegan, as some hold sugar, which may be filtered through bone char |
+| Beverages, almond milk, sweetened, vanilla flavor, ready-to-drink; Soy milk, sweetened, plain, refrigerated; plant milk | its label or maker says it is vegan, as some hold vitamin D from wool, or sugar, which may be filtered through bone char | its label or maker says it is vegetarian or vegan, as some hold sugar, which may be filtered through bone char |
 | Beverages, almond milk, unsweetened, shelf stable | its label or maker says it is vegan, as some hold vitamin D from wool | its label or maker says it is vegetarian or vegan |
 | Bread, crumbs, dry, grated, plain; Bread, french or vienna (includes sourdough); Bread, white, commercially prepared (includes soft bread crumbs); Bread, whole-wheat, commercially prepared | its label or maker says it is vegan, as some hold milk, egg, honey or sugar | its label or maker says it is vegetarian or vegan, as some hold sugar, which may be filtered through bone char |
 | Candies, marshmallows | its label or maker says it is vegan, as most hold gelatine | its label or maker says it is vegetarian or vegan, as most hold gelatine |
-| Candies, milk chocolate; condensed milk; ice cream; milk chocolate | - | its label or maker says it is vegetarian or vegan, as its sugar may be filtered through bone char |
+| Candies, milk chocolate; Milk, canned, condensed, sweetened; condensed milk; ice cream; milk chocolate | - | its label or maker says it is vegetarian or vegan, as its sugar may be filtered through bone char |
 | Candies, semisweet chocolate; Chocolate, dark, 45- 59% cacao solids; Chocolate, dark, 60-69% cacao solids; Chocolate, dark, 70-85% cacao solids | its label or maker says it is vegan, as some hold milk, and its sugar may be filtered through bone char | its label or maker says it is vegetarian or vegan, as its sugar may be filtered through bone char |
 | Candies, white chocolate | its label or maker says it is vegan, as most hold milk | its label or maker says it is vegetarian or vegan, as its sugar may be filtered through bone char |
 | Cheese, cheddar (Includes foods for USDA's Food Distribution Program); Cheese, cottage, creamed, large or small curd; Cheese, cottage, lowfat, 1% milkfat; Cheese, cottage, lowfat, 2% milkfat; Cheese, cream; Cheese, feta; Cheese, goat, hard type; Cheese, goat, semisoft type; Cheese, goat, soft type; Cheese, gruyere; Cheese, monterey; Cheese, mozzarella, low moisture, part-skim; Cheese, mozzarella, whole milk; Cheese, muenster; Cheese, parmesan, grated; Cheese, provolone; Cheese, ricotta, part skim milk; Cheese, ricotta, whole milk; Cheese, swiss; american cheese; blue cheese; brie; camembert; cheddar; cheese; cotija; cottage cheese; curd cheese; emmental; feta; goat cheese; gorgonzola; gouda; gruyere; gruyère; halloumi; havarti; jack cheese; manchego; mascarpone; monterey jack; mozzarella; muenster; paneer; parmesan; parmigiano; parmigiano-reggiano; pecorino; pepper jack; provolone; queso fresco; ricotta; romano; stilton; whey | - | made without animal rennet |
