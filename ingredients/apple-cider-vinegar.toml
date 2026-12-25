@@ -7,7 +7,7 @@ fdc_id = 1750340
 description = "Apples, fuji, with skin, raw"
 
 [origin]
-none = "Fermented from apples, which no ingredient is."
+made_from = ["apple"]
 
 [[form]]
 state = "as_sold"

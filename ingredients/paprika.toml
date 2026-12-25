@@ -1,5 +1,5 @@
 name = "Paprika"
-aliases = ["paprika", "sweet paprika"]
+aliases = ["paprika", "sweet paprika", "smoked paprika", "sweet smoked paprika", "smoked sweet paprika"]
 
 # The red pepper's species, whose dried fruit it is ground from.
 [organism]

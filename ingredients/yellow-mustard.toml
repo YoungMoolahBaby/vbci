@@ -1,0 +1,15 @@
+name = "Yellow mustard"
+aliases = ["yellow mustard", "prepared mustard", "prepared yellow mustard"]
+
+[organism]
+taxon = "NCBITaxon_3728"
+fdc_id = 326698
+description = "Mustard, prepared, yellow"
+
+[origin]
+none = "Mixed from mustard seed, vinegar and spices, which USDA's name does not list."
+
+[[form]]
+state = "as_sold"
+fdc_id = 172234
+description = "Mustard, prepared, yellow"

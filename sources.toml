@@ -279,3 +279,53 @@ item = "Q1520920"
 revision = 2586284277
 sha256 = "d5c1800ee704f6b5c26d9776193423c641749e51ea7d0140529b71e25a493cfd"
 bytes = 31677
+
+# Pinned 2026-12-25 for step 26, each at its newest revision that day: baker's yeast, allspice,
+# cardamom, the caper bush, marjoram, the saffron crocus, the date palm and the opium poppy.
+[[wikidata]]
+item = "Q719725"
+revision = 2583298622
+sha256 = "c42e19b1fdcb0680203e9536413102a4eb9c45cc886b95fec393baa7a430f99f"
+bytes = 268363
+
+[[wikidata]]
+item = "Q158468"
+revision = 2568935694
+sha256 = "87618b4a8f9f4294cef2c596a98ce5283530391b1aeb24d9e9cd026ad38f97ca"
+bytes = 71844
+
+[[wikidata]]
+item = "Q33466"
+revision = 2585285269
+sha256 = "8f1614d78a0aeb269d0984a5e9bbfdd2aa1a1b00abc0e46dd6663421852388a5"
+bytes = 69615
+
+[[wikidata]]
+item = "Q156251"
+revision = 2571942491
+sha256 = "8dc5f05cf89d4803fb88b1ff4544e73a18df9658c4cdc707c610d7ad47443908"
+bytes = 97948
+
+[[wikidata]]
+item = "Q22694"
+revision = 2583717949
+sha256 = "fe0afb9dcf9f994aa8d5e6aa4d52ac9e652e05974678d5f903d7785f9e24dd47"
+bytes = 102023
+
+[[wikidata]]
+item = "Q15041677"
+revision = 2586353396
+sha256 = "699017067f339442e24995a1de8ad4a2205ae7a3234e7a7d7bd4c5bd406011cb"
+bytes = 102034
+
+[[wikidata]]
+item = "Q25292"
+revision = 2583977107
+sha256 = "b7574ffd2658dbbfba6d003f8dd3e6d12d65ac2f33e1d04cc6ac9539a1801e5e"
+bytes = 119355
+
+[[wikidata]]
+item = "Q131584"
+revision = 2583244837
+sha256 = "397fbd15f0e819bd72d05b4e6cd2f211ece3ad03b1b9133257ed6b5dc389a289"
+bytes = 146744

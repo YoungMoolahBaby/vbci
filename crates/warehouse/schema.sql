@@ -263,6 +263,7 @@ CREATE TABLE silver.ingredient_form (
     description TEXT NOT NULL,
     undrained_fdc_id      INTEGER REFERENCES silver.usda_food (fdc_id),
     undrained_description TEXT,
+    portions_listed BOOLEAN NOT NULL,
     PRIMARY KEY (ingredient, state),
     UNIQUE (ingredient, position),
     CHECK ((undrained_fdc_id IS NULL) = (undrained_description IS NULL)),
@@ -278,6 +279,15 @@ CREATE TABLE silver.ingredient_form_if_named (
     PRIMARY KEY (ingredient, state, portion),
     FOREIGN KEY (ingredient, state) REFERENCES silver.ingredient_form (ingredient, state)
 );
+CREATE TABLE silver.ingredient_form_only_portion (
+    ingredient TEXT NOT NULL,
+    state      TEXT NOT NULL,
+    portion    TEXT NOT NULL CHECK (trim(portion) <> ''),
+    PRIMARY KEY (ingredient, state, portion),
+    FOREIGN KEY (ingredient, state) REFERENCES silver.ingredient_form (ingredient, state)
+);
+COMMENT ON TABLE silver.ingredient_form_only_portion IS 'For a form whose USDA food is it ground, cut or grown to another size, each portion of that food, by its text, that weighs the form all the same, as the ingredient''s file lists them; a form with portions_listed and no row here is weighed by none.';
+COMMENT ON COLUMN silver.ingredient_form.portions_listed IS 'Whether the form''s file says which of its food''s portions weigh it (silver.ingredient_form_only_portion), as only those do; else all do.';
 COMMENT ON TABLE silver.ingredient_form_if_named IS 'Each USDA portion of a form''s food, by its text, that measures it in another shape than recipes mean by its name, as the ingredient''s file lists them.';
 
 CREATE TABLE silver.ingredient_organism (
@@ -520,6 +530,19 @@ JOIN silver.usda_portion_unit u ON u.dataset = p.dataset AND u.id = p.id
 WHERE u.kind IS NOT NULL;
 COMMENT ON VIEW gold.portion IS 'Each portion whose unit is read: grams in one of its units, and for a volume unit the food''s grams per millilitre. A food may have several portions in one unit, told apart by their text and modifier ("cup, chopped" and "cup, sliced").';
 COMMENT ON COLUMN gold.portion.mass_ratio IS 'For a mass unit, the portion''s grams over what the unit defines: 1 where USDA''s gram weight agrees with the unit.';
+
+CREATE VIEW gold.ingredient_form_not_by AS
+SELECT DISTINCT f.ingredient, f.state,
+       CASE WHEN p.modifier <> p.unit_text THEN p.unit_text || ', ' || p.modifier
+            ELSE p.unit_text END AS portion
+FROM silver.ingredient_form f
+JOIN gold.portion p USING (fdc_id)
+WHERE f.portions_listed AND p.kind <> 'mass' AND NOT EXISTS (
+    SELECT 1 FROM silver.ingredient_form_only_portion o
+    WHERE o.ingredient = f.ingredient AND o.state = f.state
+      AND o.portion = CASE WHEN p.modifier <> p.unit_text THEN p.unit_text || ', ' || p.modifier
+                           ELSE p.unit_text END);
+COMMENT ON VIEW gold.ingredient_form_not_by IS 'Each USDA portion of a form''s food that weighs no recipe line of the form, as it is of the food ground, cut or grown to another size: table salt''s teaspoon, of kosher salt. One in a mass unit is not listed, as a line that gives its own weight has grams by it.';
 
 CREATE VIEW gold.portion_unread AS
 SELECT p.dataset, u.phrase, count(*) AS portions, min(p.unit_text) AS example

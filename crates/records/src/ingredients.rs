@@ -87,6 +87,10 @@ pub struct Form {
     /// the line's words name it.
     #[serde(default)]
     pub if_named: Vec<String>,
+    /// Where USDA's food is this one ground, cut or grown to another size, as its table salt is of
+    /// kosher salt: the portions that weigh this one, by their text word for word, and no other
+    /// does. Empty, none does, and only a line's own weight gives its grams. Left out, all do.
+    pub only_portions: Option<Vec<String>>,
 }
 
 /// A canned food with its liquid, beside the drained one a form links.
@@ -374,17 +378,26 @@ impl Ingredients {
                 if form.description.trim().is_empty() {
                     return Err(at(format!("{}: description is empty", form.fdc_id)));
                 }
-                let mut portions = BTreeSet::new();
-                for text in &form.if_named {
-                    if text.trim().is_empty() {
-                        return Err(at(format!("{}: if_named: a text is empty", form.fdc_id)));
+                let only = form.only_portions.as_deref();
+                for (key, texts) in [
+                    ("if_named", &form.if_named[..]),
+                    ("only_portions", only.unwrap_or_default()),
+                ] {
+                    let mut portions = BTreeSet::new();
+                    for text in texts {
+                        if text.trim().is_empty() {
+                            return Err(at(format!("{}: {key}: a text is empty", form.fdc_id)));
+                        }
+                        if !portions.insert(text) {
+                            return Err(at(format!("{}: {key} lists {text:?} twice", form.fdc_id)));
+                        }
                     }
-                    if !portions.insert(text) {
-                        return Err(at(format!(
-                            "{}: if_named lists {text:?} twice",
-                            form.fdc_id
-                        )));
-                    }
+                }
+                if only.is_some() && !form.if_named.is_empty() {
+                    return Err(at(format!(
+                        "{}: has only_portions and if_named: only_portions says which weigh it",
+                        form.fdc_id
+                    )));
                 }
                 if let Some(u) = &form.undrained {
                     if form.state != State::Canned {
@@ -666,6 +679,40 @@ description = "Onions, cooked, boiled, drained, without salt"
             ("\"cup\", \"cup\"", "170001: if_named lists \"cup\" twice"),
         ] {
             refused(&[("onion.toml", &named(texts))], why);
+        }
+    }
+
+    /// The portions that alone weigh a form are listed once each, or as none; and not beside those
+    /// that weigh it where a line names them.
+    #[test]
+    fn a_form_lists_each_portion_that_alone_weighs_it_once() {
+        let only = |keys: &str| {
+            let form = format!("state = \"cooked\"\nfdc_id = 170001\n{keys}");
+            with("state = \"cooked\"\nfdc_id = 170001", &form)
+        };
+        for (keys, texts) in [
+            ("", None),
+            ("only_portions = []", Some(vec![])),
+            ("only_portions = [\"cup\"]", Some(vec!["cup".to_string()])),
+        ] {
+            let i = Ingredients::parse(&files(&[("onion.toml", &only(keys))])).unwrap();
+            assert_eq!(i.ingredient[0].forms[1].only_portions, texts, "{keys}");
+        }
+        for (keys, why) in [
+            (
+                "only_portions = [\" \"]",
+                "170001: only_portions: a text is empty",
+            ),
+            (
+                "only_portions = [\"cup\", \"cup\"]",
+                "170001: only_portions lists \"cup\" twice",
+            ),
+            (
+                "only_portions = []\nif_named = [\"cup\"]",
+                "170001: has only_portions and if_named",
+            ),
+        ] {
+            refused(&[("onion.toml", &only(keys))], why);
         }
     }
 

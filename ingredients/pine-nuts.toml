@@ -1,0 +1,15 @@
+name = "Pine nuts"
+aliases = ["pine nuts"]
+
+[organism]
+taxon = "NCBITaxon_139271"
+fdc_id = 2346392
+description = "Nuts, pine nuts, raw"
+
+[origin]
+harvested = true
+
+[[form]]
+state = "dry"
+fdc_id = 170591
+description = "Nuts, pine nuts, dried"

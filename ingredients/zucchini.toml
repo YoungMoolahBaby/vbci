@@ -1,0 +1,15 @@
+name = "Zucchini"
+aliases = ["zucchini", "zucchinis", "courgette", "courgettes"]
+
+[organism]
+taxon = "NCBITaxon_3663"
+fdc_id = 2685568
+description = "Squash, summer, green, zucchini, includes skin, raw"
+
+[origin]
+harvested = true
+
+[[form]]
+state = "raw"
+fdc_id = 169291
+description = "Squash, summer, zucchini, includes skin, raw"

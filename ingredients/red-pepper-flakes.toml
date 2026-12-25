@@ -1,0 +1,24 @@
+name = "Red pepper flakes"
+aliases = [
+    "red pepper flakes",
+    "red-pepper flakes",
+    "crushed red pepper",
+    "crushed red pepper flakes",
+    "chili flakes",
+    "chilli flakes",
+    "red chili flakes",
+]
+
+[organism]
+none = "Crushed from hot red peppers, and USDA's name does not say of which species."
+
+[origin]
+none = "Crushed from dried hot peppers, which no ingredient is."
+
+[[form]]
+state = "dry"
+fdc_id = 170932
+description = "Spices, pepper, red or cayenne"
+# USDA has the food in one grain alone: a spoon or a cup of flakes holds
+# another weight, so only a line's own weight gives its grams.
+only_portions = []

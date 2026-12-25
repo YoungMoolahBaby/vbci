@@ -1,0 +1,15 @@
+name = "Fennel seed"
+aliases = ["fennel seed", "fennel seeds"]
+
+[organism]
+taxon = "NCBITaxon_48037"
+fdc_id = 2747655
+description = "Fennel, bulb, raw"
+
+[origin]
+harvested = true
+
+[[form]]
+state = "dry"
+fdc_id = 171323
+description = "Spices, fennel seed"

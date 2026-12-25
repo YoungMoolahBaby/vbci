@@ -220,7 +220,14 @@ mod tests {
         };
         assert_eq!(
             marked(CountUnit::is_size),
-            ["small", "medium", "large", "extralarge", "jumbo"]
+            [
+                "small",
+                "medium",
+                "large",
+                "extrasmall",
+                "extralarge",
+                "jumbo"
+            ]
         );
         assert_eq!(
             marked(CountUnit::is_pack),
@@ -252,6 +259,7 @@ mod tests {
                 "small",
                 "medium",
                 "large",
+                "extrasmall",
                 "extralarge",
                 "jumbo",
                 "fruit",
@@ -262,7 +270,19 @@ mod tests {
                 "almond",
                 "raisin",
                 "carrot",
-                "berry"
+                "berry",
+                "cherry",
+                "plumtomato",
+                "date",
+                "cucumber",
+                "sweetpotato",
+                "eggplant",
+                "sprout",
+                "leek",
+                "tomato",
+                "nut",
+                "kernel",
+                "pepper"
             ]
         );
     }

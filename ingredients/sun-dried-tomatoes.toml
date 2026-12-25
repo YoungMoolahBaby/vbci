@@ -1,0 +1,15 @@
+name = "Sun-dried tomatoes"
+aliases = ["sun-dried tomatoes", "sun dried tomatoes", "sundried tomatoes"]
+
+[organism]
+taxon = "NCBITaxon_4081"
+fdc_id = 1999634
+description = "Tomato, roma"
+
+[origin]
+made_from = ["tomato"]
+
+[[form]]
+state = "dry"
+fdc_id = 168567
+description = "Tomatoes, sun-dried"

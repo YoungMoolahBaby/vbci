@@ -1,0 +1,13 @@
+name = "White vinegar"
+aliases = ["white vinegar", "distilled vinegar", "distilled white vinegar"]
+
+[organism]
+none = "Fermented from alcohol, and USDA's name does not say from what plant."
+
+[origin]
+none = "Fermented from alcohol, which no ingredient is."
+
+[[form]]
+state = "as_sold"
+fdc_id = 172237
+description = "Vinegar, distilled"

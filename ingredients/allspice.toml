@@ -1,0 +1,14 @@
+name = "Allspice"
+aliases = ["allspice", "ground allspice"]
+
+[organism]
+taxon = "NCBITaxon_375272"
+wikidata = "Q158468"
+
+[origin]
+harvested = true
+
+[[form]]
+state = "dry"
+fdc_id = 171315
+description = "Spices, allspice, ground"

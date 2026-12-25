@@ -1,0 +1,15 @@
+name = "Coconut oil"
+aliases = ["coconut oil", "refined coconut oil", "virgin coconut oil"]
+
+[organism]
+taxon = "NCBITaxon_13894"
+fdc_id = 330458
+description = "Oil, coconut"
+
+[origin]
+none = "Pressed from coconut, which no ingredient is."
+
+[[form]]
+state = "as_sold"
+fdc_id = 171412
+description = "Oil, coconut"

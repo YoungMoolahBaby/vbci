@@ -1,0 +1,21 @@
+name = "Kosher salt"
+aliases = [
+    "kosher salt",
+    "coarse kosher salt",
+    "diamond crystal kosher salt",
+    "morton kosher salt",
+]
+
+[organism]
+none = "A mineral, not from an organism."
+
+[origin]
+none = "Evaporated from brine or mined, which no ingredient is."
+
+[[form]]
+state = "as_sold"
+fdc_id = 173468
+description = "Salt, table"
+# USDA has the food in one grain alone: a spoon or a cup of kosher salt holds
+# another weight, so only a line's own weight gives its grams.
+only_portions = []

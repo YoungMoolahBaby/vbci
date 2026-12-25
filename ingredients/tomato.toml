@@ -15,6 +15,8 @@ harvested = true
 state = "raw"
 fdc_id = 170457
 description = "Tomatoes, red, ripe, raw, year round average"
+# Cherry and plum tomatoes are ingredients of their own.
+if_named = ["cup cherry tomatoes", "cherry", "Italian tomato", "plum tomato"]
 
 [[form]]
 state = "cooked"

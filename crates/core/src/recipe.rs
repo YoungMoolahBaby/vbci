@@ -246,6 +246,10 @@ pub enum NoGrams {
     /// The food has no USDA portion in its unit, nor, for a volume unit, in any volume unit; or its
     /// unit is a pack that gives its weight, and the food is not one sold in it.
     NoPortion(String),
+    /// The food's portions in its unit, or, where it has none, of one whole item, are of the food
+    /// ground, cut or grown to another size (`ingredient_form_not_by`), as table salt's teaspoon is
+    /// of kosher salt.
+    OtherShape(Option<String>),
     /// Its unit is a pack that gives its weight, which counts the liquid USDA weighs the food
     /// without, and no record says what share of it that is.
     Drained(String),
@@ -447,6 +451,9 @@ struct Form {
     undrained: Option<i64>,
     /// The texts of its food's portions that weigh a line only where the line's words name them.
     if_named: BTreeSet<String>,
+    /// The texts of its food's portions that weigh no line of it, as they are of the food ground,
+    /// cut or grown to another size.
+    not_by: BTreeSet<String>,
 }
 
 /// The count unit whose lines are of an ingredient's canned form, where it has one.
@@ -590,6 +597,20 @@ impl Kitchen {
             "ingredient_form_if_named",
             ["ingredient", "state", "portion"],
         )?;
+        let (others, [not_of, not_in, not_portion]) = columns(
+            export,
+            "ingredient_form_not_by",
+            ["ingredient", "state", "portion"],
+        )?;
+        let mut not_by: BTreeMap<(&str, &str), BTreeSet<String>> = BTreeMap::new();
+        for (n, r) in others.rows.iter().enumerate() {
+            let (Some(i), Some(s), Some(p)) =
+                (text(&r[not_of]), text(&r[not_in]), text(&r[not_portion]))
+            else {
+                return Err(bad("ingredient_form_not_by", n));
+            };
+            not_by.entry((i, s)).or_default().insert(p.to_string());
+        }
         let mut if_named: BTreeMap<(&str, &str), BTreeSet<String>> = BTreeMap::new();
         for (n, r) in named.rows.iter().enumerate() {
             let (Some(i), Some(s), Some(p)) = (text(&r[of]), text(&r[in_state]), text(&r[portion]))
@@ -615,6 +636,7 @@ impl Kitchen {
                 fdc_id: f,
                 undrained: integer(&r[undrained]),
                 if_named: if_named.remove(&(i, s)).unwrap_or_default(),
+                not_by: not_by.remove(&(i, s)).unwrap_or_default(),
             });
         }
         let (
@@ -1075,7 +1097,7 @@ impl Kitchen {
         let whole = |u: &str| self.whole.contains(u);
         let (per, texts, by) = self
             .portions(food, "count", whole, &words)
-            .ok_or(NoGrams::NoWhole)?;
+            .ok_or_else(|| self.unweighed(food, "count", whole, None, NoGrams::NoWhole))?;
         if let Some(size) = size {
             let mut sized = self.weighing(food, "count", &words);
             sized.retain(|p| whole(&p.unit) && self.says(p, size));
@@ -1167,7 +1189,8 @@ impl Kitchen {
                 let volume = self.weighing(food, "volume", &words);
                 let per_ml: Vec<f64> = volume.iter().filter_map(|p| p.grams_per_ml).collect();
                 if per_ml.is_empty() {
-                    return Err(NoGrams::NoPortion(text.to_string()));
+                    let none = NoGrams::NoPortion(text.to_string());
+                    return Err(self.unweighed(food, "volume", |_| true, Some(text), none));
                 }
                 Ok((
                     amount.times(Range::one(*ml)).times(Range::of(&per_ml)),
@@ -1177,7 +1200,10 @@ impl Kitchen {
             Unit::Count(count) => {
                 let (per, texts, by) = self
                     .portions(food, "count", |u| u == count, &words)
-                    .ok_or_else(|| NoGrams::NoPortion(text.to_string()))?;
+                    .ok_or_else(|| {
+                        let none = NoGrams::NoPortion(text.to_string());
+                        self.unweighed(food, "count", |u| u == count, Some(text), none)
+                    })?;
                 Ok((amount.times(per), in_unit(texts, by)))
             }
             Unit::Pack(pack, grams) => {
@@ -1224,6 +1250,32 @@ impl Kitchen {
             _ => Err(NoGrams::Drained(text.to_string())),
         }
     }
+
+    /// Why a line of the food has no grams where no portion of `kind` in a unit `unit` takes weighs
+    /// it: that its form leaves one out, else `none`.
+    fn unweighed(
+        &self,
+        food: &Food,
+        kind: &str,
+        unit: impl Fn(&str) -> bool,
+        text: Option<&str>,
+        none: NoGrams,
+    ) -> NoGrams {
+        let left_out = self.portions.iter().any(|p| {
+            p.fdc_id == food.fdc_id
+                && p.kind == kind
+                && unit(&p.unit)
+                && self.forms.iter().any(|f| {
+                    f.ingredient == food.ingredient
+                        && f.state == food.state
+                        && f.not_by.contains(&p.text)
+                })
+        });
+        match left_out {
+            true => NoGrams::OtherShape(text.map(str::to_string)),
+            false => none,
+        }
+    }
     /// The USDA portions of `kind` that weigh a line of `food`: all it has, less those its form
     /// weighs by only where a line names them and none of `words`, as one run in their order, is in
     /// the portion's text.
@@ -1242,6 +1294,7 @@ impl Kitchen {
         self.portions
             .iter()
             .filter(|p| p.fdc_id == food.fdc_id && p.kind == kind)
+            .filter(|p| !form.is_some_and(|f| f.not_by.contains(&p.text)))
             .filter(|p| !form.is_some_and(|f| f.if_named.contains(&p.text)) || named(&p.text))
             .collect()
     }
@@ -1539,6 +1592,13 @@ impl NoGrams {
             }
             NoGrams::Unit(u) => format!("`{u}` is no mass, volume or count unit"),
             NoGrams::NoPortion(u) => format!("the food has no USDA portion to use in `{u}`"),
+            NoGrams::OtherShape(u) => format!(
+                "USDA's portion {} is of the food ground, cut or grown to another size",
+                match u {
+                    Some(u) => format!("in `{u}`"),
+                    None => "of a whole one".into(),
+                }
+            ),
             NoGrams::Drained(u) => {
                 format!("`{u}` weighs the food with its liquid, and USDA weighs it drained")
             }
@@ -2031,6 +2091,8 @@ mod tests {
                 ("spinach", "spinach"),
                 ("large onion", "onion"),
                 ("cream", "cream"),
+                ("granulated garlic", "granulated-garlic"),
+                ("storage onions", "storage-onion"),
             ]
             .iter()
             .map(|(a, b)| vec![s(a), s(b)])
@@ -2073,6 +2135,8 @@ mod tests {
                 ("spinach", "frozen", true, 13, None),
                 ("spinach", "canned", false, 12, None),
                 ("cream", "as_sold", true, 14, None),
+                ("granulated-garlic", "dry", true, 1, None),
+                ("storage-onion", "raw", true, 2, None),
             ]
             .iter()
             .map(|(a, st, d, f, u)| {
@@ -2090,6 +2154,21 @@ mod tests {
             "ingredient_form_if_named",
             &[("ingredient", Text), ("state", Text), ("portion", Text)],
             vec![vec![s("cream"), s("as_sold"), s("cup, whipped")]],
+        );
+        let ingredient_form_not_by = table(
+            "ingredient_form_not_by",
+            &[("ingredient", Text), ("state", Text), ("portion", Text)],
+            [
+                ("granulated-garlic", "dry", "clove"),
+                ("granulated-garlic", "dry", "cloves"),
+                ("granulated-garlic", "dry", "tsp"),
+                ("storage-onion", "raw", "small"),
+                ("storage-onion", "raw", "medium (2-1/2\" dia)"),
+                ("storage-onion", "raw", "cup, sliced"),
+            ]
+            .iter()
+            .map(|(i, st, p)| vec![s(i), s(st), s(p)])
+            .collect(),
         );
         let ingredient_unclear_if = table(
             "ingredient_unclear_if",
@@ -2144,6 +2223,7 @@ mod tests {
                 ingredient_alias_unit,
                 ingredient_form,
                 ingredient_form_if_named,
+                ingredient_form_not_by,
                 ingredient_unclear_if,
             ],
         }
@@ -2450,6 +2530,33 @@ mod tests {
         let (tbsp, how) = grams("@cream{16%tbsp}").unwrap();
         assert!((tbsp.low - 240.0).abs() < 0.01 && tbsp.low == tbsp.high);
         assert_eq!(how, How::Density(texts(&[fluid])));
+    }
+
+    /// A portion of the food in another shape weighs no line, named or not, and the line says so;
+    /// a weight the line gives still does, as do the portions the form keeps.
+    #[test]
+    fn a_portion_of_another_shape_weighs_no_line() {
+        let shape = |u: &str| NoGrams::OtherShape(Some(u.into()));
+        for (src, why) in [
+            ("@granulated garlic{1%tsp}", shape("tsp")),
+            ("@granulated garlic{1%cup}", shape("cup")),
+            ("@granulated garlic{2%cloves}", shape("cloves")),
+            ("@granulated garlic{1}", NoGrams::NoWhole),
+            ("@storage onions{1%medium}", shape("medium")),
+        ] {
+            assert_eq!(line(src).grams, Err(why), "{src}");
+        }
+        for (src, g) in [
+            ("@granulated garlic{10%g}", 10.0),
+            ("@storage onions{2}", 300.0),
+            ("@storage onions{1%cup}", 160.0),
+            ("@storage onions{1%cup}(sliced)", 160.0),
+        ] {
+            assert_eq!(grams(src).unwrap().0, Range::one(g), "{src}");
+        }
+        let report = report("@granulated garlic{1%tsp}").markdown("a.cook", "");
+        let said = "USDA's portion in `tsp` is of the food ground, cut or grown to another size";
+        assert!(report.contains(said), "{report}");
     }
 
     /// Each word before an alias, or in a note, that names a state, and a name read whole first. A
@@ -3269,83 +3376,154 @@ mod tests {
         assert_eq!(
             got,
             [
+                "active-dry-yeast none",
+                "allspice none",
+                "almond-flour none",
                 "almonds 1.2",
+                "apple 101.0–223.0",
                 "apple-cider-vinegar none",
                 "avocado 201.0",
+                "avocado-oil none",
                 "baking-powder none",
                 "baking-soda none",
                 "balsamic-vinegar none",
+                "banana 81.0–152.0",
                 "basil none",
                 "bay-leaf NoNamedPortion(\"leaf\")",
                 "black-beans none",
+                "black-olives 3.2–4.4",
                 "black-pepper none",
+                "blueberries 1.4",
                 "bread-flour none",
+                "broccoli none",
                 "brown-rice none",
                 "brown-sugar none",
+                "brussels-sprouts 19.0",
                 "butter none",
                 "buttermilk none",
+                "butternut-squash none",
+                "cabbage 714.0–1248.0",
                 "cake-flour none",
+                "cannellini-beans none",
                 "canola-oil none",
+                "capers none",
+                "cardamom none",
                 "carrot 50.0–72.0",
+                "cashews none",
+                "caster-sugar none",
                 "cauliflower 265.0–840.0",
                 "cayenne none",
                 "celery none",
+                "celery-seed none",
+                "cheddar none",
+                "cherry-tomatoes 17.0",
+                "chia-seeds none",
                 "chickpeas none",
                 "chili-powder none",
                 "chives none",
                 "cilantro none",
                 "cinnamon none",
                 "cocoa-powder none",
+                "coconut-milk none",
+                "coconut-oil none",
+                "coriander-seed none",
                 "cornstarch none",
                 "cream-cheese none",
                 "cream-of-tartar none",
+                "cremini-mushrooms none",
+                "cucumber 301.0",
                 "cumin none",
+                "curry-powder none",
                 "dill none",
                 "egg-white 33.0",
                 "egg-yolk 17.0",
+                "eggplant 458.0–548.0",
                 "eggs 38.0–63.0",
+                "extra-firm-tofu none",
                 "extra-virgin-olive-oil none",
+                "fennel-seed none",
+                "feta none",
                 "flour none",
                 "garlic none",
                 "garlic-powder none",
                 "ginger none",
+                "gold-potato none",
+                "granulated-garlic none",
+                "grape-tomatoes 9.9",
+                "green-beans none",
+                "green-bell-pepper 74.0–164.0",
                 "green-onion 5.0–25.0",
                 "ground-cloves NoNamedPortion(\"clove\")",
                 "ground-ginger none",
                 "heavy-cream none",
                 "honey none",
+                "hot-sauce none",
+                "instant-yeast none",
+                "jalapeno 14.0",
+                "kale none",
+                "ketchup none",
+                "kidney-beans none",
+                "kosher-salt none",
+                "leek 89.0",
                 "lemon 58.0–84.0",
                 "lemon-juice 48.0",
                 "lemon-zest none",
                 "lentils none",
+                "light-corn-syrup none",
                 "lime 67.0",
                 "lime-juice 44.0",
                 "maple-syrup none",
+                "marjoram none",
                 "mayonnaise none",
+                "medjool-dates 24.0",
                 "milk none",
+                "molasses none",
                 "mushrooms 10.0–23.0",
+                "mustard-powder none",
                 "nutmeg none",
                 "olive-oil none",
                 "onion 70.0–150.0",
                 "onion-powder none",
+                "orange 96.0–184.0",
                 "orange-juice 86.0",
+                "orange-zest none",
                 "oregano none",
                 "paprika none",
                 "parmesan none",
                 "parsley none",
                 "peanut-butter none",
+                "peanuts none",
+                "peas none",
+                "pecans none",
+                "peppercorns none",
+                "pine-nuts 0.2",
+                "pineapple 905.0",
+                "pistachios 0.7",
+                "plum-tomatoes 62.0",
+                "poppy-seeds none",
                 "potato 92.0–369.0",
                 "powdered-sugar none",
+                "pumpkin-pie-spice none",
+                "pumpkin-puree none",
+                "pumpkin-seeds none",
+                "quinoa none",
                 "raisins 0.5",
+                "raspberries 1.9",
                 "red-bell-pepper 74.0–164.0",
+                "red-cabbage 567.0–1134.0",
                 "red-lentils none",
                 "red-onion 197.0",
+                "red-pepper-flakes none",
+                "red-wine none",
                 "red-wine-vinegar none",
                 "rolled-oats none",
                 "rosemary none",
                 "russet-potato 170.0–369.0",
+                "saffron none",
                 "salt none",
                 "salted-butter none",
+                "sea-salt none",
+                "semisweet-chocolate none",
                 "sesame-oil none",
                 "sesame-seeds none",
                 "shallot none",
@@ -3356,20 +3534,33 @@ mod tests {
                 "spinach none",
                 "strawberries 7.0–27.0",
                 "sugar none",
+                "sun-dried-tomatoes none",
+                "sweet-potato 130.0",
+                "sweetened-condensed-milk none",
                 "tahini none",
                 "tamari none",
                 "thyme none",
                 "tofu none",
                 "tomato 91.0–182.0",
                 "tomato-paste none",
+                "tomato-sauce none",
                 "turmeric none",
                 "vanilla none",
                 "vegetable-broth none",
                 "vegetable-oil none",
                 "walnuts none",
                 "water none",
+                "white-chocolate none",
+                "white-onion none",
                 "white-pepper none",
+                "white-vinegar none",
+                "white-wine none",
+                "whole-wheat-flour none",
+                "worcestershire-sauce none",
+                "yellow-bell-pepper 186.0",
+                "yellow-mustard none",
                 "yellow-onion 143.0",
+                "zucchini 118.0–323.0",
             ]
         );
     }

@@ -1,0 +1,15 @@
+name = "Pumpkin seeds"
+aliases = ["pumpkin seeds", "pumpkin seed", "pepitas", "raw pumpkin seeds", "raw pepitas"]
+
+[organism]
+taxon = "NCBITaxon_3663"
+fdc_id = 2515380
+description = "Seeds, pumpkin seeds (pepitas), raw"
+
+[origin]
+harvested = true
+
+[[form]]
+state = "dry"
+fdc_id = 170556
+description = "Seeds, pumpkin and squash seed kernels, dried"

@@ -201,7 +201,8 @@ pub fn load(root: &Path, cache: &Path) -> Result<Connection, String> {
 /// reason. Then reads each kept portion's unit from its text: one row per portion, with no unit
 /// where none is read. Last, a canned form with an undrained food is refused unless each of its two
 /// foods has one portion in a can, and a form whose `if_named` lists a text that is no portion of
-/// its food whose unit is read, or that leaves it no other.
+/// its food whose unit is read, or that leaves it no other; and one whose `only_portions` does the
+/// first, or leaves none out.
 fn load_portions(conn: &Connection, counts: &CountUnits) -> Result<(), String> {
     let converter = balaena_core::units::converter();
     portions::check_count_units(counts, &converter)?;
@@ -298,7 +299,7 @@ fn load_portions(conn: &Connection, counts: &CountUnits) -> Result<(), String> {
     refuse_any(
         conn,
         "WITH portion AS (
-             SELECT f.ingredient, f.state, f.fdc_id,
+             SELECT f.ingredient, f.state, f.fdc_id, u.kind,
                     CASE WHEN p.modifier <> p.unit_text THEN p.unit_text || ', ' || p.modifier
                          ELSE p.unit_text END AS text
              FROM silver.ingredient_form f
@@ -321,6 +322,22 @@ fn load_portions(conn: &Connection, counts: &CountUnits) -> Result<(), String> {
            AND NOT EXISTS (SELECT 1 FROM portion p WHERE p.ingredient = f.ingredient
                            AND p.state = f.state
                            AND p.text NOT IN (SELECT portion FROM silver.ingredient_form_if_named n
+                                              WHERE n.ingredient = f.ingredient AND n.state = f.state))
+         UNION ALL
+         SELECT i.record || ': only_portions: food ' || f.fdc_id || ' has no portion ' || n.portion
+         FROM silver.ingredient_form_only_portion n
+         JOIN silver.ingredient_form f USING (ingredient, state)
+         JOIN silver.ingredient i USING (ingredient)
+         WHERE NOT EXISTS (SELECT 1 FROM portion p WHERE p.ingredient = n.ingredient
+                           AND p.state = n.state AND p.text = n.portion)
+         UNION ALL
+         SELECT i.record || ': only_portions leaves out no portion of food ' || f.fdc_id
+         FROM silver.ingredient_form f
+         JOIN silver.ingredient i USING (ingredient)
+         WHERE f.portions_listed
+           AND NOT EXISTS (SELECT 1 FROM portion p WHERE p.ingredient = f.ingredient
+                           AND p.state = f.state AND p.kind <> 'mass'
+                           AND p.text NOT IN (SELECT portion FROM silver.ingredient_form_only_portion n
                                               WHERE n.ingredient = f.ingredient AND n.state = f.state))
          ORDER BY 1",
     )
@@ -373,7 +390,7 @@ fn load_ingredients(conn: &Connection, ingredients: &Ingredients) -> Result<(), 
         }
         for (position, form) in i.forms.iter().enumerate() {
             conn.execute(
-                "INSERT INTO silver.ingredient_form VALUES (?, ?, ?, ?, ?, ?, ?)",
+                "INSERT INTO silver.ingredient_form VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
                 params![
                     i.id,
                     form.state.as_str(),
@@ -381,7 +398,8 @@ fn load_ingredients(conn: &Connection, ingredients: &Ingredients) -> Result<(), 
                     form.fdc_id,
                     form.description,
                     form.undrained.as_ref().map(|u| u.fdc_id),
-                    form.undrained.as_ref().map(|u| &u.description)
+                    form.undrained.as_ref().map(|u| &u.description),
+                    form.only_portions.is_some()
                 ],
             )
             .map_err(|e| format!("{} {} {}: {e}", i.path, form.state.as_str(), form.fdc_id))?;
@@ -391,6 +409,13 @@ fn load_ingredients(conn: &Connection, ingredients: &Ingredients) -> Result<(), 
                     params![i.id, form.state.as_str(), portion],
                 )
                 .map_err(|e| format!("{} if_named {portion:?}: {e}", i.path))?;
+            }
+            for portion in form.only_portions.iter().flatten() {
+                conn.execute(
+                    "INSERT INTO silver.ingredient_form_only_portion VALUES (?, ?, ?)",
+                    params![i.id, form.state.as_str(), portion],
+                )
+                .map_err(|e| format!("{} only_portions {portion:?}: {e}", i.path))?;
             }
         }
     }
@@ -3199,11 +3224,18 @@ codes = ["269", "269.3"]
                  FROM gold.ingredient_form_if_named ORDER BY ALL",
             ),
             [
+                "cheddar as_sold: cup, melted",
                 "cream-cheese as_sold: tbsp, whipped",
                 "heavy-cream as_sold: cup, whipped",
+                "peas frozen: package",
+                "plum-tomatoes canned: can",
                 "raisins dry: small box (1.5 oz)",
                 "strawberries raw: cup, pureed",
                 "tomato canned: can",
+                "tomato raw: Italian tomato",
+                "tomato raw: cherry",
+                "tomato raw: cup cherry tomatoes",
+                "tomato raw: plum tomato",
                 "walnuts raw: cup, in shell, edible yield (7 nuts)",
             ]
         );
@@ -3243,6 +3275,73 @@ codes = ["269", "269.3"]
             ),
         ] {
             let Err(err) = load(a_food, oil) else {
+                panic!("loaded, though it should refuse: {why}");
+            };
+            assert!(err.contains(why), "{err:?} does not say {why:?}");
+        }
+    }
+
+    /// A form whose food is it in another grain or size lists the portions that weigh it, each one of
+    /// the food's and not all of them; every other is one it is not weighed by.
+    #[test]
+    fn the_load_refuses_a_list_of_portions_that_does_not_fit() {
+        let w = warehouse();
+        assert_eq!(
+            strings(
+                &w,
+                "SELECT f.ingredient || ' ' || f.state || ': '
+                        || coalesce(string_agg(o.portion, '; ' ORDER BY o.portion), 'none')
+                 FROM silver.ingredient_form f
+                 LEFT JOIN silver.ingredient_form_only_portion o USING (ingredient, state)
+                 WHERE f.portions_listed GROUP BY f.ingredient, f.state ORDER BY ALL",
+            ),
+            [
+                "caster-sugar as_sold: none",
+                "cherry-tomatoes raw: cherry; cup cherry tomatoes",
+                "granulated-garlic dry: none",
+                "instant-yeast dry: none",
+                "kosher-salt as_sold: none",
+                "peppercorns dry: tsp, whole",
+                "plum-tomatoes raw: Italian tomato; plum tomato",
+                "red-pepper-flakes dry: none",
+                "sea-salt as_sold: none",
+            ]
+        );
+        let not_by = "SELECT portion FROM gold.ingredient_form_not_by WHERE ingredient = ";
+        assert_eq!(
+            strings(&w, &format!("{not_by}'kosher-salt' ORDER BY ALL")),
+            ["cup", "dash", "tbsp", "tsp"]
+        );
+        assert_eq!(
+            strings(&w, &format!("{not_by}'peppercorns' ORDER BY ALL")),
+            ["dash", "tbsp, ground", "tsp, ground"]
+        );
+        drop(w);
+        let load = |only: &str| {
+            let [(a, a_text), oil] = SYNTHETIC_INGREDIENTS;
+            let a_text = format!("{a_text}only_portions = [{only}]\n");
+            synthetic_full(
+                SYNTHETIC_NUTRIENTS,
+                SYNTHETIC_DIET,
+                &[(a, a_text.as_str()), oil],
+                SYNTHETIC_COUNT_UNITS,
+            )
+        };
+        assert_eq!(
+            strings(&load("").unwrap(), &format!("{not_by}'a-food'")),
+            ["cup, chopped"]
+        );
+        for (only, why) in [
+            (
+                "\"cup\"",
+                "ingredients/a-food.toml: only_portions: food 1 has no portion cup",
+            ),
+            (
+                "\"cup, chopped\"",
+                "ingredients/a-food.toml: only_portions leaves out no portion of food 1",
+            ),
+        ] {
+            let Err(err) = load(only) else {
                 panic!("loaded, though it should refuse: {why}");
             };
             assert!(err.contains(why), "{err:?} does not say {why:?}");
@@ -3479,8 +3578,7 @@ codes = ["269", "269.3"]
     }
 
     /// The crops read their organisms from their pinned items: carrot and cherry tomato one step
-    /// below their ingredient's species, through its item; the rest that species itself. Tomato
-    /// and cherry tomato both yield the tomato ingredient.
+    /// below their ingredient's species, through its item; the rest that species itself.
     #[test]
     fn the_crops_read_their_organisms_from_their_items() {
         let w = warehouse();
@@ -3489,7 +3587,7 @@ codes = ["269", "269.3"]
             ("carrot", "carrot raw NCBITaxon_79200 Q11678009 Q30056 1"),
             (
                 "cherry-tomato",
-                "tomato raw NCBITaxon_195583 Q6540634 Q23501 1",
+                "cherry-tomatoes raw NCBITaxon_195583 Q6540634 Q23501 1",
             ),
             ("tomato", "tomato raw NCBITaxon_4081 Q23501 - 0"),
             ("chickpea", "chickpeas dry NCBITaxon_3827 Q81375 - 0"),
@@ -3804,21 +3902,28 @@ codes = ["269", "269.3"]
                         "butter: melted",
                         "butter: soft",
                         "butter: softened",
+                        "cardamom: ground",
                         "cayenne: ground",
                         "cilantro: fresh",
+                        "coriander-seed: ground",
                         "cumin: ground",
                         "ginger: fresh",
                         "lemon-juice: fresh",
                         "lemon-zest: grated",
                         "nutmeg: freshly",
                         "nutmeg: grated",
+                        "orange-zest: grated",
+                        "peppercorns: whole",
+                        "pumpkin-seeds: raw",
                         "red-lentils: split",
+                        "semisweet-chocolate: chip",
                         "water: boiling",
                         "water: cold",
                         "water: hot",
                         "water: ice",
                         "water: lukewarm",
                         "water: warm",
+                        "white-chocolate: chip",
                         "white-pepper: ground",
                     ],
                 ),
@@ -3826,13 +3931,17 @@ codes = ["269", "269.3"]
                     "the part of it, or the item, that recipes count",
                     &[
                         "basil: leaf",
+                        "broccoli: floret",
                         "cauliflower: floret",
                         "celery: stalk",
                         "eggs: large",
                         "garlic: clove",
                         "oregano: leaf",
                         "parsley: leaf",
+                        "pecans: half",
+                        "peppercorns: peppercorn",
                         "rosemary: leaf",
+                        "saffron: thread",
                         "thyme: leaf",
                         "walnuts: half",
                     ],
@@ -3840,37 +3949,64 @@ codes = ["269", "269.3"]
                 (
                     "another word for the same food",
                     &[
+                        "active-dry-yeast: dried",
+                        "almond-flour: meal",
                         "apple-cider-vinegar: apple",
+                        "black-olives: black",
                         "bread-flour: strong",
                         "butter: unsalted",
                         "buttermilk: fat",
                         "buttermilk: low",
+                        "cabbage: green",
+                        "cannellini-beans: kidney",
+                        "cannellini-beans: white",
                         "canola-oil: rapeseed",
+                        "cardamom: powder",
                         "cinnamon: powder",
+                        "coriander-seed: powder",
                         "cornstarch: corn",
                         "cornstarch: starch",
+                        "cremini-mushrooms: baby",
+                        "cremini-mushrooms: bella",
+                        "cremini-mushrooms: cremini",
                         "dill: dillweed",
+                        "eggplant: aubergine",
                         "flour: plain",
+                        "gold-potato: yukon",
+                        "green-bell-pepper: bell",
                         "green-onion: green",
                         "ground-ginger: powder",
                         "ground-ginger: powdered",
+                        "jalapeno: jalapeño",
+                        "ketchup: ketchup",
+                        "ketchup: tomato",
                         "lemon-zest: zest",
                         "mayonnaise: mayo",
                         "mushrooms: button",
+                        "mustard-powder: dry",
+                        "mustard-powder: powder",
+                        "orange-zest: zest",
                         "parmesan: parmigiano",
                         "parmesan: reggiano",
                         "peanut-butter: creamy",
+                        "plum-tomatoes: roma",
                         "powdered-sugar: confectioner",
                         "powdered-sugar: icing",
+                        "pumpkin-puree: puree",
+                        "pumpkin-puree: purée",
+                        "pumpkin-seeds: pepita",
                         "red-bell-pepper: bell",
                         "red-lentils: dal",
                         "red-lentils: masoor",
                         "rolled-oats: fashioned",
                         "rolled-oats: old",
                         "rolled-oats: rolled",
+                        "semisweet-chocolate: semi",
+                        "semisweet-chocolate: sweet",
                         "soybeans: bean",
                         "soybeans: soy",
                         "sugar: white",
+                        "sun-dried-tomatoes: sundried",
                         "tahini: paste",
                         "tofu: bean",
                         "tofu: curd",
@@ -3878,21 +4014,72 @@ codes = ["269", "269.3"]
                         "vegetable-broth: stock",
                         "vegetable-broth: veg",
                         "vegetable-broth: veggie",
+                        "white-vinegar: white",
+                        "whole-wheat-flour: wholemeal",
+                        "whole-wheat-flour: wholewheat",
+                        "yellow-bell-pepper: bell",
+                        "zucchini: courgette",
                     ],
                 ),
                 (
                     "a kind of it, where USDA has one food for all its kinds",
                     &[
+                        "almond-flour: blanched",
                         "brown-sugar: dark",
                         "brown-sugar: light",
+                        "caster-sugar: golden",
+                        "coconut-milk: fat",
+                        "coconut-milk: full",
+                        "coconut-milk: unsweetened",
+                        "coconut-oil: refined",
+                        "coconut-oil: virgin",
                         "lentils: brown",
                         "lentils: green",
                         "maple-syrup: pure",
+                        "paprika: smoked",
                         "paprika: sweet",
                         "parsley: flat",
                         "parsley: italian",
+                        "red-wine: dry",
                         "vanilla: pure",
+                        "white-wine: dry",
                     ],
+                ),
+                (
+                    "it in another grain, so none of USDA's spoons or cups weighs it",
+                    &[
+                        "caster-sugar: caster",
+                        "caster-sugar: castor",
+                        "caster-sugar: superfine",
+                        "granulated-garlic: granulated",
+                        "instant-yeast: action",
+                        "instant-yeast: bread",
+                        "instant-yeast: dried",
+                        "instant-yeast: fast",
+                        "instant-yeast: instant",
+                        "instant-yeast: machine",
+                        "instant-yeast: rapid",
+                        "instant-yeast: rise",
+                        "kosher-salt: coarse",
+                        "kosher-salt: crystal",
+                        "kosher-salt: diamond",
+                        "kosher-salt: kosher",
+                        "kosher-salt: morton",
+                        "red-pepper-flakes: chili",
+                        "red-pepper-flakes: chilli",
+                        "red-pepper-flakes: crushed",
+                        "red-pepper-flakes: flake",
+                        "sea-salt: coarse",
+                        "sea-salt: fine",
+                        "sea-salt: flake",
+                        "sea-salt: flakey",
+                        "sea-salt: flaky",
+                        "sea-salt: sea",
+                    ],
+                ),
+                (
+                    "USDA names it among the portions of its tomatoes",
+                    &["cherry-tomatoes: cherry", "plum-tomatoes: plum"],
                 ),
                 (
                     "USDA's own food for it gives its fats alone (decided 2026-12-25)",
@@ -3955,7 +4142,11 @@ codes = ["269", "269.3"]
             &[
                 (
                     "USDA's is frozen, which a name says",
-                    &["onion: chopped", "strawberries: sliced"],
+                    &[
+                        "broccoli: chopped",
+                        "onion: chopped",
+                        "strawberries: sliced",
+                    ],
                 ),
                 ("the same juice, kept cold", &["orange-juice: chilled"]),
                 (
@@ -3965,6 +4156,18 @@ codes = ["269", "269.3"]
                 (
                     "USDA's is of rye, a word no name is read past",
                     &["flour: medium"],
+                ),
+                (
+                    "USDA's is sharp too, a word no name is read past",
+                    &["cheddar: sliced"],
+                ),
+                (
+                    "USDA's is packed in oil, two words no name is read past",
+                    &["sun-dried-tomatoes: packed"],
+                ),
+                (
+                    "the same fruit, as ripe or as large as it is sold",
+                    &["banana: ripe", "black-olives: jumbo"],
                 ),
             ],
         );
@@ -4038,14 +4241,16 @@ codes = ["269", "269.3"]
                     "a label's serving, not an item or a measure",
                     &[
                         "nlea serving",
+                        "serving",
                         "serving 1 cube",
+                        "serving 1 tbsp",
                         "serving 1/4 cup",
                         "serving 8 fl oz",
                     ],
                 ),
                 (
-                    "a kind of tomato, not a size of any: for an ingredient of its own",
-                    &["cherry", "italian tomato", "plum tomato"],
+                    "ten green beans, which no line read so far counts",
+                    &["beans"],
                 ),
                 ("a pack of raisins, named by its size", &["miniature box"]),
                 ("a volume cooklang's units lack", &["cubic inch"]),
@@ -4065,6 +4270,11 @@ codes = ["269", "269.3"]
                  WHERE n.ingredient = f.ingredient AND n.state = f.state
                    AND n.portion = CASE WHEN p.modifier <> p.unit_text
                                         THEN p.unit_text || ', ' || p.modifier ELSE p.unit_text END)
+             AND NOT EXISTS (
+                 SELECT 1 FROM gold.ingredient_form_not_by n
+                 WHERE n.ingredient = f.ingredient AND n.state = f.state
+                   AND n.portion = CASE WHEN p.modifier <> p.unit_text
+                                        THEN p.unit_text || ', ' || p.modifier ELSE p.unit_text END)
              GROUP BY ALL HAVING max(p.grams_per_ml) > 1.25 * min(p.grams_per_ml)",
             &[
                 (
@@ -4072,14 +4282,18 @@ codes = ["269", "269.3"]
                     &[
                         "almonds raw",
                         "avocado raw",
+                        "banana raw",
                         "basil dry",
                         "basil raw",
                         "black-pepper dry",
+                        "cabbage raw",
                         "carrot canned",
+                        "green-bell-pepper raw",
                         "mushrooms raw",
                         "onion raw",
                         "oregano dry",
                         "red-bell-pepper raw",
+                        "red-cabbage raw",
                         "thyme dry",
                         "walnuts raw",
                     ],
@@ -4089,6 +4303,14 @@ codes = ["269", "269.3"]
                     &["brown-sugar as_sold", "powdered-sugar as_sold"],
                 ),
                 ("thawed or not", &["strawberries frozen"]),
+                (
+                    "a cup, or a pint basket as it is sold",
+                    &["raspberries raw"],
+                ),
+                (
+                    "a cup is of chips, and a spoon does not say",
+                    &["white-chocolate as_sold"],
+                ),
             ],
         );
     }
@@ -4106,16 +4328,29 @@ codes = ["269", "269.3"]
              WHERE NOT regexp_matches(p.unit_text, '[0-9]') AND NOT EXISTS (
                  SELECT 1 FROM gold.ingredient_form_if_named n
                  WHERE n.ingredient = f.ingredient AND n.state = f.state
+                   AND n.portion = p.unit_text)
+             AND NOT EXISTS (
+                 SELECT 1 FROM gold.ingredient_form_not_by n
+                 WHERE n.ingredient = f.ingredient AND n.state = f.state
                    AND n.portion = p.unit_text)",
             &[
                 (
                     "253 g drained of the same can's 448 g, a 15-oz can's",
                     &["chickpeas canned: can"],
                 ),
+                (
+                    "266 g drained of the same can's 436 g, a 15-oz can's",
+                    &["kidney-beans canned: can"],
+                ),
+                (
+                    "7.2 g, a quarter-ounce packet's",
+                    &["active-dry-yeast dry: packet"],
+                ),
                 ("390 g, a 14-oz can's", &["vegetable-broth as_sold: can"]),
                 (
                     "a packet for one, of 3 to 10 g",
                     &[
+                        "ketchup as_sold: packet",
                         "mayonnaise as_sold: packet",
                         "soy-sauce as_sold: packet",
                         "sugar as_sold: packet",
@@ -4175,9 +4410,13 @@ codes = ["269", "269.3"]
                         "apple-cider-vinegar as_sold",
                         "balsamic-vinegar as_sold",
                         "red-wine-vinegar as_sold",
+                        "white-vinegar as_sold",
                     ],
                 ),
-                ("its alcohol gives energy too", &["vanilla as_sold"]),
+                (
+                    "its alcohol gives energy too",
+                    &["red-wine as_sold", "vanilla as_sold", "white-wine as_sold"],
+                ),
                 (
                     "carbohydrate is by difference, and most of this is mineral salts",
                     &["baking-powder as_sold"],
@@ -4604,6 +4843,9 @@ codes = ["269", "269.3"]
                 "basil leaves leaf",
                 "bay leaf leaf",
                 "bay leaves leaf",
+                "broccoli florets floweret",
+                "brussel sprouts sprout",
+                "brussels sprouts sprout",
                 "cauliflower florets floweret",
                 "celery stalk stalk",
                 "celery stalks stalk",
@@ -4615,8 +4857,11 @@ codes = ["269", "269.3"]
                 "ground cloves clove",
                 "large egg large",
                 "large eggs large",
+                "medjool date date",
+                "medjool dates date",
                 "oregano leaves leaf",
                 "parsley leaves leaf",
+                "pine nuts nut",
                 "rosemary leaves leaf",
                 "thyme leaves leaf"
             ]
@@ -4636,6 +4881,9 @@ codes = ["269", "269.3"]
                 "basil leaves leaf",
                 "bay leaf leaf",
                 "bay leaves leaf",
+                "broccoli florets floweret",
+                "brussel sprouts sprout",
+                "brussels sprouts sprout",
                 "cauliflower florets floweret",
                 "celery stalk stalk",
                 "celery stalks stalk",
@@ -4651,8 +4899,11 @@ codes = ["269", "269.3"]
                 "large eggs large",
                 "large garlic cloves clove",
                 "large red onion large",
+                "medjool date date",
+                "medjool dates date",
                 "oregano leaves leaf",
                 "parsley leaves leaf",
+                "pine nuts nut",
                 "rosemary leaves leaf",
                 "thyme leaves leaf"
             ]

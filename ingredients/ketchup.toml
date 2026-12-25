@@ -1,0 +1,13 @@
+name = "Ketchup"
+aliases = ["ketchup", "tomato ketchup", "catsup"]
+
+[organism]
+none = "Made from tomatoes, vinegar and a sweetener, so no one organism."
+
+[origin]
+none = "Mixed from several foods, which USDA's name does not list."
+
+[[form]]
+state = "as_sold"
+fdc_id = 168556
+description = "Catsup"

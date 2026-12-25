@@ -1,0 +1,15 @@
+name = "Cremini mushrooms"
+aliases = ["cremini mushrooms", "crimini mushrooms", "cremini", "baby bella mushrooms"]
+
+[organism]
+taxon = "NCBITaxon_5341"
+fdc_id = 2003601
+description = "Mushroom, crimini"
+
+[origin]
+harvested = true
+
+[[form]]
+state = "raw"
+fdc_id = 168434
+description = "Mushrooms, brown, italian, or crimini, raw"

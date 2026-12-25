@@ -81,6 +81,12 @@ whole = true
 size = true
 
 [[unit]]
+key = "extrasmall"
+names = ["extra small", "extra-small"]
+whole = true
+size = true
+
+[[unit]]
 key = "extralarge"
 names = ["extra large", "extra-large"]
 whole = true
@@ -139,8 +145,77 @@ whole = true
 
 [[unit]]
 key = "berry"
-names = ["berry", "berries"]
+names = ["berry", "berries", "raspberry", "raspberries"]
 whole = true
+
+# One whole item of a food USDA names it by: "cherry" and "plum tomato" among its tomatoes' portions,
+# "date, pitted", "cucumber (8-1/4")", "sweetpotato, 5" long", "eggplant, peeled", "sprout" of
+# Brussels sprouts, "nuts" of pine nuts and "kernel" of pistachios.
+[[unit]]
+key = "cherry"
+names = ["cherry", "cherries"]
+whole = true
+
+[[unit]]
+key = "plumtomato"
+names = ["plum tomato", "italian tomato"]
+whole = true
+
+[[unit]]
+key = "date"
+names = ["date", "dates"]
+whole = true
+
+[[unit]]
+key = "cucumber"
+names = ["cucumber", "cucumbers"]
+whole = true
+
+[[unit]]
+key = "sweetpotato"
+names = ["sweetpotato"]
+whole = true
+
+[[unit]]
+key = "eggplant"
+names = ["eggplant", "eggplants"]
+whole = true
+
+[[unit]]
+key = "sprout"
+names = ["sprout", "sprouts"]
+whole = true
+
+[[unit]]
+key = "leek"
+names = ["leek", "leeks"]
+whole = true
+
+# One grape tomato, in USDA's portion "tomatoes".
+[[unit]]
+key = "tomato"
+names = ["tomato", "tomatoes"]
+whole = true
+
+[[unit]]
+key = "nut"
+names = ["nut", "nuts"]
+whole = true
+
+[[unit]]
+key = "kernel"
+names = ["kernel", "kernels"]
+whole = true
+
+# A jalapeño and a yellow bell pepper. Not "peppers", in which "red bell peppers" would count.
+[[unit]]
+key = "pepper"
+names = ["pepper"]
+whole = true
+
+[[unit]]
+key = "spear"
+names = ["spear", "spears"]
 
 [[unit]]
 key = "wedge"
@@ -166,6 +241,11 @@ names = ["pat", "pats"]
 [[unit]]
 key = "block"
 names = ["block", "blocks"]
+
+# A bar of white chocolate, 85 g.
+[[unit]]
+key = "bar"
+names = ["bar", "bars"]
 
 # USDA writes sugar's "serving packet" and soy sauce's "individual packet".
 [[unit]]

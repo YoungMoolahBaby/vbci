@@ -1,0 +1,15 @@
+name = "Butternut squash"
+aliases = ["butternut squash"]
+
+[organism]
+taxon = "NCBITaxon_3662"
+fdc_id = 2685570
+description = "Squash, winter, butternut, raw"
+
+[origin]
+harvested = true
+
+[[form]]
+state = "raw"
+fdc_id = 169295
+description = "Squash, winter, butternut, raw"

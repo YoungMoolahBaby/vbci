@@ -1,0 +1,16 @@
+name = "Black peppercorns"
+aliases = ["black peppercorns", "whole black peppercorns", "peppercorns"]
+
+[organism]
+taxon = "NCBITaxon_13216"
+wikidata = "Q22915010"
+
+[origin]
+harvested = true
+
+[[form]]
+state = "dry"
+fdc_id = 170931
+description = "Spices, pepper, black"
+# USDA weighs black pepper ground and whole.
+only_portions = ["tsp, whole"]

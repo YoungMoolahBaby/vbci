@@ -1,0 +1,15 @@
+name = "Cucumber"
+aliases = ["cucumber", "cucumbers"]
+
+[organism]
+taxon = "NCBITaxon_3659"
+fdc_id = 2346406
+description = "Cucumber, with peel, raw"
+
+[origin]
+harvested = true
+
+[[form]]
+state = "raw"
+fdc_id = 168409
+description = "Cucumber, with peel, raw"

@@ -1,0 +1,18 @@
+name = "Semisweet chocolate"
+aliases = [
+    "semisweet chocolate",
+    "semi-sweet chocolate",
+    "semisweet chocolate chips",
+    "semi-sweet chocolate chips",
+]
+
+[organism]
+none = "Mixed from several foods, which USDA's name does not list."
+
+[origin]
+none = "Mixed from several foods, which USDA's name does not list."
+
+[[form]]
+state = "as_sold"
+fdc_id = 167976
+description = "Candies, semisweet chocolate"

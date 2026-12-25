@@ -1,0 +1,13 @@
+name = "Hot sauce"
+aliases = ["hot sauce", "hot pepper sauce"]
+
+[organism]
+none = "Made from hot peppers, and USDA's name does not say of which species."
+
+[origin]
+none = "Mixed from several foods, which USDA's name does not list."
+
+[[form]]
+state = "as_sold"
+fdc_id = 174527
+description = "Sauce, ready-to-serve, pepper or hot"

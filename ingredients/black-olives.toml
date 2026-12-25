@@ -1,0 +1,15 @@
+name = "Black olives"
+aliases = ["black olives", "ripe olives"]
+
+[organism]
+taxon = "NCBITaxon_4146"
+fdc_id = 332791
+description = "Olives, green, Manzanilla, stuffed with pimiento"
+
+[origin]
+none = "Cured from olives as picked, which no USDA food is."
+
+[[form]]
+state = "canned"
+fdc_id = 169094
+description = "Olives, ripe, canned (small-extra large)"

@@ -650,6 +650,7 @@ mod tests {
                 "ingredient_alias_unit",
                 "ingredient_form",
                 "ingredient_form_if_named",
+                "ingredient_form_not_by",
                 "ingredient_unclear_if",
                 "ingredient_organism",
                 "ingredient_origin",

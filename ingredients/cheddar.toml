@@ -1,0 +1,18 @@
+name = "Cheddar"
+aliases = ["cheddar", "cheddar cheese"]
+
+# The cow whose milk it is made from.
+[organism]
+taxon = "NCBITaxon_9913"
+fdc_id = 328637
+description = "Cheese, cheddar"
+
+[origin]
+made_from = ["milk"]
+
+[[form]]
+state = "as_sold"
+fdc_id = 173414
+description = "Cheese, cheddar (Includes foods for USDA's Food Distribution Program)"
+# Melted, a cup of it is twice as heavy.
+if_named = ["cup, melted"]

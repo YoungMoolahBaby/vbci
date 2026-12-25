@@ -1,0 +1,14 @@
+name = "Capers"
+aliases = ["capers"]
+
+[organism]
+taxon = "NCBITaxon_65558"
+wikidata = "Q156251"
+
+[origin]
+none = "Pickled from the buds of the caper bush, which no ingredient is."
+
+[[form]]
+state = "canned"
+fdc_id = 172238
+description = "Capers, canned"

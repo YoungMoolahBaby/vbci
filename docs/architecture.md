@@ -60,6 +60,7 @@ the first layer's, step 22 the second's and step 23 the third's; steps 24 and 25
 | Each form links a food in the pinned release by its fdc_id, with USDA's name for it word for word; the first form is the default. A form's FoodOn ids are derived from USDA's data, never typed. | `the_load_refuses_a_form_that_is_not_usda_s`, `every_ingredient_form_names_a_food_in_the_pinned_release`, and on rows written for the purpose, `foodon_ids_are_derived_and_candidates_are_names_not_yet_aliases` |
 | A canned form whose food USDA weighs drained can name the same food with its liquid, `undrained`, by its fdc_id and USDA's name for it. Only a canned form can, the two foods differ, and the load stops unless each has one portion in a can. That the two are the same can is a review's to see. | `only_a_canned_form_names_another_food_undrained`, `the_load_refuses_an_undrained_food_that_does_not_fit`; that the two are one can, nothing: review |
 | A form can list, in `if_named`, portions of its USDA food that measure it in another shape than recipes mean by its name, by their text word for word: heavy cream's "cup, whipped", walnuts' cup in the shell. Such a portion weighs a line only where the words beside the line's unit, or its note's, as one run in their order, are in its text. The load stops on a text that is no portion of the food whose unit is read, and on a form left with no other portion. Which portions are listed is a review's choice. | `a_form_lists_each_portion_to_name_once`, `the_load_refuses_a_portion_to_name_that_does_not_fit`, `a_portion_to_name_weighs_only_a_line_that_names_it`; which are listed, nothing: review |
+| A form whose USDA food is it in another grain, cut or size lists, in `only_portions`, the portions of that food that weigh it all the same, by their text word for word: kosher salt, linked to table salt, lists none, and black peppercorns list pepper's "tsp, whole". The food's other portions weigh none of its lines (`gold.ingredient_form_not_by`), and the line says why; a weight the line gives still counts, and the food's diet answer and nutrients are the form's. The load stops on a text that is no portion of the food whose unit is read, and on a list that leaves none out; a form has this list or `if_named`, not both. Which foods are so linked is a review's choice. | `a_form_lists_each_portion_that_alone_weighs_it_once`, `the_load_refuses_a_list_of_portions_that_does_not_fit`, `a_portion_of_another_shape_weighs_no_line`; which are so linked, nothing: review |
 | The mass and volume units a recipe and USDA's portions are read with are cooklang's bundled units, with the spellings `crates/core/src/units.rs` adds: `lbs`, `qts` and `tbsps`. A spelling cooklang comes to know goes from the list. | `each_spelling_added_is_a_unit_cooklang_knows_by_another_name` |
 | Files are checked out with LF on every system, as `.gitattributes` says: the tests compare files byte for byte. | nothing tests it: seen on 2026-12-24, when a clone on Windows with `core.autocrlf=true` failed 6 of the tests that need no database, and with `.gitattributes` had LF throughout |
 | An ingredient names its organism in an `[organism]` table, read from one place: a Foundation food, by its fdc_id and USDA's name for it; a Wikidata item `sources.toml` pins; or none, saying why. Each but none gives a taxon, written `NCBITaxon_<digits>` as `diet/taxa.toml` writes one, and a description goes with an fdc_id alone (decided with Jon, 2026-10-16: USDA first, Wikidata where USDA has none). | `an_ingredient_names_its_organism_or_why_it_has_none`, `an_organism_is_named_by_its_ncbi_id` |
@@ -72,7 +73,7 @@ the first layer's, step 22 the second's and step 23 the third's; steps 24 and 25
 | A crop is a file `crops/<id>.toml`, its id as an ingredient's is; it has a name, the Wikidata item of its organism (`Q<digits>`) with the NCBI Taxonomy id (`NCBITaxon_<digits>`) and the scientific name that item gives, and the ingredient it yields, by its id, with the state it is harvested in, raw or dry. | `a_good_crop_loads`, `a_crop_is_named_by_its_file`, `a_crop_names_its_organism_and_its_ingredient_by_their_ids`, `a_crop_is_harvested_raw_or_dry`, `the_crops_on_disk_load` |
 | A crop's organism is its item's own P685, and its scientific name the item's own P225, each one statement. It is its ingredient's organism, or one step below it: the item's one P171 (parent taxon) names a pinned item whose own P685 is the ingredient's organism (decided 2026-10-16, Jon: "your call": Wikidata's parent taxon, not NCBI's dump, as the export is CC0 whole). | `a_crop_s_item_gives_its_own_taxon_and_its_parent_s`, `each_crop_s_organism_is_its_ingredient_s_or_one_step_below` |
 | The load stops on a crop whose item is not pinned, gives another taxon or name, or lacks either; whose ingredient is not in `ingredients/`, has no organism, is not harvested, or has no form in the crop's state; and whose organism is neither its ingredient's nor one step below it: a parent taxon with another organism, two steps down, no parent taxon, or one not pinned. | `the_load_refuses_a_crop_its_organism_does_not_fit`, and on the pinned data, `the_crops_read_their_organisms_from_their_items` |
-| Which ingredient a crop yields, and in which state, is a review's choice; several crops can yield one ingredient (tomato and cherry tomato yield tomato). | nothing: review. `docs/crops.md` shows each crop, what it yields and how its organism stands to its ingredient's. |
+| Which ingredient a crop yields, and in which state, is a review's choice; several crops can yield one ingredient. | nothing: review. `docs/crops.md` shows each crop, what it yields and how its organism stands to its ingredient's. |
 | An alias candidate is a name USDA's data gives a linked food (an SR Legacy common name, or a name in the parentheses of USDA's name, less notes such as "Includes foods for ...") that no ingredient lists; it stays unknown until a person reviews it into an ingredient's aliases. | `alias_candidates_come_from_usda_s_names`, `foodon_ids_are_derived_and_candidates_are_names_not_yet_aliases` |
 | `units/` holds `units/count.toml` and no other file: count units, each with a key no other has and the names it may be written with, lowercase with single spaces, each naming one unit. A count unit has no grams of its own. `whole = true` marks a unit one of which is one whole item of a food, and leaving the key out says it is not; `whole = false` is refused. Which units are whole is a review's choice (decided 2026-10-17): head, each, small, medium, large and fruit, and from step 17 extra large, jumbo and lemon. `size = true` marks a whole unit that is a size, and `pack = true` a pack whose label gives a weight, which is never whole; which units are either is a review's choice too. The load stops on a count unit's name that cooklang's bundled units know. | `the_units_folder_holds_count_toml_alone`, `a_count_unit_record_refuses_what_it_does_not_know`, `a_count_unit_is_found_by_its_names`, `a_count_unit_is_whole_where_its_record_says_so`, `a_count_unit_is_a_size_or_a_pack_where_its_record_says_so`, `a_count_unit_may_not_be_a_unit_cooklang_knows`, `the_load_refuses_a_count_unit_cooklang_knows` |
 | Every portion of a silver food is kept or rejected with its reason (an amount or gram weight not above 0), and each kept portion's unit is read from its text or listed in `docs/portions.md` by its leading phrase, never guessed. The text is its measure unit's name, or its modifier where its measure unit is "undetermined", as all of SR Legacy's are; its unit is the longest run of its leading phrase's first words that is a mass or volume unit cooklang's bundled units know, or a count unit. A unit later in the text is not the portion's. | `every_portion_is_read_or_listed`, `what_a_portion_s_unit_is_read_as`, `what_a_portion_s_unit_is_not_read_as`, `the_longest_run_that_names_a_unit_wins`, `fluid_ounce_portions_are_read_as_volume`, and on rows written for the purpose, `each_portion_s_unit_is_read_or_listed` |
@@ -259,6 +260,8 @@ one small thing per pr"). The choices below were made in steps 17 to 19 and are 
    ground, and "oil" is any. "fresh ginger" and "ground ginger" are read. Nor is a near food used
    for one USDA lacks: kosher and sea salt, instant yeast, nutritional yeast, smoked paprika, red
    pepper flakes, Dijon mustard. The cost: 43 lines of "ginger" and 43 of "oil" reach no ingredient.
+   (Kosher and sea salt, instant yeast, smoked paprika and red pepper flakes are read since step 26:
+   2026-12-25, 15 and 18, below.)
 8. **A herb's default form is a review's reading of how the recipes measure it.** Fresh for parsley,
    cilantro, basil, dill and rosemary, which they measure by the cup, tablespoon, sprig or bunch
    more than by the teaspoon; dried for thyme, half of whose lines are in teaspoons; oregano has
@@ -342,6 +345,20 @@ Made in step 20, and Jon's to confirm.
     pinch of any food; no source read says a pinch is a dash. The line says it has no grams, and the
     sodium total says how many lines it covers. Passed over: a pinch as a dash, or as a sixteenth of
     a teaspoon, a kitchen custom with no source here.
+15. **A food USDA has in another grain gives the diet answer, and no spoon of it is weighed** (step
+    26). Kosher and sea salt are salt, and a teaspoon of either holds less than table salt's 6 g by
+    an amount no source here gives. So "10 g kosher salt" is 10 g, "1 tsp kosher salt" has no grams
+    and says why, and both are vegan. Red pepper flakes, instant yeast, caster sugar and granulated
+    garlic are read so too. This changes choice 7 of 2026-12-24, which left them no food at all.
+    Passed over: table salt's spoon, too heavy. The cost: 172 lines have no grams, and a sodium
+    total that covers few lines says so.
+16. **Cherry and plum tomatoes are ingredients of their own, weighed by the portions USDA names for
+    them** among its tomatoes: 17 g for a cherry tomato, 62 g for a plum one. The tomato's own cup
+    is then its cup chopped, 180 g, where it was 149 to 180 g with the cup of cherry tomatoes in it.
+17. **Baker's yeast is vegan and vegetarian, by an exception.** USDA files it under baked products,
+    whose foods stay unknown. Its name gives yeast alone, a fungus.
+18. **Smoked paprika is read as USDA's paprika**, as sweet paprika is: USDA has one food for every
+    kind. The cost: what smoking changes in it is not counted.
 
 ### Layers
 
@@ -632,6 +649,16 @@ The second arc, farm reference data, began on 2026-10-16.
     line, five for vegan and six for vegetarian, one of them for both. In all, vegan is no for 928,
     unknown for 506 and yes for 14, each of whose lines was read by eye; vegetarian is no for 129,
     unknown for 1,286 and yes for 33. Done, with the tests in the rules above.
+26. **The next names recipes use most.** 84 ingredients, making 185 with 220 forms, and 8 new pins;
+    twelve count units, each one whole item USDA names by its food (a date, a jalapeño's "pepper",
+    a leek), the size extra small, a broccoli spear and a bar of white chocolate. Orange juice,
+    cider vinegar and peanut butter are now made from ingredients VBCI has. Worcestershire sauce, wine, chocolate, molasses
+    and hot sauce are read and weighed, and their diet stays unknown, as USDA's names do not say
+    what is in them. Measured on 2026-12-25 as step 17 was: of the 14,031 lines, those that reach an
+    ingredient went from 9,043 to 10,221, and those with grams from 7,779 to 8,545; no line lost or
+    changed its ingredient, and three changed their grams, the cups of tomatoes (decided above).
+    Vegan yes went from 14 recipes to 43 and vegetarian yes from 33 to 71, each newly yes read line
+    by line; no answer became no, or left it. Done, with the tests in the rules above.
 
 **Later:** the rest of farm reference data. A grower's weight per bunch or head comes from harvests
 that record both a count and a weight, so it is measured, not typed; the 2026-10-11 search found
@@ -642,21 +669,22 @@ under a parent crop, and AGROVOC links GBIF. A crop more than one step below its
 organism, such as a cultivar under a variety, is refused until a rule for it is decided. Olive and
 rice crops wait for a USDA food for each as harvested. A note with any word but those for size,
 state and preparation narrows a line's portions only where its words are in their texts as one run
-in their order: `@onion{1}(2)` names "medium (2-1/2" dia)". In the 1,461 recipes, 1,254 lines of
-VBCI's ingredients are still without grams after step 23: 782 have no amount, salt's and black
-pepper's most; 120 are in a `pinch`, 76 of them of salt, which USDA has no portion of; 44 are bay
-leaves by the leaf, which USDA weighs crumbled; 25 have an amount in words ("to taste") or as
-cooklang and VBCI read none ("1x400 g"); and 53 are red and yellow onions, most by size or by the
-cup, which USDA weighs whole alone. A size given as a line's unit wins over its name's unit:
-`@garlic cloves{2%large}` has no grams, as garlic has no portion in `large`. A weight in parentheses
-after a unit ("1 cup (198 g)") is not read: the unit is weighed by USDA's portion. A heaped or
-rounded spoon is not read. An ounce is of mass, of an oil too. A pack is read by a weight alone, not
-by a volume ("12-fl-oz can"). "kosher salt" and "sea salt" wait for foods of their own, and "pepper"
-reads as black pepper, so `@pepper{1}`, a bell pepper, has no grams. A note is not read for the
-diet: `@sausages{4}(vegetarian)` answers no. The largest gap is still names: 4,933 of the 13,858
-lines reach no ingredient, kosher salt, ginger, oil, instant yeast and sea salt the most; whole
-wheat flour, sweet potatoes, pine nuts, peas, butternut squash, blueberries and white vinegar are
-among the next that USDA has foods for.
+in their order: `@onion{1}(2)` names "medium (2-1/2" dia)". In the 1,461 recipes, 1,676 lines of
+VBCI's ingredients are still without grams after step 26: 872 have no amount, salt's and black
+pepper's most; 172 are spoons and cups of a food USDA has in another grain, salts' most; 138 are in
+a `pinch`, 78 of them of salt, which USDA has no portion of; 31 have an amount in words ("to taste")
+or as cooklang and VBCI read none ("1x400 g"); and most of the rest are in a unit USDA does not
+weigh the food in, such as a small shallot, a bunch of cilantro or a cup of cashews. A size given as
+a line's unit wins over its name's unit: `@garlic cloves{2%large}` has no grams, as garlic has no
+portion in `large`. A weight in parentheses after a unit ("1 cup (198 g)") is not read: the unit is
+weighed by USDA's portion. A heaped or rounded spoon is not read. An ounce is of mass, of an oil
+too. A pack is read by a weight alone, not by a volume ("12-fl-oz can"). The name "pepper" reads as
+black pepper, so `@pepper{1}`, a bell pepper, has no grams. A note is not read for the diet:
+`@sausages{4}(vegetarian)` answers no. The largest gap is still names: 3,810 of the 14,031 lines
+reach no ingredient. The most are names that each mean several foods USDA has, which wait for a rule
+to answer by all of them: oil, ginger, coriander, cloves and bell pepper, 158 lines; then foods no
+USDA food was found for: nutritional yeast, Dijon mustard, almond extract and vanilla bean, 89
+lines. Frozen broccoli, raspberries and green beans wait for their frozen forms.
 
 ### Grades
 

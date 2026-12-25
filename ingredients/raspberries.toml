@@ -1,0 +1,15 @@
+name = "Raspberries"
+aliases = ["raspberries", "raspberry"]
+
+[organism]
+taxon = "NCBITaxon_32247"
+fdc_id = 2346410
+description = "Raspberries, raw"
+
+[origin]
+harvested = true
+
+[[form]]
+state = "raw"
+fdc_id = 167755
+description = "Raspberries, raw"

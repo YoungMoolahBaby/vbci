@@ -1,0 +1,14 @@
+name = "Saffron"
+aliases = ["saffron", "saffron threads"]
+
+[organism]
+taxon = "NCBITaxon_82528"
+wikidata = "Q15041677"
+
+[origin]
+harvested = true
+
+[[form]]
+state = "dry"
+fdc_id = 170934
+description = "Spices, saffron"

@@ -1,0 +1,15 @@
+name = "Red wine"
+aliases = ["red wine", "dry red wine"]
+
+[organism]
+taxon = "NCBITaxon_29760"
+fdc_id = 2346412
+description = "Grapes, red, seedless, raw"
+
+[origin]
+none = "Fermented from grapes, which no ingredient is."
+
+[[form]]
+state = "as_sold"
+fdc_id = 173190
+description = "Alcoholic beverage, wine, table, red"

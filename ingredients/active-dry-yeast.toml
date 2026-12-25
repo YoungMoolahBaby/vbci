@@ -1,0 +1,14 @@
+name = "Active dry yeast"
+aliases = ["active dry yeast", "active-dry yeast", "dried active yeast"]
+
+[organism]
+taxon = "NCBITaxon_4932"
+wikidata = "Q719725"
+
+[origin]
+none = "Grown from a strain of baker's yeast, which no ingredient is."
+
+[[form]]
+state = "dry"
+fdc_id = 175043
+description = "Leavening agents, yeast, baker's, active dry"

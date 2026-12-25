@@ -7,7 +7,7 @@ fdc_id = 2003597
 description = "Orange juice, no pulp, not fortified, not from concentrate, refrigerated"
 
 [origin]
-none = "Squeezed from oranges, which no ingredient is."
+made_from = ["orange"]
 
 [[form]]
 state = "raw"

@@ -7,7 +7,7 @@ fdc_id = 2262072
 description = "Peanut butter, creamy"
 
 [origin]
-none = "Ground from peanuts, which no ingredient is."
+made_from = ["peanuts"]
 
 [[form]]
 state = "as_sold"

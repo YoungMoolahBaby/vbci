@@ -1,0 +1,24 @@
+name = "Instant yeast"
+aliases = [
+    "instant yeast",
+    "instant dry yeast",
+    "rapid rise yeast",
+    "rapid-rise yeast",
+    "fast-action dried yeast",
+    "bread machine yeast",
+]
+
+[organism]
+taxon = "NCBITaxon_4932"
+wikidata = "Q719725"
+
+[origin]
+none = "Grown from a strain of baker's yeast, which no ingredient is."
+
+[[form]]
+state = "dry"
+fdc_id = 175043
+description = "Leavening agents, yeast, baker's, active dry"
+# USDA has the food in one grain alone: a spoon or a cup of instant yeast holds
+# another weight, so only a line's own weight gives its grams.
+only_portions = []

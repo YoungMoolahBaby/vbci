@@ -1,0 +1,13 @@
+name = "Pumpkin pie spice"
+aliases = ["pumpkin pie spice", "pumpkin spice"]
+
+[organism]
+none = "A mix of ground spices, so no one organism."
+
+[origin]
+none = "Mixed from ground spices, which USDA's name does not list."
+
+[[form]]
+state = "dry"
+fdc_id = 171332
+description = "Spices, pumpkin pie spice"

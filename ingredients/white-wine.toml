@@ -1,0 +1,16 @@
+name = "White wine"
+aliases = ["white wine", "dry white wine"]
+
+# The grapevine's species; Foundation foods have no wine.
+[organism]
+taxon = "NCBITaxon_29760"
+fdc_id = 2346412
+description = "Grapes, red, seedless, raw"
+
+[origin]
+none = "Fermented from grapes, which no ingredient is."
+
+[[form]]
+state = "as_sold"
+fdc_id = 174837
+description = "Alcoholic beverage, wine, table, white"

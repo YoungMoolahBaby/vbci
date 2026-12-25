@@ -1,0 +1,14 @@
+name = "Worcestershire sauce"
+aliases = ["worcestershire sauce", "worcestershire"]
+
+# The usual sauce holds anchovies and USDA's name does not say: its diet stays unknown.
+[organism]
+none = "Mixed from several foods, which USDA's name does not list."
+
+[origin]
+none = "Mixed from several foods, which USDA's name does not list."
+
+[[form]]
+state = "as_sold"
+fdc_id = 171610
+description = "Sauce, worcestershire"

@@ -1,0 +1,15 @@
+name = "Kale"
+aliases = ["kale"]
+
+[organism]
+taxon = "NCBITaxon_3712"
+fdc_id = 323505
+description = "Kale, raw"
+
+[origin]
+harvested = true
+
+[[form]]
+state = "raw"
+fdc_id = 168421
+description = "Kale, raw"

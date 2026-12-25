@@ -1,0 +1,14 @@
+name = "Coriander seed"
+aliases = ["ground coriander", "coriander seed", "coriander seeds", "coriander powder"]
+
+[organism]
+taxon = "NCBITaxon_4047"
+wikidata = "Q41611"
+
+[origin]
+harvested = true
+
+[[form]]
+state = "dry"
+fdc_id = 170922
+description = "Spices, coriander seed"

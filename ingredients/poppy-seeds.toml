@@ -1,0 +1,14 @@
+name = "Poppy seeds"
+aliases = ["poppy seeds", "poppy seed"]
+
+[organism]
+taxon = "NCBITaxon_3469"
+wikidata = "Q131584"
+
+[origin]
+harvested = true
+
+[[form]]
+state = "dry"
+fdc_id = 171330
+description = "Spices, poppy seed"

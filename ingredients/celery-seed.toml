@@ -1,0 +1,15 @@
+name = "Celery seed"
+aliases = ["celery seed", "celery seeds"]
+
+[organism]
+taxon = "NCBITaxon_4045"
+fdc_id = 2346405
+description = "Celery, raw"
+
+[origin]
+harvested = true
+
+[[form]]
+state = "dry"
+fdc_id = 170920
+description = "Spices, celery seed"

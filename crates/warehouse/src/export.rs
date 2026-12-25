@@ -142,6 +142,15 @@ pub const EXPORTED: &[Exported] = &[
         }],
     },
     Exported {
+        view: "ingredient_form_not_by",
+        key: &["ingredient", "state", "portion"],
+        references: &[Reference {
+            columns: &["ingredient", "state"],
+            view: "ingredient_form",
+            to: &["ingredient", "state"],
+        }],
+    },
+    Exported {
         view: "ingredient_unclear_if",
         key: &["ingredient", "word"],
         references: &[INGREDIENT],

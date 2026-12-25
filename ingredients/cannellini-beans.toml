@@ -1,0 +1,20 @@
+name = "Cannellini beans"
+aliases = ["cannellini beans", "cannellini", "white kidney beans"]
+
+[organism]
+taxon = "NCBITaxon_3885"
+fdc_id = 2644281
+description = "Beans, cannellini, dry"
+
+[origin]
+harvested = true
+
+[[form]]
+state = "dry"
+fdc_id = 2644281
+description = "Beans, cannellini, dry"
+
+[[form]]
+state = "canned"
+fdc_id = 2644287
+description = "Beans, cannellini, canned, sodium added, drained and rinsed"

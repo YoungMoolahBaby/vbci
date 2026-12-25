@@ -1,0 +1,28 @@
+name = "Kidney beans"
+aliases = ["kidney beans", "red kidney beans"]
+
+# The common bean's species; the Foundation food is its white kind.
+[organism]
+taxon = "NCBITaxon_3885"
+fdc_id = 2644281
+description = "Beans, cannellini, dry"
+
+[origin]
+harvested = true
+
+[[form]]
+state = "dry"
+fdc_id = 173744
+description = "Beans, kidney, red, mature seeds, raw"
+
+[[form]]
+state = "cooked"
+fdc_id = 175194
+description = "Beans, kidney, red, mature seeds, cooked, boiled, without salt"
+
+[[form]]
+state = "canned"
+fdc_id = 174285
+description = "Beans, kidney, red, mature seeds, canned, drained solids"
+# A can's stated weight counts its liquid: this is the same can with it.
+undrained = { fdc_id = 175195, description = "Beans, kidney, red, mature seeds, canned, solids and liquids" }

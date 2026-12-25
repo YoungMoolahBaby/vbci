@@ -486,3 +486,17 @@ description = "Cereals, oats, regular and quick, not fortified, dry"
 vegan = "yes"
 vegetarian = "yes"
 why = "Its name gives oats alone, not fortified, a plant."
+
+[[food]]
+fdc_id = 175043
+description = "Leavening agents, yeast, baker's, active dry"
+vegan = "yes"
+vegetarian = "yes"
+why = "Its name gives baker's yeast alone, a fungus, which is no animal product."
+
+[[food]]
+fdc_id = 175042
+description = "Leavening agents, yeast, baker's, compressed"
+vegan = "yes"
+vegetarian = "yes"
+why = "Its name gives baker's yeast alone, a fungus, which is no animal product."

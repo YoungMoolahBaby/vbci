@@ -425,12 +425,19 @@ A table. Each form of an ingredient: a state linked to one USDA food in the pinn
 | column | type | what it is |
 |---|---|---|
 | undrained_fdc_id | INTEGER | For a canned food USDA weighs drained, the same food with its liquid: the two foods' portions in a can give the share of a can's contents that is the food. |
+| portions_listed | BOOLEAN | Whether the form's file says which of its food's portions weigh it (silver.ingredient_form_only_portion), as only those do; else all do. |
 
 Other columns: `ingredient` VARCHAR, `state` VARCHAR, `position` INTEGER, `fdc_id` INTEGER, `description` VARCHAR, `undrained_description` VARCHAR.
 
 ### silver.ingredient_form_if_named
 
 A table. Each USDA portion of a form's food, by its text, that measures it in another shape than recipes mean by its name, as the ingredient's file lists them.
+
+Columns: `ingredient` VARCHAR, `state` VARCHAR, `portion` VARCHAR.
+
+### silver.ingredient_form_only_portion
+
+A table. For a form whose USDA food is it ground, cut or grown to another size, each portion of that food, by its text, that weighs the form all the same, as the ingredient's file lists them; a form with portions_listed and no row here is weighed by none.
 
 Columns: `ingredient` VARCHAR, `state` VARCHAR, `portion` VARCHAR.
 
@@ -685,6 +692,12 @@ Other columns: `ingredient` VARCHAR, `state` VARCHAR, `is_default` BOOLEAN, `fdc
 ### gold.ingredient_form_if_named
 
 A view. Each USDA portion of a form's food that weighs a recipe line only where the line's words name it, such as heavy cream's "cup, whipped": by its unit's text, and its modifier after a comma where that differs.
+
+Columns: `ingredient` VARCHAR, `state` VARCHAR, `portion` VARCHAR.
+
+### gold.ingredient_form_not_by
+
+A view. Each USDA portion of a form's food that weighs no recipe line of the form, as it is of the food ground, cut or grown to another size: table salt's teaspoon, of kosher salt. One in a mass unit is not listed, as a line that gives its own weight has grams by it.
 
 Columns: `ingredient` VARCHAR, `state` VARCHAR, `portion` VARCHAR.
 

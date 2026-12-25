@@ -1,0 +1,13 @@
+name = "White chocolate"
+aliases = ["white chocolate", "white chocolate chips"]
+
+[organism]
+none = "Mixed from several foods, which USDA's name does not list."
+
+[origin]
+none = "Mixed from several foods, which USDA's name does not list."
+
+[[form]]
+state = "as_sold"
+fdc_id = 167571
+description = "Candies, white chocolate"
