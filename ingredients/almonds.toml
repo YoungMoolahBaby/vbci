@@ -1,0 +1,15 @@
+name = "Almonds"
+aliases = ["almonds", "almond"]
+
+[organism]
+taxon = "NCBITaxon_3755"
+fdc_id = 2346393
+description = "Nuts, almonds, whole, raw"
+
+[origin]
+harvested = true
+
+[[form]]
+state = "raw"
+fdc_id = 170567
+description = "Nuts, almonds"

@@ -1106,9 +1106,10 @@ pub fn ingredients_report(conn: &Connection) -> Result<String, String> {
          come from USDA's data, which gives them for Foundation foods only. {candidates} alias\n\
          candidates (`gold.alias_candidate`) are names USDA's data gives a linked food that no\n\
          ingredient lists yet: unknown until a person reviews one into an ingredient's aliases. An\n\
-         alias of two or more words whose last word is a count unit's name, or whose first is a\n\
-         size's (`gold.ingredient_alias_unit`), is shown with that unit: a recipe line that uses it\n\
-         with no unit, such as `@garlic cloves{{2}}` or `@large eggs{{2}}`, counts in it.\n\n\
+         alias of two or more words whose last word is a count unit's name, unless it names the food\n\
+         as `green onion`'s does, or whose first is a size's (`gold.ingredient_alias_unit`), is shown\n\
+         with that unit: a recipe line that uses it with no unit, such as `@garlic cloves{{2}}` or\n\
+         `@large eggs{{2}}`, counts in it.\n\n\
          Each ingredient's organism (`gold.ingredient_organism`) is an NCBI Taxonomy id read from one\n\
          place: the \"NCBI Taxon\" USDA's data gives a Foundation food, for {from_usda} ingredients; a\n\
          Wikidata item `sources.toml` pins, for {from_wikidata}; or none, saying why, for {no_organism}.\n\n\
@@ -3104,6 +3105,8 @@ codes = ["269", "269.3"]
             [
                 "cream-cheese as_sold: tbsp, whipped",
                 "heavy-cream as_sold: cup, whipped",
+                "raisins dry: small box (1.5 oz)",
+                "strawberries raw: cup, pureed",
                 "walnuts raw: cup, in shell, edible yield (7 nuts)",
             ]
         );
@@ -4058,7 +4061,7 @@ codes = ["269", "269.3"]
             "BEGIN; INSERT INTO silver.ingredient_alias VALUES
              ('curry leaves', 'garlic'), ('leaves', 'garlic'), ('leaves of garlic', 'garlic'),
              ('a fruit', 'lemon'), ('extra large eggs', 'eggs'), ('large garlic cloves', 'garlic'),
-             ('lemon rind', 'lemon');",
+             ('lemon rind', 'lemon'), ('meyer lemon', 'lemon'), ('large red onion', 'red-onion');",
         );
         let got = inserted.as_ref().map(|_| units(&w));
         w.execute_batch("ROLLBACK").unwrap();
@@ -4082,6 +4085,7 @@ codes = ["269", "269.3"]
                 "large egg large",
                 "large eggs large",
                 "large garlic cloves clove",
+                "large red onion large",
                 "oregano leaves leaf",
                 "parsley leaves leaf",
                 "rosemary leaves leaf",

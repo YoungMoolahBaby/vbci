@@ -254,7 +254,8 @@ mod tests {
                 "fruit",
                 "lemon",
                 "lime",
-                "avocado"
+                "avocado",
+                "onion"
             ]
         );
     }

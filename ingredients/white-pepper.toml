@@ -1,0 +1,15 @@
+name = "White pepper"
+aliases = ["white pepper", "ground white pepper"]
+
+# The plant whose dried berries black pepper is too.
+[organism]
+taxon = "NCBITaxon_13216"
+wikidata = "Q43084"
+
+[origin]
+none = "Dried pepper berries with their skin taken off; no ingredient is the fresh berry."
+
+[[form]]
+state = "dry"
+fdc_id = 170933
+description = "Spices, pepper, white"

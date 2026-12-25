@@ -1,0 +1,22 @@
+name = "Strawberries"
+aliases = ["strawberries", "strawberry"]
+
+[organism]
+taxon = "NCBITaxon_3747"
+fdc_id = 2346409
+description = "Strawberries, raw"
+
+[origin]
+harvested = true
+
+[[form]]
+state = "raw"
+fdc_id = 167762
+description = "Strawberries, raw"
+# A cup of strawberries is of the fruit, whole or cut, not pureed.
+if_named = ["cup, pureed"]
+
+[[form]]
+state = "frozen"
+fdc_id = 168173
+description = "Strawberries, frozen, unsweetened (Includes foods for USDA's Food Distribution Program)"

@@ -516,6 +516,10 @@
         "sha256": "4b993b0859a7dff45a4fa818fec80641a3f78f4f7e7148ee5bc783ed56fdebbd"
       },
       {
+        "path": "ingredients/almonds.toml",
+        "sha256": "f5f98c9ee50bc5deb4b1bcc90abf1e6dd2801e85fe9d8125b3f812a5043ce3c0"
+      },
+      {
         "path": "ingredients/apple-cider-vinegar.toml",
         "sha256": "56325d4172d6b10e185151374de498be2e19146678593597cbbe1e0414183346"
       },
@@ -582,6 +586,10 @@
       {
         "path": "ingredients/carrot.toml",
         "sha256": "7dc3b9e6bfb108508c3fa42116413bf03113b5ebba29fe23c784052cc0698686"
+      },
+      {
+        "path": "ingredients/cauliflower.toml",
+        "sha256": "223e426d3e24183e9e21e309aad60bcd277e1b3050dfc7350a94d49eecaf1f76"
       },
       {
         "path": "ingredients/cayenne.toml",
@@ -776,6 +784,10 @@
         "sha256": "83e84a6a462bc451123e758acf3c2840e1eee8fe716f3c779d884bfd6679cbe1"
       },
       {
+        "path": "ingredients/raisins.toml",
+        "sha256": "d9f203d720f28b3eb919e0eb3dd269a486b3ccecdb6a0c9b529d52151bd280a4"
+      },
+      {
         "path": "ingredients/red-bell-pepper.toml",
         "sha256": "eea58db0f271c049a04325672a14bb35fe3c0d0e05738a3059fc9a0dc28e9b74"
       },
@@ -785,7 +797,7 @@
       },
       {
         "path": "ingredients/red-onion.toml",
-        "sha256": "3bf854f58209ebacc87c72f471b76e1c6fea46314c3cdb4728c06772e58e2a17"
+        "sha256": "1a7eda08835261dffa3c8e090be3b6ffbe9b5addfae184f42682dc1fe22e93ad"
       },
       {
         "path": "ingredients/red-wine-vinegar.toml",
@@ -812,6 +824,14 @@
         "sha256": "c8544b6a1f29b814801cbfad877785bc1bfbe8d779d0a8542325d04eb0611351"
       },
       {
+        "path": "ingredients/sesame-oil.toml",
+        "sha256": "2dc6f535316874f1a47a46b28e559e30a45723dbddec9c66eb89b52b7f08b40a"
+      },
+      {
+        "path": "ingredients/sesame-seeds.toml",
+        "sha256": "db8c8ed669a6d3b4e6d2091defbeb3dd53544e92dcb36d9dee81f5540b8ecf94"
+      },
+      {
         "path": "ingredients/shallot.toml",
         "sha256": "7ba1717ca32c9ae4735e30fa9e747a687fe661d1fb4c89e4219a616f2388acee"
       },
@@ -836,12 +856,16 @@
         "sha256": "0f6139d30e95b9a8e4d1df6f5cff1bf6e685c28cf36b6d2c433c17029d4c6a2e"
       },
       {
+        "path": "ingredients/strawberries.toml",
+        "sha256": "ee7c953a5288c5e25678f41e90bb2e1b9ce7a7f0585fae36db9713ed41f1c72c"
+      },
+      {
         "path": "ingredients/sugar.toml",
         "sha256": "0947436ef4bb6d2be1d0025ad8c058e84313814872307cff25bfca2e0bc47abb"
       },
       {
         "path": "ingredients/tahini.toml",
-        "sha256": "7c1e205b9542ec0e20df99faa6558263f55af312c9136ce22480fac338a708ad"
+        "sha256": "db4726599c444bbb009381e450028fe8b461a24c11b7cc5db8430ba8adc13beb"
       },
       {
         "path": "ingredients/tamari.toml",
@@ -888,8 +912,12 @@
         "sha256": "63b7eb86a86e4d31292262087a1e50c010f30e65c7b8684e32647ba1e3ed598f"
       },
       {
+        "path": "ingredients/white-pepper.toml",
+        "sha256": "bb00b1db61bcc3b10933d83c9fbf3cbf102c70a08484c54d3e9804cb0fbae3a2"
+      },
+      {
         "path": "ingredients/yellow-onion.toml",
-        "sha256": "84ce3d3fd9d4327fefc75e1464564ed690ed198bf981152e784d07470fe0702a"
+        "sha256": "8941e3ad6481e4bd819c945a7952f7e8256553ca689e7adee01a08ea7a10e6ea"
       },
       {
         "path": "nutrients.toml",
@@ -901,7 +929,7 @@
       },
       {
         "path": "units/count.toml",
-        "sha256": "648e1df913e11cefbb6843fa952e571e602d8b7f926644f6ffbc884a82a75d16"
+        "sha256": "6ba5dc4459c0cbd61fb11659b97002157423d6d89b98933fe590639cb22fd166"
       }
     ]
   },
@@ -125573,6 +125601,8 @@
         ["foundation","192348",748366,100.0,"ml","volume",91.3,0.9129999999999999,0.9129999999999999,null,"milliliter",null],
         ["foundation","192355",748608,100.0,"ml","volume",90.7,0.907,0.907,null,"milliliter",null],
         ["foundation","193859",749420,1.0,"slice","count",6.3,6.3,null,null,"slice",null],
+        ["foundation","234609",790577,1.0,"onion","count",197.0,197.0,null,null,"Onion","Edible"],
+        ["foundation","234698",790646,1.0,"onion","count",143.0,143.0,null,null,"Onion","Edible"],
         ["sr-legacy","81555",167517,1.0,"oz","mass",28.0,28.0,null,0.9876709345882515,"oz","oz"],
         ["sr-legacy","81559",167520,1.0,"oz","mass",28.35,28.35,null,1.0000168212706046,"oz","oz"],
         ["sr-legacy","81563",167522,1.0,"slice","count",137.0,137.0,null,null,"slice","slice"],
@@ -128772,6 +128802,7 @@
         ["sr-legacy","85872",170001,1.0,"slice","count",8.0,8.0,null,null,"slice, thin","slice, thin"],
         ["sr-legacy","85873",170002,1.0,"tbsp","volume",5.0,5.0,0.33814024488387046,null,"tbsp","tbsp"],
         ["sr-legacy","85874",170002,0.25,"c","volume",14.0,56.0,0.2366981594131333,null,"cup","cup"],
+        ["sr-legacy","85875",170003,1.0,"onion","count",63.0,63.0,null,null,"onion","onion"],
         ["sr-legacy","85876",170003,0.5,"c","volume",112.0,224.0,0.9467926376525332,null,"cup, chopped or diced","cup, chopped or diced"],
         ["sr-legacy","85877",170004,1.0,"c","volume",87.0,87.0,0.3677274976596892,null,"cup chopped","cup chopped"],
         ["sr-legacy","85878",170005,1.0,"c","volume",100.0,100.0,0.42267528466630944,null,"cup, chopped","cup, chopped"],
@@ -128782,6 +128813,7 @@
         ["sr-legacy","85883",170006,1.0,"tbsp","volume",6.0,6.0,0.4057682938606445,null,"tbsp","tbsp"],
         ["sr-legacy","85884",170006,1.0,"stalk","count",12.0,12.0,null,null,"stalk","stalk"],
         ["sr-legacy","85885",170006,1.0,"c","volume",71.0,71.0,0.3000994521130797,null,"cup chopped","cup chopped"],
+        ["sr-legacy","85887",170008,1.0,"onion","count",331.0,331.0,null,null,"onion","onion"],
         ["sr-legacy","85888",170009,0.5,"c","volume",78.0,156.0,0.6593734440794428,null,"cup slices","cup slices"],
         ["sr-legacy","85890",170010,1.0,"c","volume",98.0,98.0,0.4142217789729833,null,"cup, chopped","cup, chopped"],
         ["sr-legacy","85891",170010,1.0,"c","volume",63.0,63.0,0.26628542933977495,null,"cup, whole","cup, whole"],
@@ -135997,6 +136029,7 @@
         ["lemon",true,false,false],
         ["lime",true,false,false],
         ["medium",true,true,false],
+        ["onion",true,false,false],
         ["package",false,false,true],
         ["piece",false,false,false],
         ["pinch",false,false,false],
@@ -136069,6 +136102,8 @@
         ["lime","lime"],
         ["limes","lime"],
         ["medium","medium"],
+        ["onion","onion"],
+        ["onions","onion"],
         ["package","package"],
         ["packages","package"],
         ["piece","piece"],
@@ -136116,6 +136151,7 @@
       },
       "data": [
         ["ingredient","name","wikidata"],
+        ["almonds","Almonds",null],
         ["apple-cider-vinegar","Apple cider vinegar",null],
         ["avocado","Avocado",null],
         ["baking-powder","Baking powder",null],
@@ -136133,6 +136169,7 @@
         ["cake-flour","Cake flour",null],
         ["canola-oil","Canola oil",null],
         ["carrot","Carrot",null],
+        ["cauliflower","Cauliflower",null],
         ["cayenne","Cayenne pepper",null],
         ["celery","Celery",null],
         ["chickpeas","Chickpeas",null],
@@ -136181,6 +136218,7 @@
         ["peanut-butter","Peanut butter",null],
         ["potato","Potato",null],
         ["powdered-sugar","Powdered sugar",null],
+        ["raisins","Raisins",null],
         ["red-bell-pepper","Red bell pepper",null],
         ["red-lentils","Red lentils",null],
         ["red-onion","Red onion",null],
@@ -136190,12 +136228,15 @@
         ["russet-potato","Russet potato",null],
         ["salt","Salt",null],
         ["salted-butter","Salted butter",null],
+        ["sesame-oil","Sesame oil",null],
+        ["sesame-seeds","Sesame seeds",null],
         ["shallot","Shallot",null],
         ["shortening","Vegetable shortening",null],
         ["sour-cream","Sour cream",null],
         ["soy-sauce","Soy sauce",null],
         ["soybeans","Soybeans",null],
         ["spinach","Spinach",null],
+        ["strawberries","Strawberries",null],
         ["sugar","Sugar",null],
         ["tahini","Tahini",null],
         ["tamari","Tamari",null],
@@ -136209,6 +136250,7 @@
         ["vegetable-oil","Vegetable oil",null],
         ["walnuts","Walnuts",null],
         ["water","Water",null],
+        ["white-pepper","White pepper",null],
         ["yellow-onion","Yellow onion",null]
       ]
     },
@@ -136248,6 +136290,8 @@
         ["alias","ingredient"],
         ["all purpose flour","flour"],
         ["all-purpose flour","flour"],
+        ["almond","almonds"],
+        ["almonds","almonds"],
         ["apple cider vinegar","apple-cider-vinegar"],
         ["avocado","avocado"],
         ["avocados","avocado"],
@@ -136274,6 +136318,8 @@
         ["canola oil","canola-oil"],
         ["carrot","carrot"],
         ["carrots","carrot"],
+        ["cauliflower","cauliflower"],
+        ["cauliflower florets","cauliflower"],
         ["cayenne","cayenne"],
         ["cayenne pepper","cayenne"],
         ["celery","celery"],
@@ -136354,6 +136400,7 @@
         ["ground nutmeg","nutmeg"],
         ["ground pepper","black-pepper"],
         ["ground turmeric","turmeric"],
+        ["ground white pepper","white-pepper"],
         ["heavy cream","heavy-cream"],
         ["heavy whipping cream","heavy-cream"],
         ["honey","honey"],
@@ -136415,6 +136462,8 @@
         ["pure maple syrup","maple-syrup"],
         ["pure vanilla extract","vanilla"],
         ["quick oats","rolled-oats"],
+        ["raisin","raisins"],
+        ["raisins","raisins"],
         ["rapeseed oil","canola-oil"],
         ["red bell pepper","red-bell-pepper"],
         ["red bell peppers","red-bell-pepper"],
@@ -136432,6 +136481,9 @@
         ["salted butter","salted-butter"],
         ["scallion","green-onion"],
         ["scallions","green-onion"],
+        ["sesame oil","sesame-oil"],
+        ["sesame seed","sesame-seeds"],
+        ["sesame seeds","sesame-seeds"],
         ["shallot","shallot"],
         ["shallots","shallot"],
         ["shortening","shortening"],
@@ -136447,6 +136499,8 @@
         ["split red lentils","red-lentils"],
         ["spring onion","green-onion"],
         ["spring onions","green-onion"],
+        ["strawberries","strawberries"],
+        ["strawberry","strawberries"],
         ["strong flour","bread-flour"],
         ["strong white flour","bread-flour"],
         ["sugar","sugar"],
@@ -136482,6 +136536,7 @@
         ["warm water","water"],
         ["water","water"],
         ["white mushrooms","mushrooms"],
+        ["white pepper","white-pepper"],
         ["white sugar","sugar"],
         ["whole milk","milk"],
         ["yellow onion","yellow-onion"],
@@ -136493,7 +136548,7 @@
     {
       "name": "ingredient_alias_unit",
       "type": "table",
-      "description": "Each alias of two or more words whose last word is a count unit's name, and that unit, or else whose first words are a size's name, and that size: a recipe line with no unit that calls its ingredient by the alias counts in it, as @garlic cloves{2} counts cloves and @large eggs{2} counts large ones.",
+      "description": "Each alias of two or more words whose last word is a count unit's name, and that unit, unless the unit is of whole items and the word is itself an ingredient's alias, as in \"green onion\"; or else whose first words are a size's name, and that size: a recipe line with no unit that calls its ingredient by the alias counts in it, as @garlic cloves{2} counts cloves and @large eggs{2} counts large ones.",
       "schema": {
         "fields": [
           {
@@ -136630,6 +136685,7 @@
       },
       "data": [
         ["ingredient","state","is_default","fdc_id","dataset","description","foodon","nutrients","undrained_fdc_id"],
+        ["almonds","raw",true,170567,"sr-legacy","Nuts, almonds",null,16,null],
         ["apple-cider-vinegar","as_sold",true,173469,"sr-legacy","Vinegar, cider",null,15,null],
         ["avocado","raw",true,171705,"sr-legacy","Avocados, raw, all commercial varieties",null,16,null],
         ["baking-powder","as_sold",true,172803,"sr-legacy","Leavening agents, baking powder, double-acting, sodium aluminum sulfate",null,15,null],
@@ -136654,6 +136710,9 @@
         ["carrot","cooked",false,170394,"sr-legacy","Carrots, cooked, boiled, drained, without salt",null,15,null],
         ["carrot","frozen",false,169983,"sr-legacy","Carrots, frozen, unprepared (Includes foods for USDA's Food Distribution Program)",null,15,null],
         ["carrot","raw",true,170393,"sr-legacy","Carrots, raw",null,15,null],
+        ["cauliflower","cooked",false,170397,"sr-legacy","Cauliflower, cooked, boiled, drained, without salt",null,15,null],
+        ["cauliflower","frozen",false,170398,"sr-legacy","Cauliflower, frozen, unprepared",null,15,null],
+        ["cauliflower","raw",true,169986,"sr-legacy","Cauliflower, raw",null,16,null],
         ["cayenne","dry",true,170932,"sr-legacy","Spices, pepper, red or cayenne",null,15,null],
         ["celery","raw",true,169988,"sr-legacy","Celery, raw",null,15,null],
         ["chickpeas","canned",false,173800,"sr-legacy","Chickpeas (garbanzo beans, bengal gram), mature seeds, canned, drained solids",null,15,175206],
@@ -136712,6 +136771,7 @@
         ["potato","cooked",false,170440,"sr-legacy","Potatoes, boiled, cooked without skin, flesh, without salt",null,15,null],
         ["potato","raw",true,170028,"sr-legacy","Potatoes, white, flesh and skin, raw",null,15,null],
         ["powdered-sugar","as_sold",true,169656,"sr-legacy","Sugars, powdered",null,15,null],
+        ["raisins","dry",true,168165,"sr-legacy","Raisins, dark, seedless (Includes foods for USDA's Food Distribution Program)",null,16,null],
         ["red-bell-pepper","raw",true,170108,"sr-legacy","Peppers, sweet, red, raw",null,15,null],
         ["red-lentils","dry",true,174284,"sr-legacy","Lentils, pink or red, raw",null,14,null],
         ["red-onion","raw",true,790577,"foundation","Onions, red, raw","FOODON_00003515",12,null],
@@ -136722,6 +136782,8 @@
         ["russet-potato","raw",true,170027,"sr-legacy","Potatoes, russet, flesh and skin, raw (Includes foods for USDA's Food Distribution Program)",null,15,null],
         ["salt","as_sold",true,173468,"sr-legacy","Salt, table",null,15,null],
         ["salted-butter","as_sold",true,173410,"sr-legacy","Butter, salted",null,16,null],
+        ["sesame-oil","as_sold",true,171016,"sr-legacy","Oil, sesame, salad or cooking",null,15,null],
+        ["sesame-seeds","dry",true,170150,"sr-legacy","Seeds, sesame seeds, whole, dried",null,15,null],
         ["shallot","raw",true,170499,"sr-legacy","Shallots, raw",null,15,null],
         ["shortening","as_sold",true,173584,"sr-legacy","Shortening, vegetable, household, composite",null,16,null],
         ["sour-cream","as_sold",true,171257,"sr-legacy","Cream, sour, cultured",null,16,null],
@@ -136732,6 +136794,8 @@
         ["spinach","cooked",false,168463,"sr-legacy","Spinach, cooked, boiled, drained, without salt",null,15,null],
         ["spinach","frozen",false,169287,"sr-legacy","Spinach, frozen, chopped or leaf, unprepared (Includes foods for USDA's Food Distribution Program)",null,15,null],
         ["spinach","raw",true,168462,"sr-legacy","Spinach, raw",null,15,null],
+        ["strawberries","frozen",false,168173,"sr-legacy","Strawberries, frozen, unsweetened (Includes foods for USDA's Food Distribution Program)",null,15,null],
+        ["strawberries","raw",true,167762,"sr-legacy","Strawberries, raw",null,15,null],
         ["sugar","as_sold",true,169655,"sr-legacy","Sugars, granulated",null,15,null],
         ["tahini","as_sold",true,170189,"sr-legacy","Seeds, sesame butter, tahini, from roasted and toasted kernels (most common type)",null,15,null],
         ["tamari","as_sold",true,174278,"sr-legacy","Soy sauce made from soy (tamari)",null,15,null],
@@ -136748,6 +136812,7 @@
         ["vegetable-oil","as_sold",true,172370,"sr-legacy","Oil, vegetable, soybean, refined",null,15,null],
         ["walnuts","raw",true,170187,"sr-legacy","Nuts, walnuts, english",null,15,null],
         ["water","as_sold",true,173647,"sr-legacy","Beverages, water, tap, drinking",null,15,null],
+        ["white-pepper","dry",true,170933,"sr-legacy","Spices, pepper, white",null,14,null],
         ["yellow-onion","raw",true,790646,"foundation","Onions, yellow, raw","FOODON_03311276",12,null]
       ]
     },
@@ -136795,6 +136860,8 @@
         ["ingredient","state","portion"],
         ["cream-cheese","as_sold","tbsp, whipped"],
         ["heavy-cream","as_sold","cup, whipped"],
+        ["raisins","dry","small box (1.5 oz)"],
+        ["strawberries","raw","cup, pureed"],
         ["walnuts","raw","cup, in shell, edible yield (7 nuts)"]
       ]
     },
@@ -136853,6 +136920,7 @@
       },
       "data": [
         ["ingredient","taxon","fdc_id","wikidata","taxon_item","none"],
+        ["almonds","NCBITaxon_3755",2346393,null,null,null],
         ["apple-cider-vinegar","NCBITaxon_3749",1750340,null,null,null],
         ["avocado","NCBITaxon_3435",2710824,null,null,null],
         ["baking-powder",null,null,null,null,"Leavening salts and a filler, 27.7 g of carbohydrate in 100 g by USDA, whose source its name does not give."],
@@ -136870,6 +136938,7 @@
         ["cake-flour","NCBITaxon_4564",1104913,null,null,null],
         ["canola-oil","NCBITaxon_3708",748278,null,null,null],
         ["carrot","NCBITaxon_4039",2258586,null,null,null],
+        ["cauliflower","NCBITaxon_3715",2685573,null,null,null],
         ["cayenne",null,null,null,null,"Ground from hot red peppers, and USDA's name does not say of which species."],
         ["celery","NCBITaxon_4045",2346405,null,null,null],
         ["chickpeas","NCBITaxon_3827",2644282,null,null,null],
@@ -136918,6 +136987,7 @@
         ["peanut-butter","NCBITaxon_3818",2262072,null,null,null],
         ["potato","NCBITaxon_4113",2346401,null,null,null],
         ["powdered-sugar",null,null,null,null,"Refined from sugarcane or sugar beet, and USDA's name does not say which."],
+        ["raisins","NCBITaxon_29760",2346412,null,null,null],
         ["red-bell-pepper","NCBITaxon_4072",2258590,null,null,null],
         ["red-lentils","NCBITaxon_3864",2644283,null,null,null],
         ["red-onion","NCBITaxon_4679",790577,null,null,null],
@@ -136927,12 +136997,15 @@
         ["russet-potato","NCBITaxon_4113",2346401,null,null,null],
         ["salt",null,null,null,null,"A mineral, not from an organism."],
         ["salted-butter","NCBITaxon_9913",790508,null,null,null],
+        ["sesame-oil","NCBITaxon_4182",2262073,null,null,null],
+        ["sesame-seeds","NCBITaxon_4182",2262073,null,null,null],
         ["shallot","NCBITaxon_1476995",null,"Q193498","Q193498",null],
         ["shortening",null,null,null,null,"Made from vegetable oils, which USDA's name does not give."],
         ["sour-cream","NCBITaxon_9913",2346387,null,null,null],
         ["soy-sauce",null,null,null,null,"Brewed from soybeans and wheat, so no one organism."],
         ["soybeans","NCBITaxon_3847",1999630,null,null,null],
         ["spinach","NCBITaxon_3562",1999633,null,null,null],
+        ["strawberries","NCBITaxon_3747",2346409,null,null,null],
         ["sugar",null,null,null,null,"Refined from sugarcane or sugar beet, and USDA's name does not say which."],
         ["tahini","NCBITaxon_4182",2262073,null,null,null],
         ["tamari","NCBITaxon_3847",1999630,null,null,null],
@@ -136946,6 +137019,7 @@
         ["vegetable-oil",null,null,null,null,"Sold as soybean oil or as a blend, and a recipe does not say which."],
         ["walnuts","NCBITaxon_16718",2346394,null,null,null],
         ["water",null,null,null,null,"Not from an organism."],
+        ["white-pepper","NCBITaxon_13216",null,"Q43084","Q43084",null],
         ["yellow-onion","NCBITaxon_4679",790646,null,null,null]
       ]
     },
@@ -136989,6 +137063,7 @@
       },
       "data": [
         ["ingredient","origin","none"],
+        ["almonds","harvested",null],
         ["apple-cider-vinegar","none","Fermented from apples, which no ingredient is."],
         ["avocado","harvested",null],
         ["baking-powder","none","Mixed from leavening salts and a filler; USDA's name gives sodium aluminum sulfate alone."],
@@ -137006,6 +137081,7 @@
         ["cake-flour","none","Milled from wheat, which no ingredient is."],
         ["canola-oil","none","Pressed from rapeseed, which no ingredient is."],
         ["carrot","harvested",null],
+        ["cauliflower","harvested",null],
         ["cayenne","none","Ground from dried hot peppers, which no ingredient is."],
         ["celery","harvested",null],
         ["chickpeas","harvested",null],
@@ -137054,6 +137130,7 @@
         ["peanut-butter","none","Ground from peanuts, which no ingredient is."],
         ["potato","harvested",null],
         ["powdered-sugar","none","Ground from refined sugar, with a starch that USDA's name does not give."],
+        ["raisins","harvested",null],
         ["red-bell-pepper","harvested",null],
         ["red-lentils","made_from",null],
         ["red-onion","harvested",null],
@@ -137063,14 +137140,17 @@
         ["russet-potato","harvested",null],
         ["salt","none","Evaporated from brine or mined, which no ingredient is."],
         ["salted-butter","made_from",null],
+        ["sesame-oil","made_from",null],
+        ["sesame-seeds","harvested",null],
         ["shallot","harvested",null],
         ["shortening","none","Made from vegetable oils, which USDA's name does not give."],
         ["sour-cream","made_from",null],
         ["soy-sauce","none","Brewed from soybeans and wheat, and no ingredient is wheat as harvested."],
         ["soybeans","harvested",null],
         ["spinach","harvested",null],
+        ["strawberries","harvested",null],
         ["sugar","none","Refined from sugarcane or sugar beet, which no ingredient is."],
-        ["tahini","none","Ground from sesame seeds, which no ingredient is."],
+        ["tahini","made_from",null],
         ["tamari","made_from",null],
         ["thyme","harvested",null],
         ["tofu","made_from",null],
@@ -137082,6 +137162,7 @@
         ["vegetable-oil","none","Pressed from soybeans or other seeds, and a recipe does not say which."],
         ["walnuts","harvested",null],
         ["water","none","Drawn from a tap or a spring, not grown or made from a food."],
+        ["white-pepper","none","Dried pepper berries with their skin taken off; no ingredient is the fresh berry."],
         ["yellow-onion","harvested",null]
       ]
     },
@@ -137150,7 +137231,9 @@
         ["parmesan",1,"milk"],
         ["red-lentils",1,"lentils"],
         ["salted-butter",1,"milk"],
+        ["sesame-oil",1,"sesame-seeds"],
         ["sour-cream",1,"milk"],
+        ["tahini",1,"sesame-seeds"],
         ["tamari",1,"soybeans"],
         ["tofu",1,"soybeans"],
         ["tomato-paste",1,"tomato"]

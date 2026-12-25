@@ -16,8 +16,8 @@ not guessed.
 |---|---|
 | mass | 3606 |
 | volume | 4331 |
-| count | 2438 |
-| not read | 4056 |
+| count | 2440 |
+| not read | 4054 |
 
 ## Foundation Foods 2026-04-30 (`foundation`): 187 portions
 
@@ -25,8 +25,8 @@ not guessed.
 |---|---|
 | mass | 5 |
 | volume | 78 |
-| count | 50 |
-| not read | 54 |
+| count | 52 |
+| not read | 52 |
 
 ## Count units
 
@@ -52,6 +52,7 @@ it.
 | lemon | 1 | 0 |
 | lime | 1 | 0 |
 | medium | 114 | 0 |
+| onion | 2 | 2 |
 | package | 331 | 2 |
 | piece | 550 | 9 |
 | pinch | 0 | 0 |
@@ -258,7 +259,6 @@ A count unit added to `units/count.toml` reads the phrases that name it.
 | foundation | container | 2 | container |
 | foundation | drumstick | 2 | drumstick |
 | foundation | fillet | 2 | fillet |
-| foundation | onion | 2 | Onion |
 | foundation | order | 2 | order |
 | foundation | paired cooked w | 2 | paired cooked w |
 | sr-legacy | anisette sponge | 2 | anisette sponge (4" x 1-1/8" x 7/8") |
@@ -324,7 +324,6 @@ A count unit added to `units/count.toml` reads the phrases that name it.
 | sr-legacy | loaf | 2 | loaf |
 | sr-legacy | melba round | 2 | melba round |
 | sr-legacy | nut | 2 | nut |
-| sr-legacy | onion | 2 | onion |
 | sr-legacy | parsnip | 2 | parsnip (9" long) |
 | sr-legacy | peanut | 2 | peanut |
 | sr-legacy | pheasant | 2 | pheasant |

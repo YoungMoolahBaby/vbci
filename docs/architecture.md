@@ -75,7 +75,7 @@ recipes and diets, rebuilt from pinned sources and reviewed records.
 | The export is licensed CC0-1.0 whole, and is not written while a publisher in `sources.toml` licenses its data otherwise. | `the_export_is_written_only_while_every_publisher_s_license_is_cc0` |
 | `crates/core` reads the export into typed tables, and refuses one that is not a version 2 Data Package with the keys it knows, each once, a resource that is not a table or is listed twice, a field whose name another field of its resource has, or rows that break what the descriptor says: a first row that is not the fields' names, a value that is neither of its field's type nor null, a primary key repeated or null, a foreign key whose values are not all present and found in the table it names, or one that refers to fields other than that table's primary key. | `an_export_is_a_v2_data_package_with_keys_it_knows`, `each_row_has_a_value_of_its_field_s_type_in_each_field`, `a_primary_key_is_unique_and_never_null`, `a_foreign_key_finds_its_row`, `the_export_loads` |
 | A recipe line's food is the ingredient one of whose aliases is its name, lowercased with single spaces, or is its name after a first word that names a state ("dried oregano"); in the form of that state, else of the one its note names in whole words ("as sold" for `as_sold`; "fresh" for raw, "dried" for dry and "tinned" for canned), else, for a line in cans, in its canned form where it has one, else in its default form. A name that is no alias, a state the ingredient has no form in, or a note naming two, gives the line no food. The states a note can name are the records' own. | `a_line_s_food_is_its_alias_s_ingredient_in_the_note_s_state`, `a_name_s_first_word_may_name_its_state`, `a_line_in_cans_is_of_the_canned_form`, `a_note_names_the_states_the_records_have` |
-| An alias of two or more words whose last word is a count unit's name counts in that unit, and one whose first words are a size's name, such as "large eggs", in that size (`gold.ingredient_alias_unit`), and `docs/ingredients.md` shows the unit beside it. Whether an alias reads so is a review's to see: "celery rib with leaves" would count leaves. | `an_alias_ending_in_a_count_unit_s_name_counts_in_it`, and `the_ingredients_report_is_current` for the report |
+| An alias of two or more words whose last word is a count unit's name counts in that unit, unless the unit is of whole items and the word is itself an ingredient's alias, as in "green onion", and one whose first words are a size's name, such as "large eggs", in that size (`gold.ingredient_alias_unit`), and `docs/ingredients.md` shows the unit beside it. Whether an alias reads so is a review's to see: "celery rib with leaves" would count leaves. | `an_alias_ending_in_a_count_unit_s_name_counts_in_it`, and `the_ingredients_report_is_current` for the report |
 | A line's grams are the range of what the data gives, never one picked from it (decided with Jon, 2026-10-12), less the portions its form lists to be named (`if_named`, above): for a mass unit, by its definition in cooklang's bundled units; for a volume or count unit, read as a portion's unit is, by the food's USDA portions in it, or, where they disagree and the note's words, as one run in their order, are in some of their texts and not all, by those; for a volume unit the food has no portion in, by grams per millilitre from its portions in other volume units; for no unit, where the line's name is an alias ending in a count unit's name, in that unit, by the food's portions in it as for a count unit, and otherwise as whole items (both decided 2026-10-17), by the food's USDA portions in the count units marked whole, or, where they disagree and the note's words, as one run in their order, are in some of their texts and not all, by those. Words beside a unit's name in the unit's own text ("cup, chopped", "large slices") choose among portions as the note's do, and before them; a size none of the portions' texts has ("large cloves" of garlic) chooses none, and the line says so. A pack that gives its weight ("28-oz can") weighs the food by it; where USDA weighs the food drained, by the share of it that USDA's drained can is of the same can with its liquid, the form's `undrained` food, or not at all where the form names none. A pack with a size or a number that is no weight is not read. A range amount gives a range. A line with no amount, an amount in text, a unit that is no mass, volume or count unit, or no portion to use has no grams, and says why. | `each_way_a_line_s_grams_are_reached`, `a_unit_is_read_with_the_words_beside_its_name`, `a_pack_that_gives_its_weight_is_weighed_by_it`, `a_report_says_how_a_unit_s_words_and_a_pack_were_read`, `sticks_sizes_lemons_and_cans_weigh_lines_in_the_export`, `a_line_without_grams_says_why`, `a_report_says_a_bare_count_counts_whole_items`, `a_bare_count_of_each_ingredient_is_weighed_by_its_whole_items`, `a_report_says_a_bare_count_counts_in_its_name_s_unit`, `an_alias_s_unit_weighs_a_bare_count_in_the_export` |
 | A nutrient's total is the sum, over the lines with grams whose food has a value for it, of the grams times the food's amount per 100 g, and says how many lines those are. | `a_total_says_how_many_lines_it_covers` |
 | A recipe's vegan and vegetarian answers are the weakest of its lines': no if one is, else unknown if one is or a line has no food, else yes; a recipe with no line is unknown. Each answer names the lines that decided it. | `a_recipe_s_diet_is_its_weakest_line_s` |
@@ -266,6 +266,22 @@ one small thing per pr"). The choices below were made in steps 17 to 19 and are 
 11. **USDA's lime is read as the Persian lime.** Its name gives no species, but its size does: 2
     inches across, 67 g, with 44 g of juice, where Key limes are smaller. Lime juice, with no
     organism in step 18, is now made from it.
+
+### Decided 2026-12-25
+
+Made in step 20, and Jon's to confirm.
+
+1. **A whole red onion is 197 g and a yellow one 143 g.** USDA's Foundation foods weigh both, 30 red
+   and 44 yellow, in a unit named "Onion", which no count unit read: step 18 took them to have no
+   portion. A small, medium or large one still has no grams. Passed over: the sizes of USDA's
+   "Onions, raw", whose large onion, 150 g, is lighter than its red one.
+2. **In "green onion" the last word is the food, not a unit.** With onion a count unit, the rule of
+   2026-10-17 would have counted green onions in it, and they have no portion in it. An alias's last
+   word is not read as a unit of whole items where it is itself an ingredient's alias. The cost:
+   none found; such an alias's bare count is of whole items either way.
+3. **A box of raisins and a cup of pureed strawberries count only where a line names them**
+   (`if_named`, decided 2026-12-24). USDA's "small box (1.5 oz)" reads as a small raisin, 43 g. A
+   cup of almonds keeps the range of whole, sliced, slivered and ground, as a cup of walnuts does.
 
 ### Layers
 
@@ -511,6 +527,13 @@ The second arc, farm reference data, began on 2026-10-16.
     in millilitres or teaspoons, a range about 1% wide; 20 lines of walnuts and one of cream cheese
     are narrower too. Recipes answering vegan no went from 736 to 739, and yes from 6 to 8. Done,
     with the tests in the rules above.
+20. **Seven more names, and onions by colour.** Strawberries, raisins, sesame seeds, sesame oil,
+    white pepper, cauliflower and almonds, making 101 ingredients with 129 forms, and no new pin;
+    tahini is now made from sesame seeds. The count unit onion (decided above). Measured on
+    2026-12-25 as step 17 was: of the 13,858 lines, those that reach an ingredient went from 8,455
+    to 8,560, and those with grams from 7,250 to 7,367, 31 of them whole red and yellow onions; no
+    line lost or changed its ingredient or its grams. Recipes answering vegan yes went from 8 to 12,
+    and no stayed 739. Done, with the tests in the rules above.
 
 **Later:** the rest of farm reference data. A grower's weight per bunch or head comes from harvests
 that record both a count and a weight, so it is measured, not typed; the 2026-10-11 search found
@@ -523,18 +546,19 @@ rice crops wait for a USDA food for each as harvested. Cooked carrot's one porti
 reads "carrot", which no unit reads, so a bare count of cooked carrot has no grams. A note narrows a
 line's portions only where its words are in their texts as one run in their order: `@onion{1}(large,
 chopped)` gets every size, and `@onion{1}(2)` names "medium (2-1/2" dia)". In the 1,461 recipes,
-1,205 lines of VBCI's ingredients are still without grams after step 19: 717 have no amount, salt's
-and black pepper's most; 114 are in a `pinch`, 71 of them of salt, which USDA has no portion of; 40
+1,193 lines of VBCI's ingredients are still without grams after step 20: 729 have no amount, salt's
+and black pepper's most; 115 are in a `pinch`, 71 of them of salt, which USDA has no portion of; 40
 are bay leaves by the leaf, which USDA weighs crumbled; 34 have an amount cooklang reads as text
-("¾", "to taste"); and red and yellow onions have no portion at all. A size given as a line's unit
-wins over its name's unit: `@garlic cloves{2%large}` has no grams, as garlic has no portion in
-`large`. A weight in parentheses after a unit ("1 cup (198 g)") is not read: the unit is weighed by
-USDA's portion. `each` and `items` are not read as whole items where the food has no portion in
-them. A pack is read by a weight alone, not by a volume ("12-fl-oz can"). "kosher salt" and "sea
-salt" wait for foods of their own, and "pepper" reads as black pepper, so `@pepper{1}`, a bell
-pepper, has no grams. The largest gap is still names: 5,403 of the 13,858 lines reach no ingredient,
-kosher salt, ginger, oil, instant yeast and sea salt the most; strawberries, sesame oil, raisins,
-white pepper, sesame seeds, cauliflower and almonds are the next that USDA has foods for.
+("¾", "to taste"); and 43 are red and yellow onions by size or by the cup, which USDA weighs whole
+alone. A size given as a line's unit wins over its name's unit: `@garlic cloves{2%large}` has no
+grams, as garlic has no portion in `large`. A weight in parentheses after a unit ("1 cup (198 g)")
+is not read: the unit is weighed by USDA's portion. `each` and `items` are not read as whole items
+where the food has no portion in them. A pack is read by a weight alone, not by a volume ("12-fl-oz
+can"). "kosher salt" and "sea salt" wait for foods of their own, and "pepper" reads as black pepper,
+so `@pepper{1}`, a bell pepper, has no grams. The largest gap is still names: 5,298 of the 13,858
+lines reach no ingredient, kosher salt, ginger, oil, instant yeast and sea salt the most; whole
+wheat flour, sweet potatoes, pine nuts, peas, butternut squash, blueberries and white vinegar are
+among the next that USDA has foods for.
 
 ### Grades
 

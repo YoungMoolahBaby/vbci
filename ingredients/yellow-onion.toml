@@ -9,7 +9,7 @@ description = "Onions, yellow, raw"
 [origin]
 harvested = true
 
-# USDA gives it no portion, so only a line in grams or ounces has grams.
+# USDA weighs it whole alone: a line in cups, or of a small or a large one, has no grams.
 [[form]]
 state = "raw"
 fdc_id = 790646

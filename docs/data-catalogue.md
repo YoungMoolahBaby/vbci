@@ -637,7 +637,7 @@ Columns: `alias` VARCHAR, `ingredient` VARCHAR.
 
 ### gold.ingredient_alias_unit
 
-A view. Each alias of two or more words whose last word is a count unit's name, and that unit, or else whose first words are a size's name, and that size: a recipe line with no unit that calls its ingredient by the alias counts in it, as @garlic cloves{2} counts cloves and @large eggs{2} counts large ones.
+A view. Each alias of two or more words whose last word is a count unit's name, and that unit, unless the unit is of whole items and the word is itself an ingredient's alias, as in "green onion"; or else whose first words are a size's name, and that size: a recipe line with no unit that calls its ingredient by the alias counts in it, as @garlic cloves{2} counts cloves and @large eggs{2} counts large ones.
 
 Columns: `alias` VARCHAR, `unit` VARCHAR.
 

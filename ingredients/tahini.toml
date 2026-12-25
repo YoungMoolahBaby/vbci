@@ -7,7 +7,7 @@ fdc_id = 2262073
 description = "Sesame butter, creamy"
 
 [origin]
-none = "Ground from sesame seeds, which no ingredient is."
+made_from = ["sesame-seeds"]
 
 # USDA has five; this one its name calls the most common type.
 [[form]]

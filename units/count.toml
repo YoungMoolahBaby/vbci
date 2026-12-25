@@ -114,6 +114,12 @@ key = "avocado"
 names = ["avocado", "avocados"]
 whole = true
 
+# "Onion", the unit Foundation foods weigh one red and one yellow onion in.
+[[unit]]
+key = "onion"
+names = ["onion", "onions"]
+whole = true
+
 [[unit]]
 key = "can"
 names = ["can", "cans"]

@@ -549,6 +549,9 @@ WITH last_word AS (
     SELECT a.alias, n.unit
     FROM silver.ingredient_alias a
     JOIN silver.count_unit_name n ON n.name = regexp_extract(a.alias, ' ([^ ]+)$', 1)
+    JOIN silver.count_unit u ON u.unit = n.unit
+    -- In "green onion" the last word is the food, as onion is an ingredient, not a unit of it.
+    WHERE NOT (u.whole AND n.name IN (SELECT alias FROM silver.ingredient_alias))
 )
 SELECT alias, unit FROM last_word
 UNION ALL
@@ -557,7 +560,7 @@ FROM silver.ingredient_alias a
 JOIN silver.count_unit_name n ON starts_with(a.alias, n.name || ' ')
 JOIN silver.count_unit u ON u.unit = n.unit AND u.size
 WHERE a.alias NOT IN (SELECT alias FROM last_word);
-COMMENT ON VIEW gold.ingredient_alias_unit IS 'Each alias of two or more words whose last word is a count unit''s name, and that unit, or else whose first words are a size''s name, and that size: a recipe line with no unit that calls its ingredient by the alias counts in it, as @garlic cloves{2} counts cloves and @large eggs{2} counts large ones.';
+COMMENT ON VIEW gold.ingredient_alias_unit IS 'Each alias of two or more words whose last word is a count unit''s name, and that unit, unless the unit is of whole items and the word is itself an ingredient''s alias, as in "green onion"; or else whose first words are a size''s name, and that size: a recipe line with no unit that calls its ingredient by the alias counts in it, as @garlic cloves{2} counts cloves and @large eggs{2} counts large ones.';
 
 CREATE VIEW gold.count_unit AS
 SELECT unit, whole, size, pack FROM silver.count_unit;
