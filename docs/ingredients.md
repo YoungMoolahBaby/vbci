@@ -92,6 +92,17 @@ a word says it is cut, one that is dry by default is left out.
 | yellow cornmeal | `yellow-cornmeal`, `degermed-yellow-cornmeal` |
 | yoghurt, yogurt | `nonfat-yogurt`, `lowfat-yogurt`, `whole-milk-yogurt`, `nonfat-greek-yogurt`, `lowfat-greek-yogurt`, `whole-milk-greek-yogurt` |
 
+## A choice of foods
+
+A line whose name gives a choice, such as `parsley or cilantro`, is read as each food it
+names: its diet answer is the one they share, else unknown, and its grams the range over
+them, where each has some. The end of the last name finishes one before it where that is a
+name, as `lemon or lime juice` is two juices. Else a name beside a longer one may be cut
+short, as `rice` is in `rice or white vinegar`, and the line has no food; unless it is a
+plural, ends as the other does, or is or ends in one of these (`names.toml`):
+
+`agave`, `agave nectar`, `bourbon`, `broth`, `butter`, `buttermilk`, `chard`, `cheese`, `cilantro`, `cornstarch`, `extract`, `greek yogurt`, `half-and-half`, `heavy cream`, `honey`, `juice`, `kale`, `ketchup`, `mayonnaise`, `milk`, `oil`, `parsley`, `paste`, `plain yogurt`, `powder`, `sauce`, `sour cream`, `stock`, `sugar`, `syrup`, `tahini`, `tamari`, `vegetable shortening`, `vinegar`, `water`.
+
 ## Active dry yeast (`active-dry-yeast`)
 
 Aliases: active dry yeast, active-dry yeast, dried active yeast.

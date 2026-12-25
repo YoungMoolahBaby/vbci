@@ -3,6 +3,9 @@
 //! picks one: its diet answer is the one they share, and its grams are the range over them.
 //!
 //! An alias, in `ingredients/`, names one ingredient alone; so no name here is one.
+//!
+//! And the names that are complete as they stand, for a line that gives a choice of foods: in "butter or
+//! vegetable oil" butter is butter, while in "rice or white vinegar" rice is not rice.
 
 use crate::Ingredients;
 use serde::Deserialize;
@@ -23,6 +26,9 @@ pub struct SharedName {
 #[derive(Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct SharedNames {
+    /// Names that, alone or ending a longer one, are complete beside an "or": the longer name on the
+    /// other side does not finish them. Each is a name here or in `ingredients/`, or ends one.
+    pub complete: Vec<String>,
     pub shared: Vec<SharedName>,
 }
 
@@ -78,6 +84,28 @@ impl SharedNames {
                 )));
             }
         }
+        let aliases = ingredients.ingredient.iter().flat_map(|i| &i.aliases);
+        let names = aliases.chain(read.shared.iter().flat_map(|s| &s.names));
+        let names: BTreeSet<&str> = names
+            .flat_map(|n| {
+                let ends = n.match_indices(' ').map(|(at, _)| &n[at + 1..]);
+                ends.chain([n.as_str()])
+            })
+            .collect();
+        let mut seen = BTreeSet::new();
+        for name in &read.complete {
+            if !crate::is_name(name) {
+                return Err(at(format!(
+                    "complete {name:?} is not lowercase with single spaces"
+                )));
+            }
+            if !seen.insert(name) {
+                return Err(at(format!("complete {name:?} is listed twice")));
+            }
+            if !names.contains(name.as_str()) {
+                return Err(at(format!("complete {name:?} ends no name")));
+            }
+        }
         Ok(read)
     }
 }
@@ -95,16 +123,22 @@ mod tests {
             );
             (format!("{id}.toml"), text)
         };
-        Ingredients::parse(&["corn-oil", "cilantro", "seed"].map(file)).unwrap()
+        let mut files = ["corn-oil", "cilantro", "seed"].map(file);
+        files[0].1 = files[0].1.replace("[\"corn-oil\"]", "[\"corn oil\"]");
+        Ingredients::parse(&files).unwrap()
     }
 
-    const GOOD: &str = "[[shared]]\nnames = [\"coriander\", \"some coriander\"]\n\
+    const GOOD: &str = "complete = [\"oil\"]\n\n[[shared]]\nnames = [\"coriander\", \"some coriander\"]\n\
                         ingredients = [\"cilantro\", \"seed\"]\n";
 
     #[test]
     fn a_shared_name_may_be_any_of_several_ingredients() {
         let i = ingredients();
         let read = SharedNames::parse(GOOD, &i).unwrap();
+        for name in ["corn oil", "coriander", "seed"] {
+            let text = GOOD.replacen("[\"oil\"]", &format!("[{name:?}]"), 1);
+            assert!(SharedNames::parse(&text, &i).is_ok(), "{name}");
+        }
         assert_eq!(read.shared[0].ingredients, ["cilantro", "seed"]);
         for (from, to, why) in [
             (
@@ -139,6 +173,17 @@ mod tests {
                 "an entry has no name",
             ),
             ("names", "why = \"x\"\nnames", "unknown field `why`"),
+            (
+                "[\"oil\"]",
+                "[\"Oil\"]",
+                "complete \"Oil\" is not lowercase",
+            ),
+            (
+                "[\"oil\"]",
+                "[\"oil\", \"oil\"]",
+                "complete \"oil\" is listed twice",
+            ),
+            ("[\"oil\"]", "[\"corn\"]", "complete \"corn\" ends no name"),
         ] {
             let text = GOOD.replacen(from, to, 1);
             assert_ne!(text, GOOD, "{from}");

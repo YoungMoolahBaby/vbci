@@ -262,6 +262,11 @@ CREATE TABLE silver.shared_name_ingredient (
 );
 COMMENT ON TABLE silver.shared_name_ingredient IS 'Each ingredient a shared name may mean, in the order names.toml lists them.';
 
+CREATE TABLE silver.complete_name (
+    name TEXT PRIMARY KEY CHECK (name <> '' AND name = lower(name) AND name = trim(name))
+);
+COMMENT ON TABLE silver.complete_name IS 'Each name that, alone or ending a longer one, is complete beside an "or", as names.toml lists them: "butter", in "butter or vegetable oil".';
+
 CREATE TABLE silver.ingredient_unclear_if (
     ingredient TEXT NOT NULL REFERENCES silver.ingredient (ingredient),
     word       TEXT NOT NULL CHECK (word <> '' AND word = lower(word) AND word NOT LIKE '% %'),
@@ -647,6 +652,10 @@ COMMENT ON VIEW gold.shared_name_unit IS 'Each shared name that ends in a count 
 CREATE VIEW gold.shared_name_ingredient AS
 SELECT name, position, ingredient FROM silver.shared_name_ingredient;
 COMMENT ON VIEW gold.shared_name_ingredient IS 'Each ingredient a shared name may mean, in the record''s order. A recipe line so named is read as each of them: its diet answer is the one they share, else unknown, and its grams the range over them.';
+
+CREATE VIEW gold.complete_name AS
+SELECT name FROM silver.complete_name;
+COMMENT ON VIEW gold.complete_name IS 'Each name that, alone or ending a longer one, is complete where a recipe line gives a choice of foods: "butter or vegetable oil" is butter, or vegetable oil. Another name, unless a plural, may be cut short there, as "rice" is in "rice or white vinegar".';
 
 CREATE VIEW gold.ingredient_alias_unit AS
 SELECT name AS alias, unit FROM gold.name_unit

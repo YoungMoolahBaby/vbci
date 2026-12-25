@@ -2201,7 +2201,7 @@
       },
       {
         "path": "names.toml",
-        "sha256": "7d156cc0721d9f6e760b84c248edebbcc9a7105707e9202341d6ed13e49a75bf"
+        "sha256": "5a4a31255d8422f78789a5097b0759c695132632274b183c17c699a5a5482cc7"
       },
       {
         "path": "nutrients.toml",
@@ -140660,6 +140660,60 @@
         ["yogurt",1,"nonfat-yogurt"],
         ["yogurt",6,"whole-milk-greek-yogurt"],
         ["yogurt",3,"whole-milk-yogurt"]
+      ]
+    },
+    {
+      "name": "complete_name",
+      "type": "table",
+      "description": "Each name that, alone or ending a longer one, is complete where a recipe line gives a choice of foods: \"butter or vegetable oil\" is butter, or vegetable oil. Another name, unless a plural, may be cut short there, as \"rice\" is in \"rice or white vinegar\".",
+      "schema": {
+        "fields": [
+          {
+            "name": "name",
+            "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "name"
+        ]
+      },
+      "data": [
+        ["name"],
+        ["agave"],
+        ["agave nectar"],
+        ["bourbon"],
+        ["broth"],
+        ["butter"],
+        ["buttermilk"],
+        ["chard"],
+        ["cheese"],
+        ["cilantro"],
+        ["cornstarch"],
+        ["extract"],
+        ["greek yogurt"],
+        ["half-and-half"],
+        ["heavy cream"],
+        ["honey"],
+        ["juice"],
+        ["kale"],
+        ["ketchup"],
+        ["mayonnaise"],
+        ["milk"],
+        ["oil"],
+        ["parsley"],
+        ["paste"],
+        ["plain yogurt"],
+        ["powder"],
+        ["sauce"],
+        ["sour cream"],
+        ["stock"],
+        ["sugar"],
+        ["syrup"],
+        ["tahini"],
+        ["tamari"],
+        ["vegetable shortening"],
+        ["vinegar"],
+        ["water"]
       ]
     },
     {

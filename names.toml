@@ -6,6 +6,24 @@
 # common meanings USDA has no food for is not here: "mustard" may be Dijon mustard, and "sage" the
 # fresh leaf. A name is lowercase with single spaces, is in one entry, and is no ingredient's alias,
 # as an alias names one ingredient alone. Read by crates/records (src/names.rs).
+#
+# `complete` lists names that are complete as they stand, alone or ending a longer one, for a line
+# that gives a choice: in "butter or vegetable oil" butter is butter. Any other name beside a longer
+# one may be cut short, and then the line has no food: "rice" in "rice or white vinegar", "white
+# wine" in "white wine or balsamic vinegar", "cream" in "coconut milk or cream". So a name is here
+# where neither end of another name goes with it to make a food VBCI has no name for: "rice", "wine",
+# "almond", "garlic", "cream", "yogurt", "flour" and "salt" are not. Where VBCI has the name, it is
+# tried first: "milk or dark chocolate" is milk chocolate. A plural needs no entry.
+
+complete = [
+    # What a name ends in.
+    "broth", "cheese", "extract", "juice", "milk", "oil", "paste", "powder", "sauce", "stock",
+    "sugar", "syrup", "vinegar",
+    # Foods.
+    "agave", "agave nectar", "bourbon", "butter", "buttermilk", "chard", "cilantro", "cornstarch",
+    "greek yogurt", "half-and-half", "heavy cream", "honey", "kale", "ketchup", "mayonnaise",
+    "parsley", "plain yogurt", "sour cream", "tahini", "tamari", "vegetable shortening", "water",
+]
 
 [[shared]]
 names = ["oil", "cooking oil"]

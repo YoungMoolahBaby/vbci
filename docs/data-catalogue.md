@@ -342,6 +342,12 @@ Columns: `item` VARCHAR, `revision` BIGINT, `sha256` VARCHAR, `bytes` BIGINT, `c
 
 ## silver
 
+### silver.complete_name
+
+A table. Each name that, alone or ending a longer one, is complete beside an "or", as names.toml lists them: "butter", in "butter or vegetable oil".
+
+Columns: `name` VARCHAR.
+
 ### silver.count_unit
 
 A table. Each count unit, from units/count.toml: a unit a recipe counts in, which no mass or volume unit converts.
@@ -608,6 +614,12 @@ Other columns: `item` VARCHAR, `property` VARCHAR, `position` INTEGER, `rank` VA
 A view. Names USDA's data gives a linked food that no ingredient lists as an alias yet: unknown until a person reviews one into an ingredient's aliases. From SR Legacy's common names and from the parentheses in USDA's names, less notes such as "Includes foods for ...".
 
 Columns: `ingredient` VARCHAR, `candidate` VARCHAR, `source` VARCHAR, `fdc_id` INTEGER.
+
+### gold.complete_name
+
+A view. Each name that, alone or ending a longer one, is complete where a recipe line gives a choice of foods: "butter or vegetable oil" is butter, or vegetable oil. Another name, unless a plural, may be cut short there, as "rice" is in "rice or white vinegar".
+
+Columns: `name` VARCHAR.
 
 ### gold.count_unit
 

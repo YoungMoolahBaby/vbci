@@ -363,6 +363,10 @@ fn load_shared_names(conn: &Connection, names: &SharedNames) -> Result<(), Strin
             }
         }
     }
+    for name in &names.complete {
+        conn.execute("INSERT INTO silver.complete_name VALUES (?)", params![name])
+            .map_err(|e| format!("{} {name:?}: {e}", SharedNames::PATH))?;
+    }
     Ok(())
 }
 
@@ -1258,6 +1262,21 @@ pub fn ingredients_report(conn: &Connection) -> Result<String, String> {
         out.push_str(&line);
         out.push('\n');
     }
+    let complete = rows(
+        conn,
+        "SELECT '`' || name || '`' FROM gold.complete_name ORDER BY name",
+        |r| r.get::<_, String>(0),
+    )?;
+    out.push_str(&format!(
+        "\n## A choice of foods\n\n\
+         A line whose name gives a choice, such as `parsley or cilantro`, is read as each food it\n\
+         names: its diet answer is the one they share, else unknown, and its grams the range over\n\
+         them, where each has some. The end of the last name finishes one before it where that is a\n\
+         name, as `lemon or lime juice` is two juices. Else a name beside a longer one may be cut\n\
+         short, as `rice` is in `rice or white vinegar`, and the line has no food; unless it is a\n\
+         plural, ends as the other does, or is or ends in one of these (`names.toml`):\n\n{}.\n",
+        complete.join(", ")
+    ));
     let ids = rows(
         conn,
         "SELECT ingredient, name FROM silver.ingredient ORDER BY ingredient",
@@ -5135,6 +5154,55 @@ codes = ["269", "269.3"]
             written == crops_report(&w).unwrap(),
             "{CROPS_PATH} is not what the warehouse writes: run `cargo run -p balaena-warehouse -- crops`"
         );
+    }
+
+    /// A name complete beside an "or" starts no other name, as "rice" starts "rice vinegar", or the
+    /// name is here: a choice whose last name ends as it does is read as it first, "milk or dark
+    /// chocolate" as milk chocolate.
+    #[test]
+    fn a_complete_name_starts_no_other_or_has_a_reason() {
+        found_only_where_listed(
+            "SELECT DISTINCT n.name FROM gold.complete_name c JOIN (
+                 SELECT alias AS name FROM silver.ingredient_alias
+                 UNION ALL SELECT name FROM silver.shared_name
+             ) n ON contains(' ' || n.name, ' ' || c.name || ' ')",
+            &[
+                (
+                    "the same food, by a longer name",
+                    &[
+                        "agave nectar",
+                        "agave syrup",
+                        "cilantro leaves",
+                        "parsley leaves",
+                        "tahini paste",
+                        "tamari sauce",
+                        "tamari soy sauce",
+                    ],
+                ),
+                (
+                    "read as it first",
+                    &[
+                        "bread and butter pickles",
+                        "milk chocolate",
+                        "milk chocolate chips",
+                        "milk powder",
+                        "plain whole milk greek yogurt",
+                        "plain whole milk yogurt",
+                        "whole milk greek yogurt",
+                        "whole milk mozzarella",
+                        "whole milk powder",
+                        "whole milk ricotta",
+                        "whole milk ricotta cheese",
+                    ],
+                ),
+            ],
+        );
+        let w = warehouse();
+        assert_eq!(
+            count(&w, "SELECT count(*) FROM gold.complete_name"),
+            count(&w, "SELECT count(*) FROM silver.complete_name")
+        );
+        assert!(count(&w, "SELECT count(*) FROM gold.complete_name") >= 10);
     }
 
     /// A line with a shared name is told a diet only where all its foods share the answer, so where

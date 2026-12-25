@@ -651,6 +651,7 @@ mod tests {
                 "shared_name",
                 "shared_name_unit",
                 "shared_name_ingredient",
+                "complete_name",
                 "ingredient_form",
                 "ingredient_form_if_named",
                 "ingredient_form_not_by",

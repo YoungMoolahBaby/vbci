@@ -230,7 +230,8 @@ pub enum How {
     /// with a size's: the food's USDA portions in that unit, as `Portions` or `PortionsByNote` say.
     Named(String, Box<How>),
     /// It may be any of several foods, whose grams differ: the range over them, with what each has,
-    /// by its ingredient, in the line's order. One with no USDA portion for the line gives none.
+    /// by its ingredient, in the line's order. One with no USDA portion for the line gives none, where
+    /// another its name may as well mean has one.
     AnyOf(Vec<(String, Weighed)>),
 }
 
@@ -239,6 +240,11 @@ pub enum How {
 pub enum NoGrams {
     /// Its name is no ingredient's alias.
     NoIngredient,
+    /// Its name gives a choice of foods, and this side of it may be cut short: "rice" in "rice or
+    /// white vinegar".
+    Short(String),
+    /// Its name gives a choice of foods, and this side of it has none, or no grams, for this reason.
+    Side(String, Box<NoGrams>),
     /// This word in its name leaves unclear which food it is, and nothing else in the line says.
     Unclear(String),
     /// Its note names a state its ingredient has no form in.
@@ -295,7 +301,7 @@ pub struct Line {
     /// Whether the recipe can be made without it, as it says.
     pub optional: bool,
     /// The food it is: none when its name or note finds none, and each it may be when its name is of
-    /// several (`names.toml`).
+    /// several (`names.toml`) or gives a choice ("parsley or cilantro").
     pub foods: Vec<Food>,
     /// What its name says where it finds no food, if anything.
     pub told: Option<Told>,
@@ -534,6 +540,8 @@ struct Portion {
 struct Kitchen {
     /// Each alias with its ingredient, and each shared name with every ingredient it may mean.
     aliases: BTreeMap<String, Vec<String>>,
+    /// Names that, alone or ending a longer one, are complete beside an "or".
+    complete: BTreeSet<String>,
     /// Each ingredient with each word that, in its name, leaves unclear which food it is.
     unclear: BTreeSet<(String, String)>,
     forms: Vec<Form>,
@@ -589,6 +597,12 @@ impl Kitchen {
         }
         for (name, of) in shared {
             aliases.insert(name.to_string(), of.into_values().collect());
+        }
+        let (t, [name]) = columns(export, "complete_name", ["name"])?;
+        let mut complete = BTreeSet::new();
+        for (n, r) in t.rows.iter().enumerate() {
+            let name = text(&r[name]).ok_or_else(|| bad("complete_name", n))?;
+            complete.insert(name.to_string());
         }
         let (t, [name, vegan, vegetarian]) =
             columns(export, "diet_name", ["name", "vegan", "vegetarian"])?;
@@ -843,6 +857,7 @@ impl Kitchen {
         }
         Ok(Kitchen {
             aliases,
+            complete,
             unclear,
             forms,
             foods,
@@ -956,6 +971,90 @@ impl Kitchen {
         }
         read.alias = lead.to_string();
         self.said(read, &name[cut..])
+    }
+
+    /// The names a line's name gives, read: one, or each side of a choice, "parsley or cilantro".
+    fn sides(&self, name: &str) -> Result<Vec<Name>, NoGrams> {
+        match self.name(name) {
+            Some(name) => Ok(vec![name]),
+            None => self.choice(name),
+        }
+    }
+
+    /// Each side of a name that gives a choice, before an "or", or a comma before one: "honey,
+    /// molasses, or maple syrup". The end of the last side finishes one before it where that is a
+    /// name: "lemon or lime juice" is two juices. Else each side is a name alone, and none may be cut
+    /// short beside another (`cut_short`). A word for its size, its state or how it is prepared is of
+    /// the sides after it too, up to one with its own; those after the last side are of all.
+    fn choice(&self, name: &str) -> Result<Vec<Name>, NoGrams> {
+        let none = || NoGrams::NoIngredient;
+        let mut text = key(name);
+        // "peanut oil (or vegetable oil)".
+        if let Some((before, rest)) = text.split_once(" (or ")
+            && let Some((side, after)) = rest.split_once(')')
+        {
+            text = format!("{before} or {side}{after}");
+        }
+        let (before, last) = text.rsplit_once(" or ").ok_or_else(none)?;
+        let (last, end) = last.split_at(last.find([',', '(']).unwrap_or(last.len()));
+        let last = last.trim();
+        let mut sides = Vec::new();
+        let before = before.split(" or ").flat_map(|side| side.split(','));
+        for side in before.map(str::trim).filter(|s| !s.is_empty()) {
+            let ends = last.match_indices(' ').map(|(at, _)| &last[at..]);
+            let finished = ends.map(|end| format!("{side}{end}"));
+            let mut finished = finished.filter(|name| name != last);
+            let read = finished.find_map(|name| self.name(&name));
+            sides.push(read.or_else(|| self.name(side)).ok_or_else(none)?);
+        }
+        sides.push(self.name(last).ok_or_else(none)?);
+        for (n, side) in sides.iter().enumerate() {
+            let mut others = sides.iter().enumerate().filter(|(m, _)| *m != n);
+            if others.any(|(m, other)| self.cut_short(&side.alias, &other.alias, m < n)) {
+                return Err(NoGrams::Short(side.alias.clone()));
+            }
+        }
+        for n in 1..sides.len() {
+            let (before, side) = sides.split_at_mut(n);
+            let (before, side) = (&before[n - 1], &mut side[0]);
+            side.state = side.state.or(before.state);
+            side.size = side.size.take().or_else(|| before.size.clone());
+            if side.words.is_empty() {
+                side.words = before.words.clone();
+            }
+        }
+        let said = sides.into_iter().map(|side| self.said(side, end));
+        said.collect::<Option<_>>().ok_or_else(none)
+    }
+
+    /// Whether `name`, a side of a choice, may be cut short beside `other`, a longer one: its end left
+    /// to the other's, as "rice" in "rice or white vinegar" and "lime" in "lemon juice or lime"; or,
+    /// after it, its start, as "cream" in "coconut milk or cream". It may where the two do make another
+    /// food's name, and else unless it ends as the other does, starts it ("egg or egg white"), is a
+    /// plural or ends in a name of `complete`.
+    fn cut_short(&self, name: &str, other: &str, is_after: bool) -> bool {
+        let last = |s: &str| {
+            let last = s.rsplit(' ').next().unwrap_or_default();
+            last.strip_suffix('s').unwrap_or(last).to_string()
+        };
+        if !other.contains(' ') || last(name) == last(other) || after(other, name).is_some() {
+            return false;
+        }
+        let another = |made: String| {
+            let of = self.aliases.get(&made);
+            of.is_some_and(|of| Some(of) != self.aliases.get(name))
+        };
+        let mut spaces = other.match_indices(' ').map(|(at, _)| at);
+        let made = spaces.any(|at| {
+            let (start, end) = other.split_at(at);
+            another(format!("{name}{end}")) || is_after && another(format!("{start} {name}"))
+        });
+        let complete = (self.complete.iter()).any(|c| {
+            name.strip_suffix(c.as_str())
+                .is_some_and(|s| s.is_empty() || s.ends_with(' '))
+        });
+        let plural = name.ends_with('s') && !name.ends_with("ss");
+        made || !(complete || plural)
     }
 
     /// `read` with what `text`, a name's end or a note, says of the food; none where it says
@@ -1184,49 +1283,44 @@ impl Kitchen {
         Ok((amount.times(per), how))
     }
 
-    /// A line's grams, of the food it is, or over those it may be. Where they have the same, by a mass
-    /// say, those; else the range over those USDA has a portion for the line of, which another having
-    /// none does not widen: nobody counts ground ginger in slices. One that has none for another
-    /// reason, as whole cloves have no teaspoon of ground ones, leaves the line none.
+    /// The foods a line's sides are, each once, and its grams. Of a side, over those its name may mean
+    /// (`over`); of several, over them all, and none where one side has none: a cook may use it.
     fn grams_of(
         &self,
-        foods: &[Food],
+        sides: &[(Name, Vec<Food>)],
         quantity: Option<&Quantity>,
         unit: Option<&LineUnit>,
         note: &str,
-        name: &Name,
-    ) -> Weighed {
-        let each: Vec<Weighed> = foods
-            .iter()
-            .map(|f| self.grams(f, quantity, unit, note, name))
-            .collect();
-        if each.windows(2).all(|w| w[0] == w[1]) {
-            return each
-                .into_iter()
-                .next()
-                .unwrap_or(Err(NoGrams::NoIngredient));
-        }
-        let no_portion = |e: &NoGrams| {
-            matches!(
-                e,
-                NoGrams::NoPortion(_) | NoGrams::NoWhole | NoGrams::NoNamedPortion(_)
-            )
-        };
-        let mut why = each.iter().filter_map(|g| g.as_ref().err());
-        if let Some(e) = why.find(|e| !no_portion(e)) {
-            return Err(e.clone());
-        }
-        let ranges = each.iter().filter_map(|g| g.as_ref().ok().map(|(r, _)| *r));
-        match ranges.reduce(Range::over) {
-            Some(range) => {
-                let names = foods.iter().map(|f| f.ingredient.clone());
-                Ok((range, How::AnyOf(names.zip(each).collect())))
+    ) -> (Vec<Food>, Weighed) {
+        let (mut foods, mut each) = (Vec::new(), Vec::new());
+        let mut of_sides = Vec::new();
+        for (name, may_be) in sides {
+            let own = may_be
+                .iter()
+                .map(|f| self.grams(f, quantity, unit, note, name));
+            let own: Vec<Weighed> = own.collect();
+            of_sides.push(over(may_be, own.clone()));
+            for one in may_be.iter().cloned().zip(own) {
+                if !foods
+                    .iter()
+                    .cloned()
+                    .zip(each.iter().cloned())
+                    .any(|had| had == one)
+                {
+                    foods.push(one.0);
+                    each.push(one.1);
+                }
             }
-            None => each
-                .into_iter()
-                .next()
-                .unwrap_or(Err(NoGrams::NoIngredient)),
         }
+        let mut without = sides.iter().zip(&of_sides);
+        let grams = match without.find_map(|((name, _), g)| Some((name, g.as_ref().err()?))) {
+            Some((_, why)) if of_sides.iter().all(|g| g.as_ref().err() == Some(why)) => {
+                Err(why.clone())
+            }
+            Some((name, why)) => Err(NoGrams::Side(name.alias.clone(), Box::new(why.clone()))),
+            None => over(&foods, each),
+        };
+        (foods, grams)
     }
 
     /// The grams of `food` a line's quantity gives, and how, or why it gives none. `name` is the
@@ -1446,6 +1540,36 @@ impl Kitchen {
     }
 }
 
+/// The grams over the foods a line's name may mean, from what `each` has. Where they have the same, by
+/// a mass say, those; else the range over those USDA has a portion for the line of, which another
+/// having none does not widen: nobody counts ground ginger in slices. One that has none for another
+/// reason, as whole cloves have no teaspoon of ground ones, leaves the line none.
+fn over(foods: &[Food], each: Vec<Weighed>) -> Weighed {
+    let first = each.first().cloned();
+    let first = first.unwrap_or(Err(NoGrams::NoIngredient));
+    if each.iter().all(|g| *g == first) {
+        return first;
+    }
+    let no_portion = |e: &NoGrams| {
+        matches!(
+            e,
+            NoGrams::NoPortion(_) | NoGrams::NoWhole | NoGrams::NoNamedPortion(_)
+        )
+    };
+    let mut why = each.iter().filter_map(|g| g.as_ref().err());
+    if let Some(e) = why.find(|e| !no_portion(e)) {
+        return Err(e.clone());
+    }
+    let ranges = each.iter().filter_map(|g| g.as_ref().ok().map(|(r, _)| *r));
+    match ranges.reduce(Range::over) {
+        Some(range) => {
+            let names = foods.iter().map(|f| f.ingredient.clone());
+            Ok((range, How::AnyOf(names.zip(each).collect())))
+        }
+        None => first,
+    }
+}
+
 /// The weakest of the answers of the lines a recipe is not made without: no if one is, else unknown
 /// if one is, else yes; with the lines that decided it, and the optional ones that would weaken it.
 /// A line that may be one of several foods is what they all are, else unknown; one with no food is no
@@ -1516,16 +1640,22 @@ pub fn analyze(text: &str, export: &Export) -> Result<Report, String> {
         let note = defined.note.clone().unwrap_or_default();
         let unit_of = |q: Option<&Quantity>| q.and_then(|q| q.unit()).and_then(|u| kitchen.unit(u));
         let defined_unit = unit_of(defined.quantity.as_ref());
-        let named = kitchen.name(&ing.name).ok_or(NoGrams::NoIngredient);
-        let found = named.and_then(|name| {
-            let foods = kitchen.foods(&name, &note, defined_unit.as_ref())?;
-            Ok((name, foods))
+        let found = kitchen.sides(&ing.name).and_then(|names| {
+            let several = names.len() > 1;
+            let foods_of = |name: Name| match kitchen.foods(&name, &note, defined_unit.as_ref()) {
+                Ok(foods) => Ok((name, foods)),
+                Err(why) if several => Err(NoGrams::Side(name.alias, Box::new(why))),
+                Err(why) => Err(why),
+            };
+            names
+                .into_iter()
+                .map(foods_of)
+                .collect::<Result<Vec<_>, _>>()
         });
         let (foods, grams) = match found {
-            Ok((name, foods)) => {
+            Ok(sides) => {
                 let q = ing.quantity.as_ref();
-                let g = kitchen.grams_of(&foods, q, unit_of(q).as_ref(), &note, &name);
-                (foods, g)
+                kitchen.grams_of(&sides, q, unit_of(q).as_ref(), &note)
             }
             Err(why) => (Vec::new(), Err(why)),
         };
@@ -1707,6 +1837,10 @@ impl NoGrams {
     fn said(&self) -> String {
         match self {
             NoGrams::NoIngredient => "its name is no ingredient's alias".into(),
+            NoGrams::Short(side) => {
+                format!("its name gives a choice, and `{side}` may be short for a longer name")
+            }
+            NoGrams::Side(side, why) => format!("of its choice, {side}: {}", why.said()),
             NoGrams::Unclear(w) => format!("`{w}` in its name leaves unclear which food it is"),
             NoGrams::NoForm(s) => format!("its ingredient has no form {}", state(s)),
             NoGrams::States(s) => format!(
@@ -2256,6 +2390,11 @@ mod tests {
             &[("name", Text), ("unit", Text)],
             vec![vec![s("bulb slices"), s("slice")]],
         );
+        let complete_name = table(
+            "complete_name",
+            &[("name", Text)],
+            vec![vec![s("broth")], vec![s("parmesan")]],
+        );
         let shared_name_ingredient = table(
             "shared_name_ingredient",
             &[("name", Text), ("position", Integer), ("ingredient", Text)],
@@ -2390,6 +2529,7 @@ mod tests {
                 ingredient_alias_unit,
                 shared_name_unit,
                 shared_name_ingredient,
+                complete_name,
                 ingredient_form,
                 ingredient_form_if_named,
                 ingredient_form_not_by,
@@ -2823,8 +2963,9 @@ mod tests {
             "@onion (alternative){1%cup}",
             "@onion, chopped with its skin{1%cup}",
             "@onion (2 cups){1%cup}",
-            "@onion or garlic{1%cup}",
-            "@onion (or garlic){1%cup}",
+            "@onion or ash{1%cup}",
+            "@onion (or ash){1%cup}",
+            "@onion (chopped or sliced){1%cup}",
             "@finely onion{1%cup}",
             "@soft onion{1%cup}",
             "@optional onion{1%cup}",
@@ -3086,6 +3227,145 @@ mod tests {
             "parmesan, as sold: Cheese, parmesan, grated (5); or garlic, raw: Garlic, raw (1)",
             "the range over what it may be: parmesan none, as the food has no USDA portion to use in",
             "garlic 3.0, USDA's portions",
+        ] {
+            assert!(text.contains(said), "{said:?} is not in {text}");
+        }
+    }
+
+    /// On the export: a choice is each food it names, the end of the last name finishing one before
+    /// it where that is a name; and one that may be cut short leaves the line without a food.
+    #[test]
+    fn a_name_that_gives_a_choice_is_each_food_it_names() {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+        let export = Export::load(&root).unwrap();
+        let line = |name: &str| {
+            let r = analyze(&format!("@{name}{{100%g}}"), &export).unwrap();
+            r.lines[0].clone()
+        };
+        let of = |name: &str| {
+            let foods = line(name).foods.into_iter();
+            foods.map(|f| f.ingredient).collect::<Vec<_>>().join(" ")
+        };
+        for (name, want) in [
+            ("butter or vegetable oil", "butter vegetable-oil"),
+            ("olive oil or butter", "olive-oil butter"),
+            ("peanut oil (or vegetable oil)", "peanut-oil vegetable-oil"),
+            (
+                "honey, molasses, or maple syrup",
+                "honey molasses maple-syrup",
+            ),
+            ("Pecans or walnuts (optional)", "pecans walnuts"),
+            ("egg or egg white", "eggs egg-white"),
+            ("green onions or red onion", "green-onion red-onion"),
+            // "agave syrup" is agave too.
+            ("maple syrup or agave", "maple-syrup agave-syrup"),
+            // The last name's end is of each, the longest first.
+            ("lemon or lime juice", "lemon-juice lime-juice"),
+            (
+                "fresh lemon, orange, or lime juice",
+                "lemon-juice orange-juice lime-juice",
+            ),
+            (
+                "red or yellow bell pepper",
+                "red-bell-pepper yellow-bell-pepper",
+            ),
+            (
+                "milk or dark chocolate",
+                "milk-chocolate dark-chocolate-45 dark-chocolate-60 dark-chocolate-70",
+            ),
+            // One food, said two ways, is in the line once.
+            ("minced or grated garlic", "garlic"),
+        ] {
+            assert_eq!(of(name), want, "{name}");
+        }
+        for (name, short) in [
+            ("rice or white vinegar", "rice"),
+            ("rice or white vinegar or water", "rice"),
+            ("white wine or balsamic vinegar", "white wine"),
+            ("lemon juice or lime", "lime"),
+            ("dark chocolate or milk", "milk"),
+            ("almond meal or flour", "flour"),
+            ("coconut milk or cream", "cream"),
+            // Butter and oil are complete, and here make almond butter and sesame oil.
+            ("almond milk or butter", "butter"),
+            ("sesame seeds or oil", "oil"),
+        ] {
+            let l = line(name);
+            assert_eq!(l.grams, Err(NoGrams::Short(short.into())), "{name}");
+            assert!(l.foods.is_empty(), "{name}");
+        }
+        for name in [
+            "parsley or ash",
+            "ash or parsley",
+            "parsley or as needed",
+            "or parsley",
+            "garlic (whole, crushed, or minced)",
+            "lemon zest or 1/8 teaspoon lemon juice",
+        ] {
+            assert_eq!(line(name).grams, Err(NoGrams::NoIngredient), "{name}");
+        }
+        // A state is of the sides after it too, up to one with its own.
+        let states = |name: &str| {
+            let foods = line(name).foods.into_iter();
+            foods.map(|f| f.state).collect::<Vec<_>>().join(" ")
+        };
+        assert_eq!(states("basil or thyme"), "raw dry");
+        assert_eq!(states("dried basil or thyme"), "dry dry");
+        assert_eq!(states("dried basil or fresh parsley"), "dry raw");
+        assert_eq!(states("parsley or cilantro, fresh"), "raw raw");
+        assert_eq!(
+            line("frozen peas or honey").grams,
+            Err(NoGrams::Side(
+                "honey".into(),
+                Box::new(NoGrams::NoForm("frozen".into()))
+            ))
+        );
+        // Its answer is the one they share; a name no food is found for says no as it did.
+        for (name, vegan) in [
+            ("parsley or cilantro", "yes"),
+            ("butter or vegetable oil", "unknown"),
+            ("milk or cream", "no"),
+            ("chicken or vegetable stock", "unknown"),
+            ("bacon or guanciale ham", "unknown"),
+            ("cheddar or cotija cheese", "no"),
+        ] {
+            let r = analyze(&format!("@{name}{{100%g}}"), &export).unwrap();
+            assert_eq!(r.vegan.answer, vegan, "{name}");
+        }
+    }
+
+    /// A choice has the range over its sides, and no grams where one side has none, as a cook may use
+    /// that one: another name its food may go by, in `names.toml`, does not leave a side out so.
+    #[test]
+    fn a_choice_has_grams_where_each_side_has() {
+        assert_eq!(
+            grams("@garlic or onion{30%g}"),
+            Ok((Range::one(30.0), How::Mass))
+        );
+        // A teaspoon: garlic's portion, 2.8 g, within the onion's cups, sliced to chopped.
+        let (range, how) = grams("@garlic or onion{1%tsp}").unwrap();
+        assert!((range.low - 2.4).abs() < 0.01 && (range.high - 3.33).abs() < 0.01);
+        assert!(matches!(how, How::AnyOf(each) if each.len() == 2));
+        let none = |side: &str, why| Err(NoGrams::Side(side.into(), Box::new(why)));
+        let no_cloves = NoGrams::NoPortion("cloves".into());
+        assert_eq!(
+            grams("@garlic or onion{2%cloves}"),
+            none("onion", no_cloves)
+        );
+        assert!(grams("@bulbs{2%cloves}").is_ok(), "a shared name's");
+        assert!(grams("@parmesan or bulbs{2%cloves}").is_err());
+        assert_eq!(
+            grams("@garlic or granulated garlic{1%tsp}"),
+            none("granulated garlic", NoGrams::OtherShape(Some("tsp".into())))
+        );
+        assert_eq!(grams("@garlic or onion"), Err(NoGrams::NoAmount));
+        let r = report("@garlic or onion{100%g}");
+        assert_eq!(shown_range(r.totals[0].amount), "40.0–149.0");
+        let text = report("@garlic or onion{2%cloves} @parmesan or vegetable broth{1%g}");
+        let text = text.markdown("a.cook", "");
+        for said in [
+            "garlic, raw: Garlic, raw (1); or onion, raw",
+            "of its choice, onion: the food has no USDA portion to use in `cloves`",
         ] {
             assert!(text.contains(said), "{said:?} is not in {text}");
         }

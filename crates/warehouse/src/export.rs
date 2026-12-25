@@ -161,6 +161,11 @@ pub const EXPORTED: &[Exported] = &[
         ],
     },
     Exported {
+        view: "complete_name",
+        key: &["name"],
+        references: &[],
+    },
+    Exported {
         view: "ingredient_form",
         key: &["ingredient", "state"],
         references: &[INGREDIENT, FOOD],
