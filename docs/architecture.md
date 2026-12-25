@@ -456,7 +456,7 @@ Made in step 20, and Jon's to confirm.
 33. **A food USDA calls sweetened is unknown, as its sugar is** (step 34). Dried cranberries, sweetened
     coconut, applesauce and soy milk, and sweet pickles were yes by their category, and condensed milk
     was vegetarian, against choice 4 of 2026-10-17. Five recipes lost a yes by it. A name that does not
-    say so is still answered by its category: ketchup is yes, though it is made with sugar.
+    say so is still answered by its category, but where a review knows better (36, below).
 34. **A made food is unknown where one make of it holds what VBCI has no yes for** (step 35), as 24
     says, and the check names it. Garlic paste: one maker's tube lists whey. Xanthan gum: the
     Vegetarian Resource Group found some made with an enzyme from egg white, so it is unknown for
@@ -467,6 +467,10 @@ Made in step 20, and Jon's to confirm.
     35): jackfruit, ripe or young in a can; fava and butter beans, fresh, dried or canned; artichoke
     hearts; pectin, liquid or dry; "tin tomatoes", whole or cut. Passed over: USDA's ripe jackfruit
     for all of it, and one tomato's weight for "1 tin tomatoes", which was tried and taken back.
+36. **Ketchup and balsamic vinegar are unknown** (Jon: "yes please", 2026-12-25; step 36). Some
+    ketchup holds sugar, and the balsamic vinegar most often sold blends grape must with wine
+    vinegar, so 34 holds of both, against their category's yes. Traditional balsamic is of grape must
+    alone, and its check says so.
 
 ### Layers
 
@@ -810,7 +814,7 @@ The second arc, farm reference data, began on 2026-10-16.
     exception, as wine and the other wine vinegars are (24, above). Of the 1,461 recipes, vegan yes
     went from 84 to 80 and vegetarian yes from 141 to 134, each by a line of red wine vinegar or of
     plain vinegar; no other recipe's answer changed, and no line's ingredient or grams. Balsamic
-    vinegar stays yes by its USDA category, whose name says nothing of wine. Done, with
+    vinegar stayed yes by its USDA category, whose name says nothing of wine, until step 36. Done, with
     `a_wine_and_its_vinegars_have_one_answer`.
 32. **Everyday names still unread.** 43 ingredients, from margarine, arborio rice and tomatillos to
     pie crust, jam and tempeh, none of them a meat, with one more pin, 54 in all; sage is now
@@ -846,6 +850,10 @@ The second arc, farm reference data, began on 2026-10-16.
     and one more is told no, for its butter. Those one unread line keeps from a vegan answer went
     from 152 to 90. No line that had a food has another food or other grams. Done, with the tests in
     the rules above.
+36. **Ketchup and balsamic vinegar.** Two exceptions, each with what to check. Measured on 2026-12-25
+    as step 17 was: vegan yes went from 127 recipes to 125 and vegetarian yes from 185 to 182, each by
+    balsamic vinegar; no other answer, and no line, changed. Done, with
+    `a_wine_and_its_vinegars_have_one_answer`.
 
 **Later:** the rest of farm reference data. A grower's weight per bunch or head comes from harvests
 that record both a count and a weight, so it is measured, not typed; the 2026-10-11 search found

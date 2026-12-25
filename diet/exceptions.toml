@@ -660,3 +660,17 @@ description = "Nuts, almond paste"
 vegan = "unknown"
 vegetarian = "unknown"
 why = "Ground almonds and sugar, which may be filtered through bone char."
+
+[[food]]
+fdc_id = 168556
+description = "Catsup"
+vegan = "unknown"
+vegetarian = "unknown"
+why = "Made with a sweetener, which in some makes is sugar, which may be filtered through bone char."
+
+[[food]]
+fdc_id = 172241
+description = "Vinegar, balsamic"
+vegan = "unknown"
+vegetarian = "unknown"
+why = "Mostly grape must with wine vinegar, whose wine may be cleared with isinglass, gelatine, egg white or milk."

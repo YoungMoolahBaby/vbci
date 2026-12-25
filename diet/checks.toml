@@ -80,6 +80,13 @@ foods = [
 ]
 
 [[check]]
+vegan_if = "made of grape must alone, as traditional balsamic is, or with wine not cleared with isinglass, gelatine, egg white or milk"
+vegetarian_if = "made of grape must alone, as traditional balsamic is, or with wine not cleared with isinglass or gelatine"
+foods = [
+    { fdc_id = 172241, description = "Vinegar, balsamic" },
+]
+
+[[check]]
 vegan_if = "not cleared with isinglass or gelatine, as some beer is"
 vegetarian_if = "not cleared with isinglass or gelatine, as some beer is"
 foods = [
@@ -90,6 +97,7 @@ foods = [
 vegan_if = "its label or maker says it is vegan, as some hold sugar, which may be filtered through bone char"
 vegetarian_if = "its label or maker says it is vegetarian or vegan, as some hold sugar, which may be filtered through bone char"
 foods = [
+    { fdc_id = 168556, description = "Catsup" },
     { fdc_id = 169641, description = "Jams and preserves" },
     { fdc_id = 170645, description = "Jams and preserves, apricot" },
     { fdc_id = 171186, description = "Sauce, hot chile, sriracha" },

@@ -736,11 +736,11 @@
       },
       {
         "path": "diet/checks.toml",
-        "sha256": "86cc71b875fcd6cb3db1aad8934d6d39725f9c9e8af15d5a385dea65ee0ee6e1"
+        "sha256": "7460825a74127a07bce72f68098d11e266c3262bb3649414a17f53907e049071"
       },
       {
         "path": "diet/exceptions.toml",
-        "sha256": "523f0f63386a7217a04a8412e33225954dff749e8bee585d94a2c244048520e1"
+        "sha256": "09e731f620b39aa422292329bd841212ca26ea221acebf0a924c766179b05084"
       },
       {
         "path": "diet/names.toml",
@@ -3688,7 +3688,7 @@
         [168553,"sr-legacy","Tree fern, cooked, with salt","Vegetables and Vegetable Products","yes","category: plant","yes","category: plant"],
         [168554,"sr-legacy","Potatoes, mashed, prepared from granules, without milk, whole milk and margarine","Vegetables and Vegetable Products","no","exception","yes","category: plant"],
         [168555,"sr-legacy","Potatoes, mashed, home-prepared, whole milk and butter added","Vegetables and Vegetable Products","no","exception","yes","category: plant"],
-        [168556,"sr-legacy","Catsup","Vegetables and Vegetable Products","yes","category: plant","yes","category: plant"],
+        [168556,"sr-legacy","Catsup","Vegetables and Vegetable Products","unknown","exception","unknown","exception"],
         [168557,"sr-legacy","Mushrooms, brown, italian, or crimini, exposed to ultraviolet light, raw","Vegetables and Vegetable Products","yes","category: plant","yes","category: plant"],
         [168558,"sr-legacy","Pickles, cucumber, dill or kosher dill","Vegetables and Vegetable Products","yes","category: plant","yes","category: plant"],
         [168559,"sr-legacy","Pimento, canned","Vegetables and Vegetable Products","yes","category: plant","yes","category: plant"],
@@ -7373,7 +7373,7 @@
         [172238,"sr-legacy","Capers, canned","Spices and Herbs","yes","category: plant","yes","category: plant"],
         [172239,"sr-legacy","Spearmint, dried","Spices and Herbs","yes","category: plant","yes","category: plant"],
         [172240,"sr-legacy","Vinegar, red wine","Spices and Herbs","unknown","exception","unknown","exception"],
-        [172241,"sr-legacy","Vinegar, balsamic","Spices and Herbs","yes","category: plant","yes","category: plant"],
+        [172241,"sr-legacy","Vinegar, balsamic","Spices and Herbs","unknown","exception","unknown","exception"],
         [172242,"sr-legacy","Seasoning mix, dry, sazon, coriander & annatto","Spices and Herbs","yes","category: plant","yes","category: plant"],
         [172243,"sr-legacy","Seasoning mix, dry, taco, original","Spices and Herbs","unknown","exception","unknown","exception"],
         [172244,"sr-legacy","Babyfood, meat, beef, junior","Baby Foods","unknown","category: mixed","unknown","category: mixed"],
@@ -10951,6 +10951,7 @@
         [167587,null,"its label or maker says it is vegetarian or vegan, as its sugar may be filtered through bone char"],
         [167976,"its label or maker says it is vegan, as some hold milk, and its sugar may be filtered through bone char","its label or maker says it is vegetarian or vegan, as its sugar may be filtered through bone char"],
         [167995,"its label or maker says it is vegan, as most hold gelatine","its label or maker says it is vegetarian or vegan, as most hold gelatine"],
+        [168556,"its label or maker says it is vegan, as some hold sugar, which may be filtered through bone char","its label or maker says it is vegetarian or vegan, as some hold sugar, which may be filtered through bone char"],
         [168561,"its label or maker says it is vegan, as its sugar may be filtered through bone char","its label or maker says it is vegetarian or vegan, as its sugar may be filtered through bone char"],
         [168586,"its label or maker says it is vegan, as its sugar may be filtered through bone char","its label or maker says it is vegetarian or vegan, as its sugar may be filtered through bone char"],
         [168746,"not cleared with isinglass or gelatine, as some beer is","not cleared with isinglass or gelatine, as some beer is"],
@@ -10999,6 +11000,7 @@
         [172182,null,"made without animal rennet"],
         [172197,null,"made without animal rennet"],
         [172240,"made from wine not cleared with isinglass, gelatine, egg white or milk, as some is","made from wine not cleared with isinglass or gelatine, as some is"],
+        [172241,"made of grape must alone, as traditional balsamic is, or with wine not cleared with isinglass, gelatine, egg white or milk","made of grape must alone, as traditional balsamic is, or with wine not cleared with isinglass or gelatine"],
         [172243,"its label or maker says it is vegan, as some hold whey, which is milk, or sugar, which may be filtered through bone char","its label or maker says it is vegetarian or vegan, as some hold sugar, which may be filtered through bone char"],
         [172346,"its label or maker says it is vegan, as some hold milk, or vitamin D from wool","its label or maker says it is vegetarian or vegan"],
         [172438,"its label or maker says it is vegan, as some are made with lard","its label or maker says it is vegetarian or vegan, as some are made with lard"],

@@ -16,16 +16,16 @@ food only as far as its USDA name shows what is in it.
 
 | answer | vegan | vegetarian |
 |---|---|---|
-| yes | 1845 | 2085 |
+| yes | 1843 | 2083 |
 | no | 2945 | 2605 |
-| unknown | 3003 | 3103 |
+| unknown | 3005 | 3105 |
 
 | decided by | vegan | vegetarian |
 |---|---|---|
-| an exception | 90 | 52 |
+| an exception | 92 | 54 |
 | a naming rule | 118 | 193 |
 | an animal organism | 0 | 0 |
-| the category | 7585 | 7548 |
+| the category | 7583 | 7546 |
 
 ## Foundation Foods 2026-04-30 (`foundation`): 469 foods
 
@@ -64,7 +64,7 @@ for a matched food still overrides the rule.
 | Vegetables and Vegetable Products | Potatoes, au gratin | unknown | unknown | 4 |
 | Vegetables and Vegetable Products | Potatoes, scalloped | unknown | - | 4 |
 
-101 foods have an exception, each with its reason, in `diet/exceptions.toml`.
+103 foods have an exception, each with its reason, in `diet/exceptions.toml`.
 
 ## Names in a recipe
 
@@ -259,9 +259,9 @@ each line that leaves an answer unknown; the answer itself stays unknown.
 | Candies, milk chocolate; Milk, canned, condensed, sweetened; condensed milk; ice cream; milk chocolate | - | its label or maker says it is vegetarian or vegan, as its sugar may be filtered through bone char |
 | Candies, semisweet chocolate; Chocolate, dark, 45- 59% cacao solids; Chocolate, dark, 60-69% cacao solids; Chocolate, dark, 70-85% cacao solids | its label or maker says it is vegan, as some hold milk, and its sugar may be filtered through bone char | its label or maker says it is vegetarian or vegan, as its sugar may be filtered through bone char |
 | Candies, white chocolate | its label or maker says it is vegan, as most hold milk | its label or maker says it is vegetarian or vegan, as its sugar may be filtered through bone char |
+| Catsup; Jams and preserves; Jams and preserves, apricot; Sauce, enchilada, red, mild, ready to serve; Sauce, hot chile, sriracha; Sauce, pasta, spaghetti/marinara, ready-to-serve; Sauce, salsa, ready-to-serve; Sauce, salsa, verde, ready-to-serve; Soup, vegetable broth, ready to serve; cajun seasoning; chili garlic sauce; chili oil; low-sodium vegetable broth; mirin; pectin | its label or maker says it is vegan, as some hold sugar, which may be filtered through bone char | its label or maker says it is vegetarian or vegan, as some hold sugar, which may be filtered through bone char |
 | Cheese, cheddar (Includes foods for USDA's Food Distribution Program); Cheese, cottage, creamed, large or small curd; Cheese, cottage, lowfat, 1% milkfat; Cheese, cottage, lowfat, 2% milkfat; Cheese, cream; Cheese, feta; Cheese, goat, hard type; Cheese, goat, semisoft type; Cheese, goat, soft type; Cheese, gruyere; Cheese, monterey; Cheese, mozzarella, low moisture, part-skim; Cheese, mozzarella, whole milk; Cheese, muenster; Cheese, parmesan, grated; Cheese, provolone; Cheese, ricotta, part skim milk; Cheese, ricotta, whole milk; Cheese, swiss; american cheese; blue cheese; brie; camembert; cheddar; cheese; cotija; cottage cheese; curd cheese; emmental; feta; goat cheese; gorgonzola; gouda; gruyere; gruyère; halloumi; havarti; jack cheese; manchego; mascarpone; monterey jack; mozzarella; muenster; paneer; parmesan; parmigiano; parmigiano-reggiano; pecorino; pepper jack; provolone; queso fresco; ricotta; romano; stilton; whey | - | made without animal rennet |
 | Cookies, graham crackers, plain or honey (includes cinnamon); Sauce, barbecue | its label or maker says it is vegan, as some hold honey, or sugar, which may be filtered through bone char | its label or maker says it is vegetarian or vegan, as some hold sugar, which may be filtered through bone char |
-| Jams and preserves; Jams and preserves, apricot; Sauce, enchilada, red, mild, ready to serve; Sauce, hot chile, sriracha; Sauce, pasta, spaghetti/marinara, ready-to-serve; Sauce, salsa, ready-to-serve; Sauce, salsa, verde, ready-to-serve; Soup, vegetable broth, ready to serve; cajun seasoning; chili garlic sauce; chili oil; low-sodium vegetable broth; mirin; pectin | its label or maker says it is vegan, as some hold sugar, which may be filtered through bone char | its label or maker says it is vegetarian or vegan, as some hold sugar, which may be filtered through bone char |
 | Leavening agents, baking powder, double-acting, sodium aluminum sulfate | its label gives a starch as the filler, as most do | its label gives a starch as the filler, as most do |
 | Margarine, regular, 80% fat, composite, stick, with salt | its label or maker says it is vegan, as some hold milk, or vitamin D from wool | its label or maker says it is vegetarian or vegan |
 | Pie crust, standard-type, frozen, ready-to-bake, enriched; Refried beans, canned, traditional style; Tortillas, ready-to-bake or -fry, flour, refrigerated | its label or maker says it is vegan, as some are made with lard | its label or maker says it is vegetarian or vegan, as some are made with lard |
@@ -274,6 +274,7 @@ each line that leaves an answer unknown; the answer itself stays unknown.
 | Sugar, turbinado; Sugars, brown; Sugars, granulated; Sugars, powdered | not filtered through bone char, as beet sugar and USDA organic sugar are not | not filtered through bone char, as beet sugar and USDA organic sugar are not |
 | Syrups, maple | boiled with no butter, lard, milk or cream to keep it from foaming, as a few makers use | boiled with no lard to keep it from foaming, as a few makers use |
 | Toppings, marshmallow cream | its label or maker says it is vegan, as most hold egg white | its label or maker says it is vegetarian or vegan, as its sugar may be filtered through bone char |
+| Vinegar, balsamic | made of grape must alone, as traditional balsamic is, or with wine not cleared with isinglass, gelatine, egg white or milk | made of grape must alone, as traditional balsamic is, or with wine not cleared with isinglass or gelatine |
 | Vinegar, red wine; champagne vinegar; sherry vinegar; white wine vinegar | made from wine not cleared with isinglass, gelatine, egg white or milk, as some is | made from wine not cleared with isinglass or gelatine, as some is |
 | Wonton wrappers (includes egg roll wrappers) | its label or maker says it is vegan, as some hold egg | its label or maker says it is vegetarian or vegan |
 | adobo sauce; chipotle peppers in adobo sauce; vanilla bean paste | its label or maker says it is vegan, as most hold sugar, which may be filtered through bone char | its label or maker says it is vegetarian or vegan, as most hold sugar, which may be filtered through bone char |

@@ -4397,6 +4397,9 @@ mod tests {
             "white wine vinegar",
             "champagne vinegar",
             "sherry vinegar",
+            "balsamic vinegar",
+            "white balsamic vinegar",
+            "balsamic glaze",
             "dijon mustard",
             // Any of three, red wine's among them.
             "vinegar",

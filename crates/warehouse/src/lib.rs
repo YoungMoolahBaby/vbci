@@ -5340,7 +5340,7 @@ codes = ["269", "269.3"]
     #[test]
     fn the_diet_fixtures_hold() {
         let w = warehouse();
-        let fixtures: [(&str, &str, &str); 25] = [
+        let fixtures: [(&str, &str, &str); 26] = [
             ("Mushrooms, oyster, raw", "yes", "yes"),
             ("Mushroom, oyster", "yes", "yes"),
             ("Mushroom, king oyster", "yes", "yes"),
@@ -5391,6 +5391,8 @@ codes = ["269", "269.3"]
             // Vegetarian unknown by its category, mixed; bone char would be a processing aid the
             // Vegetarian Society's criteria exclude.
             ("Sugars, granulated", "unknown", "unknown"),
+            // Unknown, decided with Jon, 2026-12-25: some makes hold sugar.
+            ("Catsup", "unknown", "unknown"),
         ];
         for (name, vegan, vegetarian) in fixtures {
             let got = strings(
