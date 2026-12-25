@@ -19,7 +19,8 @@
 
 [[unit]]
 key = "clove"
-names = ["clove", "cloves"]
+# "glove" is a common slip for it.
+names = ["clove", "cloves", "glove", "gloves"]
 
 [[unit]]
 key = "bunch"
@@ -57,7 +58,7 @@ names = ["piece", "pieces"]
 
 [[unit]]
 key = "each"
-names = ["each"]
+names = ["each", "item", "items"]
 whole = true
 
 # USDA writes the sizes of some potatoes "potato large (3" to 4-1/4" dia)".
@@ -179,7 +180,7 @@ pack = true
 
 [[unit]]
 key = "can"
-names = ["can", "cans"]
+names = ["can", "cans", "tin", "tins"]
 pack = true
 
 [[unit]]

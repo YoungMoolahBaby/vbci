@@ -79,32 +79,63 @@ fn state_of(word: &str) -> Option<&'static str> {
 struct Name {
     alias: String,
     state: Option<&'static str>,
+    /// A size's name in it, as written: "small" in "small onion".
+    size: Option<String>,
     /// Its words of `CUT_WORDS` and `OTHER_WORDS`, in order.
     words: Vec<&'static str>,
 }
 
-impl Name {
-    /// The rest of `text` after the state or the words for how a food is prepared that it starts
-    /// with, which this keeps. None where it starts with another word, or a second state.
-    fn past<'a>(&mut self, text: &'a str) -> Option<&'a str> {
-        let warm = text.strip_prefix("at ").unwrap_or(text);
-        if let Some(rest) = warm.strip_prefix("room temperature")
-            && (rest.is_empty() || rest.starts_with(' '))
-        {
-            return Some(rest.trim_start());
+/// The rest of `text` after `start`, where it starts with it as whole words.
+fn after<'a>(text: &'a str, start: &str) -> Option<&'a str> {
+    let rest = text.strip_prefix(start)?;
+    (rest.is_empty() || rest.starts_with(' ')).then(|| rest.trim_start())
+}
+
+/// A number as a recipe writes one in text: digits, "1.5", "3/4", "1 1/2", "¾" or "1¼".
+fn number_in(text: &str) -> Option<f64> {
+    let digits = |s: &str| {
+        let plain = s.starts_with(|c: char| c.is_ascii_digit())
+            && s.chars().all(|c| c.is_ascii_digit() || c == '.');
+        plain.then(|| s.parse::<f64>().ok()).flatten()
+    };
+    let text = text.trim();
+    let last = text.chars().next_back()?;
+    let part = match last {
+        '½' => 1.0 / 2.0,
+        '⅓' => 1.0 / 3.0,
+        '⅔' => 2.0 / 3.0,
+        '¼' => 1.0 / 4.0,
+        '¾' => 3.0 / 4.0,
+        '⅛' => 1.0 / 8.0,
+        '⅜' => 3.0 / 8.0,
+        '⅝' => 5.0 / 8.0,
+        '⅞' => 7.0 / 8.0,
+        _ => {
+            let Some((over, under)) = text.split_once('/') else {
+                return digits(text);
+            };
+            let (whole, over) = over.trim().rsplit_once(' ').unwrap_or(("0", over));
+            let under = digits(under.trim()).filter(|n| *n > 0.0)?;
+            return Some(digits(whole.trim())? + digits(over.trim())? / under);
         }
-        let (first, rest) = text.split_once(' ').unwrap_or((text, ""));
-        if let Some(state) = state_of(first) {
-            let same = self.state.is_none_or(|s| s == state);
-            self.state = Some(state);
-            return same.then_some(rest);
-        }
-        if ADVERBS.contains(&first) {
-            return preparation(rest.split(' ').next()?).map(|_| rest);
-        }
-        self.words.push(preparation(first)?);
-        Some(rest)
+    };
+    let whole = text[..text.len() - last.len_utf8()].trim();
+    match whole {
+        "" => Some(part),
+        _ => Some(digits(whole)? + part),
     }
+}
+
+/// The amount in text cooklang reads as no number: one number, or two with "to" or a dash between.
+fn amount_in(text: &str) -> Option<Range> {
+    if let Some(n) = number_in(text) {
+        return Some(Range::one(n));
+    }
+    let (low, high) = [" to ", "-", "\u{2013}"]
+        .into_iter()
+        .find_map(|between| text.split_once(between))?;
+    let (low, high) = (number_in(low)?, number_in(high)?);
+    (low <= high).then_some(Range { low, high })
 }
 
 /// An amount that may not be one number: its least and its greatest, equal when it is one. Every
@@ -396,6 +427,31 @@ struct Form {
 
 /// The count unit whose lines are of an ingredient's canned form, where it has one.
 const CAN: &str = "can";
+
+/// The count unit that counts whole items, as an amount with no unit does.
+const EACH: &str = "each";
+
+/// Which of a line's texts a word is in.
+#[derive(Debug, Clone, Copy, PartialEq)]
+enum By {
+    Unit,
+    Note,
+    Name,
+}
+
+/// The words beside a line's unit that choose among its food's portions, in order: its note as one
+/// run, what the note is read as, and what its name is read past.
+fn choosing<'a>(note: &'a str, noted: &'a Name, name: &'a Name) -> Vec<(&'a str, By)> {
+    let of = |n: &'a Name, by: By| {
+        let words = n.size.as_deref().into_iter().chain(n.words.iter().copied());
+        words.map(move |w| (w, by))
+    };
+    [(note, By::Note)]
+        .into_iter()
+        .chain(of(noted, By::Note))
+        .chain(of(name, By::Name))
+        .collect()
+}
 
 /// A line's unit, as it is read.
 enum Unit {
@@ -752,6 +808,17 @@ impl Kitchen {
             None => {}
         }
         let (before, last) = lead.rsplit_once(' ')?;
+        // "cup packed" and "packed cup" are a cup, packed.
+        let first = lead.split_once(' ')?;
+        for (unit, words) in [first, (last, before)] {
+            let measure = self.named(unit);
+            if let Some(measure @ (Unit::Mass(_) | Unit::Volume(..))) = measure
+                && rest.is_empty()
+                && words.split(' ').all(|w| preparation(w).is_some())
+            {
+                return read(measure, None, words);
+            }
+        }
         let unit = self.counts.get(last)?;
         if pack(unit) {
             return read(Unit::Pack(unit.clone(), self.label(before)?), None, rest);
@@ -764,8 +831,8 @@ impl Kitchen {
     }
 
     /// A line's name, read. One that is an alias as written is read whole: "fresh lemon juice".
-    /// Else it is an alias after words for its state or how it is prepared, "frozen chopped
-    /// spinach", and before a comma or a parenthesis with nothing after it but such words, "and"
+    /// Else it is an alias after words for its size, its state or how it is prepared, "small onion"
+    /// and "frozen chopped spinach", and before a comma or a parenthesis with nothing after it but such words, "and"
     /// and "optional". Any other word, and the name is not read.
     fn name(&self, name: &str) -> Option<Name> {
         let name = key(name);
@@ -776,19 +843,53 @@ impl Kitchen {
         };
         let mut lead = name[..cut].trim();
         while !self.aliases.contains_key(lead) {
-            lead = read.past(lead)?;
+            lead = self.past(&mut read, lead)?;
         }
         read.alias = lead.to_string();
-        let after = phrase(&name[cut..]);
-        let mut after = after.trim();
-        while !after.is_empty() {
-            let (first, rest) = after.split_once(' ').unwrap_or((after, ""));
-            after = match first {
+        self.said(read, &name[cut..])
+    }
+
+    /// `read` with what `text`, a name's end or a note, says of the food; none where it says
+    /// anything but its size, its state, how it is prepared, "and" and "optional".
+    fn said(&self, mut read: Name, text: &str) -> Option<Name> {
+        let text = phrase(text);
+        let mut text = text.trim();
+        while !text.is_empty() {
+            let (first, rest) = text.split_once(' ').unwrap_or((text, ""));
+            text = match first {
                 "and" | "optional" => rest,
-                _ => read.past(after)?,
+                _ => self.past(&mut read, text)?,
             };
         }
         Some(read)
+    }
+
+    /// The rest of `text` after the size, the state or the word for how a food is prepared that it
+    /// starts with, which `read` keeps. None where it starts with another word, or with a second
+    /// size or state.
+    fn past<'a>(&self, read: &mut Name, text: &'a str) -> Option<&'a str> {
+        let warm = text.strip_prefix("at ").unwrap_or(text);
+        if let Some(rest) = after(warm, "room temperature") {
+            return Some(rest);
+        }
+        let sizes = self.counts.iter().filter(|(_, u)| self.sizes.contains(*u));
+        let size = sizes.filter_map(|(name, _)| Some((name, after(text, name)?)));
+        if let Some((name, rest)) = size.max_by_key(|(name, _)| name.len()) {
+            let same = read.size.as_ref().is_none_or(|s| s == name);
+            read.size = Some(name.clone());
+            return same.then_some(rest);
+        }
+        let (first, rest) = text.split_once(' ').unwrap_or((text, ""));
+        if let Some(state) = state_of(first) {
+            let same = read.state.is_none_or(|s| s == state);
+            read.state = Some(state);
+            return same.then_some(rest);
+        }
+        if ADVERBS.contains(&first) {
+            return preparation(rest.split(' ').next()?).map(|_| rest);
+        }
+        read.words.push(preparation(first)?);
+        Some(rest)
     }
 
     /// The form a line's name and note find, or why there is none. A state its name gives comes
@@ -843,6 +944,76 @@ impl Kitchen {
         })
     }
 
+    /// Whether a portion's text has `words` as one run, in their order. A size's name is a portion's
+    /// own size: "large" is not in "extra large".
+    fn says(&self, p: &Portion, words: &str) -> bool {
+        let size = self.counts.get(&key(words));
+        if let Some(size) = size.filter(|u| self.sizes.contains(*u))
+            && self.sizes.contains(&p.unit)
+        {
+            return *size == p.unit;
+        }
+        let words = phrase(words);
+        !words.trim().is_empty() && phrase(&p.text).contains(&words)
+    }
+
+    /// The grams an amount of whole items of `food` gives, or of the unit the line's name has, and
+    /// how. A size in the line's name or note is the item's: no other size's portion weighs it.
+    fn bare(
+        &self,
+        food: &Food,
+        amount: Range,
+        note: &str,
+        noted: &Name,
+        name: &Name,
+    ) -> Result<(Range, How), NoGrams> {
+        let choosers = choosing(note, noted, name);
+        let words: Vec<&str> = choosers.iter().map(|(w, _)| *w).collect();
+        let size = name.size.as_deref().or(noted.size.as_deref());
+        if let Some(named) = self.alias_units.get(&name.alias) {
+            let (per, texts, by) = self
+                .portions(food, "count", |u| u == named, &words)
+                .ok_or_else(|| NoGrams::NoNamedPortion(named.clone()))?;
+            let by = by.map(|n| choosers[n]);
+            let how = match by {
+                Some((_, By::Name)) => How::PortionsByName(texts),
+                Some(_) => How::PortionsByNote(texts),
+                None => How::Portions(texts),
+            };
+            let how = match size {
+                Some(size) if by.is_none_or(|(w, _)| w != size) => {
+                    How::Unsized(size.to_string(), Box::new(how))
+                }
+                _ => how,
+            };
+            return Ok((amount.times(per), How::Named(named.clone(), Box::new(how))));
+        }
+        let whole = |u: &str| self.whole.contains(u);
+        let (per, texts, by) = self
+            .portions(food, "count", whole, &words)
+            .ok_or(NoGrams::NoWhole)?;
+        if let Some(size) = size {
+            let mut sized = self.weighing(food, "count", &words);
+            sized.retain(|p| whole(&p.unit) && self.says(p, size));
+            if sized.is_empty() {
+                return Err(NoGrams::NoPortion(size.to_string()));
+            }
+            let per = Range::of(&sized.iter().map(|p| p.grams_per_unit).collect::<Vec<_>>());
+            let texts = sized.iter().map(|p| p.text.clone()).collect();
+            let how = match name.size {
+                Some(_) => How::WholeByName(texts),
+                None => How::WholeByNote(texts),
+            };
+            return Ok((amount.times(per), how));
+        }
+        let how = match by.map(|n| choosers[n].1) {
+            Some(By::Name) => How::WholeByName(texts),
+            Some(_) => How::WholeByNote(texts),
+            None => How::Whole(texts),
+        };
+        Ok((amount.times(per), how))
+    }
+
     /// The grams of `food` a line's quantity gives, and how, or why it gives none. `name` is the
     /// line's name, which found the food, and `unit` its unit, where one is read. Words narrow the
     /// food's portions in this order: its unit's, its note's, its name's.
@@ -861,45 +1032,43 @@ impl Kitchen {
                 low: start.value(),
                 high: end.value(),
             },
-            Amount::Text(t) => return Err(NoGrams::TextAmount(t.clone())),
+            Amount::Text(t) => amount_in(t).ok_or_else(|| NoGrams::TextAmount(t.clone()))?,
         };
-        let Some(text) = q.unit() else {
-            let words: Vec<&str> = [note].into_iter().chain(name.words.clone()).collect();
-            if let Some(named) = self.alias_units.get(&name.alias) {
-                let (per, texts, by) = self
-                    .portions(food, "count", |u| u == named, &words)
-                    .ok_or_else(|| NoGrams::NoNamedPortion(named.clone()))?;
-                let how = match by {
-                    Some(0) => How::PortionsByNote(texts),
-                    Some(_) => How::PortionsByName(texts),
-                    None => How::Portions(texts),
-                };
-                return Ok((amount.times(per), How::Named(named.clone(), Box::new(how))));
-            }
-            let (per, texts, by) = self
-                .portions(food, "count", |u| self.whole.contains(u), &words)
-                .ok_or(NoGrams::NoWhole)?;
-            let how = match by {
-                Some(0) => How::WholeByNote(texts),
-                Some(_) => How::WholeByName(texts),
-                None => How::Whole(texts),
-            };
-            return Ok((amount.times(per), how));
+        let noted = self.said(Name::default(), note).unwrap_or_default();
+        let unit = match q.unit() {
+            Some(text) => Some((text, unit.ok_or_else(|| NoGrams::Unit(text.to_string()))?)),
+            None => None,
         };
-        let unit = unit.ok_or_else(|| NoGrams::Unit(text.to_string()))?;
+        let each = |u: &LineUnit| {
+            matches!(&u.unit, Unit::Count(c) if c == EACH)
+                && self.portions(food, "count", |u| u == EACH, &[]).is_none()
+        };
+        let Some((text, unit)) = unit.filter(|(_, u)| !each(u)) else {
+            return self.bare(food, amount, note, &noted, name);
+        };
         // What the unit's own text says beside the unit's name comes before the note.
         let size = unit.size.as_deref().unwrap_or_default();
-        let words = [size, unit.rest.as_str(), note];
-        let words: Vec<&str> = words.into_iter().chain(name.words.clone()).collect();
+        let mut choosers = vec![(size, By::Unit), (unit.rest.as_str(), By::Unit)];
+        choosers.extend(choosing(note, &noted, name));
+        let words: Vec<&str> = choosers.iter().map(|(w, _)| *w).collect();
+        // A size in the name or the note is of the unit counted: "small cauliflower", 1 head.
+        let counted = matches!(&unit.unit, Unit::Count(c) if !self.sizes.contains(c));
+        let sized = [&unit.size, &noted.size, &name.size]
+            .into_iter()
+            .take(if counted { 3 } else { 1 })
+            .find_map(|s| s.as_deref());
         let in_unit = |texts: Vec<String>, by: Option<usize>| {
+            let by = by.map(|n| choosers[n]);
             let how = match by {
-                Some(0 | 1) => How::PortionsByUnit(texts),
-                Some(2) => How::PortionsByNote(texts),
-                Some(_) => How::PortionsByName(texts),
+                Some((_, By::Unit)) => How::PortionsByUnit(texts),
+                Some((_, By::Note)) => How::PortionsByNote(texts),
+                Some((_, By::Name)) => How::PortionsByName(texts),
                 None => How::Portions(texts),
             };
-            match &unit.size {
-                Some(size) if by != Some(0) => How::Unsized(size.clone(), Box::new(how)),
+            match sized {
+                Some(size) if by.is_none_or(|(w, _)| w != size) => {
+                    How::Unsized(size.to_string(), Box::new(how))
+                }
                 _ => how,
             }
         };
@@ -1015,14 +1184,13 @@ impl Kitchen {
         let texts = |ps: &[&Portion]| ps.iter().map(|p| p.text.clone()).collect::<Vec<_>>();
         let range = per(&all);
         for (n, words) in words.iter().enumerate() {
-            let words = phrase(words);
-            if range.low == range.high || words.trim().is_empty() {
+            if range.low == range.high || phrase(words).trim().is_empty() {
                 continue;
             }
             let named: Vec<&Portion> = all
                 .iter()
                 .copied()
-                .filter(|p| phrase(&p.text).contains(&words))
+                .filter(|p| self.says(p, words))
                 .collect();
             if !named.is_empty() && named.len() < all.len() {
                 return Some((per(&named), texts(&named), Some(n)));
@@ -1256,7 +1424,7 @@ impl NoGrams {
                 format!("its name's unit is `{u}`, and the food has no USDA portion in it")
             }
             NoGrams::Unit(u) => format!("`{u}` is no mass, volume or count unit"),
-            NoGrams::NoPortion(u) => format!("the food has no USDA portion in `{u}`"),
+            NoGrams::NoPortion(u) => format!("the food has no USDA portion to use in `{u}`"),
             NoGrams::Drained(u) => {
                 format!("`{u}` weighs the food with its liquid, and USDA weighs it drained")
             }
@@ -1947,8 +2115,13 @@ mod tests {
         );
         assert_eq!(
             grams("@onion{1%cup}(finely chopped)"),
+            Ok((one(160.0), How::PortionsByNote(texts(&["cup, chopped"])))),
+            "a note of words for how the food is prepared alone, each read"
+        );
+        assert_eq!(
+            grams("@onion{1%cup}(chopped or sliced)"),
             Ok((both(115.0, 160.0), cups)),
-            "the note's words are not, as one run, in either portion's text"
+            "another word in the note, and its words are not, as one run, in either portion's text"
         );
         assert_eq!(
             grams("@red lentils{1/2%cup}"),
@@ -2586,6 +2759,81 @@ mod tests {
             assert_eq!(l.food.as_ref().map(|f| f.fdc_id), Some(food), "{src}");
             let (g, _) = l.grams.as_ref().unwrap_or_else(|e| panic!("{src}: {e:?}"));
             assert_eq!(shown_range(*g), grams, "{src}");
+        }
+    }
+
+    /// Lines as recipes write them, against the export: a size in a name or a note, a count of whole
+    /// items by a unit, a tin, a packed cup, and an amount cooklang reads as text.
+    #[test]
+    fn a_line_is_read_as_recipes_write_it() {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+        let export = Export::load(&root).unwrap();
+        let grams = |src: &str| {
+            let l = analyze(src, &export).unwrap().lines.remove(0);
+            l.grams.map(|(g, _)| shown_range(g))
+        };
+        for (src, want) in [
+            ("@small onion{1}", "70.0"),
+            ("@medium onion, finely diced{1}", "110.0"),
+            ("@onions (medium){2}", "220.0"),
+            ("@onion{1}(large, chopped)", "150.0"),
+            ("@large egg yolks{2}", "34.0"),
+            ("@extra-large eggs, at room temperature{2}", "112.0"),
+            // A large one is not an extra large one.
+            ("@eggs{1}(large)", "50.0"),
+            ("@small cauliflower{1%head}", "265.0"),
+            ("@small potatoes{1%lb}", "453.6"),
+            ("@large garlic cloves{2}", "6.0"),
+            ("@lemon{2%each}", "116.0–168.0"),
+            ("@garlic cloves{2%items}", "6.0"),
+            ("@small onion{1%each}", "70.0"),
+            ("@chickpeas{1%tin}", "253.0"),
+            ("@chickpeas{2%tins, drained}", "506.0"),
+            ("@tomatoes{1%400g tin}", "400.0"),
+            ("@brown sugar{1%cup packed}", "220.0"),
+            ("@brown sugar{1%packed cup}", "220.0"),
+            ("@onion{1%cup}(finely chopped)", "160.0"),
+            ("@sugar{¾%cup}", "150.0"),
+            ("@sugar{1½%cup}", "300.0"),
+            ("@sugar{2 to 3%cups}", "400.0–600.0"),
+        ] {
+            assert_eq!(grams(src), Ok(want.to_string()), "{src}");
+        }
+        for (src, why) in [
+            // USDA weighs a red onion whole alone, and an avocado of no size.
+            ("@small red onion{1}", NoGrams::NoPortion("small".into())),
+            ("@red onion{1}(small)", NoGrams::NoPortion("small".into())),
+            ("@red onion{1%small}", NoGrams::NoPortion("small".into())),
+            // USDA's own can of tomatoes, 190 g, is not the one recipes mean.
+            ("@tomatoes{1%can}", NoGrams::NoPortion("can".into())),
+            ("@sugar{1%heaped cup}", NoGrams::Unit("heaped cup".into())),
+            ("@sugar{a few%cups}", NoGrams::TextAmount("a few".into())),
+        ] {
+            assert_eq!(grams(src), Err(why), "{src}");
+        }
+    }
+
+    /// Each way a recipe writes a number in text, and what is none.
+    #[test]
+    fn an_amount_in_text_is_read_or_left() {
+        for (text, low, high) in [
+            ("½", 0.5, 0.5),
+            ("1¼", 1.25, 1.25),
+            ("2 ⅓", 2.0 + 1.0 / 3.0, 2.0 + 1.0 / 3.0),
+            ("1 1/2", 1.5, 1.5),
+            ("3/4", 0.75, 0.75),
+            ("6 to 7", 6.0, 7.0),
+            ("½ to 1", 0.5, 1.0),
+            ("1½-2", 1.5, 2.0),
+            ("1\u{2013}1½", 1.0, 1.5),
+        ] {
+            assert_eq!(amount_in(text), Some(Range { low, high }), "{text}");
+        }
+        for text in [
+            "", "to taste", "a few", "1x400", "½½", "3 to 2", "1/0", "inf", "-1", "1e3", "0,5",
+            "1+3/4", "about 2",
+        ] {
+            assert_eq!(amount_in(text), None, "{text}");
         }
     }
 

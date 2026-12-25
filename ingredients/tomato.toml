@@ -25,3 +25,6 @@ description = "Tomatoes, red, ripe, cooked"
 state = "canned"
 fdc_id = 170051
 description = "Tomatoes, red, ripe, canned, packed in tomato juice"
+# USDA's can of them is 190 g. In the public recipes, each can of tomatoes that gives its weight is
+# of 14 to 28 oz, 397 to 794 g, so a can that gives none has no grams.
+if_named = ["can"]

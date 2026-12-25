@@ -3154,6 +3154,7 @@ codes = ["269", "269.3"]
                 "heavy-cream as_sold: cup, whipped",
                 "raisins dry: small box (1.5 oz)",
                 "strawberries raw: cup, pureed",
+                "tomato canned: can",
                 "walnuts raw: cup, in shell, edible yield (7 nuts)",
             ]
         );
@@ -3882,7 +3883,8 @@ codes = ["269", "269.3"]
             let default = &default[&id][0];
             for food in usda.iter().filter(|food| !linked[&id].contains(food)) {
                 for alias in aliases.iter().filter(|a| a.is_subset(food)) {
-                    for word in CUT_WORDS.iter().chain(&OTHER_WORDS) {
+                    let sizes = ["small", "medium", "large", "jumbo"];
+                    for word in CUT_WORDS.iter().chain(&OTHER_WORDS).chain(&sizes) {
                         // A cut of an ingredient that is dry by default is not read at all.
                         let read = !(default.contains("dry") && CUT_WORDS.contains(word));
                         let other = food.contains(*word) && !default.contains(*word);
@@ -3905,6 +3907,14 @@ codes = ["269", "269.3"]
                     &["onion: chopped", "strawberries: sliced"],
                 ),
                 ("the same juice, kept cold", &["orange-juice: chilled"]),
+                (
+                    "the same egg, of USDA's grade A",
+                    &["egg-white: large", "egg-yolk: large", "eggs: large"],
+                ),
+                (
+                    "USDA's is of rye, a word no name is read past",
+                    &["flour: medium"],
+                ),
             ],
         );
         let held: Vec<&str> = held.iter().map(String::as_str).collect();
@@ -4028,6 +4038,38 @@ codes = ["269", "269.3"]
                     &["brown-sugar as_sold", "powdered-sugar as_sold"],
                 ),
                 ("thawed or not", &["strawberries frozen"]),
+            ],
+        );
+    }
+
+    /// A pack weighs a line that gives no weight by USDA's own pack, which need not be the one recipes
+    /// mean: a can of tomatoes to USDA is 190 g. So each pack of a linked food gives its size in
+    /// USDA's text, or its form is here with why it is the one meant.
+    #[test]
+    fn a_linked_food_s_pack_gives_its_size_or_has_a_reason() {
+        found_only_where_listed(
+            "SELECT f.ingredient || ' ' || f.state || ': ' || p.unit
+             FROM gold.ingredient_form f
+             JOIN gold.portion p USING (fdc_id)
+             JOIN gold.count_unit u ON u.unit = p.unit AND p.kind = 'count' AND u.pack
+             WHERE NOT regexp_matches(p.unit_text, '[0-9]') AND NOT EXISTS (
+                 SELECT 1 FROM gold.ingredient_form_if_named n
+                 WHERE n.ingredient = f.ingredient AND n.state = f.state
+                   AND n.portion = p.unit_text)",
+            &[
+                (
+                    "253 g drained of the same can's 448 g, a 15-oz can's",
+                    &["chickpeas canned: can"],
+                ),
+                ("390 g, a 14-oz can's", &["vegetable-broth as_sold: can"]),
+                (
+                    "a packet for one, of 3 to 10 g",
+                    &[
+                        "mayonnaise as_sold: packet",
+                        "soy-sauce as_sold: packet",
+                        "sugar as_sold: packet",
+                    ],
+                ),
             ],
         );
     }

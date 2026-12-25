@@ -16,8 +16,8 @@ not guessed.
 |---|---|
 | mass | 3606 |
 | volume | 4331 |
-| count | 2590 |
-| not read | 3904 |
+| count | 2665 |
+| not read | 3829 |
 
 ## Foundation Foods 2026-04-30 (`foundation`): 187 portions
 
@@ -46,7 +46,7 @@ it.
 | carton | 4 | 0 |
 | clove | 2 | 0 |
 | dash | 2 | 0 |
-| each | 13 | 19 |
+| each | 88 | 19 |
 | extralarge | 8 | 0 |
 | floweret | 5 | 0 |
 | fruit | 66 | 4 |
@@ -91,7 +91,6 @@ A count unit added to `units/count.toml` reads the phrases that name it.
 | sr-legacy | chop | 94 | chop |
 | sr-legacy | container | 94 | container |
 | sr-legacy | cubic inch | 64 | cubic inch |
-| sr-legacy | item | 57 | item |
 | sr-legacy | cookie | 56 | cookie |
 | sr-legacy | breast | 47 | breast |
 | sr-legacy | scoop | 47 | scoop |
@@ -311,8 +310,6 @@ A count unit added to `units/count.toml` reads the phrases that name it.
 | sr-legacy | guinea | 2 | guinea |
 | sr-legacy | hot pocket | 2 | hot pocket (1 NLEA serving) |
 | sr-legacy | individual cake | 2 | individual cake |
-| sr-legacy | item 4 oz | 2 | item 4 oz |
-| sr-legacy | item 5.8 oz | 2 | item 5.8 oz |
 | sr-legacy | jigger | 2 | jigger (1.5 fl oz) |
 | sr-legacy | jigger 1.5 fl oz | 2 | Jigger 1.5 fl oz |
 | sr-legacy | ladyfinger | 2 | ladyfinger |
@@ -477,20 +474,6 @@ A count unit added to `units/count.toml` reads the phrases that name it.
 | sr-legacy | inside drum | 1 | inside drum |
 | sr-legacy | inside drum cooked | 1 | inside drum cooked ( yield from 572 g raw meat ) |
 | sr-legacy | italian tomato | 1 | Italian tomato |
-| sr-legacy | item 10.8 oz | 1 | item 10.8 oz |
-| sr-legacy | item 11.3 oz | 1 | item 11.3 oz |
-| sr-legacy | item 14.8 oz | 1 | item 14.8 oz |
-| sr-legacy | item 3.1 oz | 1 | item 3.1 oz |
-| sr-legacy | item 4.1 oz | 1 | item 4.1 oz |
-| sr-legacy | item 4.9 oz | 1 | item 4.9 oz |
-| sr-legacy | item 5.2 oz | 1 | item 5.2 oz |
-| sr-legacy | item 5.7 oz | 1 | item 5.7 oz |
-| sr-legacy | item 6.1 oz | 1 | item 6.1 oz |
-| sr-legacy | item 7 oz | 1 | item 7 oz |
-| sr-legacy | item 7.1 oz | 1 | item 7.1 oz |
-| sr-legacy | item 7.6 oz | 1 | item 7.6 oz |
-| sr-legacy | item 7.8 oz | 1 | item 7.8 oz |
-| sr-legacy | item 9.5 oz | 1 | item 9.5 oz |
 | sr-legacy | jelly ring | 1 | jelly ring (1-1/4" dia) |
 | sr-legacy | junior 6 oz. cup | 1 | junior 6 oz. cup |
 | sr-legacy | kernels | 1 | kernels |
